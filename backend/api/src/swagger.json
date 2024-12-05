@@ -1047,7 +1047,7 @@
                             }
                           }
                         }
-                    }
+                    
                 },
                 "post":{
                     "summary": "Create a new reservation",
@@ -1091,117 +1091,118 @@
                             }
                         }
                     }
-                },
-                "/api/reservations/{id}": {
-                    "get": {
-                        "summary": "Get reservation by ID",
-                        "parameters": [
-                            {
-                                "in": "header",
-                                "name": "Authorization",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "in": "path",
-                                "name": "id",
-                                "type": "string",
-                                "required": true
-                            }
-                        ],
-                        "responses": {
-                            "200": {
-                                "description": "Reservation details",
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": { "type": "integer" },
-                                        "annonce_id": { "type": "integer" },
-                                        "date_debut": { "type": "string", "format": "date" },
-                                        "date_fin": { "type": "string", "format": "date" },
-                                        "statut": { "type": "string" },
-                                        "user_creation": { "type": "integer" }
-                                    }
-                                }
-                            }
-                        }
+                }
+        },
+        "/api/reservations/{id}": {
+            "get": {
+                "summary": "Get reservation by ID",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
                     },
-                    "put": {
-                        "summary": "Update reservation",
-                        "consumes": ["application/json"],
-                        "parameters": [
-                            {
-                                "in": "header",
-                                "name": "Authorization",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "in": "path",
-                                "name": "id",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "in": "body",
-                                "name": "body",
-                                "required": true,
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "date_debut": { "type": "string", "format": "date" },
-                                        "date_fin": { "type": "string", "format": "date" },
-                                        "statut": { "type": "string" }
-                                    }
-                                }
-                            }
-                        ],
-                        "responses": {
-                            "200": {
-                                "description": "Reservation updated successfully",
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "id": { "type": "integer" },
-                                        "date_debut": { "type": "string", "format": "date" },
-                                        "date_fin": { "type": "string", "format":"date"},
-                                        "statut": { "type": "string" },
-                                        "user_creation": { "type": "integer" }
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "delete": {
-                        "summary": "Delete reservation",
-                        "parameters": [
-                            {
-                                "in": "header",
-                                "name": "Authorization",
-                                "type": "string",
-                                "required": true
-                            },
-                            {
-                                "in": "path",
-                                "name": "id",
-                                "type": "string",
-                                "required": true
-                            }
-                        ],
-                        "responses": {
-                            "200": {
-                                "description": "Reservation deleted successfully",
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "message": { "type": "string" }
-                                    }
-                                }
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Reservation details",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "annonce_id": { "type": "integer" },
+                                "date_debut": { "type": "string", "format": "date" },
+                                "date_fin": { "type": "string", "format": "date" },
+                                "statut": { "type": "string" },
+                                "user_creation": { "type": "integer" }
                             }
                         }
                     }
-                },
-                "api/reservations/search":{
+                }
+            },
+            "put": {
+                "summary": "Update reservation",
+                "consumes": ["application/json"],
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "date_debut": { "type": "string", "format": "date" },
+                                "date_fin": { "type": "string", "format": "date" },
+                                "statut": { "type": "string" }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Reservation updated successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "date_debut": { "type": "string", "format": "date" },
+                                "date_fin": { "type": "string", "format":"date"},
+                                "statut": { "type": "string" },
+                                "user_creation": { "type": "integer" }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete reservation",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Reservation deleted successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "api/reservations/search":{
                     "get": {
                         "summary": "Rechercher des réservations",
                         "description": "Permet de rechercher des réservations en fonction d'un mot-clé avec pagination et tri.",
