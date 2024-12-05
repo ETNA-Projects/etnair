@@ -1,15 +1,29 @@
-"use client"
-import { useEffect, useState } from 'react';
+"use client";
+import { useEffect, useState } from "react";
+
+interface Bien {
+  id: number;
+  utilisateur_id: number;
+  nom: string;
+  description: string;
+  adresse: string;
+  ville: string;
+  pays: string;
+  type_logement: string;
+  surface: number;
+  capacite: number;
+}
 
 interface Annonce {
   id: number;
   bien_id: number;
   titre: string;
   description: string;
-  prix: number;
+  prix: string;
   date_disponible_start: string;
   date_disponible_end: string;
   statut: string;
+  Biens?: Bien; // Le point d'interrogation indique que cette propriété est optionnelle.
 }
 
 const AnnoncesPage = () => {
@@ -22,26 +36,26 @@ const AnnoncesPage = () => {
   useEffect(() => {
     const fetchAnnonces = async () => {
       try {
-        const response = await fetch('http://localhost:3000/api/annonces', {
+        const response = await fetch("http://localhost:3000/api/annonces", {
           headers: {
-            'Authorization': `Bearer ${localStorage.getItem('token')}`,
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
           },
         });
 
         if (!response.ok) {
-          throw new Error('Erreur de récupération des annonces');
+          throw new Error("Erreur de récupération des annonces");
         }
 
         const data = await response.json();
         setAnnonces(data);
       } catch (err) {
-        setError('Erreur lors du chargement des annonces.');
+        setError("Erreur lors du chargement des annonces.");
       } finally {
         setLoading(false);
       }
     };
 
-    if (query === '') {
+    if (query === "") {
       fetchAnnonces();
     } else {
       searchAnnonces(query);
@@ -51,27 +65,44 @@ const AnnoncesPage = () => {
   const searchAnnonces = async (searchQuery: string) => {
     setSearching(true);
     try {
-      const response = await fetch(`http://localhost:3000/api/annonces/search?query=${searchQuery}`, {
-        headers: {
-          'Authorization': `Bearer ${localStorage.getItem('token')}`,
-        },
-      });
+      const response = await fetch(
+        `http://localhost:3000/api/annonces/search?query=${searchQuery}`,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        }
+      );
 
       if (!response.ok) {
-        throw new Error('Erreur de recherche des annonces');
+        throw new Error("Erreur de recherche des annonces");
       }
 
       const data = await response.json();
       setAnnonces(data);
     } catch (err) {
-      setError('Erreur lors de la recherche des annonces.');
+      setError("Erreur lors de la recherche des annonces.");
     } finally {
       setSearching(false);
     }
   };
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setQuery(e.target.value); 
+    setQuery(e.target.value);
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString("fr-FR", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric",
+    });
+  };
+
+  const formatPrix = (prix: string) => {
+    const prixNumber = parseFloat(prix);
+    return prixNumber.toFixed(2);
   };
 
   if (loading) {
@@ -87,7 +118,10 @@ const AnnoncesPage = () => {
       <h1 className="text-3xl font-bold text-center mb-8">Liste des Annonces</h1>
 
       <div className="mb-4">
-        <label htmlFor="search" className="text-lg font-semibold mr-2">Rechercher :</label>
+        {/* Champ de recherche avec fond noir et texte blanc */}
+        <label htmlFor="search" className="text-lg font-semibold mr-2">
+          Rechercher :
+        </label>
         <input
           id="search"
           type="text"
@@ -106,15 +140,54 @@ const AnnoncesPage = () => {
           annonces.map((annonce) => (
             <div
               key={annonce.id}
-              className="mb-6 p-6 border-2 border-blue-500 rounded-lg shadow-md bg-grey-light"
+              className="mb-6 p-6 border-2 border-blue-500 rounded-lg shadow-md bg-grey-100"
             >
               <h2 className="text-2xl font-semibold">{annonce.titre}</h2>
               <p className="text-blue-700 mt-2">{annonce.description}</p>
               <div className="mt-4">
-                <p><strong>Prix :</strong> {annonce.prix} €</p>
-                <p><strong>Date de début :</strong> {new Date(annonce.date_disponible_start).toLocaleDateString()}</p>
-                <p><strong>Date de fin :</strong> {new Date(annonce.date_disponible_end).toLocaleDateString()}</p>
-                <p><strong>Statut :</strong> {annonce.statut === "publi_e" ? "Publiée" : "Non publiée"}</p>
+                {annonce.Biens ? (
+                  <>
+                    <p>
+                      <strong>Bien :</strong> {annonce.Biens.nom}
+                    </p>
+                    <p>
+                      <strong>Adresse :</strong> {annonce.Biens.adresse},{" "}
+                      {annonce.Biens.ville}, {annonce.Biens.pays}
+                    </p>
+                    <p>
+                      <strong>Type :</strong> {annonce.Biens.type_logement}
+                    </p>
+                    <p>
+                      <strong>Surface :</strong> {annonce.Biens.surface} m²
+                    </p>
+                    <p>
+                      <strong>Capacité :</strong> {annonce.Biens.capacite}{" "}
+                      personnes
+                    </p>
+                  </>
+                ) : (
+                  <p className="text-red-500">
+                    Les informations sur le bien ne sont pas disponibles.
+                  </p>
+                )}
+              </div>
+              <div className="mt-4">
+                {/* Informations sur l'annonce */}
+                <p>
+                  <strong>Prix :</strong> {formatPrix(annonce.prix)} €
+                </p>
+                <p>
+                  <strong>Date de début :</strong>{" "}
+                  {formatDate(annonce.date_disponible_start)}
+                </p>
+                <p>
+                  <strong>Date de fin :</strong>{" "}
+                  {formatDate(annonce.date_disponible_end)}
+                </p>
+                <p>
+                  <strong>Statut :</strong>{" "}
+                  {annonce.statut === "publi_e" ? "Publiée" : "Non publiée"}
+                </p>
               </div>
             </div>
           ))
