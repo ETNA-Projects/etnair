@@ -19,7 +19,6 @@ export default function LoginPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        // Correction ici : on utilise 'email' et 'mot_de_passe' comme dans votre backend
         body: JSON.stringify({ email: email, mot_de_passe: password }),
       });
 
