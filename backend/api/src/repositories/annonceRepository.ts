@@ -76,6 +76,14 @@ class AnnonceRepository {
           { description: { contains: query, mode: 'insensitive' } },
         ],
       },
+      include: {
+        Biens: {
+          include: {
+            ImagesBiens: true,
+          },
+        },
+        Commentaires: true,
+    },
     });
   }
 }
