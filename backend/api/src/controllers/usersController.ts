@@ -40,25 +40,29 @@ const getUserById = async (req: Request, res: Response): Promise<void> => {
 
 const updateUser = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
-  const { nom, email, mot_de_passe, image_profil} = req.body;
-  
+  const { nom, email, mot_de_passe, image_profil } = req.body;
+
   const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
-  const user_modification = user.email || user.id; // Utilisez l'email ou l'ID de l'utilisateur
+  const user_modification = user.id;
   const date_modification = new Date();
+
+  const updateData: any = {
+    user_modification,
+    date_modification,
+  };
+
+  if (nom !== undefined) updateData.nom = nom;
+  if (email !== undefined) updateData.email = email;
+  if (mot_de_passe !== undefined) updateData.mot_de_passe = mot_de_passe;
+  if (image_profil !== undefined) updateData.image_profil = image_profil;
+
   try {
-    await utilisateursService.updateUser(Number(id), {
-      nom,
-      email,
-      mot_de_passe,
-      image_profil,
-      user_modification,
-      date_modification,
-    });
-    res.json({ message: 'Utilisateur mis à jour avec succès' });
+    
+    res.json({ message: 'Utilisateur mis à jour avec succès', data:JSON.parse(await utilisateursService.updateUser(Number(id), updateData))});
   } catch (error) {
     if (error instanceof Error) {
       console.error("Erreur lors de la mise à jour de l'utilisateur:", error.message);
-      res.status(500).json({ error: "Erreur lors de la mise à jour de l'utilisateur" });
+      res.status(500).json({ error: "Erreur lors de la mise à jour de l'utilisateur :" + error.message });
     } else {
       console.error('Erreur inconnue:', error);
       res.status(500).json({ error: 'Erreur inconnue' });
