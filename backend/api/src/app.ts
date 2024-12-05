@@ -15,6 +15,12 @@ dotenv.config({ path: '../.env' }); // Charger les variables d'environnement à 
 
 const app = express();
 
+const swaggerUi = require('swagger-ui-express');
+const swaggerDocument = require('./swagger.json');
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+
+
 // Middleware pour gérer les CORS (Cross-Origin Resource Sharing)
 app.use(cors());
 
@@ -33,3 +39,5 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
+
+
