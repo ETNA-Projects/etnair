@@ -13,10 +13,10 @@ const Navbar = () => {
       setIsLoggedIn(true);
     }
   }, []);
-  
+
   const handleLogout = () => {
     localStorage.removeItem("token");
-    
+
     toast.success("Déconnexion réussie !", {
       position: "top-center",
       autoClose: 3000,

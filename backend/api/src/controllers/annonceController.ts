@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import AnnonceRepository from '../repositories/annonceRepository';
+import CommentaireRepository from '../repositories/commentaireRepository';
 
 const getAnnonces = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -128,9 +129,14 @@ const deleteAnnonce = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
-
 const searchAnnonces = async (req: Request, res: Response): Promise<void> => {
-  const { query, page = 1, limit = 10, orderBy = 'date_creation', order = 'desc' } = req.query;
+  const {
+    query,
+    page = 1,
+    limit = 10,
+    orderBy = 'date_creation',
+    order = 'desc',
+  } = req.query;
   try {
     const annonces = await AnnonceRepository.searchWithPagingAndOrder(
       query as string,
@@ -141,11 +147,37 @@ const searchAnnonces = async (req: Request, res: Response): Promise<void> => {
     );
     res.json(annonces);
   } catch (error: any) {
-    console.error('Erreur lors de la recherche des annonces avec pagination et tri:', error);
-    res.status(500).json({ error: 'Erreur lors de la recherche des annonces avec pagination et tri' });
+    console.error(
+      'Erreur lors de la recherche des annonces avec pagination et tri:',
+      error
+    );
+    res
+      .status(500)
+      .json({
+        error:
+          'Erreur lors de la recherche des annonces avec pagination et tri',
+      });
   }
 };
 
+const getCommentairesByAnnonceID = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  const { id } = req.params;
+  const { orderBy = 'date_creation', order = 'desc' } = req.query; // Par défaut, trier par date de création en ordre décroissant
+  try {
+    const commentaires = await CommentaireRepository.getByAnnonceID(
+      parseInt(id, 10),
+      orderBy as string,
+      order as 'asc' | 'desc'
+    );
+    res.json(commentaires);
+  } catch (error: any) {
+    console.error('Erreur de récupération des commentaires:', error);
+    res.status(500).json({ error: 'Erreur de récupération des commentaires' });
+  }
+};
 
 export {
   getAnnonces,
@@ -154,4 +186,5 @@ export {
   updateAnnonce,
   deleteAnnonce,
   searchAnnonces,
+  getCommentairesByAnnonceID,
 };

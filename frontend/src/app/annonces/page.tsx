@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 interface Bien {
   id: number;
@@ -119,7 +120,7 @@ const AnnoncesPage = () => {
   }
 
   return (
-    <div className="container mx-auto p-6 bg-grey">
+    <div className="container mx-auto p-6 bg-gray-800">
       <h1 className="text-3xl font-bold text-center mb-8">Liste des Annonces</h1>
 
       <div className="mb-4">
@@ -133,7 +134,7 @@ const AnnoncesPage = () => {
           onChange={handleSearchChange}
           onKeyDown={handleKeyDown}
           className="border p-2 rounded bg-black text-white"
-          placeholder="Rechercher par titre"
+          placeholder="Rechercher par mot clé"
         />
         <button
           onClick={searchAnnonces}
@@ -153,7 +154,9 @@ const AnnoncesPage = () => {
               key={annonce.id}
               className="mb-6 p-6 border-2 border-blue-500 rounded-lg shadow-md bg-grey-100"
             >
-              <h2 className="text-2xl font-semibold">{annonce.titre}</h2>
+                            <Link href={`/annonces/${annonce.id}`} className="block">
+                <h2 className="text-2xl font-semibold hover:underline">{annonce.titre}</h2>
+              </Link>
               <p className="text-blue-700 mt-2">{annonce.description}</p>
               <div className="mt-4">
                 {annonce.Biens ? (

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import Navbar from "./components/Navbar";
+import Navbar from "./components/Navbar/Navbar";
 
 const geistSans = localFont({
   src: "./fonts/GeistVF.woff",
@@ -22,10 +22,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr">
-      <body>
+      <body style={{ backgroundColor: '#FFFFFF' }} >
         <Navbar />
         <main>{children}</main>
-        <footer style={{ textAlign: 'center', marginTop: '50px' }}>
+        <footer style={{ textAlign: 'center', paddingTop: '30px', paddingBottom: '30px', backgroundColor: 'black' }}>
           © 2024 ETNAir. Tous droits réservés.
         </footer>
       </body>

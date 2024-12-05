@@ -45,6 +45,34 @@ class CommentaireRepository {
       where: { id },
     });
   }
+
+  async getByAnnonceID(
+    annonceId: number,
+    orderBy: string,
+    order: 'asc' | 'desc'
+  ) {
+    return prisma.commentaires.findMany({
+      where: { annonce_id: annonceId },
+      orderBy: {
+        [orderBy]: order,
+      },
+      select: {
+        id: true,
+        contenu: true,
+        note: true,
+        annonce_id: true,
+        date_creation: true,
+        Utilisateurs_Commentaires_utilisateur_idToUtilisateurs: {
+          select: {
+            id: true,
+            nom: true,
+            image_profil: true,
+            date_creation: true,
+          },
+        },
+      },
+    });
+  }
 }
 
 export default new CommentaireRepository();
