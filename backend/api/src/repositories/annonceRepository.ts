@@ -86,6 +86,30 @@ class AnnonceRepository {
     },
     });
   }
+
+  async searchWithPagingAndOrder( query: string, page: number, limit: number, orderBy: string, order: 'asc' | 'desc') {
+    return prisma.annonces.findMany({
+      where: {
+        OR: [
+          { titre: { contains: query, mode: 'insensitive' } },
+          { description: { contains: query, mode: 'insensitive' } },
+        ],
+      },
+      include: {
+        Biens: {
+          include: {
+            ImagesBiens: true,
+          },
+        },
+        Commentaires: true,
+      },
+      orderBy: {
+        [orderBy]: order,
+      },
+      skip: (page - 1) * limit,
+      take: limit,
+    });
+  }
 }
 
 export default new AnnonceRepository();

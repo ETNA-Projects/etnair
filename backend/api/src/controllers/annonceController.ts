@@ -128,16 +128,24 @@ const deleteAnnonce = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
+
 const searchAnnonces = async (req: Request, res: Response): Promise<void> => {
-  const { query } = req.query;
+  const { query, page = 1, limit = 10, orderBy = 'date_creation', order = 'desc' } = req.query;
   try {
-    const annonces = await AnnonceRepository.search(query as string);
+    const annonces = await AnnonceRepository.searchWithPagingAndOrder(
+      query as string,
+      parseInt(page as string, 10),
+      parseInt(limit as string, 10),
+      orderBy as string,
+      order === 'asc' || order === 'desc' ? order : 'desc'
+    );
     res.json(annonces);
   } catch (error: any) {
-    console.error('Erreur lors de la recherche des annonces:', error);
-    res.status(500).json({ error: 'Erreur lors de la recherche des annonces' });
+    console.error('Erreur lors de la recherche des annonces avec pagination et tri:', error);
+    res.status(500).json({ error: 'Erreur lors de la recherche des annonces avec pagination et tri' });
   }
 };
+
 
 export {
   getAnnonces,
