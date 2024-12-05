@@ -89,6 +89,13 @@ const AnnoncesPage = () => {
     setQuery(e.target.value);
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      searchAnnonces();
+    }
+  };
+
   const formatDate = (dateString: string) => {
     return new Date(dateString).toLocaleDateString("fr-FR", {
       weekday: "long",
@@ -124,6 +131,7 @@ const AnnoncesPage = () => {
           type="text"
           value={query}
           onChange={handleSearchChange}
+          onKeyDown={handleKeyDown}
           className="border p-2 rounded bg-black text-white"
           placeholder="Rechercher par titre"
         />
