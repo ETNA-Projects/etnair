@@ -7765,6 +7765,14 @@ INSERT INTO "ImagesBiens" ("bien_id", "url", "description", "ordre", "date_ajout
 INSERT INTO "ImagesBiens" ("bien_id", "url", "description", "ordre", "date_ajout", "user_creation") VALUES (1000, 'https://picsum.photos/seed/3000/300/200', 'Image 3 pour Lee Unions', 3, now(), 1);
 INSERT INTO "Commentaires" ("contenu", "note", "utilisateur_id", "annonce_id", "user_creation")
 VALUES ('Excellente qualité!', 5, 1, 101, 1);
+INSERT INTO "Commentaires" ("contenu", "note", "utilisateur_id", "annonce_id", "user_creation")
+VALUES ('Bonne qualité!', 4, 1, 101, 1);
+INSERT INTO "Commentaires" ("contenu", "note", "utilisateur_id", "annonce_id", "user_creation")
+VALUES ('Médiocre!', 2, 1, 101, 1);
+INSERT INTO "Commentaires" ("contenu", "note", "utilisateur_id", "annonce_id", "user_creation")
+VALUES ('Exécrable!', 1, 1, 101, 1);
+INSERT INTO "Commentaires" ("contenu", "note", "utilisateur_id", "annonce_id", "user_creation")
+VALUES ('Ok!', 3, 1, 101, 1);
 
 INSERT INTO "Commentaires" ("contenu", "note", "utilisateur_id", "annonce_id", "user_creation")
 VALUES ('Bon service client.', 4, 2, 102, 2);
