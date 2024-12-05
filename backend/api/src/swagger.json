@@ -87,6 +87,24 @@
                 }
             }
         },
+        "api/users/currentUser": {
+            "get": {
+                "summary": "Get current user",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Current user details"
+                    }
+                }
+            }
+        },
         "/api/users/{id}": {
             "get": {
                 "summary": "Get user by ID",
