@@ -23,7 +23,7 @@ interface Annonce {
   date_disponible_start: string;
   date_disponible_end: string;
   statut: string;
-  Biens?: Bien; // Le point d'interrogation indique que cette propriété est optionnelle.
+  Biens?: Bien;
 }
 
 const AnnoncesPage = () => {
@@ -35,6 +35,7 @@ const AnnoncesPage = () => {
 
   useEffect(() => {
     const fetchAnnonces = async () => {
+      setLoading(true);
       try {
         const response = await fetch("http://localhost:3000/api/annonces", {
           headers: {
@@ -55,18 +56,15 @@ const AnnoncesPage = () => {
       }
     };
 
-    if (query === "") {
-      fetchAnnonces();
-    } else {
-      searchAnnonces(query);
-    }
-  }, [query]);
+    fetchAnnonces();
+  }, []);
 
-  const searchAnnonces = async (searchQuery: string) => {
+  const searchAnnonces = async () => {
+    if (!query.trim()) return;
     setSearching(true);
     try {
       const response = await fetch(
-        `http://localhost:3000/api/annonces/search?query=${searchQuery}`,
+        `http://localhost:3000/api/annonces/search?query=${query}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -118,9 +116,8 @@ const AnnoncesPage = () => {
       <h1 className="text-3xl font-bold text-center mb-8">Liste des Annonces</h1>
 
       <div className="mb-4">
-        {/* Champ de recherche avec fond noir et texte blanc */}
         <label htmlFor="search" className="text-lg font-semibold mr-2">
-          Rechercher :
+          Filtrer :
         </label>
         <input
           id="search"
@@ -130,6 +127,12 @@ const AnnoncesPage = () => {
           className="border p-2 rounded bg-black text-white"
           placeholder="Rechercher par titre"
         />
+        <button
+          onClick={searchAnnonces}
+          className="ml-2 p-2 bg-blue-500 text-white rounded"
+        >
+          Rechercher
+        </button>
         {searching && <p>Recherche en cours...</p>}
       </div>
 
@@ -172,7 +175,6 @@ const AnnoncesPage = () => {
                 )}
               </div>
               <div className="mt-4">
-                {/* Informations sur l'annonce */}
                 <p>
                   <strong>Prix :</strong> {formatPrix(annonce.prix)} €
                 </p>
