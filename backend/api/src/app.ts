@@ -8,7 +8,7 @@ const usersRoutes = require('./routes/users'); // Importer les routes des utilis
 const biensRoutes = require('./routes/biens'); // Importer les routes des biens
 const annoncesRoutes = require('./routes/annonces'); // Importer les routes des biens
 const commentairesRoutes = require('./routes/commentaires'); // Importer les routes des biens
-
+const reservationsRoutes = require('./routes/reservations'); // Importer les routes des biens
 import { authenticate } from './middleware/auth';
 
 dotenv.config({ path: '../.env' }); // Charger les variables d'environnement à partir du fichier .env
@@ -33,6 +33,7 @@ app.use('/api/users', authenticate, usersRoutes);
 app.use('/api/biens', authenticate, biensRoutes);
 app.use('/api/annonces', authenticate, annoncesRoutes);
 app.use('/api/commentaires', authenticate, commentairesRoutes);
+app.use('/api/reservations', authenticate, reservationsRoutes );
 
 // Définir le port d'écoute de l'application
 const PORT = process.env.PORT || 3000;

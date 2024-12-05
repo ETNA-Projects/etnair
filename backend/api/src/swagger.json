@@ -790,7 +790,6 @@
                 }
         
         },
-
         "/api/commentaires": {
             "get": {
                 "summary": "Get all commentaires",
@@ -968,6 +967,355 @@
                 }
             }
 
+        },
+        "/api/reservations": {
+            "get": {
+                "summary": "Get all reservations",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of reservations",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": { "type": "integer" },
+                                    "annonce_id": { "type": "integer" },
+                                    "date_debut": { "type": "string", "format": "date" },
+                                    "date_fin": { "type": "string", "format": "date" },
+                                    "statut": { "type": "string" },
+                                    "user_creation": { "type": "integer" },
+                                    "Annonces": {
+                                        "type": "object",
+                                        "properties": {
+                                            "titre": { "type": "string" },
+                                            "description": { "type": "string" },
+                                            "prix": { "type": "integer" },
+                                            "date_debut": { "type": "string", "format": "date" },
+                                            "date_fin": { "type": "string", "format": "date" },
+                                            "Biens":{
+                                                "type": "object",
+                                                "properties": {
+                                                    "nom": { "type": "string" },
+                                                    "description": { "type": "string" },
+                                                    "adresse": { "type": "string" },
+                                                    "ville": { "type": "string" },
+                                                    "pays": { "type": "string" },
+                                                    "type_logement": { "type": "string" },
+                                                    "surface": { "type": "integer" },
+                                                    "capacite": { "type": "integer" }
+                                                }
+                                            }
+                                        }
+                                    }
+                                    
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Requête invalide (par exemple, paramètre manquant ou incorrect).",
+                            "schema": {
+                              "type": "object",
+                              "properties": {
+                                "error": {
+                                  "type": "string",
+                                  "description": "Message d'erreur."
+                                }
+                              }
+                            }
+                          },
+                      "500": {
+                        "description": "Erreur serveur lors de la recherche des réservations.",
+                       
+                            "schema": {
+                              "type": "object",
+                              "properties": {
+                                "error": {
+                                  "type": "string",
+                                  "description": "Message d'erreur."
+                                }
+                              }
+                            }
+                          }
+                        }
+                    }
+                },
+                "post":{
+                    "summary": "Create a new reservation",
+                    "consumes": ["application/json"],
+                    "parameters": [
+                        {
+                            "in": "header",
+                            "name": "Authorization",
+                            "type": "string",
+                            "required": true
+                        },
+                        {
+                            "in": "body",
+                            "name": "body",
+                            "required": true,
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "annonce_id": { "type": "integer" },
+                                    "date_debut": { "type": "string", "format": "date" },
+                                    "date_fin": { "type": "string", "format": "date" },
+                                    "statut": { "type": "string" },
+                                    "user_creation": { "type": "integer" }
+                                }
+                            }
+                        }
+                    ],
+                    "responses": {
+                        "200": {
+                            "description": "Reservation created successfully",
+                            "schema": {
+                                "type": "object",
+                                "properties": {
+                                    "id": { "type": "integer" },
+                                    "annonce_id": { "type": "integer" },
+                                    "date_debut": { "type": "string", "format": "date" },
+                                    "date_fin": { "type": "string", "format": "date" },
+                                    "statut": { "type": "string" },
+                                    "user_creation": { "type": "integer" }
+                                }
+                            }
+                        }
+                    }
+                },
+                "/api/reservations/{id}": {
+                    "get": {
+                        "summary": "Get reservation by ID",
+                        "parameters": [
+                            {
+                                "in": "header",
+                                "name": "Authorization",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "in": "path",
+                                "name": "id",
+                                "type": "string",
+                                "required": true
+                            }
+                        ],
+                        "responses": {
+                            "200": {
+                                "description": "Reservation details",
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": { "type": "integer" },
+                                        "annonce_id": { "type": "integer" },
+                                        "date_debut": { "type": "string", "format": "date" },
+                                        "date_fin": { "type": "string", "format": "date" },
+                                        "statut": { "type": "string" },
+                                        "user_creation": { "type": "integer" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "put": {
+                        "summary": "Update reservation",
+                        "consumes": ["application/json"],
+                        "parameters": [
+                            {
+                                "in": "header",
+                                "name": "Authorization",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "in": "path",
+                                "name": "id",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "in": "body",
+                                "name": "body",
+                                "required": true,
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "date_debut": { "type": "string", "format": "date" },
+                                        "date_fin": { "type": "string", "format": "date" },
+                                        "statut": { "type": "string" }
+                                    }
+                                }
+                            }
+                        ],
+                        "responses": {
+                            "200": {
+                                "description": "Reservation updated successfully",
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": { "type": "integer" },
+                                        "date_debut": { "type": "string", "format": "date" },
+                                        "date_fin": { "type": "string", "format":"date"},
+                                        "statut": { "type": "string" },
+                                        "user_creation": { "type": "integer" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "delete": {
+                        "summary": "Delete reservation",
+                        "parameters": [
+                            {
+                                "in": "header",
+                                "name": "Authorization",
+                                "type": "string",
+                                "required": true
+                            },
+                            {
+                                "in": "path",
+                                "name": "id",
+                                "type": "string",
+                                "required": true
+                            }
+                        ],
+                        "responses": {
+                            "200": {
+                                "description": "Reservation deleted successfully",
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": { "type": "string" }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "api/reservations/search":{
+                    "get": {
+                        "summary": "Rechercher des réservations",
+                        "description": "Permet de rechercher des réservations en fonction d'un mot-clé avec pagination et tri.",
+                        "parameters": [
+                          {
+                            "name": "query",
+                            "in": "query",
+                            "required": true,
+                            "description": "Mot-clé pour la recherche dans le titre ou la description des annonces.",
+                            "schema": {
+                              "type": "string"
+                            }
+                          },
+                          {
+                            "name": "page",
+                            "in": "query",
+                            "required": false,
+                            "description": "Numéro de la page pour la pagination (par défaut 1).",
+                            "schema": {
+                              "type": "integer",
+                              "default": 1,
+                              "example": 1
+                            }
+                          },
+                          {
+                            "name": "limit",
+                            "in": "query",
+                            "required": false,
+                            "description": "Nombre d'annonces par page (par défaut 10).",
+                            "schema": {
+                              "type": "integer",
+                              "default": 10,
+                              "example": 10
+                            }
+                          },
+                          {
+                            "name": "orderBy",
+                            "in": "query",
+                            "required": false,
+                            "description": "Champ utilisé pour trier les annonces (par défaut `date_creation`).",
+                            "schema": {
+                              "type": "string",
+                              "default": "date_creation",
+                              "example": "date_creation"
+                            }
+                          },
+                          {
+                            "name": "order",
+                            "in": "query",
+                            "required": false,
+                            "description": "Ordre de tri (`asc` pour croissant ou `desc` pour décroissant, par défaut `desc`).",
+                            "schema": {
+                              "type": "string",
+                              "enum": ["asc", "desc"],
+                              "default": "desc"
+                            }
+                          }
+                        ],
+                        "responses": {
+                          "200": {
+                            "description": "Liste des réservations trouvées.",
+                                "schema": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "id": {
+                                        "type": "integer",
+                                        "description": "ID de la réservation."
+                                      },
+                                      "date_debut": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "description": "Date de début de la réservation."
+                                      },
+                                      "date_fin": {
+                                        "type": "string",
+                                        "format": "date-time",
+                                        "description": "Date de fin de la réservation."
+                                      },
+                                      "statut": {
+                                        "type": "string",
+                                        "description": "Statut de la réservation."
+                                      },
+                                      "Annonces": {
+                                        "type": "object",
+                                        "description": "Informations sur les annonces associées à la réservation.",
+                                        "properties": {
+                                          "titre": { "type": "string" },
+                                          "description": { "type": "string" },
+                                          "prix": { "type": "integer" },
+                                          "date_debut": { "type": "string", "format": "date" },
+                                          "date_fin": { "type": "string", "format": "date" },
+                                          "Biens":{
+                                              "type": "object",
+                                              "properties": {
+                                                  "nom": { "type": "string" },
+                                                  "description": { "type": "string" },
+                                                  "adresse": { "type": "string" },
+                                                  "ville": { "type": "string" },
+                                                  "pays": { "type": "string" },
+                                                  "type_logement": { "type": "string" },
+                                                  "surface": { "type": "integer" },
+                                                  "capacite": { "type": "integer" }
+                                              }
+                                          }
+                                      }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }
