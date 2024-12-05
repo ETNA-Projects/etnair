@@ -1,13 +1,12 @@
-// src/controllers/commentaireController.ts
 import { Request, Response } from 'express';
-import Commentaire from '../models/Commentaire';
+import CommentaireRepository from '../repositories/commentaireRepository';
 
 const getAllCommentaires = async (
   req: Request,
   res: Response
 ): Promise<void> => {
   try {
-    const commentaires = await Commentaire.getAll();
+    const commentaires = await CommentaireRepository.getAll();
     res.status(200).json(commentaires);
   } catch (error: any) {
     console.error(error);
@@ -24,7 +23,7 @@ const getCommentaireById = async (
 ): Promise<void> => {
   try {
     const id = parseInt(req.params.id, 10);
-    const commentaire = await Commentaire.getById(id);
+    const commentaire = await CommentaireRepository.getById(id);
     if (!commentaire) {
       res.status(404).json({ message: 'Commentaire non trouvé.' });
       return;
@@ -55,10 +54,9 @@ const createCommentaire = async (
       return;
     }
 
-    //const user_creation = req.user?.id || 1; //TODO
     const user_creation = 1; // Adapter selon l'implémentation de l'auth
 
-    const newCommentaire = await Commentaire.create({
+    const newCommentaire = await CommentaireRepository.create({
       contenu,
       note,
       utilisateur_id,
@@ -87,10 +85,9 @@ const updateCommentaire = async (
     const id = parseInt(req.params.id, 10);
     const { contenu, note, utilisateur_id, annonce_id } = req.body;
 
-    //const user_modification = req.user?.id || 1; //TODO
     const user_modification = 1; // Adapter selon l'implémentation de l'auth
 
-    const updatedCommentaire = await Commentaire.update(id, {
+    const updatedCommentaire = await CommentaireRepository.update(id, {
       contenu,
       note,
       utilisateur_id,
@@ -122,7 +119,7 @@ const deleteCommentaire = async (
 ): Promise<void> => {
   try {
     const id = parseInt(req.params.id, 10);
-    const success = await Commentaire.delete(id);
+    const success = await CommentaireRepository.delete(id);
     if (!success) {
       res.status(404).json({ message: 'Commentaire non trouvé.' });
       return;

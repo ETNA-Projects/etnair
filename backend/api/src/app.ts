@@ -3,13 +3,13 @@ const express = require('express');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 const dotenv = require('dotenv');
-const usersRoutes = require('./routes/users'); // Importer les routes des utilisateurs
 const authRoutes = require('./routes/auth'); // Importer les routes d'authentification
+const usersRoutes = require('./routes/users'); // Importer les routes des utilisateurs
 const biensRoutes = require('./routes/biens'); // Importer les routes des biens
 const annoncesRoutes = require('./routes/annonces'); // Importer les routes des biens
 const commentairesRoutes = require('./routes/commentaires'); // Importer les routes des biens
 
-import { authMiddleware } from './middleware/auth';
+import { authenticate } from './middleware/auth';
 
 dotenv.config({ path: '../.env' }); // Charger les variables d'environnement à partir du fichier .env
 
@@ -22,12 +22,11 @@ app.use(cors());
 app.use(bodyParser.json());
 
 // Utiliser les routes des utilisateurs
-app.use('/api/users', authMiddleware, usersRoutes);
-app.use('/api/biens', authMiddleware, biensRoutes);
-app.use('/api/annonces', authMiddleware, annoncesRoutes);
 app.use('/api/auth', authRoutes);
-//app.use('/api/commentaires', authMiddleware, commentairesRoutes);
-app.use('/api/commentaires', commentairesRoutes);
+app.use('/api/users', authenticate, usersRoutes);
+app.use('/api/biens', authenticate, biensRoutes);
+app.use('/api/annonces', authenticate, annoncesRoutes);
+app.use('/api/commentaires', authenticate, commentairesRoutes);
 
 // Définir le port d'écoute de l'application
 const PORT = process.env.PORT || 3000;

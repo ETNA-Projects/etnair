@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -12,8 +14,6 @@ export default function LoginPage() {
     setErrorMessage(null);
 
     try {
-      console.log("Tentative de connexion avec :", { username: email, password });
-
       const response = await fetch("http://localhost:3000/api/auth/login", {
         method: "POST",
         headers: {
@@ -22,26 +22,15 @@ export default function LoginPage() {
         body: JSON.stringify({ username: email, password }),
       });
 
-      console.log("Statut de la réponse :", response.status);
       const responseText = await response.text();
 
-      console.log("Réponse brute : ", responseText);
-
       if (!response.ok) {
-        setErrorMessage(`Erreur : ${response.status} - ${responseText}`);
+        const errorData = JSON.parse(responseText);
+        setErrorMessage(errorData.message || "Une erreur est survenue.");
         return;
       }
 
-      let data;
-      try {
-        data = JSON.parse(responseText); 
-      } catch (jsonError) {
-        console.error("Erreur lors du parsing JSON :", jsonError);
-        setErrorMessage("Erreur lors du traitement de la réponse du serveur.");
-        return;
-      }
-
-      console.log("Token reçu :", data.access_token);
+      const data = JSON.parse(responseText);
 
       if (!data.access_token) {
         setErrorMessage("Token non reçu !");
@@ -50,8 +39,19 @@ export default function LoginPage() {
 
       localStorage.setItem("token", data.access_token);
 
-      alert("Connexion réussie !");
-      window.location.href = "/";
+      toast.success("Connexion réussie !", {
+        position: "top-center",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        theme: "colored",
+      });
+
+      setTimeout(() => {
+        window.location.href = "/";
+      }, 2000);
     } catch (error: any) {
       console.error("Erreur de connexion :", error);
       setErrorMessage("Une erreur est survenue. Veuillez réessayer.");
@@ -107,6 +107,7 @@ export default function LoginPage() {
           S'inscrire ici
         </a>
       </p>
+      <ToastContainer />
     </main>
   );
 }

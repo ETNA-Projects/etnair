@@ -1,5 +1,12 @@
 import express from 'express';
-import { getAnnonces, getAnnonceById, createAnnonce, updateAnnonce, deleteAnnonce, searchAnnonces } from '../controllers/annonceController';
+import {
+  getAnnonces,
+  getAnnonceById,
+  createAnnonce,
+  updateAnnonce,
+  deleteAnnonce,
+  searchAnnonces,
+} from '../controllers/annonceController';
 
 const router = express.Router();
 

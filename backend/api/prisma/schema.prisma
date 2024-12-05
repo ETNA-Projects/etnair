@@ -1,0 +1,185 @@
+generator client {
+  provider = "prisma-client-js"
+  output = "../src/models"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Annonces {
+  id                                                    Int              @id @default(autoincrement())
+  bien_id                                               Int?
+  titre                                                 String?          @unique(map: "unique_titre_annonce") @db.VarChar(200)
+  description                                           String?
+  prix                                                  Decimal          @db.Decimal(10, 2)
+  date_disponible_start                                 DateTime?        @db.Date
+  date_disponible_end                                   DateTime?        @db.Date
+  statut                                                statut_logement?
+  date_creation                                         DateTime?        @default(now()) @db.Timestamp(6)
+  user_creation                                         Int?
+  date_modification                                     DateTime?        @db.Timestamp(6)
+  user_modification                                     Int?
+  Biens                                                 Biens?           @relation(fields: [bien_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_Annonces_user_creationToUtilisateurs     Utilisateurs?    @relation("Annonces_user_creationToUtilisateurs", fields: [user_creation], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_Annonces_user_modificationToUtilisateurs Utilisateurs?    @relation("Annonces_user_modificationToUtilisateurs", fields: [user_modification], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Commentaires                                          Commentaires[]
+  Reservations                                          Reservations[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Biens {
+  id                                                 Int            @id @default(autoincrement())
+  utilisateur_id                                     Int?
+  nom                                                String?        @db.VarChar(200)
+  description                                        String?
+  adresse                                            String?        @db.VarChar(255)
+  ville                                              String?        @db.VarChar(100)
+  pays                                               String?        @db.VarChar(100)
+  type_logement                                      type_logement?
+  surface                                            Decimal?       @db.Decimal(10, 2)
+  capacite                                           Int?
+  date_creation                                      DateTime?      @default(now()) @db.Timestamp(6)
+  user_creation                                      Int?
+  date_modification                                  DateTime?      @db.Timestamp(6)
+  user_modification                                  Int?
+  Annonces                                           Annonces[]
+  Utilisateurs_Biens_user_creationToUtilisateurs     Utilisateurs?  @relation("Biens_user_creationToUtilisateurs", fields: [user_creation], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_Biens_user_modificationToUtilisateurs Utilisateurs?  @relation("Biens_user_modificationToUtilisateurs", fields: [user_modification], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_Biens_utilisateur_idToUtilisateurs    Utilisateurs?  @relation("Biens_utilisateur_idToUtilisateurs", fields: [utilisateur_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  ImagesBiens                                        ImagesBiens[]
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Commentaires {
+  id                                                        Int           @id @default(autoincrement())
+  contenu                                                   String?
+  note                                                      Int?
+  utilisateur_id                                            Int?
+  annonce_id                                                Int?
+  date_creation                                             DateTime?     @default(now()) @db.Timestamp(6)
+  user_creation                                             Int?
+  date_modification                                         DateTime?     @db.Timestamp(6)
+  user_modification                                         Int?
+  Annonces                                                  Annonces?     @relation(fields: [annonce_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_Commentaires_user_creationToUtilisateurs     Utilisateurs? @relation("Commentaires_user_creationToUtilisateurs", fields: [user_creation], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_Commentaires_user_modificationToUtilisateurs Utilisateurs? @relation("Commentaires_user_modificationToUtilisateurs", fields: [user_modification], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_Commentaires_utilisateur_idToUtilisateurs    Utilisateurs? @relation("Commentaires_utilisateur_idToUtilisateurs", fields: [utilisateur_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model ImagesBiens {
+  id                                                       Int           @id @default(autoincrement())
+  bien_id                                                  Int?
+  url                                                      Bytes?
+  description                                              String?       @db.VarChar(255)
+  ordre                                                    Int?
+  date_ajout                                               DateTime?     @default(now()) @db.Timestamp(6)
+  date_creation                                            DateTime?     @default(now()) @db.Timestamp(6)
+  user_creation                                            Int?
+  date_modification                                        DateTime?     @db.Timestamp(6)
+  user_modification                                        Int?
+  Biens                                                    Biens?        @relation(fields: [bien_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_ImagesBiens_user_creationToUtilisateurs     Utilisateurs? @relation("ImagesBiens_user_creationToUtilisateurs", fields: [user_creation], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_ImagesBiens_user_modificationToUtilisateurs Utilisateurs? @relation("ImagesBiens_user_modificationToUtilisateurs", fields: [user_modification], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Reservations {
+  id                                                        Int                 @id @default(autoincrement())
+  date_debut                                                DateTime?           @db.Date
+  date_fin                                                  DateTime?           @db.Date
+  utilisateur_id                                            Int?
+  annonce_id                                                Int?
+  statut                                                    statut_reservation?
+  date_reservation                                          DateTime?           @default(now()) @db.Timestamp(6)
+  date_creation                                             DateTime?           @default(now()) @db.Timestamp(6)
+  user_creation                                             Int?
+  date_modification                                         DateTime?           @db.Timestamp(6)
+  user_modification                                         Int?
+  Annonces                                                  Annonces?           @relation(fields: [annonce_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_Reservations_user_creationToUtilisateurs     Utilisateurs?       @relation("Reservations_user_creationToUtilisateurs", fields: [user_creation], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_Reservations_user_modificationToUtilisateurs Utilisateurs?       @relation("Reservations_user_modificationToUtilisateurs", fields: [user_modification], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_Reservations_utilisateur_idToUtilisateurs    Utilisateurs?       @relation("Reservations_utilisateur_idToUtilisateurs", fields: [utilisateur_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model Roles {
+  id                                                 Int                @id @default(autoincrement())
+  nom                                                String?            @unique @db.VarChar(50)
+  date_creation                                      DateTime?          @default(now()) @db.Timestamp(6)
+  user_creation                                      Int?
+  date_modification                                  DateTime?          @db.Timestamp(6)
+  user_modification                                  Int?
+  Utilisateurs_Roles_user_creationToUtilisateurs     Utilisateurs?      @relation("Roles_user_creationToUtilisateurs", fields: [user_creation], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_Roles_user_modificationToUtilisateurs Utilisateurs?      @relation("Roles_user_modificationToUtilisateurs", fields: [user_modification], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  UtilisateurRoles                                   UtilisateurRoles[]
+}
+
+model UtilisateurRoles {
+  utilisateur_id                                                Int
+  role_id                                                       Int
+  date_creation                                                 DateTime?     @default(now()) @db.Timestamp(6)
+  user_creation                                                 Int?
+  date_modification                                             DateTime?     @db.Timestamp(6)
+  user_modification                                             Int?
+  Roles                                                         Roles         @relation(fields: [role_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_UtilisateurRoles_user_creationToUtilisateurs     Utilisateurs? @relation("UtilisateurRoles_user_creationToUtilisateurs", fields: [user_creation], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_UtilisateurRoles_user_modificationToUtilisateurs Utilisateurs? @relation("UtilisateurRoles_user_modificationToUtilisateurs", fields: [user_modification], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Utilisateurs_UtilisateurRoles_utilisateur_idToUtilisateurs    Utilisateurs  @relation("UtilisateurRoles_utilisateur_idToUtilisateurs", fields: [utilisateur_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@id([utilisateur_id, role_id])
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model Utilisateurs {
+  id                                                                Int                @id @default(autoincrement())
+  nom                                                               String             @db.VarChar(100)
+  email                                                             String             @unique @db.VarChar(150)
+  mot_de_passe                                                      String?            @db.VarChar(255)
+  image_profil                                                      Bytes?
+  date_creation                                                     DateTime?          @default(now()) @db.Timestamp(6)
+  user_creation                                                     Int?
+  date_modification                                                 DateTime?          @db.Timestamp(6)
+  user_modification                                                 Int?
+  Annonces_Annonces_user_creationToUtilisateurs                     Annonces[]         @relation("Annonces_user_creationToUtilisateurs")
+  Annonces_Annonces_user_modificationToUtilisateurs                 Annonces[]         @relation("Annonces_user_modificationToUtilisateurs")
+  Biens_Biens_user_creationToUtilisateurs                           Biens[]            @relation("Biens_user_creationToUtilisateurs")
+  Biens_Biens_user_modificationToUtilisateurs                       Biens[]            @relation("Biens_user_modificationToUtilisateurs")
+  Biens_Biens_utilisateur_idToUtilisateurs                          Biens[]            @relation("Biens_utilisateur_idToUtilisateurs")
+  Commentaires_Commentaires_user_creationToUtilisateurs             Commentaires[]     @relation("Commentaires_user_creationToUtilisateurs")
+  Commentaires_Commentaires_user_modificationToUtilisateurs         Commentaires[]     @relation("Commentaires_user_modificationToUtilisateurs")
+  Commentaires_Commentaires_utilisateur_idToUtilisateurs            Commentaires[]     @relation("Commentaires_utilisateur_idToUtilisateurs")
+  ImagesBiens_ImagesBiens_user_creationToUtilisateurs               ImagesBiens[]      @relation("ImagesBiens_user_creationToUtilisateurs")
+  ImagesBiens_ImagesBiens_user_modificationToUtilisateurs           ImagesBiens[]      @relation("ImagesBiens_user_modificationToUtilisateurs")
+  Reservations_Reservations_user_creationToUtilisateurs             Reservations[]     @relation("Reservations_user_creationToUtilisateurs")
+  Reservations_Reservations_user_modificationToUtilisateurs         Reservations[]     @relation("Reservations_user_modificationToUtilisateurs")
+  Reservations_Reservations_utilisateur_idToUtilisateurs            Reservations[]     @relation("Reservations_utilisateur_idToUtilisateurs")
+  Roles_Roles_user_creationToUtilisateurs                           Roles[]            @relation("Roles_user_creationToUtilisateurs")
+  Roles_Roles_user_modificationToUtilisateurs                       Roles[]            @relation("Roles_user_modificationToUtilisateurs")
+  UtilisateurRoles_UtilisateurRoles_user_creationToUtilisateurs     UtilisateurRoles[] @relation("UtilisateurRoles_user_creationToUtilisateurs")
+  UtilisateurRoles_UtilisateurRoles_user_modificationToUtilisateurs UtilisateurRoles[] @relation("UtilisateurRoles_user_modificationToUtilisateurs")
+  UtilisateurRoles_UtilisateurRoles_utilisateur_idToUtilisateurs    UtilisateurRoles[] @relation("UtilisateurRoles_utilisateur_idToUtilisateurs")
+  Utilisateurs_Utilisateurs_user_creationToUtilisateurs             Utilisateurs?      @relation("Utilisateurs_user_creationToUtilisateurs", fields: [user_creation], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  other_Utilisateurs_Utilisateurs_user_creationToUtilisateurs       Utilisateurs[]     @relation("Utilisateurs_user_creationToUtilisateurs")
+  Utilisateurs_Utilisateurs_user_modificationToUtilisateurs         Utilisateurs?      @relation("Utilisateurs_user_modificationToUtilisateurs", fields: [user_modification], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  other_Utilisateurs_Utilisateurs_user_modificationToUtilisateurs   Utilisateurs[]     @relation("Utilisateurs_user_modificationToUtilisateurs")
+}
+
+enum statut_logement {
+  brouillon
+  publi_e   @map("publiée")
+  archiv_e  @map("archivée")
+}
+
+enum statut_reservation {
+  confirm_e  @map("confirmée")
+  en_attente @map("en attente")
+  annul_e    @map("annulée")
+}
+
+enum type_logement {
+  appartement
+  maison
+  studio
+}
