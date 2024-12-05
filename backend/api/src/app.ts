@@ -4,6 +4,10 @@ const cors = require('cors');
 const bodyParser = require('body-parser');
 const dotenv = require('dotenv');
 const authRoutes = require('./routes/auth'); // Importer les routes d'authentification
+const usersRoutes = require('./routes/users'); // Importer les routes des utilisateurs
+const biensRoutes = require('./routes/biens'); // Importer les routes des biens
+const annoncesRoutes = require('./routes/annonces'); // Importer les routes des biens
+const commentairesRoutes = require('./routes/commentaires'); // Importer les routes des biens
 
 import { authenticate } from './middleware/auth';
 
@@ -19,6 +23,10 @@ app.use(bodyParser.json());
 
 // Utiliser les routes des utilisateurs
 app.use('/api/auth', authRoutes);
+app.use('/api/users', authenticate, usersRoutes);
+app.use('/api/biens', authenticate, biensRoutes);
+app.use('/api/annonces', authenticate, annoncesRoutes);
+app.use('/api/commentaires', authenticate, commentairesRoutes);
 
 // Définir le port d'écoute de l'application
 const PORT = process.env.PORT || 3000;
