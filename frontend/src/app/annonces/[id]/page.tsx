@@ -95,7 +95,7 @@ const AnnonceDetailsPage = () => {
   };
 
   return (
-    <div className="container mx-auto p-6 bg-grey">
+    <div className="container mx-auto p-6 bg-gray-800">
       <h1 className="text-3xl font-bold">{annonce.titre}</h1>
       <p>{annonce.description}</p>
 

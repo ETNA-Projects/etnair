@@ -120,7 +120,7 @@ const AnnoncesPage = () => {
   }
 
   return (
-    <div className="container mx-auto p-6 bg-grey">
+    <div className="container mx-auto p-6 bg-gray-800">
       <h1 className="text-3xl font-bold text-center mb-8">Liste des Annonces</h1>
 
       <div className="mb-4">
@@ -134,7 +134,7 @@ const AnnoncesPage = () => {
           onChange={handleSearchChange}
           onKeyDown={handleKeyDown}
           className="border p-2 rounded bg-black text-white"
-          placeholder="Rechercher par titre"
+          placeholder="Rechercher par mot clé"
         />
         <button
           onClick={searchAnnonces}
