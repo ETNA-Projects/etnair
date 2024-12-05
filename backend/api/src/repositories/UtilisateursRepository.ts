@@ -41,8 +41,6 @@ export class UtilisateursRepository {
         Commentaires_Commentaires_utilisateur_idToUtilisateurs: true,
         ImagesBiens_ImagesBiens_user_creationToUtilisateurs: true,
         ImagesBiens_ImagesBiens_user_modificationToUtilisateurs: true,
-        Roles_Roles_user_creationToUtilisateurs: true,
-        Roles_Roles_user_modificationToUtilisateurs: true,
       },
     });
     return JSON.stringify(utilisateur);

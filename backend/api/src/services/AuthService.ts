@@ -4,8 +4,8 @@ import { PrismaClient } from '../models/index';
 
 const prisma = new PrismaClient();
 
-const SECRET_KEY = 'your_secret_key'; // Remplacez par une clé secrète sécurisée
-const TOKEN_EXPIRATION = '1h'; // Durée d'expiration du token (par exemple : '1h', '7d', etc.)
+const SECRET_KEY = process.env.JWT_SECRET || 'default_secret_key';
+const TOKEN_EXPIRATION = '7D'; 
 
 export class AuthService {
   async register(nom: string, email: string, mot_de_passe: string) {
