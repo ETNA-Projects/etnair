@@ -5320,7 +5320,7 @@ export namespace Prisma {
   export type ImagesBiensMinAggregateOutputType = {
     id: number | null
     bien_id: number | null
-    url: Uint8Array | null
+    url: string | null
     description: string | null
     ordre: number | null
     date_ajout: Date | null
@@ -5333,7 +5333,7 @@ export namespace Prisma {
   export type ImagesBiensMaxAggregateOutputType = {
     id: number | null
     bien_id: number | null
-    url: Uint8Array | null
+    url: string | null
     description: string | null
     ordre: number | null
     date_ajout: Date | null
@@ -5503,7 +5503,7 @@ export namespace Prisma {
   export type ImagesBiensGroupByOutputType = {
     id: number
     bien_id: number | null
-    url: Uint8Array | null
+    url: string | null
     description: string | null
     ordre: number | null
     date_ajout: Date | null
@@ -5598,7 +5598,7 @@ export namespace Prisma {
     scalars: $Extensions.GetPayloadResult<{
       id: number
       bien_id: number | null
-      url: Uint8Array | null
+      url: string | null
       description: string | null
       ordre: number | null
       date_ajout: Date | null
@@ -6004,7 +6004,7 @@ export namespace Prisma {
   interface ImagesBiensFieldRefs {
     readonly id: FieldRef<"ImagesBiens", 'Int'>
     readonly bien_id: FieldRef<"ImagesBiens", 'Int'>
-    readonly url: FieldRef<"ImagesBiens", 'Bytes'>
+    readonly url: FieldRef<"ImagesBiens", 'String'>
     readonly description: FieldRef<"ImagesBiens", 'String'>
     readonly ordre: FieldRef<"ImagesBiens", 'Int'>
     readonly date_ajout: FieldRef<"ImagesBiens", 'DateTime'>
@@ -9639,7 +9639,7 @@ export namespace Prisma {
     nom: string | null
     email: string | null
     mot_de_passe: string | null
-    image_profil: Uint8Array | null
+    image_profil: string | null
     date_creation: Date | null
     user_creation: number | null
     date_modification: Date | null
@@ -9651,7 +9651,7 @@ export namespace Prisma {
     nom: string | null
     email: string | null
     mot_de_passe: string | null
-    image_profil: Uint8Array | null
+    image_profil: string | null
     date_creation: Date | null
     user_creation: number | null
     date_modification: Date | null
@@ -9812,7 +9812,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe: string | null
-    image_profil: Uint8Array | null
+    image_profil: string | null
     date_creation: Date | null
     user_creation: number | null
     date_modification: Date | null
@@ -9960,7 +9960,7 @@ export namespace Prisma {
       nom: string
       email: string
       mot_de_passe: string | null
-      image_profil: Uint8Array | null
+      image_profil: string | null
       date_creation: Date | null
       user_creation: number | null
       date_modification: Date | null
@@ -10384,7 +10384,7 @@ export namespace Prisma {
     readonly nom: FieldRef<"Utilisateurs", 'String'>
     readonly email: FieldRef<"Utilisateurs", 'String'>
     readonly mot_de_passe: FieldRef<"Utilisateurs", 'String'>
-    readonly image_profil: FieldRef<"Utilisateurs", 'Bytes'>
+    readonly image_profil: FieldRef<"Utilisateurs", 'String'>
     readonly date_creation: FieldRef<"Utilisateurs", 'DateTime'>
     readonly user_creation: FieldRef<"Utilisateurs", 'Int'>
     readonly date_modification: FieldRef<"Utilisateurs", 'DateTime'>
@@ -11404,20 +11404,6 @@ export namespace Prisma {
 
 
   /**
-   * Reference to a field of type 'Bytes'
-   */
-  export type BytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes'>
-    
-
-
-  /**
-   * Reference to a field of type 'Bytes[]'
-   */
-  export type ListBytesFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Bytes[]'>
-    
-
-
-  /**
    * Reference to a field of type 'statut_reservation'
    */
   export type Enumstatut_reservationFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'statut_reservation'>
@@ -11758,7 +11744,7 @@ export namespace Prisma {
     NOT?: ImagesBiensWhereInput | ImagesBiensWhereInput[]
     id?: IntFilter<"ImagesBiens"> | number
     bien_id?: IntNullableFilter<"ImagesBiens"> | number | null
-    url?: BytesNullableFilter<"ImagesBiens"> | Uint8Array | null
+    url?: StringNullableFilter<"ImagesBiens"> | string | null
     description?: StringNullableFilter<"ImagesBiens"> | string | null
     ordre?: IntNullableFilter<"ImagesBiens"> | number | null
     date_ajout?: DateTimeNullableFilter<"ImagesBiens"> | Date | string | null
@@ -11793,7 +11779,7 @@ export namespace Prisma {
     OR?: ImagesBiensWhereInput[]
     NOT?: ImagesBiensWhereInput | ImagesBiensWhereInput[]
     bien_id?: IntNullableFilter<"ImagesBiens"> | number | null
-    url?: BytesNullableFilter<"ImagesBiens"> | Uint8Array | null
+    url?: StringNullableFilter<"ImagesBiens"> | string | null
     description?: StringNullableFilter<"ImagesBiens"> | string | null
     ordre?: IntNullableFilter<"ImagesBiens"> | number | null
     date_ajout?: DateTimeNullableFilter<"ImagesBiens"> | Date | string | null
@@ -11830,7 +11816,7 @@ export namespace Prisma {
     NOT?: ImagesBiensScalarWhereWithAggregatesInput | ImagesBiensScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"ImagesBiens"> | number
     bien_id?: IntNullableWithAggregatesFilter<"ImagesBiens"> | number | null
-    url?: BytesNullableWithAggregatesFilter<"ImagesBiens"> | Uint8Array | null
+    url?: StringNullableWithAggregatesFilter<"ImagesBiens"> | string | null
     description?: StringNullableWithAggregatesFilter<"ImagesBiens"> | string | null
     ordre?: IntNullableWithAggregatesFilter<"ImagesBiens"> | number | null
     date_ajout?: DateTimeNullableWithAggregatesFilter<"ImagesBiens"> | Date | string | null
@@ -12084,7 +12070,7 @@ export namespace Prisma {
     nom?: StringFilter<"Utilisateurs"> | string
     email?: StringFilter<"Utilisateurs"> | string
     mot_de_passe?: StringNullableFilter<"Utilisateurs"> | string | null
-    image_profil?: BytesNullableFilter<"Utilisateurs"> | Uint8Array | null
+    image_profil?: StringNullableFilter<"Utilisateurs"> | string | null
     date_creation?: DateTimeNullableFilter<"Utilisateurs"> | Date | string | null
     user_creation?: IntNullableFilter<"Utilisateurs"> | number | null
     date_modification?: DateTimeNullableFilter<"Utilisateurs"> | Date | string | null
@@ -12155,7 +12141,7 @@ export namespace Prisma {
     NOT?: UtilisateursWhereInput | UtilisateursWhereInput[]
     nom?: StringFilter<"Utilisateurs"> | string
     mot_de_passe?: StringNullableFilter<"Utilisateurs"> | string | null
-    image_profil?: BytesNullableFilter<"Utilisateurs"> | Uint8Array | null
+    image_profil?: StringNullableFilter<"Utilisateurs"> | string | null
     date_creation?: DateTimeNullableFilter<"Utilisateurs"> | Date | string | null
     user_creation?: IntNullableFilter<"Utilisateurs"> | number | null
     date_modification?: DateTimeNullableFilter<"Utilisateurs"> | Date | string | null
@@ -12209,7 +12195,7 @@ export namespace Prisma {
     nom?: StringWithAggregatesFilter<"Utilisateurs"> | string
     email?: StringWithAggregatesFilter<"Utilisateurs"> | string
     mot_de_passe?: StringNullableWithAggregatesFilter<"Utilisateurs"> | string | null
-    image_profil?: BytesNullableWithAggregatesFilter<"Utilisateurs"> | Uint8Array | null
+    image_profil?: StringNullableWithAggregatesFilter<"Utilisateurs"> | string | null
     date_creation?: DateTimeNullableWithAggregatesFilter<"Utilisateurs"> | Date | string | null
     user_creation?: IntNullableWithAggregatesFilter<"Utilisateurs"> | number | null
     date_modification?: DateTimeNullableWithAggregatesFilter<"Utilisateurs"> | Date | string | null
@@ -12522,7 +12508,7 @@ export namespace Prisma {
   }
 
   export type ImagesBiensCreateInput = {
-    url?: Uint8Array | null
+    url?: string | null
     description?: string | null
     ordre?: number | null
     date_ajout?: Date | string | null
@@ -12536,7 +12522,7 @@ export namespace Prisma {
   export type ImagesBiensUncheckedCreateInput = {
     id?: number
     bien_id?: number | null
-    url?: Uint8Array | null
+    url?: string | null
     description?: string | null
     ordre?: number | null
     date_ajout?: Date | string | null
@@ -12547,7 +12533,7 @@ export namespace Prisma {
   }
 
   export type ImagesBiensUpdateInput = {
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12561,7 +12547,7 @@ export namespace Prisma {
   export type ImagesBiensUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     bien_id?: NullableIntFieldUpdateOperationsInput | number | null
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12574,7 +12560,7 @@ export namespace Prisma {
   export type ImagesBiensCreateManyInput = {
     id?: number
     bien_id?: number | null
-    url?: Uint8Array | null
+    url?: string | null
     description?: string | null
     ordre?: number | null
     date_ajout?: Date | string | null
@@ -12585,7 +12571,7 @@ export namespace Prisma {
   }
 
   export type ImagesBiensUpdateManyMutationInput = {
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12596,7 +12582,7 @@ export namespace Prisma {
   export type ImagesBiensUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     bien_id?: NullableIntFieldUpdateOperationsInput | number | null
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12822,7 +12808,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -12854,7 +12840,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -12885,7 +12871,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -12917,7 +12903,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12949,7 +12935,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -12960,7 +12946,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -12970,7 +12956,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -13421,13 +13407,6 @@ export namespace Prisma {
     user_modification?: SortOrder
   }
 
-  export type BytesNullableFilter<$PrismaModel = never> = {
-    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
-    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    not?: NestedBytesNullableFilter<$PrismaModel> | Uint8Array | null
-  }
-
   export type ImagesBiensCountOrderByAggregateInput = {
     id?: SortOrder
     bien_id?: SortOrder
@@ -13481,16 +13460,6 @@ export namespace Prisma {
     ordre?: SortOrder
     user_creation?: SortOrder
     user_modification?: SortOrder
-  }
-
-  export type BytesNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
-    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    not?: NestedBytesNullableWithAggregatesFilter<$PrismaModel> | Uint8Array | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedBytesNullableFilter<$PrismaModel>
-    _max?: NestedBytesNullableFilter<$PrismaModel>
   }
 
   export type Enumstatut_reservationNullableFilter<$PrismaModel = never> = {
@@ -14176,10 +14145,6 @@ export namespace Prisma {
     create?: XOR<UtilisateursCreateWithoutImagesBiens_ImagesBiens_user_modificationToUtilisateursInput, UtilisateursUncheckedCreateWithoutImagesBiens_ImagesBiens_user_modificationToUtilisateursInput>
     connectOrCreate?: UtilisateursCreateOrConnectWithoutImagesBiens_ImagesBiens_user_modificationToUtilisateursInput
     connect?: UtilisateursWhereUniqueInput
-  }
-
-  export type NullableBytesFieldUpdateOperationsInput = {
-    set?: Uint8Array | null
   }
 
   export type BiensUpdateOneWithoutImagesBiensNestedInput = {
@@ -15510,23 +15475,6 @@ export namespace Prisma {
     _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
-  export type NestedBytesNullableFilter<$PrismaModel = never> = {
-    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
-    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    not?: NestedBytesNullableFilter<$PrismaModel> | Uint8Array | null
-  }
-
-  export type NestedBytesNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: Uint8Array | BytesFieldRefInput<$PrismaModel> | null
-    in?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    notIn?: Uint8Array[] | ListBytesFieldRefInput<$PrismaModel> | null
-    not?: NestedBytesNullableWithAggregatesFilter<$PrismaModel> | Uint8Array | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedBytesNullableFilter<$PrismaModel>
-    _max?: NestedBytesNullableFilter<$PrismaModel>
-  }
-
   export type NestedEnumstatut_reservationNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.statut_reservation | Enumstatut_reservationFieldRefInput<$PrismaModel> | null
     in?: $Enums.statut_reservation[] | ListEnumstatut_reservationFieldRefInput<$PrismaModel> | null
@@ -15619,7 +15567,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_modificationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_modificationToUtilisateursInput
@@ -15650,7 +15598,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -15685,7 +15633,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -15716,7 +15664,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -15874,7 +15822,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_modificationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_modificationToUtilisateursNestedInput
@@ -15905,7 +15853,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15946,7 +15894,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -15977,7 +15925,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16112,7 +16060,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -16143,7 +16091,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -16178,7 +16126,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -16209,7 +16157,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -16244,7 +16192,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -16275,7 +16223,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -16307,7 +16255,7 @@ export namespace Prisma {
   }
 
   export type ImagesBiensCreateWithoutBiensInput = {
-    url?: Uint8Array | null
+    url?: string | null
     description?: string | null
     ordre?: number | null
     date_ajout?: Date | string | null
@@ -16319,7 +16267,7 @@ export namespace Prisma {
 
   export type ImagesBiensUncheckedCreateWithoutBiensInput = {
     id?: number
-    url?: Uint8Array | null
+    url?: string | null
     description?: string | null
     ordre?: number | null
     date_ajout?: Date | string | null
@@ -16388,7 +16336,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -16419,7 +16367,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16460,7 +16408,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -16491,7 +16439,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16532,7 +16480,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -16563,7 +16511,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16611,7 +16559,7 @@ export namespace Prisma {
     NOT?: ImagesBiensScalarWhereInput | ImagesBiensScalarWhereInput[]
     id?: IntFilter<"ImagesBiens"> | number
     bien_id?: IntNullableFilter<"ImagesBiens"> | number | null
-    url?: BytesNullableFilter<"ImagesBiens"> | Uint8Array | null
+    url?: StringNullableFilter<"ImagesBiens"> | string | null
     description?: StringNullableFilter<"ImagesBiens"> | string | null
     ordre?: IntNullableFilter<"ImagesBiens"> | number | null
     date_ajout?: DateTimeNullableFilter<"ImagesBiens"> | Date | string | null
@@ -16661,7 +16609,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -16692,7 +16640,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -16727,7 +16675,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -16758,7 +16706,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -16793,7 +16741,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -16824,7 +16772,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -16912,7 +16860,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -16943,7 +16891,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16984,7 +16932,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -17015,7 +16963,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17056,7 +17004,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -17087,7 +17035,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17157,7 +17105,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -17188,7 +17136,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -17223,7 +17171,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -17254,7 +17202,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -17346,7 +17294,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -17377,7 +17325,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17418,7 +17366,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -17449,7 +17397,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17515,7 +17463,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -17546,7 +17494,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -17581,7 +17529,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -17612,7 +17560,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -17647,7 +17595,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -17678,7 +17626,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -17766,7 +17714,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -17797,7 +17745,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17838,7 +17786,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -17869,7 +17817,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17910,7 +17858,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -17941,7 +17889,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17971,7 +17919,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -18002,7 +17950,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -18037,7 +17985,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -18068,7 +18016,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -18140,7 +18088,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -18171,7 +18119,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -18212,7 +18160,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -18243,7 +18191,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -18323,7 +18271,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -18354,7 +18302,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -18389,7 +18337,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -18420,7 +18368,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -18455,7 +18403,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -18486,7 +18434,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -18560,7 +18508,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -18591,7 +18539,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -18632,7 +18580,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -18663,7 +18611,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -18704,7 +18652,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -18735,7 +18683,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19072,7 +19020,7 @@ export namespace Prisma {
   }
 
   export type ImagesBiensCreateWithoutUtilisateurs_ImagesBiens_user_creationToUtilisateursInput = {
-    url?: Uint8Array | null
+    url?: string | null
     description?: string | null
     ordre?: number | null
     date_ajout?: Date | string | null
@@ -19085,7 +19033,7 @@ export namespace Prisma {
   export type ImagesBiensUncheckedCreateWithoutUtilisateurs_ImagesBiens_user_creationToUtilisateursInput = {
     id?: number
     bien_id?: number | null
-    url?: Uint8Array | null
+    url?: string | null
     description?: string | null
     ordre?: number | null
     date_ajout?: Date | string | null
@@ -19105,7 +19053,7 @@ export namespace Prisma {
   }
 
   export type ImagesBiensCreateWithoutUtilisateurs_ImagesBiens_user_modificationToUtilisateursInput = {
-    url?: Uint8Array | null
+    url?: string | null
     description?: string | null
     ordre?: number | null
     date_ajout?: Date | string | null
@@ -19118,7 +19066,7 @@ export namespace Prisma {
   export type ImagesBiensUncheckedCreateWithoutUtilisateurs_ImagesBiens_user_modificationToUtilisateursInput = {
     id?: number
     bien_id?: number | null
-    url?: Uint8Array | null
+    url?: string | null
     description?: string | null
     ordre?: number | null
     date_ajout?: Date | string | null
@@ -19378,7 +19326,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -19409,7 +19357,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -19444,7 +19392,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -19475,7 +19423,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     user_modification?: number | null
@@ -19515,7 +19463,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -19546,7 +19494,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -19581,7 +19529,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesCreateNestedManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursInput
@@ -19612,7 +19560,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -19983,7 +19931,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -20014,7 +19962,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20064,7 +20012,7 @@ export namespace Prisma {
     nom?: StringFilter<"Utilisateurs"> | string
     email?: StringFilter<"Utilisateurs"> | string
     mot_de_passe?: StringNullableFilter<"Utilisateurs"> | string | null
-    image_profil?: BytesNullableFilter<"Utilisateurs"> | Uint8Array | null
+    image_profil?: StringNullableFilter<"Utilisateurs"> | string | null
     date_creation?: DateTimeNullableFilter<"Utilisateurs"> | Date | string | null
     user_creation?: IntNullableFilter<"Utilisateurs"> | number | null
     date_modification?: DateTimeNullableFilter<"Utilisateurs"> | Date | string | null
@@ -20086,7 +20034,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -20117,7 +20065,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20269,7 +20217,7 @@ export namespace Prisma {
 
   export type ImagesBiensCreateManyBiensInput = {
     id?: number
-    url?: Uint8Array | null
+    url?: string | null
     description?: string | null
     ordre?: number | null
     date_ajout?: Date | string | null
@@ -20325,7 +20273,7 @@ export namespace Prisma {
   }
 
   export type ImagesBiensUpdateWithoutBiensInput = {
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20337,7 +20285,7 @@ export namespace Prisma {
 
   export type ImagesBiensUncheckedUpdateWithoutBiensInput = {
     id?: IntFieldUpdateOperationsInput | number
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20349,7 +20297,7 @@ export namespace Prisma {
 
   export type ImagesBiensUncheckedUpdateManyWithoutBiensInput = {
     id?: IntFieldUpdateOperationsInput | number
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20503,7 +20451,7 @@ export namespace Prisma {
   export type ImagesBiensCreateManyUtilisateurs_ImagesBiens_user_creationToUtilisateursInput = {
     id?: number
     bien_id?: number | null
-    url?: Uint8Array | null
+    url?: string | null
     description?: string | null
     ordre?: number | null
     date_ajout?: Date | string | null
@@ -20515,7 +20463,7 @@ export namespace Prisma {
   export type ImagesBiensCreateManyUtilisateurs_ImagesBiens_user_modificationToUtilisateursInput = {
     id?: number
     bien_id?: number | null
-    url?: Uint8Array | null
+    url?: string | null
     description?: string | null
     ordre?: number | null
     date_ajout?: Date | string | null
@@ -20608,7 +20556,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     date_modification?: Date | string | null
     user_modification?: number | null
@@ -20619,7 +20567,7 @@ export namespace Prisma {
     nom: string
     email: string
     mot_de_passe?: string | null
-    image_profil?: Uint8Array | null
+    image_profil?: string | null
     date_creation?: Date | string | null
     user_creation?: number | null
     date_modification?: Date | string | null
@@ -20965,7 +20913,7 @@ export namespace Prisma {
   }
 
   export type ImagesBiensUpdateWithoutUtilisateurs_ImagesBiens_user_creationToUtilisateursInput = {
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20978,7 +20926,7 @@ export namespace Prisma {
   export type ImagesBiensUncheckedUpdateWithoutUtilisateurs_ImagesBiens_user_creationToUtilisateursInput = {
     id?: IntFieldUpdateOperationsInput | number
     bien_id?: NullableIntFieldUpdateOperationsInput | number | null
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20990,7 +20938,7 @@ export namespace Prisma {
   export type ImagesBiensUncheckedUpdateManyWithoutUtilisateurs_ImagesBiens_user_creationToUtilisateursInput = {
     id?: IntFieldUpdateOperationsInput | number
     bien_id?: NullableIntFieldUpdateOperationsInput | number | null
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -21000,7 +20948,7 @@ export namespace Prisma {
   }
 
   export type ImagesBiensUpdateWithoutUtilisateurs_ImagesBiens_user_modificationToUtilisateursInput = {
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -21013,7 +20961,7 @@ export namespace Prisma {
   export type ImagesBiensUncheckedUpdateWithoutUtilisateurs_ImagesBiens_user_modificationToUtilisateursInput = {
     id?: IntFieldUpdateOperationsInput | number
     bien_id?: NullableIntFieldUpdateOperationsInput | number | null
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -21025,7 +20973,7 @@ export namespace Prisma {
   export type ImagesBiensUncheckedUpdateManyWithoutUtilisateurs_ImagesBiens_user_modificationToUtilisateursInput = {
     id?: IntFieldUpdateOperationsInput | number
     bien_id?: NullableIntFieldUpdateOperationsInput | number | null
-    url?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     ordre?: NullableIntFieldUpdateOperationsInput | number | null
     date_ajout?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -21274,7 +21222,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -21305,7 +21253,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_modification?: NullableIntFieldUpdateOperationsInput | number | null
@@ -21336,7 +21284,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_modification?: NullableIntFieldUpdateOperationsInput | number | null
@@ -21346,7 +21294,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Annonces_Annonces_user_creationToUtilisateurs?: AnnoncesUpdateManyWithoutUtilisateurs_Annonces_user_creationToUtilisateursNestedInput
@@ -21377,7 +21325,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -21408,7 +21356,7 @@ export namespace Prisma {
     nom?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
     mot_de_passe?: NullableStringFieldUpdateOperationsInput | string | null
-    image_profil?: NullableBytesFieldUpdateOperationsInput | Uint8Array | null
+    image_profil?: NullableStringFieldUpdateOperationsInput | string | null
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     user_creation?: NullableIntFieldUpdateOperationsInput | number | null
     date_modification?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null

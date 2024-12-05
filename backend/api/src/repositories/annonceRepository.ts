@@ -17,7 +17,11 @@ class AnnonceRepository {
     return prisma.annonces.findUnique({
       where: { id },
       include: {
-        Biens: true,
+        Biens: {
+          include: {
+            ImagesBiens: true,
+          },
+        },
         Commentaires: true,
         Reservations: true,
       },
