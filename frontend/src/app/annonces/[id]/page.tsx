@@ -14,6 +14,14 @@ interface Bien {
   type_logement: string;
   surface: number;
   capacite: number;
+  ImagesBiens: {
+    id: number;
+    bien_id: number;
+    url: string;
+    description: string;
+    ordre: number;
+    date_ajout: string;
+  }[];
 }
 
 interface Commentaire {
@@ -45,14 +53,12 @@ const AnnonceDetailsPage = () => {
   useEffect(() => {
     const fetchAnnonce = async () => {
       try {
-        // Récupérer le token depuis localStorage
         const token = localStorage.getItem("token");
         
         if (!token) {
           throw new Error("Token manquant, veuillez vous connecter.");
         }
 
-        // Ajouter le token dans l'en-tête de la requête
         const response = await fetch(`http://localhost:3000/api/annonces/${id}`, {
           method: "GET",
           headers: {
@@ -107,6 +113,22 @@ const AnnonceDetailsPage = () => {
         <p><strong>Type de logement :</strong> {annonce.Biens.type_logement}</p>
         <p><strong>Surface :</strong> {annonce.Biens.surface} m²</p>
         <p><strong>Capacité :</strong> {annonce.Biens.capacite} personnes</p>
+      </div>
+
+      <div className="mt-6">
+        <h3 className="text-2xl font-semibold">Images du bien</h3>
+        {annonce.Biens.ImagesBiens && annonce.Biens.ImagesBiens.length > 0 ? (
+          <div className="grid grid-cols-3 gap-4">
+            {annonce.Biens.ImagesBiens.map((image) => (
+              <div key={image.id} className="border p-2">
+                <img src={image.url} alt={image.description} className="w-full h-auto" />
+                <p>{image.description}</p>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p>Aucune image disponible pour ce bien.</p>
+        )}
       </div>
 
       <div className="mt-6">
