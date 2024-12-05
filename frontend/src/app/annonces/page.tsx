@@ -153,7 +153,6 @@ const AnnoncesPage = () => {
             <div
               key={annonce.id}
               className="mb-6 p-6 border-2 border-blue-500 rounded-lg shadow-md bg-grey-100"
-              
             >
                             <Link href={`/annonces/${annonce.id}`} className="block">
                 <h2 className="text-2xl font-semibold hover:underline">{annonce.titre}</h2>
