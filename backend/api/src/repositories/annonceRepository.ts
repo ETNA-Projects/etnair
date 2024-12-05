@@ -1,0 +1,78 @@
+import { PrismaClient } from '@prisma/client';
+const prisma = new PrismaClient();
+
+class AnnonceRepository {
+  async getAll() {
+    return prisma.annonces.findMany({
+      include: {
+        Biens: true,
+        Commentaires: true,
+        Reservations: true,
+      },
+    });
+  }
+
+  async getById(id: number) {
+    return prisma.annonces.findUnique({
+      where: { id },
+      include: {
+        Biens: true,
+        Commentaires: true,
+        Reservations: true,
+      },
+    });
+  }
+
+  async create(data: {
+    bien_id: number;
+    titre: string;
+    description: string;
+    prix: number;
+    date_disponible_start: Date;
+    date_disponible_end: Date;
+    statut: string;
+    user_creation: number;
+  }) {
+    return prisma.annonces.create({
+      data,
+    });
+  }
+
+  async update(
+    id: number,
+    data: {
+      bien_id?: number;
+      titre?: string;
+      description?: string;
+      prix?: number;
+      date_disponible_start?: Date;
+      date_disponible_end?: Date;
+      statut?: string;
+      user_modification: number;
+    }
+  ) {
+    return prisma.annonces.update({
+      where: { id },
+      data,
+    });
+  }
+
+  async delete(id: number) {
+    return prisma.annonces.delete({
+      where: { id },
+    });
+  }
+
+  async search(query: string) {
+    return prisma.annonces.findMany({
+      where: {
+        OR: [
+          { titre: { contains: query, mode: 'insensitive' } },
+          { description: { contains: query, mode: 'insensitive' } },
+        ],
+      },
+    });
+  }
+}
+
+export default new AnnonceRepository();
