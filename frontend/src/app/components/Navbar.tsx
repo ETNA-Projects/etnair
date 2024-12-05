@@ -49,6 +49,9 @@ const Navbar = () => {
           <li>
             <Link href="/blog">Blog</Link>
           </li>
+          <li>
+            <Link href="/annonces">Annonces</Link> {/* Lien vers la page des annonces */}
+          </li>
           {isLoggedIn ? (
             <>
               <li>
