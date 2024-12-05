@@ -22,11 +22,12 @@ export default function RegisterPage() {
         },
         body: JSON.stringify({ nom: name, email, mot_de_passe: password }),
       });
+      const data = await response.json();
 
       if (!response.ok) {
-        const errorData = await response.json();
-        setErrorMessage(errorData.message || "Erreur inconnue.");
-        toast.error(errorData.message || "Erreur inconnue.", {
+        const errorMessage = data.error || "Erreur inconnue.";
+        setErrorMessage(errorMessage);
+        toast.error(errorMessage, {
           position: "top-center",
           autoClose: 3000,
           hideProgressBar: false,
@@ -38,7 +39,6 @@ export default function RegisterPage() {
         return;
       }
 
-      const data = await response.json();
       toast.success("Inscription réussie !", {
         position: "top-center",
         autoClose: 3000,
