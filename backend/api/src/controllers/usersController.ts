@@ -40,13 +40,19 @@ const getUserById = async (req: Request, res: Response): Promise<void> => {
 
 const updateUser = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
-  const { nom, email, mot_de_passe, image_profil } = req.body;
+  const { nom, email, mot_de_passe, image_profil} = req.body;
+  
+  const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
+  const user_modification = user.email || user.id; // Utilisez l'email ou l'ID de l'utilisateur
+  const date_modification = new Date();
   try {
     await utilisateursService.updateUser(Number(id), {
       nom,
       email,
       mot_de_passe,
       image_profil,
+      user_modification,
+      date_modification,
     });
     res.json({ message: 'Utilisateur mis à jour avec succès' });
   } catch (error) {
