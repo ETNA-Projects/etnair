@@ -19,7 +19,7 @@ export default function LoginPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ username: email, password }),
+        body: JSON.stringify({ email: email, mot_de_passe: password }),
       });
 
       const responseText = await response.text();
@@ -32,12 +32,12 @@ export default function LoginPage() {
 
       const data = JSON.parse(responseText);
 
-      if (!data.access_token) {
+      if (!data.token) {
         setErrorMessage("Token non reçu !");
         return;
       }
 
-      localStorage.setItem("token", data.access_token);
+      localStorage.setItem("token", data.token);
 
       toast.success("Connexion réussie !", {
         position: "top-center",
