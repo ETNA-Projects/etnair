@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 interface Bien {
   id: number;
@@ -152,8 +153,11 @@ const AnnoncesPage = () => {
             <div
               key={annonce.id}
               className="mb-6 p-6 border-2 border-blue-500 rounded-lg shadow-md bg-grey-100"
+              
             >
-              <h2 className="text-2xl font-semibold">{annonce.titre}</h2>
+                            <Link href={`/annonces/${annonce.id}`} className="block">
+                <h2 className="text-2xl font-semibold hover:underline">{annonce.titre}</h2>
+              </Link>
               <p className="text-blue-700 mt-2">{annonce.description}</p>
               <div className="mt-4">
                 {annonce.Biens ? (
