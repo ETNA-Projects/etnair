@@ -72,7 +72,7 @@ model Commentaires {
 model ImagesBiens {
   id                                                       Int           @id @default(autoincrement())
   bien_id                                                  Int?
-  url                                                      Bytes?
+  url                                                      String?       @db.VarChar(255)
   description                                              String?       @db.VarChar(255)
   ordre                                                    Int?
   date_ajout                                               DateTime?     @default(now()) @db.Timestamp(6)
@@ -137,7 +137,7 @@ model Utilisateurs {
   nom                                                               String             @db.VarChar(100)
   email                                                             String             @unique @db.VarChar(150)
   mot_de_passe                                                      String?            @db.VarChar(255)
-  image_profil                                                      Bytes?
+  image_profil                                                      String?            @db.VarChar(255)
   date_creation                                                     DateTime?          @default(now()) @db.Timestamp(6)
   user_creation                                                     Int?
   date_modification                                                 DateTime?          @db.Timestamp(6)

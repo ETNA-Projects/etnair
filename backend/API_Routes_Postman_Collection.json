@@ -1,0 +1,503 @@
+{
+    "info": {
+        "name": "API Etnair",
+        "description": "Postman collection for testing API routes",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "Auth",
+            "item": [
+                {
+                    "name": "Register",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/auth/register",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "auth", "register"]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"nom\": \"test\", \"email\": \"test@example.com\", \"mot_de_passe\": \"password\"}"
+                        }
+                    }
+                },
+                {
+                    "name": "Login",
+                    "event": [
+                        {
+                            "listen": "test",
+                            "script": {
+                                "exec": [
+                                    "if (pm.response.code === 200) {",
+                                    "    var jsonData = pm.response.json();",
+                                    "    pm.environment.set('token', jsonData.token);",
+                                    "}"
+                                ],
+                                "type": "text/javascript"
+                            }
+                        }
+                    ],
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{base_url}}/api/auth/login",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "auth", "login"]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\"email\": \"test@example.com\", \"mot_de_passe\": \"password\"}"
+                        }
+                    }
+                },
+                {
+                    "name": "Logout",
+                    "request": {
+                        "method": "POST",
+                        "url": {
+                            "raw": "{{base_url}}/api/auth/logout",
+                            "host": ["{{base_url}}"],
+                            "path": ["api", "auth", "logout"]
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Users",
+            "item": [
+            {
+                "name": "Get All Users",
+                "request": {
+                "method": "GET",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/users",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "users"]
+                }
+                }
+            },
+            {
+                "name": "Get User By ID",
+                "request": {
+                "method": "GET",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/users/:id",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "users", ":id"]
+                }
+                }
+            },
+            {
+                "name": "Update User",
+                "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                    },
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/users/:id",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "users", ":id"]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"nom\": \"updated name\", \"email\": \"updated@example.com\"}"
+                }
+                }
+            },
+            {
+                "name": "Delete User",
+                "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/users/:id",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "users", ":id"]
+                }
+                }
+            }
+            ]
+        },
+        {
+            "name": "Biens",
+            "item": [
+            {
+                "name": "Get All Biens",
+                "request": {
+                "method": "GET",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/biens",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "biens"]
+                }
+                }
+            },
+            {
+                "name": "Get Bien By ID",
+                "request": {
+                "method": "GET",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/biens/:id",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "biens", ":id"]
+                }
+                }
+            },
+            {
+                "name": "Create Bien",
+                "request": {
+                "method": "POST",
+                "header": [
+                    {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                    },
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/biens",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "biens"]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"utilisateur_id\": 1, \"nom\": \"New Bien\", \"description\": \"Description of the new bien\", \"adresse\": \"123 Street\", \"ville\": \"City\", \"pays\": \"Country\", \"type_logement\": \"Type\", \"surface\": 100, \"capacite\": 4}"
+                }
+                }
+            },
+            {
+                "name": "Update Bien",
+                "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                    },
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/biens/:id",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "biens", ":id"]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"nom\": \"Updated Bien\", \"description\": \"Updated description\"}"
+                }
+                }
+            },
+            {
+                "name": "Delete Bien",
+                "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/biens/:id",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "biens", ":id"]
+                }
+                }
+            }
+            ]
+        },
+        {
+            "name": "Annonces",
+            "item": [
+            {
+                "name": "Get All Annonces",
+                "request": {
+                "method": "GET",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/annonces",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "annonces"]
+                }
+                }
+            },
+            {
+                "name": "Search Annonces",
+                "request": {
+                "method": "GET",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/annonces/search?query=test",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "annonces", "search"],
+                    "query": [
+                    {
+                        "key": "query",
+                        "value": "test"
+                    }
+                    ]
+                }
+                }
+            },
+            {
+                "name": "Get Annonce By ID",
+                "request": {
+                "method": "GET",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/annonces/:id",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "annonces", ":id"]
+                }
+                }
+            },
+            {
+                "name": "Create Annonce",
+                "request": {
+                "method": "POST",
+                "header": [
+                    {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                    },
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/annonces",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "annonces"]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"bien_id\": 1, \"titre\": \"New Annonce\", \"description\": \"Description of the new annonce\", \"prix\": 100, \"date_disponible_start\": \"2023-01-01\", \"date_disponible_end\": \"2023-12-31\", \"statut\": \"available\", \"user_creation\": 1}"
+                }
+                }
+            },
+            {
+                "name": "Update Annonce",
+                "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                    },
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/annonces/:id",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "annonces", ":id"]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"titre\": \"Updated Annonce\", \"description\": \"Updated description\"}"
+                }
+                }
+            },
+            {
+                "name": "Delete Annonce",
+                "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/annonces/:id",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "annonces", ":id"]
+                }
+                }
+            }
+            ]
+        },
+        {
+            "name": "Commentaires",
+            "item": [
+            {
+                "name": "Get All Commentaires",
+                "request": {
+                "method": "GET",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/commentaires",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "commentaires"]
+                }
+                }
+            },
+            {
+                "name": "Get Commentaire By ID",
+                "request": {
+                "method": "GET",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/commentaires/:id",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "commentaires", ":id"]
+                }
+                }
+            },
+            {
+                "name": "Create Commentaire",
+                "request": {
+                "method": "POST",
+                "header": [
+                    {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                    },
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/commentaires",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "commentaires"]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"contenu\": \"New Commentaire\", \"note\": 5, \"utilisateur_id\": 1, \"annonce_id\": 1, \"user_creation\": 1}"
+                }
+                }
+            },
+            {
+                "name": "Update Commentaire",
+                "request": {
+                "method": "PUT",
+                "header": [
+                    {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                    },
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/commentaires/:id",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "commentaires", ":id"]
+                },
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\"contenu\": \"Updated Commentaire\", \"note\": 4}"
+                }
+                }
+            },
+            {
+                "name": "Delete Commentaire",
+                "request": {
+                "method": "DELETE",
+                "header": [
+                    {
+                    "key": "Authorization",
+                    "value": "Bearer {{token}}"
+                    }
+                ],
+                "url": {
+                    "raw": "{{base_url}}/api/commentaires/:id",
+                    "host": ["{{base_url}}"],
+                    "path": ["api", "commentaires", ":id"]
+                }
+                }
+            }
+            ]
+        }
+    ]
+}

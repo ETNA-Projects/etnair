@@ -1,7 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 
-const SECRET_KEY = 'your_secret_key'; // Remplacez par une variable d'environnement
+const SECRET_KEY = process.env.JWT_SECRET || 'default_secret_key';
 
 export const authenticate = (req: Request, res: Response, next: NextFunction) => {
   const token = req.headers.authorization?.split(' ')[1];

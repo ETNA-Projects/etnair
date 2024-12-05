@@ -1,0 +1,974 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "title": "API Etnair",
+        "description": "Swagger documentation for API routes",
+        "version": "1.0.0"
+    },
+    "host": "{{base_url}}",
+    "schemes": ["http"],
+    "paths": {
+        "/api/auth/register": {
+            "post": {
+                "summary": "Register a new user",
+                "consumes": ["application/json"],
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "nom": { "type": "string" },
+                                "email": { "type": "string" },
+                                "mot_de_passe": { "type": "string" }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User registered successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "nom": { "type": "string" },
+                                "email": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/login": {
+            "post": {
+                "summary": "Login a user",
+                "consumes": ["application/json"],
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "email": { "type": "string" },
+                                "mot_de_passe": { "type": "string" }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User logged in successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "token": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/auth/logout": {
+            "post": {
+                "summary": "Logout a user",
+                "responses": {
+                    "200": {
+                        "description": "User logged out successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users": {
+            "get": {
+                "summary": "Get all users",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of users",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": { "type": "integer" },
+                                    "nom": { "type": "string" },
+                                    "email": { "type": "string" }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "api/users/currentUser": {
+            "get": {
+                "summary": "Get current user",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Current user details",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "nom": { "type": "string" },
+                                "email": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/users/{id}": {
+            "get": {
+                "summary": "Get user by ID",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User details",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "nom": { "type": "string" },
+                                "email": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "Update user",
+                "consumes": ["application/json"],
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "nom": { "type": "string" },
+                                "email": { "type": "string" }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User updated successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "nom": { "type": "string" },
+                                "email": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete user",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User deleted successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/biens": {
+            "get": {
+                "summary": "Get all biens",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of biens",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": { "type": "integer" },
+                                    "nom": { "type": "string" },
+                                    "description": { "type": "string" },
+                                    "adresse": { "type": "string" },
+                                    "ville": { "type": "string" },
+                                    "pays": { "type": "string" },
+                                    "type_logement": { "type": "string" },
+                                    "surface": { "type": "integer" },
+                                    "capacite": { "type": "integer" }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a new bien",
+                "consumes": ["application/json"],
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "utilisateur_id": { "type": "integer" },
+                                "nom": { "type": "string" },
+                                "description": { "type": "string" },
+                                "adresse": { "type": "string" },
+                                "ville": { "type": "string" },
+                                "pays": { "type": "string" },
+                                "type_logement": { "type": "string" },
+                                "surface": { "type": "integer" },
+                                "capacite": { "type": "integer" }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Bien created successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "nom": { "type": "string" },
+                                "description": { "type": "string" },
+                                "adresse": { "type": "string" },
+                                "ville": { "type": "string" },
+                                "pays": { "type": "string" },
+                                "type_logement": { "type": "string" },
+                                "surface": { "type": "integer" },
+                                "capacite": { "type": "integer" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/biens/{id}": {
+            "get": {
+                "summary": "Get bien by ID",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Bien details",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "nom": { "type": "string" },
+                                "description": { "type": "string" },
+                                "adresse": { "type": "string" },
+                                "ville": { "type": "string" },
+                                "pays": { "type": "string" },
+                                "type_logement": { "type": "string" },
+                                "surface": { "type": "integer" },
+                                "capacite": { "type": "integer" }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "Update bien",
+                "consumes": ["application/json"],
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "nom": { "type": "string" },
+                                "description": { "type": "string" }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Bien updated successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "nom": { "type": "string" },
+                                "description": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete bien",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Bien deleted successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/annonces": {
+            "get": {
+                "summary": "Get all annonces",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of annonces",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": { "type": "integer" },
+                                    "bien_id": { "type": "integer" },
+                                    "titre": { "type": "string" },
+                                    "description": { "type": "string" },
+                                    "prix": { "type": "integer" },
+                                    "date_disponible_start": { "type": "string", "format": "date" },
+                                    "date_disponible_end": { "type": "string", "format": "date" },
+                                    "statut": { "type": "string" },
+                                    "user_creation": { "type": "integer" }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a new annonce",
+                "consumes": ["application/json"],
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "bien_id": { "type": "integer" },
+                                "titre": { "type": "string" },
+                                "description": { "type": "string" },
+                                "prix": { "type": "integer" },
+                                "date_disponible_start": { "type": "string", "format": "date" },
+                                "date_disponible_end": { "type": "string", "format": "date" },
+                                "statut": { "type": "string" },
+                                "user_creation": { "type": "integer" }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Annonce created successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "bien_id": { "type": "integer" },
+                                "titre": { "type": "string" },
+                                "description": { "type": "string" },
+                                "prix": { "type": "integer" },
+                                "date_disponible_start": { "type": "string", "format": "date" },
+                                "date_disponible_end": { "type": "string", "format": "date" },
+                                "statut": { "type": "string" },
+                                "user_creation": { "type": "integer" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/annonces/{id}": {
+            "get": {
+                "summary": "Get annonce by ID",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Annonce details",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "bien_id": { "type": "integer" },
+                                "titre": { "type": "string" },
+                                "description": { "type": "string" },
+                                "prix": { "type": "integer" },
+                                "date_disponible_start": { "type": "string", "format": "date" },
+                                "date_disponible_end": { "type": "string", "format": "date" },
+                                "statut": { "type": "string" },
+                                "user_creation": { "type": "integer" }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "Update annonce",
+                "consumes": ["application/json"],
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "titre": { "type": "string" },
+                                "description": { "type": "string" }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Annonce updated successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "titre": { "type": "string" },
+                                "description": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete annonce",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Annonce deleted successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/annonce/search":{
+
+                    "get": {
+                      "summary": "Rechercher des annonces",
+                      "description": "Permet de rechercher des annonces en fonction d'un mot-clé avec pagination et tri.",
+                      "parameters": [
+                        {
+                          "name": "query",
+                          "in": "query",
+                          "required": true,
+                          "description": "Mot-clé pour la recherche dans le titre ou la description des annonces.",
+                          "schema": {
+                            "type": "string"
+                          }
+                        },
+                        {
+                          "name": "page",
+                          "in": "query",
+                          "required": false,
+                          "description": "Numéro de la page pour la pagination (par défaut 1).",
+                          "schema": {
+                            "type": "integer",
+                            "default": 1,
+                            "example": 1
+                          }
+                        },
+                        {
+                          "name": "limit",
+                          "in": "query",
+                          "required": false,
+                          "description": "Nombre d'annonces par page (par défaut 10).",
+                          "schema": {
+                            "type": "integer",
+                            "default": 10,
+                            "example": 10
+                          }
+                        },
+                        {
+                          "name": "orderBy",
+                          "in": "query",
+                          "required": false,
+                          "description": "Champ utilisé pour trier les annonces (par défaut `date_creation`).",
+                          "schema": {
+                            "type": "string",
+                            "default": "date_creation",
+                            "example": "date_creation"
+                          }
+                        },
+                        {
+                          "name": "order",
+                          "in": "query",
+                          "required": false,
+                          "description": "Ordre de tri (`asc` pour croissant ou `desc` pour décroissant, par défaut `desc`).",
+                          "schema": {
+                            "type": "string",
+                            "enum": ["asc", "desc"],
+                            "default": "desc"
+                          }
+                        }
+                      ],
+                      "responses": {
+                        "200": {
+                          "description": "Liste des annonces trouvées.",
+                              "schema": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "id": {
+                                      "type": "integer",
+                                      "description": "ID de l'annonce."
+                                    },
+                                    "titre": {
+                                      "type": "string",
+                                      "description": "Titre de l'annonce."
+                                    },
+                                    "description": {
+                                      "type": "string",
+                                      "description": "Description de l'annonce."
+                                    },
+                                    "date_creation": {
+                                      "type": "string",
+                                      "format": "date-time",
+                                      "description": "Date de création de l'annonce."
+                                    },
+                                    "Biens": {
+                                      "type": "object",
+                                      "description": "Informations sur les biens associés à l'annonce.",
+                                      "properties": {
+                                        "ImagesBiens": {
+                                          "type": "array",
+                                          "description": "Liste des images associées au bien.",
+                                          "items": {
+                                            "type": "object",
+                                            "properties": {
+                                              "url": {
+                                                "type": "string",
+                                                "description": "URL de l'image."
+                                              }
+                                            }
+                                          }
+                                        }
+                                      }
+                                    },
+                                    "Commentaires": {
+                                      "type": "array",
+                                      "description": "Liste des commentaires associés à l'annonce.",
+                                      "items": {
+                                        "type": "object",
+                                        "properties": {
+                                          "id": {
+                                            "type": "integer",
+                                            "description": "ID du commentaire."
+                                          },
+                                          "texte": {
+                                            "type": "string",
+                                            "description": "Texte du commentaire."
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              }
+                            
+                        },
+                        "400": {
+                          "description": "Requête invalide (par exemple, paramètre manquant ou incorrect).",
+                              "schema": {
+                                "type": "object",
+                                "properties": {
+                                  "error": {
+                                    "type": "string",
+                                    "description": "Message d'erreur."
+                                  }
+                                }
+                              }
+                            },
+                        "500": {
+                          "description": "Erreur serveur lors de la recherche des annonces.",
+                         
+                              "schema": {
+                                "type": "object",
+                                "properties": {
+                                  "error": {
+                                    "type": "string",
+                                    "description": "Message d'erreur."
+                                  }
+                                }
+                              }
+                            }
+                        
+                    }
+                }
+        
+        },
+
+        "/api/commentaires": {
+            "get": {
+                "summary": "Get all commentaires",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of commentaires",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "object",
+                                "properties": {
+                                    "id": { "type": "integer" },
+                                    "annonce_id": { "type": "integer" },
+                                    "commentaire": { "type": "string" },
+                                    "user_creation": { "type": "integer" }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a new commentaire",
+                "consumes": ["application/json"],
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "annonce_id": { "type": "integer" },
+                                "commentaire": { "type": "string" },
+                                "user_creation": { "type": "integer" }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Commentaire created successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "annonce_id": { "type": "integer" },
+                                "commentaire": { "type": "string" },
+                                "user_creation": { "type": "integer" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/commentaires/{id}": {
+            "get": {
+                "summary": "Get commentaire by ID",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Commentaire details",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "annonce_id": { "type": "integer" },
+                                "commentaire": { "type": "string" },
+                                "user_creation": { "type": "integer" }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "summary": "Update commentaire",
+                "consumes": ["application/json"],
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "body",
+                        "name": "body",
+                        "required": true,
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "commentaire": { "type": "string" }
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Commentaire updated successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "id": { "type": "integer" },
+                                "contenu": { "type": "string" },
+                                "note": { "type": "integer" },
+                                "user_creation": { "type": "integer" },
+                                "annonce_id": { "type": "integer" },
+                                "date_creation": { "type": "string", "format": "date-time" },
+                                "date_modification": { "type": "string", "format": "date-time" },
+                                "user_modification": { "type": "integer" }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete commentaire",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Commentaire deleted successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            }
+
+        }
+    }
+}
+

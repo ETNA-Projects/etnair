@@ -17,7 +17,11 @@ class AnnonceRepository {
     return prisma.annonces.findUnique({
       where: { id },
       include: {
-        Biens: true,
+        Biens: {
+          include: {
+            ImagesBiens: true,
+          },
+        },
         Commentaires: true,
         Reservations: true,
       },
@@ -72,6 +76,38 @@ class AnnonceRepository {
           { description: { contains: query, mode: 'insensitive' } },
         ],
       },
+      include: {
+        Biens: {
+          include: {
+            ImagesBiens: true,
+          },
+        },
+        Commentaires: true,
+    },
+    });
+  }
+
+  async searchWithPagingAndOrder( query: string, page: number, limit: number, orderBy: string, order: 'asc' | 'desc') {
+    return prisma.annonces.findMany({
+      where: {
+        OR: [
+          { titre: { contains: query, mode: 'insensitive' } },
+          { description: { contains: query, mode: 'insensitive' } },
+        ],
+      },
+      include: {
+        Biens: {
+          include: {
+            ImagesBiens: true,
+          },
+        },
+        Commentaires: true,
+      },
+      orderBy: {
+        [orderBy]: order,
+      },
+      skip: (page - 1) * limit,
+      take: limit,
     });
   }
 }

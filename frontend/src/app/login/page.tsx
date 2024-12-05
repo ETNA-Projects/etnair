@@ -19,25 +19,31 @@ export default function LoginPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ username: email, password }),
+        body: JSON.stringify({ email: email, mot_de_passe: password }),
       });
 
-      const responseText = await response.text();
+      const data = await response.json(); 
 
       if (!response.ok) {
-        const errorData = JSON.parse(responseText);
-        setErrorMessage(errorData.message || "Une erreur est survenue.");
+        setErrorMessage(data.error || "Une erreur est survenue.");
+        toast.error(data.error || "Une erreur est survenue.", {
+          position: "top-center",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          theme: "colored",
+        });
         return;
       }
 
-      const data = JSON.parse(responseText);
-
-      if (!data.access_token) {
+      if (!data.token) {
         setErrorMessage("Token non reçu !");
         return;
       }
 
-      localStorage.setItem("token", data.access_token);
+      localStorage.setItem("token", data.token);
 
       toast.success("Connexion réussie !", {
         position: "top-center",
@@ -55,6 +61,15 @@ export default function LoginPage() {
     } catch (error: any) {
       console.error("Erreur de connexion :", error);
       setErrorMessage("Une erreur est survenue. Veuillez réessayer.");
+      toast.error("Une erreur est survenue. Veuillez réessayer.", {
+        position: "top-center",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        theme: "colored",
+      });
     }
   };
 

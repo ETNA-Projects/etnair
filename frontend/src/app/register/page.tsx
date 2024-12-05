@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 export default function RegisterPage() {
   const [email, setEmail] = useState("");
@@ -20,21 +22,49 @@ export default function RegisterPage() {
         },
         body: JSON.stringify({ nom: name, email, mot_de_passe: password }),
       });
+      const data = await response.json();
 
       if (!response.ok) {
-        const errorData = await response.json();
-        setErrorMessage(errorData.message || "Erreur inconnue.");
+        const errorMessage = data.error || "Erreur inconnue.";
+        setErrorMessage(errorMessage);
+        toast.error(errorMessage, {
+          position: "top-center",
+          autoClose: 3000,
+          hideProgressBar: false,
+          closeOnClick: true,
+          pauseOnHover: true,
+          draggable: true,
+          theme: "colored",
+        });
         return;
       }
 
-      const data = await response.json();
-      alert("Inscription réussie !");
+      toast.success("Inscription réussie !", {
+        position: "top-center",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        theme: "colored",
+      });
       console.log("Utilisateur inscrit :", data);
 
-      window.location.href = "/login";
-    } catch (error: any) {
+      setTimeout(() => {
+        window.location.href = "/login";
+      }, 2000);
+    } catch (error: unknown) {
       console.error("Erreur d'inscription :", error);
       setErrorMessage("Une erreur est survenue. Veuillez réessayer.");
+      toast.error("Une erreur est survenue. Veuillez réessayer.", {
+        position: "top-center",
+        autoClose: 3000,
+        hideProgressBar: false,
+        closeOnClick: true,
+        pauseOnHover: true,
+        draggable: true,
+        theme: "colored",
+      });
     }
   };
 
@@ -94,6 +124,7 @@ export default function RegisterPage() {
           S'inscrire
         </button>
       </form>
+      <ToastContainer />
     </main>
   );
 }

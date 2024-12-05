@@ -54,8 +54,11 @@ const createCommentaire = async (
       return;
     }
 
-    const user_creation = 1; // Adapter selon l'implémentation de l'auth
-
+    const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
+    const user_creation = user.id;
+  
+   
+  
     const newCommentaire = await CommentaireRepository.create({
       contenu,
       note,
