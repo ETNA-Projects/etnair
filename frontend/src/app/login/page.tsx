@@ -28,9 +28,15 @@ export default function LoginPage() {
       console.log("Réponse brute : ", responseText);
 
       if (!response.ok) {
-        setErrorMessage(`Erreur : ${response.status} - ${responseText}`);
+        try {
+          const errorData = JSON.parse(responseText);
+          setErrorMessage(errorData.message || "Une erreur est survenue.");
+        } catch (parseError) {
+          setErrorMessage("Une erreur est survenue.");
+        }
         return;
       }
+      
 
       let data;
       try {
