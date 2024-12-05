@@ -1,30 +1,20 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
-import {tokenBlacklist} from './tokenBlacklist';
 
-interface CustomRequest extends Request {
-  user?: any;
-}
+const SECRET_KEY = 'your_secret_key'; // Remplacez par une variable d'environnement
 
-const secretKey = 'secret';
-
-export const authMiddleware = (req: CustomRequest, res: Response, next: NextFunction) => {
-  const token = req.header('Authorization')?.replace('Bearer ', '');
+export const authenticate = (req: Request, res: Response, next: NextFunction) => {
+  const token = req.headers.authorization?.split(' ')[1];
 
   if (!token) {
-    return res.status(401).json({ message: 'No token provided' });
+    return res.status(401).json({ error: 'Token manquant' });
   }
 
-  if (tokenBlacklist.has(token)) {
-    return res.status(401).json({ message: 'Token is blacklisted' });
+  try {
+    const decoded = jwt.verify(token, SECRET_KEY);
+    (req as any).user = decoded; // Ajouter les informations du token à l'objet `req`
+    next(); // Passer à la route suivante
+  } catch (error) {
+    return res.status(401).json({ error: 'Token invalide ou expiré' });
   }
-
-  jwt.verify(token, secretKey, (err, user) => {
-    if (err) {
-      return res.status(401).json({ message: 'Invalid token' });
-    }
-
-    req.user = user;
-    next();
-  });
 };

@@ -1,28 +1,40 @@
 import { Request, Response } from 'express';
-import Utilisateur from '../models/Utilisateur';
+import { UtilisateursService } from '../services/UtilisateursService';
+
+const utilisateursService = new UtilisateursService();
 
 const getUsers = async (req: Request, res: Response): Promise<void> => {
   try {
-    const users = await Utilisateur.getAll();
-    res.json(users);
+    const users = await utilisateursService.getAllUsers();
+    res.json(JSON.parse(users));
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: 'Erreur de récupération des Utilisateurs' });
+    if (error instanceof Error) {
+      console.error('Erreur lors de la récupération des utilisateurs:', error.message);
+      res.status(500).json({ error: 'Erreur de récupération des Utilisateurs' });
+    } else {
+      console.error('Erreur inconnue:', error);
+      res.status(500).json({ error: 'Erreur inconnue' });
+    }
   }
 };
 
 const getUserById = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
   try {
-    const user = await Utilisateur.getById(Number(id));
+    const user = await utilisateursService.getUserById(Number(id));
     if (user) {
-      res.json(user);
+      res.json(JSON.parse(user));
     } else {
       res.status(404).json({ error: 'Utilisateur non trouvé' });
     }
   } catch (error) {
-    console.error(error);
-    res.status(500).json({ error: "Erreur de récupération de l'utilisateur" });
+    if (error instanceof Error) {
+      console.error("Erreur lors de la récupération de l'utilisateur:", error.message);
+      res.status(500).json({ error: "Erreur de récupération de l'utilisateur" });
+    } else {
+      console.error('Erreur inconnue:', error);
+      res.status(500).json({ error: 'Erreur inconnue' });
+    }
   }
 };
 
@@ -30,7 +42,7 @@ const updateUser = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
   const { nom, email, mot_de_passe, image_profil } = req.body;
   try {
-    await Utilisateur.update(Number(id), {
+    await utilisateursService.updateUser(Number(id), {
       nom,
       email,
       mot_de_passe,
@@ -38,23 +50,29 @@ const updateUser = async (req: Request, res: Response): Promise<void> => {
     });
     res.json({ message: 'Utilisateur mis à jour avec succès' });
   } catch (error) {
-    console.error(error);
-    res
-      .status(500)
-      .json({ error: "Erreur lors de la mise à jour de l'utilisateur" });
+    if (error instanceof Error) {
+      console.error("Erreur lors de la mise à jour de l'utilisateur:", error.message);
+      res.status(500).json({ error: "Erreur lors de la mise à jour de l'utilisateur" });
+    } else {
+      console.error('Erreur inconnue:', error);
+      res.status(500).json({ error: 'Erreur inconnue' });
+    }
   }
 };
 
 const deleteUser = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
   try {
-    await Utilisateur.delete(Number(id));
+    await utilisateursService.deleteUser(Number(id));
     res.json({ message: 'Utilisateur supprimé avec succès' });
   } catch (error) {
-    console.error(error);
-    res
-      .status(500)
-      .json({ error: "Erreur lors de la suppression de l'utilisateur" });
+    if (error instanceof Error) {
+      console.error("Erreur lors de la suppression de l'utilisateur:", error.message);
+      res.status(500).json({ error: "Erreur lors de la suppression de l'utilisateur" });
+    } else {
+      console.error('Erreur inconnue:', error);
+      res.status(500).json({ error: 'Erreur inconnue' });
+    }
   }
 };
 
