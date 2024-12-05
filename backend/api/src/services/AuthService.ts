@@ -1,6 +1,6 @@
 const bcrypt = require('bcryptjs');
 import jwt from 'jsonwebtoken';
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '../models/index';
 
 const prisma = new PrismaClient();
 
@@ -10,7 +10,9 @@ const TOKEN_EXPIRATION = '1h'; // Durée d'expiration du token (par exemple : '1
 export class AuthService {
   async register(nom: string, email: string, mot_de_passe: string) {
     // Vérifiez si l'utilisateur existe déjà
-    const existingUser = await prisma.utilisateurs.findUnique({ where: { email } });
+    const existingUser = await prisma.utilisateurs.findUnique({
+      where: { email },
+    });
     if (existingUser) {
       throw new Error('Cet email est déjà utilisé.');
     }
@@ -49,7 +51,10 @@ export class AuthService {
     }
 
     // Vérification du mot de passe
-    const isPasswordValid = await bcrypt.compare(mot_de_passe, user.mot_de_passe || '');
+    const isPasswordValid = await bcrypt.compare(
+      mot_de_passe,
+      user.mot_de_passe || ''
+    );
     if (!isPasswordValid) {
       throw new Error('Email ou mot de passe incorrect.');
     }

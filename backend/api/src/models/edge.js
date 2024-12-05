@@ -242,7 +242,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\ETNA-THOMAS\\source\\repos\\group-1046932\\backend\\api\\src\\models",
+      "value": "/usr/src/app/src/models",
       "fromEnvVar": null
     },
     "config": {
@@ -251,12 +251,12 @@ const config = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "windows",
+        "value": "debian-openssl-3.0.x",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\ETNA-THOMAS\\source\\repos\\group-1046932\\backend\\api\\prisma\\schema.prisma",
+    "sourceFilePath": "/usr/src/app/prisma/schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {

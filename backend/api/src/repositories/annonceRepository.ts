@@ -1,4 +1,5 @@
-import { PrismaClient } from '@prisma/client';
+import { PrismaClient } from '../models/index';
+
 const prisma = new PrismaClient();
 
 class AnnonceRepository {
