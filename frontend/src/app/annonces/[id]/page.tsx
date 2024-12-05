@@ -45,12 +45,14 @@ const AnnonceDetailsPage = () => {
   useEffect(() => {
     const fetchAnnonce = async () => {
       try {
+        // Récupérer le token depuis localStorage
         const token = localStorage.getItem("token");
         
         if (!token) {
           throw new Error("Token manquant, veuillez vous connecter.");
         }
 
+        // Ajouter le token dans l'en-tête de la requête
         const response = await fetch(`http://localhost:3000/api/annonces/${id}`, {
           method: "GET",
           headers: {
@@ -117,6 +119,7 @@ const AnnonceDetailsPage = () => {
 
       <div className="mt-6">
         <h3 className="text-2xl font-semibold">Commentaires</h3>
+
         {annonce.Commentaires.length > 0 ? (
           annonce.Commentaires.map((commentaire) => (
             <div key={commentaire.id} className="mb-4 p-4 border-b">
