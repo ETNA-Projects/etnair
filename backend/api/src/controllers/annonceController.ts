@@ -1,5 +1,6 @@
 import { Request, Response } from 'express';
 import AnnonceRepository from '../repositories/annonceRepository';
+import CommentaireRepository from '../repositories/commentaireRepository';
 
 const getAnnonces = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -139,6 +140,25 @@ const searchAnnonces = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
+const getCommentairesByAnnonceID = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  const { id } = req.params;
+  const { orderBy = 'date_creation', order = 'desc' } = req.query; // Par défaut, trier par date de création en ordre décroissant
+  try {
+    const commentaires = await CommentaireRepository.getByAnnonceID(
+      parseInt(id, 10),
+      orderBy as string,
+      order as 'asc' | 'desc'
+    );
+    res.json(commentaires);
+  } catch (error: any) {
+    console.error('Erreur de récupération des commentaires:', error);
+    res.status(500).json({ error: 'Erreur de récupération des commentaires' });
+  }
+};
+
 export {
   getAnnonces,
   getAnnonceById,
@@ -146,4 +166,5 @@ export {
   updateAnnonce,
   deleteAnnonce,
   searchAnnonces,
+  getCommentairesByAnnonceID,
 };

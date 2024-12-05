@@ -6,6 +6,7 @@ import {
   updateAnnonce,
   deleteAnnonce,
   searchAnnonces,
+  getCommentairesByAnnonceID,
 } from '../controllers/annonceController';
 
 const router = express.Router();
@@ -17,5 +18,6 @@ router.get('/:id', getAnnonceById); // Route to get an annonce by ID
 router.post('/', createAnnonce); // Route to create a new annonce
 router.put('/:id', updateAnnonce); // Route to update an annonce
 router.delete('/:id', deleteAnnonce); // Route to delete an annonce
+router.get('/:id/commentaires', getCommentairesByAnnonceID);
 
 module.exports = router;
