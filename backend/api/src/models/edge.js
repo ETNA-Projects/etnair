@@ -242,7 +242,7 @@ const config = {
       "value": "prisma-client-js"
     },
     "output": {
-      "value": "C:\\Users\\ETNA-THOMAS\\source\\repos\\group-1046932\\backend\\api\\src\\models",
+      "value": "/Users/luigi/Documents/Documents/ETNA/C2WK/C2WK-project/group-1046932/backend/api/src/models",
       "fromEnvVar": null
     },
     "config": {
@@ -251,17 +251,16 @@ const config = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "windows",
+        "value": "darwin-arm64",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\ETNA-THOMAS\\source\\repos\\group-1046932\\backend\\api\\prisma\\schema.prisma",
+    "sourceFilePath": "/Users/luigi/Documents/Documents/ETNA/C2WK/C2WK-project/group-1046932/backend/api/prisma/schema.prisma",
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
-    "rootEnvPath": null,
-    "schemaEnvPath": "../../.env"
+    "rootEnvPath": null
   },
   "relativePath": "../../prisma",
   "clientVersion": "6.0.1",
