@@ -1,10 +1,13 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Annonce from "../../models/annonce.interface";
 import AnnonceImpl from "../../models/annonce.model";
 import Bien from "../../models/bien.interface";
 import AnnonceService from "../../services/AnnonceService";
+import Slider from "react-slick";
+import Image from 'next/image';
 
 const AnnoncesPage = () => {
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
@@ -80,6 +83,26 @@ const AnnoncesPage = () => {
     }
   };
 
+  const formatDateRange = (dateStart: string, dateEnd: string) => {
+    const startDate = new Date(dateStart);
+    const endDate = new Date(dateEnd);
+  
+    const startDay = startDate.getDate();
+    const startMonth = startDate.toLocaleString("fr-FR", { month: "long" });
+    const startYear = startDate.getFullYear();
+  
+    const endDay = endDate.getDate();
+    const endMonth = endDate.toLocaleString("fr-FR", { month: "long" });
+    const endYear = endDate.getFullYear();
+  
+    if (startMonth === endMonth && startYear === endYear) {
+      return `${startDay} - ${endDay} ${startMonth}`;
+    }
+  
+    return `${startDay} ${startMonth} au ${endDay} ${endMonth}`;
+  };
+  
+
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setQuery(e.target.value);
   };
@@ -91,18 +114,19 @@ const AnnoncesPage = () => {
     }
   };
 
-  const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString("fr-FR", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
+
+  const formatPrix = (prix: number) => {
+    return prix.toFixed(0);
   };
 
-  const formatPrix = (prix: string) => {
-    const prixNumber = parseFloat(prix);
-    return prixNumber.toFixed(2);
+  const carouselSettings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
   };
 
   if (loading) {
@@ -116,7 +140,7 @@ const AnnoncesPage = () => {
   return (
     <div className="container mx-auto p-6 bg-gray-800">
       <h1 className="text-3xl font-bold text-center mb-8">Liste des Annonces</h1>
-
+  
       <div className="mb-4">
         <label htmlFor="search" className="text-lg font-semibold mr-2">
           Filtrer :
@@ -138,7 +162,7 @@ const AnnoncesPage = () => {
         </button>
         {searching && <p>Recherche en cours...</p>}
       </div>
-
+  
       <div>
         {annonces.length === 0 ? (
           <p>Aucune annonce disponible</p>
@@ -152,46 +176,40 @@ const AnnoncesPage = () => {
                 <h2 className="text-2xl font-semibold hover:underline">{annonce.titre}</h2>
               </Link>
               <p className="text-blue-700 mt-2">{annonce.description}</p>
-              <div className="mt-4">
-                {annonce.Biens ? (
-                  <>
-                    <p>
-                      <strong>Bien :</strong> {annonce.Biens.nom}
-                    </p>
-                    <p>
-                      <strong>Adresse :</strong> {annonce.Biens.adresse},{" "}
-                      {annonce.Biens.ville}, {annonce.Biens.pays}
-                    </p>
-                    <p>
-                      <strong>Type :</strong> {annonce.Biens.type_logement}
-                    </p>
-                    <p>
-                      <strong>Surface :</strong> {annonce.Biens.surface} m²
-                    </p>
-                    <p>
-                      <strong>Capacité :</strong> {annonce.Biens.capacite}{" "}
-                      personnes
-                    </p>
-                  </>
+                <div className="mt-4">
+                {annonce.Biens?.ImagesBiens && annonce.Biens.ImagesBiens.length > 0 ? (
+                  <Slider {...carouselSettings}>
+                    {annonce.Biens.ImagesBiens.map((image, index) => (
+                      <div key={index}>
+                        <Image
+                          src={image.url}
+                          alt={image.description || "Image du bien"}
+                          width={800}
+                          height={600}
+                          className="w-full h-96 object-cover rounded-lg"
+                          onError={(e) => e.currentTarget.src = '/path/to/placeholder.jpg'} // Image de secours en cas d'erreur
+                        />
+                      </div>
+                    ))}
+                  </Slider>
                 ) : (
-                  <p className="text-red-500">
-                    Les informations sur le bien ne sont pas disponibles.
-                  </p>
+                  <p>Aucune image disponible pour ce bien.</p>
                 )}
               </div>
-              <div className="mt-4">
-                <p>
-                  <strong>Prix :</strong> {formatPrix(annonce.prix)} €
-                </p>
-                <p>
-                  <strong>Date de début :</strong> {formatDate(annonce.date_disponible_start)}
-                </p>
-                <p>
-                  <strong>Date de fin :</strong> {formatDate(annonce.date_disponible_end)}
-                </p>
-                <p>
-                  <strong>Statut :</strong> {annonce.getFormattedStatut()}
-                </p>
+                <div className="mt-6">
+                {annonce.Biens && (
+                  <>
+                    <p>{annonce.Biens.ville},<strong>  {annonce.Biens.pays}</strong></p>
+                      <div className="mt-4">
+                      <p>
+                        <strong>{formatDateRange(annonce.date_disponible_start, annonce.date_disponible_end)}</strong>
+                      </p>
+                    </div>
+                      <p>
+                      <strong>{formatPrix(Number(annonce.prix))} €</strong> par nuit
+                    </p>
+                  </>
+                )}
               </div>
             </div>
           ))
@@ -199,6 +217,7 @@ const AnnoncesPage = () => {
       </div>
     </div>
   );
+  
 };
 
 export default AnnoncesPage;
