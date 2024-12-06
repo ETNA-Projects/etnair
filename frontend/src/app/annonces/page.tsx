@@ -1,31 +1,9 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-
-interface Bien {
-  id: number;
-  utilisateur_id: number;
-  nom: string;
-  description: string;
-  adresse: string;
-  ville: string;
-  pays: string;
-  type_logement: string;
-  surface: number;
-  capacite: number;
-}
-
-interface Annonce {
-  id: number;
-  bien_id: number;
-  titre: string;
-  description: string;
-  prix: string;
-  date_disponible_start: string;
-  date_disponible_end: string;
-  statut: string;
-  Biens?: Bien;
-}
+import Annonce from "../../models/annonce.model";
+import AnnonceImpl from "../../models/annonce.model";
+import Bien from "../../models/bien.interface";
 
 const AnnoncesPage = () => {
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
@@ -48,9 +26,26 @@ const AnnoncesPage = () => {
           throw new Error("Erreur de récupération des annonces");
         }
 
-        const data = await response.json();
-        setAnnonces(data);
-      } catch (err) {
+        const data: Annonce[] = await response.json();
+
+        const annoncesData = data.map((item) => 
+          new AnnonceImpl(
+            item.id,
+            item.bien_id,
+            item.titre,
+            item.description,
+            item.prix,
+            new Date(item.date_disponible_start),
+            new Date(item.date_disponible_end),
+            item.statut,
+            new Date(),
+            "admin",
+            item.Biens as Bien
+          )
+        );
+
+        setAnnonces(annoncesData);
+      } catch {
         setError("Erreur lors du chargement des annonces.");
       } finally {
         setLoading(false);
@@ -77,9 +72,24 @@ const AnnoncesPage = () => {
         throw new Error("Erreur de recherche des annonces");
       }
 
-      const data = await response.json();
-      setAnnonces(data);
-    } catch (err) {
+      const data: Annonce[] = await response.json();
+      const annoncesData = data.map((item) => 
+        new AnnonceImpl(
+          item.id,
+          item.bien_id,
+          item.titre,
+          item.description,
+          item.prix,
+          new Date(item.date_disponible_start),
+          new Date(item.date_disponible_end),
+          item.statut,
+          new Date(),
+          "admin",
+          item.Biens as Bien
+        )
+      );
+      setAnnonces(annoncesData);
+    } catch {
       setError("Erreur lors de la recherche des annonces.");
     } finally {
       setSearching(false);
@@ -97,8 +107,8 @@ const AnnoncesPage = () => {
     }
   };
 
-  const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString("fr-FR", {
+  const formatDate = (date: Date) => {
+    return date.toLocaleDateString("fr-FR", {
       weekday: "long",
       year: "numeric",
       month: "long",
@@ -154,7 +164,7 @@ const AnnoncesPage = () => {
               key={annonce.id}
               className="mb-6 p-6 border-2 border-blue-500 rounded-lg shadow-md bg-grey-100"
             >
-                            <Link href={`/annonces/${annonce.id}`} className="block">
+              <Link href={`/annonces/${annonce.id}`} className="block">
                 <h2 className="text-2xl font-semibold hover:underline">{annonce.titre}</h2>
               </Link>
               <p className="text-blue-700 mt-2">{annonce.description}</p>
@@ -190,16 +200,13 @@ const AnnoncesPage = () => {
                   <strong>Prix :</strong> {formatPrix(annonce.prix)} €
                 </p>
                 <p>
-                  <strong>Date de début :</strong>{" "}
-                  {formatDate(annonce.date_disponible_start)}
+                  <strong>Date de début :</strong> {formatDate(annonce.date_disponible_start)}
                 </p>
                 <p>
-                  <strong>Date de fin :</strong>{" "}
-                  {formatDate(annonce.date_disponible_end)}
+                  <strong>Date de fin :</strong> {formatDate(annonce.date_disponible_end)}
                 </p>
                 <p>
-                  <strong>Statut :</strong>{" "}
-                  {annonce.statut === "publi_e" ? "Publiée" : "Non publiée"}
+                  <strong>Statut :</strong> {annonce.getFormattedStatut()}
                 </p>
               </div>
             </div>
