@@ -1,7 +1,7 @@
 import { PrismaClient } from '../models/index';
 const prisma = new PrismaClient();
 
-class BienRepository {
+export class BienRepository {
   async getAll() {
     return prisma.biens.findMany({
       include: {
@@ -63,17 +63,28 @@ class BienRepository {
     });
   }
 
-  async addImage(bien_id: number, path: string) {
+  async addImage(bien_id: number, imagePath: string, user_creation: number) {
     return prisma.imagesBiens.create({
       data: {
         bien_id,
-        path,
+        url: imagePath,
+        date_ajout: new Date(),
+        user_creation: user_creation,
       },
     });
   }
 
-  async deleteImage(bien_id: number, imageId: number) {
+  async deleteImage(bien_id: number, imageId: number ) {
     return prisma.imagesBiens.deleteMany({
+      where: {
+        id: imageId,
+        bien_id,
+      },
+    });
+  }
+
+  async getPathImage(bien_id: number, imageId: number) {
+    return prisma.imagesBiens.findUnique({
       where: {
         id: imageId,
         bien_id,

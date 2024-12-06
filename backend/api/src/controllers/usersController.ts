@@ -78,6 +78,32 @@ const updateUser = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
+const updateProfilePicture = async (req: Request, res: Response): Promise<void> => {
+  const image = req.file;
+
+
+  if (!image) {
+    res.status(400).json({ error: "Le corps de la requête ne peut pas être vide" });
+    return;
+  }
+
+  const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
+
+  
+
+  try {
+    res.json({ message: 'Image de profil mise à jour avec succès', data: JSON.parse(await utilisateursService.updateProfilePicture(Number(user.id), image.path)) });
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error("Erreur lors de la mise à jour de l'image de profil de l'utilisateur:", error.message);
+      res.status(500).json({ error: "Erreur lors de la mise à jour de l'image de profil de l'utilisateur :" + error.message });
+    } else {
+      console.error('Erreur inconnue:', error);
+      res.status(500).json({ error: 'Erreur inconnue' });
+    }
+  }
+}
+
 const deleteUser = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
 
@@ -121,5 +147,20 @@ const getUserByToken = async (req: Request, res: Response): Promise<void> => {
   }
 }
 
+const deleteProfilePicture = async (req: Request, res: Response): Promise<void> => {
+  const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
+  try {
+    res.json({ message: 'Image de profil supprimée avec succès', data: JSON.parse(await utilisateursService.deleteProfilePicture(Number(user.id))) });
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error("Erreur lors de la suppression de l'image de profil de l'utilisateur:", error.message);
+      res.status(500).json({ error: "Erreur lors de la suppression de l'image de profil de l'utilisateur :" + error.message });
+    } else {
+      console.error('Erreur inconnue:', error);
+      res.status(500).json({ error: 'Erreur inconnue' });
+    }
+  }
+}
 
-export { getUsers, getUserById, updateUser, deleteUser, getUserByToken };
+
+export { getUsers, getUserById, updateUser, deleteUser, getUserByToken, updateProfilePicture, deleteProfilePicture};
