@@ -1,8 +1,8 @@
 "use client";
-import Link from 'next/link';
-import { useState, useEffect } from 'react';
-import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 const Navbar = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -34,9 +34,24 @@ const Navbar = () => {
 
   return (
     <>
-      <nav style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 20px', backgroundColor: '#0070f3', color: '#fff' }}>
+      <nav
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          padding: "10px 20px",
+          backgroundColor: "#0070f3",
+          color: "#fff",
+        }}
+      >
         <h1>ETNAir</h1>
-        <ul style={{ display: 'flex', listStyle: 'none', gap: '15px', alignItems: 'center' }}>
+        <ul
+          style={{
+            display: "flex",
+            listStyle: "none",
+            gap: "15px",
+            alignItems: "center",
+          }}
+        >
           <li>
             <Link href="/">Accueil</Link>
           </li>
@@ -50,10 +65,12 @@ const Navbar = () => {
             <Link href="/blog">Blog</Link>
           </li>
           <li>
-            <Link href="/annonces">Annonces</Link> {/* Lien vers la page des annonces */}
+            <Link href="/annonces">Annonces</Link>{" "}
+            {/* Lien vers la page des annonces */}
           </li>
           <li>
-            <Link href="/bien">Mettre mon logement en ligne</Link> {/* Lien vers la page des annonces */}
+            <Link href="/bien">Mettre mon logement en ligne</Link>{" "}
+            {/* Lien vers la page des annonces */}
           </li>
           {isLoggedIn ? (
             <>
@@ -61,15 +78,18 @@ const Navbar = () => {
                 <Link href="/dashboard">Tableau de bord</Link>
               </li>
               <li>
+                <Link href="/user-profile">Profil</Link>
+              </li>
+              <li>
                 <button
                   onClick={handleLogout}
                   style={{
-                    backgroundColor: 'transparent',
-                    border: '1px solid #fff',
-                    borderRadius: '5px',
-                    padding: '5px 10px',
-                    color: '#fff',
-                    cursor: 'pointer',
+                    backgroundColor: "transparent",
+                    border: "1px solid #fff",
+                    borderRadius: "5px",
+                    padding: "5px 10px",
+                    color: "#fff",
+                    cursor: "pointer",
                   }}
                 >
                   Déconnexion
@@ -81,12 +101,12 @@ const Navbar = () => {
               <Link href="/login">
                 <button
                   style={{
-                    backgroundColor: '#fff',
-                    color: '#0070f3',
-                    border: 'none',
-                    borderRadius: '5px',
-                    padding: '5px 10px',
-                    cursor: 'pointer',
+                    backgroundColor: "#fff",
+                    color: "#0070f3",
+                    border: "none",
+                    borderRadius: "5px",
+                    padding: "5px 10px",
+                    cursor: "pointer",
                   }}
                 >
                   Connexion
