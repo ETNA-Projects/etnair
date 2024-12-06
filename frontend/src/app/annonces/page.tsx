@@ -4,6 +4,7 @@ import Link from "next/link";
 import Annonce from "../../models/annonce.model";
 import AnnonceImpl from "../../models/annonce.model";
 import Bien from "../../models/bien.interface";
+import AnnonceService from "../../services/AnnonceService";
 
 const AnnoncesPage = () => {
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
@@ -16,19 +17,8 @@ const AnnoncesPage = () => {
     const fetchAnnonces = async () => {
       setLoading(true);
       try {
-        const response = await fetch("http://localhost:3000/api/annonces", {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
-        });
-
-        if (!response.ok) {
-          throw new Error("Erreur de récupération des annonces");
-        }
-
-        const data: Annonce[] = await response.json();
-
-        const annoncesData = data.map((item) => 
+        const response = await AnnonceService.getAnnonces();
+        const annoncesData = response.map((item) => 
           new AnnonceImpl(
             item.id,
             item.bien_id,
@@ -43,9 +33,8 @@ const AnnoncesPage = () => {
             item.Biens as Bien
           )
         );
-
         setAnnonces(annoncesData);
-      } catch {
+      } catch (error: any) {
         setError("Erreur lors du chargement des annonces.");
       } finally {
         setLoading(false);
@@ -59,21 +48,8 @@ const AnnoncesPage = () => {
     if (!query.trim()) return;
     setSearching(true);
     try {
-      const response = await fetch(
-        `http://localhost:3000/api/annonces/search?query=${query}`,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Erreur de recherche des annonces");
-      }
-
-      const data: Annonce[] = await response.json();
-      const annoncesData = data.map((item) => 
+      const response = await AnnonceService.searchAnnonces(query);
+      const annoncesData = response.map((item) => 
         new AnnonceImpl(
           item.id,
           item.bien_id,
@@ -89,7 +65,7 @@ const AnnoncesPage = () => {
         )
       );
       setAnnonces(annoncesData);
-    } catch {
+    } catch (error: any) {
       setError("Erreur lors de la recherche des annonces.");
     } finally {
       setSearching(false);
@@ -200,10 +176,10 @@ const AnnoncesPage = () => {
                   <strong>Prix :</strong> {formatPrix(annonce.prix)} €
                 </p>
                 <p>
-                  <strong>Date de début :</strong> {formatDate(annonce.date_disponible_start)}
+                  <strong>Date de début :</strong> {formatDate(new Date(annonce.date_disponible_start))}
                 </p>
                 <p>
-                  <strong>Date de fin :</strong> {formatDate(annonce.date_disponible_end)}
+                  <strong>Date de fin :</strong> {formatDate(new Date(annonce.date_disponible_end))}
                 </p>
                 <p>
                   <strong>Statut :</strong> {annonce.getFormattedStatut()}
