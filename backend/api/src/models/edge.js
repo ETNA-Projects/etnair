@@ -260,6 +260,7 @@ const config = {
     "isCustomOutput": true
   },
   "relativeEnvPaths": {
+    "schemaEnvPath": "../../.env",
     "rootEnvPath": null
   },
   "relativePath": "../../prisma",

@@ -4,7 +4,7 @@ import { PrismaClient } from '../models/index';
 
 const prisma = new PrismaClient();
 
-const SECRET_KEY = process.env.JWT_SECRET || 'default_secret_key';
+const SECRET_KEY = process.env.JWT_SECRET || 'Ckb3rhyfQwcp7dS0BLTkjrIQozDbfWmrGYmS1ULvGcs';
 const TOKEN_EXPIRATION = '7D'; 
 
 export class AuthService {
