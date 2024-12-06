@@ -22,13 +22,15 @@ services:
     volumes:
       - ./api:/usr/src/app
       - /usr/src/app/node_modules
+      - ./api/.env:/usr/src/app/.env    
     ports:
       - '3000:3000'
     environment:
-      DB_HOST: db
-      DB_USER: etnair_user
-      DB_PASSWORD: etnair_pass
-      DB_NAME: etnair_db
+      - DB_HOST=db
+      - DB_USER=etnair_user
+      - DB_PASSWORD=etnair_pass
+      - DB_NAME=etnair_db
+      - DATABASE_URL=postgresql://etnair_user:etnair_pass@db:5432/etnair_db?schema=public
     depends_on:
       - db
     networks:
@@ -42,8 +44,8 @@ services:
     volumes:
       - pgadmin_data:/var/lib/pgadmin
     environment:
-      PGADMIN_DEFAULT_EMAIL: admin@etnair.com
-      PGADMIN_DEFAULT_PASSWORD: admin
+      - PGADMIN_DEFAULT_EMAIL=admin@etnair.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
     depends_on:
       - db
     networks:
