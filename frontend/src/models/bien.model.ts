@@ -15,7 +15,7 @@ class BienImpl implements Bien {
     user_creation: string;
     date_modification?: Date;
     user_modification?: string;
-
+    ImageBiens :Array<
     constructor(
         utilisateur_id: string,
         nom: string,
