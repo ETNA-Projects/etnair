@@ -5,7 +5,15 @@ export class BienRepository {
   async getAll() {
     return prisma.biens.findMany({
       include: {
-        ImagesBiens: true,
+        ImagesBiens: {
+          select: {
+            url: true,
+            description: true,
+            date_ajout: true,
+            ordre: true,
+
+          },
+        },
       },
     });
   }
@@ -14,7 +22,15 @@ export class BienRepository {
     return prisma.biens.findUnique({
       where: { id },
       include: {
-        ImagesBiens: true,
+        ImagesBiens: {
+          select: {
+            url: true,
+            description: true,
+            date_ajout: true,
+            ordre: true,
+
+          },
+        }
       },
     });
   }
