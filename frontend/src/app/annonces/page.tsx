@@ -4,10 +4,13 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Annonce from "../../models/annonce.interface";
 import AnnonceImpl from "../../models/annonce.model";
-import Bien from "../../models/bien.interface";
 import AnnonceService from "../../services/AnnonceService";
+import CommentaireImpl from "../../models/commentaire.model";
+import ImageBienImpl from "../../models/imageBien.model";
+import ReservationImpl from "@/models/reservation.model";
 import Slider from "react-slick";
 import Image from 'next/image';
+import BienImpl from "@/models/bien.model";
 
 const AnnoncesPage = () => {
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
@@ -24,20 +27,23 @@ const AnnoncesPage = () => {
         const annoncesData = response.map((item) => 
           new AnnonceImpl(
             item.id,
-            item.bien_id,
             item.titre,
             item.description,
-            item.prix,
-            item.date_disponible_start,
-            item.date_disponible_end,
-            item.statut,
-            item.date_creation,
-            item.user_creation,
-            item.date_modification,
-            item.user_modification,
-            item.Biens as Bien,
-            item.Commentaires,
-            item.Reservations
+            new BienImpl(
+              item.Biens.id,
+              item.Biens.utilisateur_id,
+              item.Biens.nom,
+              item.Biens.description,
+              item.Biens.adresse,
+              item.Biens.ville,
+              item.Biens.pays,
+              item.Biens.type_logement,
+              item.Biens.surface,
+              item.Biens.capacite,
+              item.Biens.ImagesBiens.map((image: any) => new ImageBienImpl(image.url, image.description, image.ordre, image.date_ajout))
+            ),
+            item.Commentaires.map((comment: any) => new CommentaireImpl(comment.id, comment.contenu, comment.note, comment.utilisateur_id, comment.annonce_id, comment.date_creation, comment.user_creation)),
+            item.Reservations.map((reservation: any) => new ReservationImpl(reservation.id, reservation.date_debut, reservation.date_fin, reservation.utilisateur_id, reservation.annonce_id, reservation.statut, reservation.date_reservation, reservation.date_creation, reservation.user_creation)),
           )
         );
         setAnnonces(annoncesData);
@@ -47,6 +53,7 @@ const AnnoncesPage = () => {
         setLoading(false);
       }
     };
+    
 
     fetchAnnonces();
   }, []);
@@ -59,20 +66,23 @@ const AnnoncesPage = () => {
       const annoncesData = response.map((item) => 
         new AnnonceImpl(
           item.id,
-          item.bien_id,
           item.titre,
           item.description,
-          item.prix,
-          item.date_disponible_start,
-          item.date_disponible_end,
-          item.statut,
-          item.date_creation,
-          item.user_creation,
-          item.date_modification,
-          item.user_modification,
-          item.Biens as Bien,
-          item.Commentaires,
-          item.Reservations
+          new BienImpl(
+            item.Biens.id,
+            item.Biens.utilisateur_id,
+            item.Biens.nom,
+            item.Biens.description,
+            item.Biens.adresse,
+            item.Biens.ville,
+            item.Biens.pays,
+            item.Biens.type_logement,
+            item.Biens.surface,
+            item.Biens.capacite,
+            item.Biens.ImagesBiens.map((image: any) => new ImageBienImpl(image.url, image.description, image.ordre, image.date_ajout))
+          ),
+          item.Commentaires.map((comment: any) => new CommentaireImpl(comment.id, comment.contenu, comment.note, comment.utilisateur_id, comment.annonce_id, comment.date_creation, comment.user_creation)),
+          item.Reservations.map((reservation: any) => new ReservationImpl(reservation.id, reservation.date_debut, reservation.date_fin, reservation.utilisateur_id, reservation.annonce_id, reservation.statut, reservation.date_reservation, reservation.date_creation, reservation.user_creation)),
         )
       );
       setAnnonces(annoncesData);
@@ -82,27 +92,7 @@ const AnnoncesPage = () => {
       setSearching(false);
     }
   };
-
-  const formatDateRange = (dateStart: string, dateEnd: string) => {
-    const startDate = new Date(dateStart);
-    const endDate = new Date(dateEnd);
   
-    const startDay = startDate.getDate();
-    const startMonth = startDate.toLocaleString("fr-FR", { month: "long" });
-    const startYear = startDate.getFullYear();
-  
-    const endDay = endDate.getDate();
-    const endMonth = endDate.toLocaleString("fr-FR", { month: "long" });
-    const endYear = endDate.getFullYear();
-  
-    if (startMonth === endMonth && startYear === endYear) {
-      return `${startDay} - ${endDay} ${startMonth}`;
-    }
-  
-    return `${startDay} ${startMonth} au ${endDay} ${endMonth}`;
-  };
-  
-
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setQuery(e.target.value);
   };
@@ -112,11 +102,6 @@ const AnnoncesPage = () => {
       e.preventDefault();
       searchAnnonces();
     }
-  };
-
-
-  const formatPrix = (prix: number) => {
-    return prix.toFixed(0);
   };
 
   const carouselSettings = {
@@ -176,38 +161,12 @@ const AnnoncesPage = () => {
                 <h2 className="text-2xl font-semibold hover:underline">{annonce.titre}</h2>
               </Link>
               <p className="text-blue-700 mt-2">{annonce.description}</p>
-                <div className="mt-4">
-                {annonce.Biens?.ImagesBiens && annonce.Biens.ImagesBiens.length > 0 ? (
-                  <Slider {...carouselSettings}>
-                    {annonce.Biens.ImagesBiens.map((image, index) => (
-                      <div key={index}>
-                        <Image
-                          src={image.url}
-                          alt={image.description || "Image du bien"}
-                          width={800}
-                          height={600}
-                          className="w-full h-96 object-cover rounded-lg"
-                          onError={(e) => e.currentTarget.src = '/path/to/placeholder.jpg'} // Image de secours en cas d'erreur
-                        />
-                      </div>
-                    ))}
-                  </Slider>
-                ) : (
-                  <p>Aucune image disponible pour ce bien.</p>
-                )}
-              </div>
                 <div className="mt-6">
                 {annonce.Biens && (
                   <>
                     <p>{annonce.Biens.ville},<strong>  {annonce.Biens.pays}</strong></p>
                       <div className="mt-4">
-                      <p>
-                        <strong>{formatDateRange(annonce.date_disponible_start, annonce.date_disponible_end)}</strong>
-                      </p>
                     </div>
-                      <p>
-                      <strong>{formatPrix(Number(annonce.prix))} €</strong> par nuit
-                    </p>
                   </>
                 )}
               </div>

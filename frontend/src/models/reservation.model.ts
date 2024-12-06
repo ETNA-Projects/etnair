@@ -1,4 +1,4 @@
-import Reservation from './reservations.interface';
+import Reservation from './reservation.interface';
 
 class ReservationModel implements Reservation {
     id: number;

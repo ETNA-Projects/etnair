@@ -11,9 +11,6 @@ export default interface Bien {
     type_logement: string;
     surface: string;
     capacite: number;
-    date_creation: string;
-    user_creation: number;
-    date_modification?: string;
-    user_modification?: number;
-    ImagesBiens?: ImageBien[];
-}
+    ImagesBiens: ImageBien[];
+  }
+  
