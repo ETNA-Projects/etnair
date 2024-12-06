@@ -617,7 +617,10 @@
                         }
                     }
                 }
-            },
+            }
+        
+        },
+        "/api/biens{id}/images/{imageId}":{
             "delete": {
                 "summary": "Delete image from bien",
                 "parameters": [
