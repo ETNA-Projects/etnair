@@ -3,9 +3,13 @@ import { PrismaClient } from '../models/index';
 const prisma = new PrismaClient();
 
 class AnnonceRepository {
+
   async getAll() {
     return prisma.annonces.findMany({
-      include: {
+      select: {
+        id: true,
+        titre: true,
+        description: true,
         Biens: {
           select: {
             id: true,
@@ -18,18 +22,16 @@ class AnnonceRepository {
             type_logement: true,
             surface: true,
             capacite: true,
-          },
-          include: {
             ImagesBiens: {
               select: {
                 url: true,
                 description: true,
                 date_ajout: true,
                 ordre: true,
+              },
             },
           },
-        }
-      },
+        },
         Commentaires: true,
         Reservations: true,
       },
@@ -39,7 +41,10 @@ class AnnonceRepository {
   async getById(id: number) {
     return prisma.annonces.findUnique({
       where: { id },
-      include: {
+      select: {
+        id: true,
+        titre: true,
+        description: true,
         Biens: {
           select: {
             id: true,
@@ -52,18 +57,16 @@ class AnnonceRepository {
             type_logement: true,
             surface: true,
             capacite: true,
-          },
-          include: {
             ImagesBiens: {
               select: {
                 url: true,
                 description: true,
                 date_ajout: true,
                 ordre: true,
+              },
             },
           },
-        }
-      },
+        },
         Commentaires: true,
         Reservations: true,
       },
