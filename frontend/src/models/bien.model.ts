@@ -1,36 +1,39 @@
 import Bien from './bien.interface';
+import ImageBien from './imageBien.interface';
 
 class BienImpl implements Bien {
-    id?: string;
-    utilisateur_id: string;
+    id: number;
+    utilisateur_id: number;
     nom: string;
     description: string;
     adresse: string;
     ville: string;
     pays: string;
     type_logement: string;
-    surface: number;
+    surface: string;
     capacite: number;
-    date_creation: Date;
-    user_creation: string;
-    date_modification?: Date;
-    user_modification?: string;
-    ImageBiens :Array<
+    date_creation: string;
+    user_creation: number;
+    date_modification?: string;
+    user_modification?: number;
+    ImagesBiens?: ImageBien[];
+
     constructor(
-        utilisateur_id: string,
+        utilisateur_id: number,
         nom: string,
         description: string,
         adresse: string,
         ville: string,
         pays: string,
         type_logement: string,
-        surface: number,
+        surface: string,
         capacite: number,
-        date_creation: Date,
-        user_creation: string,
-        id?: string,
-        date_modification?: Date,
-        user_modification?: string
+        date_creation: string,
+        user_creation: number,
+        id: number,
+        date_modification?: string,
+        user_modification?: number,
+        ImagesBiens?: ImageBien[]
     ) {
         this.id = id;
         this.utilisateur_id = utilisateur_id;
@@ -46,6 +49,7 @@ class BienImpl implements Bien {
         this.user_creation = user_creation;
         this.date_modification = date_modification;
         this.user_modification = user_modification;
+        this.ImagesBiens = ImagesBiens;
     }
 }
 

@@ -1,8 +1,10 @@
 import Bien from './bien.interface';
+import Commentaire from './commentaire.interface';
+import Reservation from './reservations.interface';
 
 export default interface Annonce {
-    id: string;
-    bien_id: string;
+    id: number;
+    bien_id: number;
     titre: string;
     description: string;
     prix: string;
@@ -10,8 +12,10 @@ export default interface Annonce {
     date_disponible_end: string;
     statut: string;
     date_creation: string;
-    user_creation: string;
-    date_modification?: Date;
-    user_modification?: string;
+    user_creation: number;
+    date_modification?: string;
+    user_modification?: number;
     Biens?: Bien;
+    Commentaires?: Commentaire[];
+    Reservations?: Reservation[];
 }

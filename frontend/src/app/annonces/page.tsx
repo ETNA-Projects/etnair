@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Annonce from "../../models/annonce.model";
+import Annonce from "../../models/annonce.interface";
 import AnnonceImpl from "../../models/annonce.model";
 import Bien from "../../models/bien.interface";
+import AnnonceService from "../../services/AnnonceService";
 
 const AnnoncesPage = () => {
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
@@ -16,36 +17,28 @@ const AnnoncesPage = () => {
     const fetchAnnonces = async () => {
       setLoading(true);
       try {
-        const response = await fetch("http://localhost:3000/api/annonces", {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
-        });
-
-        if (!response.ok) {
-          throw new Error("Erreur de récupération des annonces");
-        }
-
-        const data: Annonce[] = await response.json();
-
-        const annoncesData = data.map((item) => 
+        const response = await AnnonceService.getAnnonces();
+        const annoncesData = response.map((item) => 
           new AnnonceImpl(
             item.id,
             item.bien_id,
             item.titre,
             item.description,
             item.prix,
-            new Date(item.date_disponible_start),
-            new Date(item.date_disponible_end),
+            item.date_disponible_start,
+            item.date_disponible_end,
             item.statut,
-            new Date(),
-            "admin",
-            item.Biens as Bien
+            item.date_creation,
+            item.user_creation,
+            item.date_modification,
+            item.user_modification,
+            item.Biens as Bien,
+            item.Commentaires,
+            item.Reservations
           )
         );
-
         setAnnonces(annoncesData);
-      } catch {
+      } catch (error: any) {
         setError("Erreur lors du chargement des annonces.");
       } finally {
         setLoading(false);
@@ -59,37 +52,28 @@ const AnnoncesPage = () => {
     if (!query.trim()) return;
     setSearching(true);
     try {
-      const response = await fetch(
-        `http://localhost:3000/api/annonces/search?query=${query}`,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Erreur de recherche des annonces");
-      }
-
-      const data: Annonce[] = await response.json();
-      const annoncesData = data.map((item) => 
+      const response = await AnnonceService.searchAnnonces(query);
+      const annoncesData = response.map((item) => 
         new AnnonceImpl(
           item.id,
           item.bien_id,
           item.titre,
           item.description,
           item.prix,
-          new Date(item.date_disponible_start),
-          new Date(item.date_disponible_end),
+          item.date_disponible_start,
+          item.date_disponible_end,
           item.statut,
-          new Date(),
-          "admin",
-          item.Biens as Bien
+          item.date_creation,
+          item.user_creation,
+          item.date_modification,
+          item.user_modification,
+          item.Biens as Bien,
+          item.Commentaires,
+          item.Reservations
         )
       );
       setAnnonces(annoncesData);
-    } catch {
+    } catch (error: any) {
       setError("Erreur lors de la recherche des annonces.");
     } finally {
       setSearching(false);
@@ -107,8 +91,8 @@ const AnnoncesPage = () => {
     }
   };
 
-  const formatDate = (date: Date) => {
-    return date.toLocaleDateString("fr-FR", {
+  const formatDate = (date: string) => {
+    return new Date(date).toLocaleDateString("fr-FR", {
       weekday: "long",
       year: "numeric",
       month: "long",

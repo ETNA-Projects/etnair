@@ -1,18 +1,19 @@
-interface Bien {
-    id?: string;
-    utilisateur_id: string;
+import ImageBien from "./imageBien.interface";
+
+export default interface Bien {
+    id: number;
+    utilisateur_id: number;
     nom: string;
     description: string;
     adresse: string;
     ville: string;
     pays: string;
     type_logement: string;
-    surface: number;
+    surface: string;
     capacite: number;
-    date_creation: Date;
-    user_creation: string;
-    date_modification?: Date;
-    user_modification?: string;
+    date_creation: string;
+    user_creation: number;
+    date_modification?: string;
+    user_modification?: number;
+    ImagesBiens?: ImageBien[];
 }
-
-export default Bien;
