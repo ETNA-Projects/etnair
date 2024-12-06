@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 
 interface Bien {
@@ -120,8 +121,8 @@ const AnnonceDetailsPage = () => {
         {annonce.Biens.ImagesBiens && annonce.Biens.ImagesBiens.length > 0 ? (
           <div className="grid grid-cols-3 gap-4">
             {annonce.Biens.ImagesBiens.map((image) => (
-              <div key={image.id} className="border p-2">
-                <img src={image.url} alt={image.description} className="w-full h-auto" />
+              <div key={image.id}>
+                <Image src={image.url} alt={image.description} layout="responsive" width={500} height={300} className="w-full h-auto" />
                 <p>{image.description}</p>
               </div>
             ))}
