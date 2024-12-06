@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Annonce from "../../models/annonce.model";
+import Annonce from "../../models/annonce.interface";
 import AnnonceImpl from "../../models/annonce.model";
 import Bien from "../../models/bien.interface";
 import AnnonceService from "../../services/AnnonceService";
@@ -25,12 +25,16 @@ const AnnoncesPage = () => {
             item.titre,
             item.description,
             item.prix,
-            new Date(item.date_disponible_start),
-            new Date(item.date_disponible_end),
+            item.date_disponible_start,
+            item.date_disponible_end,
             item.statut,
-            new Date(),
-            "admin",
-            item.Biens as Bien
+            item.date_creation,
+            item.user_creation,
+            item.date_modification,
+            item.user_modification,
+            item.Biens as Bien,
+            item.Commentaires,
+            item.Reservations
           )
         );
         setAnnonces(annoncesData);
@@ -56,12 +60,16 @@ const AnnoncesPage = () => {
           item.titre,
           item.description,
           item.prix,
-          new Date(item.date_disponible_start),
-          new Date(item.date_disponible_end),
+          item.date_disponible_start,
+          item.date_disponible_end,
           item.statut,
-          new Date(),
-          "admin",
-          item.Biens as Bien
+          item.date_creation,
+          item.user_creation,
+          item.date_modification,
+          item.user_modification,
+          item.Biens as Bien,
+          item.Commentaires,
+          item.Reservations
         )
       );
       setAnnonces(annoncesData);
@@ -83,8 +91,8 @@ const AnnoncesPage = () => {
     }
   };
 
-  const formatDate = (date: Date) => {
-    return date.toLocaleDateString("fr-FR", {
+  const formatDate = (date: string) => {
+    return new Date(date).toLocaleDateString("fr-FR", {
       weekday: "long",
       year: "numeric",
       month: "long",
@@ -176,10 +184,10 @@ const AnnoncesPage = () => {
                   <strong>Prix :</strong> {formatPrix(annonce.prix)} €
                 </p>
                 <p>
-                  <strong>Date de début :</strong> {formatDate(new Date(annonce.date_disponible_start))}
+                  <strong>Date de début :</strong> {formatDate(annonce.date_disponible_start)}
                 </p>
                 <p>
-                  <strong>Date de fin :</strong> {formatDate(new Date(annonce.date_disponible_end))}
+                  <strong>Date de fin :</strong> {formatDate(annonce.date_disponible_end)}
                 </p>
                 <p>
                   <strong>Statut :</strong> {annonce.getFormattedStatut()}
