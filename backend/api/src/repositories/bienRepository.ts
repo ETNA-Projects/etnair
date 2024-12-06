@@ -24,6 +24,7 @@ export class BienRepository {
       include: {
         ImagesBiens: {
           select: {
+            id: true,
             url: true,
             description: true,
             date_ajout: true,
