@@ -3,6 +3,7 @@ import { PrismaClient } from '../models/index';
 const prisma = new PrismaClient();
 
 export class UtilisateursRepository {
+  
   async getAllUtilisateurs() {
     const utilisateurs = await prisma.utilisateurs.findMany({
       include: {
@@ -71,5 +72,30 @@ export class UtilisateursRepository {
       where: { id },
     });
     return JSON.stringify(deletedUtilisateur);
+  }
+
+  async updateProfilePicture(id: number, imagePath: string) {
+
+  
+    const updatedUtilisateur = await prisma.utilisateurs.update({
+      where: { id },
+      data: { image_profil: imagePath },
+    });
+    return JSON.stringify(updatedUtilisateur);
+  }
+
+  async deleteProfilePicture(id: number) {
+    const updatedUtilisateur = await prisma.utilisateurs.update({
+      where: { id },
+      data: { image_profil: null },
+    });
+    return JSON.stringify(updatedUtilisateur);
+  }
+
+  async getImagePath(id: number) {
+    const utilisateur = await prisma.utilisateurs.findUnique({
+      where: { id },
+    });
+    return utilisateur?.image_profil;
   }
 }

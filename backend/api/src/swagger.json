@@ -247,6 +247,115 @@
                 }
             }
         },
+        "/api/users/{id}/images": {
+            "post": {
+            "summary": "Update user profile picture",
+            "consumes": ["multipart/form-data"],
+            "parameters": [
+                {
+                "in": "header",
+                "name": "Authorization",
+                "type": "string",
+                "required": true
+                },
+                {
+                "in": "path",
+                "name": "id",
+                "type": "string",
+                "required": true
+                },
+                {
+                "in": "formData",
+                "name": "image",
+                "type": "file",
+                "required": true,
+                "description": "Profile picture file to upload"
+                }
+            ],
+            "responses": {
+                "200": {
+                "description": "Profile picture updated successfully",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                    "message": { "type": "string" },
+                    "data": {
+                        "type": "object",
+                        "properties": {
+                        "id": { "type": "integer" },
+                        "image_profil": { "type": "string" }
+                        }
+                    }
+                    }
+                }
+                },
+                "400": {
+                "description": "Invalid input",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                    "error": { "type": "string" }
+                    }
+                }
+                },
+                "500": {
+                "description": "Server error",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                    "error": { "type": "string" }
+                    }
+                }
+                }
+            }
+            },
+            "delete": {
+            "summary": "Delete user profile picture",
+            "parameters": [
+                {
+                "in": "header",
+                "name": "Authorization",
+                "type": "string",
+                "required": true
+                },
+                {
+                "in": "path",
+                "name": "id",
+                "type": "string",
+                "required": true
+                }
+            ],
+            "responses": {
+                "200": {
+                "description": "Profile picture deleted successfully",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                    "message": { "type": "string" }
+                    }
+                }
+                },
+                "400": {
+                "description": "Invalid input",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                    "error": { "type": "string" }
+                    }
+                }
+                },
+                "500": {
+                "description": "Server error",
+                "schema": {
+                    "type": "object",
+                    "properties": {
+                    "error": { "type": "string" }
+                    }
+                }
+                }
+            }
+            }
+        },
         "/api/biens": {
             "get": {
                 "summary": "Get all biens",
@@ -298,7 +407,6 @@
                         "schema": {
                             "type": "object",
                             "properties": {
-                                "utilisateur_id": { "type": "integer" },
                                 "nom": { "type": "string" },
                                 "description": { "type": "string" },
                                 "adresse": { "type": "string" },
@@ -435,6 +543,128 @@
                             "type": "object",
                             "properties": {
                                 "message": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/biens/{id}/images": {
+            "post": {
+                "summary": "Add image to bien",
+                "consumes": ["multipart/form-data"],
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "formData",
+                        "name": "image",
+                        "type": "file",
+                        "required": true,
+                        "description": "Image file to upload"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Image added successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": { "type": "string" },
+                                "bien": {
+                                    "type": "object",
+                                    "properties": {
+                                        "id": { "type": "integer" },
+                                        "nom": { "type": "string" },
+                                        "description": { "type": "string" },
+                                        "adresse": { "type": "string" },
+                                        "ville": { "type": "string" },
+                                        "pays": { "type": "string" },
+                                        "type_logement": { "type": "string" },
+                                        "surface": { "type": "integer" },
+                                        "capacite": { "type": "integer" }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": { "type": "string" }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete image from bien",
+                "parameters": [
+                    {
+                        "in": "header",
+                        "name": "Authorization",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "type": "string",
+                        "required": true
+                    },
+                    {
+                        "in": "path",
+                        "name": "imageId",
+                        "type": "string",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Image deleted successfully",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "message": { "type": "string" }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid input",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": { "type": "string" }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error",
+                        "schema": {
+                            "type": "object",
+                            "properties": {
+                                "error": { "type": "string" }
                             }
                         }
                     }

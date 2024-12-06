@@ -1,12 +1,13 @@
 import { Request, Response } from 'express';
-import BienRepository from '../repositories/bienRepository';
-import fs from 'fs';
-import path from 'path';
-import { v4 as uuidv4 } from 'uuid';
+
+
+import { BiensService } from '../services/BiensService';
+
+const biensService = new BiensService();
 
 const getBiens = async (req: Request, res: Response): Promise<void> => {
   try {
-    const biens = await BienRepository.getAll();
+    const biens = await biensService.getAllBiens();
     res.json(biens);
   } catch (error: any) {
     console.error('Erreur de récupération des Biens avec images:', error);
@@ -19,7 +20,7 @@ const getBiens = async (req: Request, res: Response): Promise<void> => {
 const getBienById = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
   try {
-    const bien = await BienRepository.getById(parseInt(id, 10));
+    const bien = await biensService.getBienById(parseInt(id, 10));
     if (!bien) {
       res.status(404).json({ error: 'Bien non trouvé' });
       return;
@@ -65,10 +66,11 @@ const createBien = async (req: Request, res: Response): Promise<void> => {
   }
 
   try {
-    const user_creation = 1; // Adapter selon l'implémentation de l'auth
+    const user = (req as any).user;
+    const user_creation = user.id; // Adapter selon l'implémentation de l'auth
 
-    const newBien = await BienRepository.create({
-      utilisateur_id,
+    const newBien = await biensService.createBien({
+      utilisateur_id: user.id,
       nom,
       description,
       adresse,
@@ -104,7 +106,7 @@ const updateBien = async (req: Request, res: Response): Promise<void> => {
   try {
     const user_modification = 1; // Adapter selon l'implémentation de l'auth
 
-    const updatedBien = await BienRepository.update(parseInt(id, 10), {
+    const updatedBien = await biensService.updateBien(parseInt(id, 10), {
       utilisateur_id,
       nom,
       description,
@@ -133,7 +135,7 @@ const deleteBien = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
 
   try {
-    await BienRepository.delete(parseInt(id, 10));
+    await biensService.deleteBien(parseInt(id, 10));
     res.json({ message: 'Bien supprimé avec succès' });
   } catch (error: any) {
     console.error('Erreur lors de la suppression du Bien:', error);
@@ -142,28 +144,23 @@ const deleteBien = async (req: Request, res: Response): Promise<void> => {
 };
 
 const addImageToBien = async (req: Request, res: Response): Promise<void> => {
+  const file = req.file;
   const { id } = req.params;
-  const { image } = req.body;
 
-  if (!image) {
+  console.log('File received:', req.file);
+  if (!file) {
     res.status(400).json({ error: 'Image est requise' });
     return;
   }
 
   try {
-    const imageId = uuidv4();
-    const imagePath = path.join(__dirname, '../uploads', `${imageId}.jpg`);
-
-    // Enregistrer l'image sur le serveur
-    fs.writeFileSync(imagePath, image, 'base64');
-
+    const user = (req as any).user;
     // Enregistrer l'image dans la base de données
-    await BienRepository.addImage(parseInt(id, 10), imagePath);
+    await biensService.addImageToBien(parseInt(id, 10), file,user.id);
 
-    const updatedBien = await BienRepository.getById(parseInt(id, 10));
+    const updatedBien = await biensService.getBienById(parseInt(id, 10));
     res.status(201).json({
       message: 'Image ajoutée avec succès',
-      imageId,
       bien: updatedBien,
     });
   } catch (error: any) {
@@ -179,21 +176,14 @@ const deleteImageFromBien = async (
   const { id, imageId } = req.params;
 
   try {
-    const image = await BienRepository.getById(parseInt(id, 10));
+    const image = await biensService.getBienById(parseInt(id, 10));
     if (!image) {
       res.status(404).json({ error: 'Image non trouvée' });
       return;
     }
 
-    // Supprimer l'image du serveur
-    fs.unlinkSync(
-      image.ImagesBiens.find(
-        (img: { id: number; path: string }) => img.id === parseInt(imageId, 10)
-      ).path
-    );
-
     // Supprimer l'image de la base de données
-    await BienRepository.deleteImage(parseInt(id, 10), parseInt(imageId, 10));
+    await biensService.deleteImageFromBien(parseInt(id, 10), parseInt(imageId, 10));
 
     res.json({ message: 'Image supprimée avec succès' });
   } catch (error: any) {

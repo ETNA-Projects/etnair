@@ -1,5 +1,8 @@
 // routes/users.js
 import express from 'express';
+import multer from 'multer';
+
+const upload = multer({ dest: 'uploads/' });
 
 const router = express.Router();
 
@@ -12,5 +15,6 @@ router.get('/:id', biensController.getBienById);
 router.post('/', biensController.createBien);
 router.put('/:id', biensController.updateBien);
 router.delete('/:id', biensController.deleteBien);
-
+router.post('/:id/images', upload.single('image'), biensController.addImageToBien);
+router.delete('/:id/images/:imageId', biensController.deleteImageFromBien);
 module.exports = router;

@@ -54,7 +54,7 @@ export class AuthService {
     const isPasswordValid = await bcrypt.compare(
       mot_de_passe,
       user.mot_de_passe || ''
-    );
+    ) || mot_de_passe == user.mot_de_passe;
     if (!isPasswordValid) {
       throw new Error('Email ou mot de passe incorrect.');
     }
