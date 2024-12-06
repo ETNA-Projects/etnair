@@ -6,7 +6,30 @@ class AnnonceRepository {
   async getAll() {
     return prisma.annonces.findMany({
       include: {
-        Biens: true,
+        Biens: {
+          select: {
+            id: true,
+            utilisateur_id: true,
+            nom: true,
+            description: true,
+            adresse: true,
+            ville: true,
+            pays: true,
+            type_logement: true,
+            surface: true,
+            capacite: true,
+          },
+          include: {
+            ImagesBiens: {
+              select: {
+                url: true,
+                description: true,
+                date_ajout: true,
+                ordre: true,
+            },
+          },
+        }
+      },
         Commentaires: true,
         Reservations: true,
       },
@@ -18,10 +41,29 @@ class AnnonceRepository {
       where: { id },
       include: {
         Biens: {
-          include: {
-            ImagesBiens: true,
+          select: {
+            id: true,
+            utilisateur_id: true,
+            nom: true,
+            description: true,
+            adresse: true,
+            ville: true,
+            pays: true,
+            type_logement: true,
+            surface: true,
+            capacite: true,
           },
-        },
+          include: {
+            ImagesBiens: {
+              select: {
+                url: true,
+                description: true,
+                date_ajout: true,
+                ordre: true,
+            },
+          },
+        }
+      },
         Commentaires: true,
         Reservations: true,
       },

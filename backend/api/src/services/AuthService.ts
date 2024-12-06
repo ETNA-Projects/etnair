@@ -45,7 +45,21 @@ export class AuthService {
 
   async login(email: string, mot_de_passe: string) {
     // Recherche de l'utilisateur par email
-    const user = await prisma.utilisateurs.findUnique({ where: { email } });
+    const user = await prisma.utilisateurs.findUnique({ 
+      where: { email },
+      include: {
+      UtilisateurRoles_UtilisateurRoles_utilisateur_idToUtilisateurs: {
+        select: {
+        Roles: {
+          select: {
+          nom: true,
+          },
+        },
+        },
+      },
+      },
+    });
+
     if (!user) {
       throw new Error('Email ou mot de passe incorrect.');
     }
@@ -66,9 +80,7 @@ export class AuthService {
       message: 'Authentification réussie',
       token,
       user: {
-        id: user.id,
-        nom: user.nom,
-        email: user.email,
+        user
       },
     };
   }

@@ -867,7 +867,7 @@
                 }
             }
         },
-        "/api/annonce/search":{
+        "/api/annonces/search":{
 
                     "get": {
                       "summary": "Rechercher des annonces",

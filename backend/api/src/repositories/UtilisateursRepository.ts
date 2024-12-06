@@ -7,20 +7,38 @@ export class UtilisateursRepository {
   async getAllUtilisateurs() {
     const utilisateurs = await prisma.utilisateurs.findMany({
       include: {
-        UtilisateurRoles_UtilisateurRoles_utilisateur_idToUtilisateurs: true,
-        Biens_Biens_user_creationToUtilisateurs: true,
-        Biens_Biens_user_modificationToUtilisateurs: true,
-        Biens_Biens_utilisateur_idToUtilisateurs: true,
-        Reservations_Reservations_user_creationToUtilisateurs: true,
-        Reservations_Reservations_user_modificationToUtilisateurs: true,
+        UtilisateurRoles_UtilisateurRoles_utilisateur_idToUtilisateurs: {
+          select: {
+            Roles: {
+              select: {
+                nom: true,
+              },
+            },
+          },
+        },
+        Biens_Biens_utilisateur_idToUtilisateurs: {
+          select: {
+            id: true,
+            nom: true,
+            description: true,
+            adresse: true,
+            ville: true,
+            pays: true,
+            type_logement: true,
+            surface: true,
+            capacite: true,
+            date_creation: true,
+          },
+        },
         Reservations_Reservations_utilisateur_idToUtilisateurs: true,
-        Commentaires_Commentaires_user_creationToUtilisateurs: true,
-        Commentaires_Commentaires_user_modificationToUtilisateurs: true,
-        Commentaires_Commentaires_utilisateur_idToUtilisateurs: true,
-        ImagesBiens_ImagesBiens_user_creationToUtilisateurs: true,
-        ImagesBiens_ImagesBiens_user_modificationToUtilisateurs: true,
-        Roles_Roles_user_creationToUtilisateurs: true,
-        Roles_Roles_user_modificationToUtilisateurs: true,
+        Commentaires_Commentaires_utilisateur_idToUtilisateurs: {
+          select: {
+            id: true,
+            contenu: true,
+            date_creation: true,
+            annonce_id: true
+          }
+        }
       },
     });
     return JSON.stringify(utilisateurs);
@@ -30,18 +48,38 @@ export class UtilisateursRepository {
     const utilisateur = await prisma.utilisateurs.findUnique({
       where: { id },
       include: {
-        UtilisateurRoles_UtilisateurRoles_utilisateur_idToUtilisateurs: true,
-        Biens_Biens_user_creationToUtilisateurs: true,
-        Biens_Biens_user_modificationToUtilisateurs: true,
-        Biens_Biens_utilisateur_idToUtilisateurs: true,
-        Reservations_Reservations_user_creationToUtilisateurs: true,
-        Reservations_Reservations_user_modificationToUtilisateurs: true,
+        UtilisateurRoles_UtilisateurRoles_utilisateur_idToUtilisateurs: {
+          select: {
+            Roles: {
+              select: {
+                nom: true,
+              },
+            },
+          },
+        },
+        Biens_Biens_utilisateur_idToUtilisateurs: {
+          select: {
+            id: true,
+            nom: true,
+            description: true,
+            adresse: true,
+            ville: true,
+            pays: true,
+            type_logement: true,
+            surface: true,
+            capacite: true,
+            date_creation: true,
+          },
+        },
         Reservations_Reservations_utilisateur_idToUtilisateurs: true,
-        Commentaires_Commentaires_user_creationToUtilisateurs: true,
-        Commentaires_Commentaires_user_modificationToUtilisateurs: true,
-        Commentaires_Commentaires_utilisateur_idToUtilisateurs: true,
-        ImagesBiens_ImagesBiens_user_creationToUtilisateurs: true,
-        ImagesBiens_ImagesBiens_user_modificationToUtilisateurs: true,
+        Commentaires_Commentaires_utilisateur_idToUtilisateurs: {
+          select: {
+            id: true,
+            contenu: true,
+            date_creation: true,
+            annonce_id: true
+          }
+        }
       },
     });
     return JSON.stringify(utilisateur);
