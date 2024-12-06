@@ -6,6 +6,7 @@ import { useParams } from "next/navigation";
 import AnnonceService from "../../../services/AnnonceService";
 import AnnonceImpl from "../../../models/annonce.model";
 import Bien from "../../../models/bien.interface";
+import CommentaireModel from "@/models/commentaire.model";
 
 const AnnonceDetailsPage = () => {
   const { id } = useParams();
@@ -27,19 +28,18 @@ const AnnonceDetailsPage = () => {
         if (response) {
           const annonceData = new AnnonceImpl(
             response.id,
-            response.bien_id,
             response.titre,
             response.description,
-            response.prix,
-            response.date_disponible_start,
-            response.date_disponible_end,
-            response.statut,
-            response.date_creation,
-            response.user_creation,
-            response.date_modification,
-            response.user_modification,
             response.Biens as Bien,
-            response.Commentaires,
+            response.Commentaires.map(commentaire => new CommentaireModel(
+              commentaire.id,
+              commentaire.contenu,
+              commentaire.note,
+              commentaire.utilisateur_id,
+              commentaire.annonce_id,
+              commentaire.date_creation,
+              commentaire.user_creation
+            )),
             response.Reservations
           );
           setAnnonce(annonceData);
@@ -102,23 +102,23 @@ const AnnonceDetailsPage = () => {
         {annonce.Biens && annonce.Biens.ImagesBiens && annonce.Biens.ImagesBiens.length > 0 ? (
           <div className="grid grid-cols-3 gap-4">
             {annonce.Biens.ImagesBiens.map((image) => (
-              <div key={image.id}>
-                <Image src={image.url} alt={image.description} layout="responsive" width={500} height={300} className="w-full h-auto" />
+              <div key={image.ordre}>
+                <Image
+                  src={image.url}
+                  alt={image.description}
+                  layout="responsive"
+                  width={500}
+                  height={300}
+                  className="w-full h-auto"
+                />
                 <p>{image.description}</p>
               </div>
             ))}
+
           </div>
         ) : (
           <p>Aucune image disponible pour ce bien.</p>
         )}
-      </div>
-
-      <div className="mt-6">
-        <h3 className="text-2xl font-semibold">Disponibilité</h3>
-        <p><strong>Prix :</strong> {parseFloat(annonce.prix).toFixed(2)} €</p>
-        <p><strong>Date de début :</strong> {formatDate(annonce.date_disponible_start)}</p>
-        <p><strong>Date de fin :</strong> {formatDate(annonce.date_disponible_end)}</p>
-        <p><strong>Statut :</strong> {annonce.statut === "publi_e" ? "Publiée" : "Non publiée"}</p>
       </div>
 
       <div className="mt-6">
