@@ -22,7 +22,7 @@ export default function LoginPage() {
         body: JSON.stringify({ email: email, mot_de_passe: password }),
       });
 
-      const data = await response.json(); 
+      const data = await response.json();
 
       if (!response.ok) {
         setErrorMessage(data.error || "Une erreur est survenue.");

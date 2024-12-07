@@ -1,5 +1,6 @@
 'use client';
 
+import BienService from "@/services/BienService";
 import React, { useState } from "react";
 
 const CreateBienForm = () => {
@@ -24,36 +25,23 @@ const CreateBienForm = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        console.log("Form Data Submitted:", formData);
-
         try {
-            const response = await fetch("/api/biens", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(formData),
+            await BienService.createBien(formData);
+            alert("Bien créé avec succès !");
+            // Optionally, reset the form
+            setFormData({
+                nom: "",
+                description: "",
+                adresse: "",
+                ville: "",
+                pays: "",
+                type_logement: "",
+                surface: "",
+                capacite: "",
             });
-
-            if (response.ok) {
-                alert("Bien créé avec succès !");
-                setFormData({
-                    nom: "",
-                    description: "",
-                    adresse: "",
-                    ville: "",
-                    pays: "",
-                    type_logement: "",
-                    surface: "",
-                    capacite: "",
-                });
-            } else {
-                const errorData = await response.json();
-                alert(`Erreur : ${errorData.message}`);
-            }
         } catch (error) {
-            alert("Une erreur est survenue.");
-            console.error(error);
+            console.error("Erreur lors de la création du bien :", error);
+            alert("Une erreur est survenue lors de la création du bien.");
         }
     };
 
