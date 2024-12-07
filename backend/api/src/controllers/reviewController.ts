@@ -1,13 +1,13 @@
 import { Request, Response } from 'express';
-import CommentaireRepository from '../repositories/commentaireRepository';
+import ReviewRepository from '../repositories/reviewRepository';
 
-const getAllCommentaires = async (
+const getAllReviews = async (
   req: Request,
   res: Response
 ): Promise<void> => {
   try {
-    const commentaires = await CommentaireRepository.getAll();
-    res.status(200).json(commentaires);
+    const reviews = await ReviewRepository.getAll();
+    res.status(200).json(reviews);
   } catch (error: any) {
     console.error(error);
     res.status(500).json({
@@ -17,18 +17,18 @@ const getAllCommentaires = async (
   }
 };
 
-const getCommentaireById = async (
+const getReviewById = async (
   req: Request,
   res: Response
 ): Promise<void> => {
   try {
     const id = parseInt(req.params.id, 10);
-    const commentaire = await CommentaireRepository.getById(id);
-    if (!commentaire) {
+    const review = await ReviewRepository.getById(id);
+    if (!review) {
       res.status(404).json({ message: 'Commentaire non trouvé.' });
       return;
     }
-    res.status(200).json(commentaire);
+    res.status(200).json(review);
   } catch (error: any) {
     console.error(error);
     res.status(500).json({
@@ -38,38 +38,38 @@ const getCommentaireById = async (
   }
 };
 
-const createCommentaire = async (
+const createReview = async (
   req: Request,
   res: Response
 ): Promise<void> => {
   try {
-    const { contenu, note, utilisateur_id, annonce_id } = req.body;
+    const { content, rating, listing_id } = req.body;
 
     // Vérification des champs obligatoires
-    if (!contenu || note === undefined || !utilisateur_id || !annonce_id) {
+    if (!content || rating === undefined || !listing_id) {
       res.status(400).json({
         message:
-          'Les champs contenu, note, utilisateur_id et annonce_id sont obligatoires.',
+          'Les champs contenu, note, user_id et annonce_id sont obligatoires.',
       });
       return;
     }
 
     const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
-    const user_creation = user.id;
+    const user_id = user.id;
   
    
   
-    const newCommentaire = await CommentaireRepository.create({
-      contenu,
-      note,
-      utilisateur_id,
-      annonce_id,
-      user_creation,
+    const newReview = await ReviewRepository.create({
+      content,
+      rating,
+      user_id: user_id,
+      listing_id,
+      created_by: user_id,
     });
 
     res.status(201).json({
       message: 'Commentaire créé avec succès.',
-      commentaire: newCommentaire,
+      commentaire: newReview,
     });
   } catch (error: any) {
     console.error(error);
@@ -80,32 +80,32 @@ const createCommentaire = async (
   }
 };
 
-const updateCommentaire = async (
+const updateReview = async (
   req: Request,
   res: Response
 ): Promise<void> => {
   try {
     const id = parseInt(req.params.id, 10);
-    const { contenu, note, utilisateur_id, annonce_id } = req.body;
+    const { content, rating, listing_id } = req.body;
 
-    const user_modification = 1; // Adapter selon l'implémentation de l'auth
+    const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
+    const user_id = user.id;
 
-    const updatedCommentaire = await CommentaireRepository.update(id, {
-      contenu,
-      note,
-      utilisateur_id,
-      annonce_id,
-      user_modification,
+    const updatedReview = await ReviewRepository.update(id, {
+      content,
+      rating,
+      listing_id,
+      modified_by: user_id,
     });
 
-    if (!updatedCommentaire) {
+    if (!updatedReview) {
       res.status(404).json({ message: 'Commentaire non trouvé.' });
       return;
     }
 
     res.status(200).json({
       message: 'Commentaire mis à jour avec succès.',
-      commentaire: updatedCommentaire,
+      commentaire: updatedReview,
     });
   } catch (error: any) {
     console.error(error);
@@ -116,13 +116,13 @@ const updateCommentaire = async (
   }
 };
 
-const deleteCommentaire = async (
+const deleteReview = async (
   req: Request,
   res: Response
 ): Promise<void> => {
   try {
     const id = parseInt(req.params.id, 10);
-    const success = await CommentaireRepository.delete(id);
+    const success = await ReviewRepository.delete(id);
     if (!success) {
       res.status(404).json({ message: 'Commentaire non trouvé.' });
       return;
@@ -138,9 +138,9 @@ const deleteCommentaire = async (
 };
 
 export {
-  getAllCommentaires,
-  getCommentaireById,
-  createCommentaire,
-  updateCommentaire,
-  deleteCommentaire,
+  getAllReviews,
+  getReviewById,
+  createReview,
+  updateReview,
+  deleteReview,
 };
