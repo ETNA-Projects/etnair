@@ -14,7 +14,7 @@ RUN npm install
 COPY . .
 COPY prisma ./prisma/
 # Exécuter prisma generate pour générer le client Prisma
-RUN npx prisma generate
+#RUN npx prisma generate
 
 # Exposer le port utilisé par l'application
 EXPOSE 3000

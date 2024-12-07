@@ -216,7 +216,7 @@
                 },
                 "body": {
                     "mode": "raw",
-                    "raw": "{\"utilisateur_id\": 1, \"nom\": \"New Bien\", \"description\": \"Description of the new bien\", \"adresse\": \"123 Street\", \"ville\": \"City\", \"pays\": \"Country\", \"type_logement\": \"Type\", \"surface\": 100, \"capacite\": 4}"
+                    "raw": "{\"user_id\": 1, \"nom\": \"New Bien\", \"description\": \"Description of the new bien\", \"adresse\": \"123 Street\", \"ville\": \"City\", \"pays\": \"Country\", \"type_logement\": \"Type\", \"surface\": 100, \"capacite\": 4}"
                 }
                 }
             },
@@ -451,7 +451,7 @@
                 },
                 "body": {
                     "mode": "raw",
-                    "raw": "{\"contenu\": \"New Commentaire\", \"note\": 5, \"utilisateur_id\": 1, \"annonce_id\": 1, \"user_creation\": 1}"
+                    "raw": "{\"contenu\": \"New Commentaire\", \"note\": 5, \"user_id\": 1, \"annonce_id\": 1, \"user_creation\": 1}"
                 }
                 }
             },

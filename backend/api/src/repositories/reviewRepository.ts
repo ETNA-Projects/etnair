@@ -1,0 +1,77 @@
+import { PrismaClient } from '../models/index';
+const prisma = new PrismaClient();
+
+class ReviewRepository {
+  async getAll() {
+    return prisma.reviews.findMany();
+  }
+
+  async getById(id: number) {
+    return prisma.reviews.findUnique({
+      where: { id },
+    });
+  }
+
+  async create(data: {
+    content: string;
+    rating: number;
+    user_id: number;
+    listing_id: number;
+    created_by: number;
+  }) {
+    return prisma.reviews.create({
+      data,
+    });
+  }
+
+  async update(
+    id: number,
+    data: {
+      content?: string;
+      rating?: number;
+      listing_id?: number;
+      modified_by: number;
+    }
+  ) {
+    return prisma.reviews.update({
+      where: { id },
+      data,
+    });
+  }
+
+  async delete(id: number) {
+    return prisma.reviews.delete({
+      where: { id },
+    });
+  }
+
+  async getByListingId(
+    annonceId: number,
+    orderBy: string,
+    order: 'asc' | 'desc'
+  ) {
+    return prisma.reviews.findMany({
+      where: { listing_id: annonceId },
+      orderBy: {
+        [orderBy]: order,
+      },
+      select: {
+        id: true,
+        content: true,
+        rating: true,
+        listing_id: true,
+        created_at: true,
+        Users_Reviews_user_idToUsers: {
+          select: {
+            id: true,
+            name: true,
+            profile_picture: true,
+            created_at: true,
+          },
+        },
+      },
+    });
+  }
+}
+
+export default new ReviewRepository();

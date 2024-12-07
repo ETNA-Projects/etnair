@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
 
-import {ReservationService} from '../services/ReservationService';
+import {BookingService} from '../services/BookingService';
 
-const reservationService = new ReservationService();
-export const getReservations = async (req: Request, res: Response): Promise<void> => {
+const bookingService = new BookingService();
+export const getBookings = async (req: Request, res: Response): Promise<void> => {
     try {
-        const reservations = await reservationService.getAllReservations();
-        res.status(200).json(JSON.parse(reservations));
+        const bookings = await bookingService.getAllBookings();
+        res.status(200).json(JSON.parse(bookings));
     } catch (error: any) {
         console.error(error);
         res.status(500).json({
@@ -16,14 +16,14 @@ export const getReservations = async (req: Request, res: Response): Promise<void
     }
 };
 
-export const getReservationById = async (req: Request, res: Response): Promise<void> => {
+export const getBookingById = async (req: Request, res: Response): Promise<void> => {
     try {
         const id = parseInt(req.params.id, 10);
         if (isNaN(id)) {
             res.status(400).json({ message: 'ID de réservation invalide.' });
             return;
         }
-        const reservation = await reservationService.getReservationById(id);
+        const reservation = await bookingService.getBookingById(id);
         if (!reservation) {
             res.status(404).json({ message: 'Réservation non trouvée.' });
             return;
@@ -38,15 +38,15 @@ export const getReservationById = async (req: Request, res: Response): Promise<v
     }
 };
 
-export const createReservation = async (req: Request, res: Response): Promise<void> => {
+export const createBooking = async (req: Request, res: Response): Promise<void> => {
     try {
-        const { annonce_id, utilisateur_id, date_debut, date_fin, statut } = req.body;
+        const { annonce_id, user_id, start_date, end_date, statut } = req.body;
 
         // Vérification des champs obligatoires
-        if (!annonce_id || !utilisateur_id || !date_debut || !date_fin || !statut) {
+        if (!annonce_id || !user_id || !start_date || !end_date || !statut) {
             res.status(400).json({
                 message:
-                    'Les champs annonce_id, utilisateur_id, date_debut, date_fin et statut sont obligatoires.',
+                    'Les champs annonce_id, user_id, start_date, end_date et statut sont obligatoires.',
             });
             return;
         }
@@ -54,11 +54,11 @@ export const createReservation = async (req: Request, res: Response): Promise<vo
         const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
         const user_creation = user.id;
 
-        const newReservation = await reservationService.createReservation(
+        const newReservation = await bookingService.createReservation(
             annonce_id,
-            utilisateur_id,
-            date_debut,
-            date_fin,
+            user_id,
+            start_date,
+            end_date,
             statut,
             user_creation
         );
@@ -72,7 +72,7 @@ export const createReservation = async (req: Request, res: Response): Promise<vo
     }
 };
 
-export const updateReservation = async (req: Request, res: Response): Promise<void> => {
+export const updateBooking = async (req: Request, res: Response): Promise<void> => {
     try {
         const id = parseInt(req.params.id, 10);
         if (isNaN(id)) {
@@ -95,7 +95,7 @@ export const updateReservation = async (req: Request, res: Response): Promise<vo
         const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
         data.user_modification = user.id;
         data.date_modification = new Date();
-        const updatedReservation = await reservationService.updateReservation(id, {
+        const updatedReservation = await bookingService.updateBooking(id, {
             ...data,
             statut: data.statut,
         });
@@ -110,14 +110,14 @@ export const updateReservation = async (req: Request, res: Response): Promise<vo
     }
 };
 
-export const deleteReservation = async (req: Request, res: Response): Promise<void> => {
+export const deleteBooking = async (req: Request, res: Response): Promise<void> => {
     try {
         const id = parseInt(req.params.id, 10);
         if (isNaN(id)) {
             res.status(400).json({ message: 'ID de réservation invalide.' });
             return;
         }
-        await reservationService.deleteReservation(id);
+        await bookingService.deleteBooking(id);
         res.status(204).json({ message: 'Réservation supprimée avec succès.' });
     } catch (error: any) {
         console.error(error);
@@ -128,15 +128,15 @@ export const deleteReservation = async (req: Request, res: Response): Promise<vo
     }
 };
 
-export const getMyReservations = async (req: Request, res: Response): Promise<void> => {
+export const getMyBookings = async (req: Request, res: Response): Promise<void> => {
     try {
-        const utilisateur_id = (req as any).user.id;
-        if (!utilisateur_id) {
+        const user_id = (req as any).user.id;
+        if (!user_id) {
             res.status(400).json({ message: 'ID utilisateur manquant.' });
             return;
         }
-        const reservations = await reservationService.getMyReservations(utilisateur_id);
-        res.status(200).json(JSON.parse(reservations));
+        const bookings = await bookingService.getMyBookings(user_id);
+        res.status(200).json(JSON.parse(bookings));
     } catch (error: any) {
         console.error(error);
         res.status(500).json({
@@ -145,9 +145,11 @@ export const getMyReservations = async (req: Request, res: Response): Promise<vo
         });
     }
 };
-export const searchReservations = async (req: Request, res: Response): Promise<void> => {
+
+
+export const searchBookings2 = async (req: Request, res: Response): Promise<void> => {
     try {
-        const { query, page = 1, limit = 10, sortBy = 'date_debut', order = 'asc', filters } = req.query;
+        const { query, page = 1, limit = 10, sortBy = 'start_date', order = 'asc', filters } = req.query;
 
         
 
@@ -157,7 +159,7 @@ export const searchReservations = async (req: Request, res: Response): Promise<v
 
         const filterOptions = filters ? JSON.parse(filters as string) : {};
 
-        const reservations = await reservationService.searchReservationsWithFilters(
+        const bookings = await bookingService.searchBookingsWithFilters(
             query as string,
             pageNumber,
             limitNumber,
@@ -166,7 +168,39 @@ export const searchReservations = async (req: Request, res: Response): Promise<v
             filterOptions
         );
 
-        res.status(200).json(JSON.parse(reservations));
+        res.status(200).json(JSON.parse(bookings));
+    } catch (error: any) {
+        console.error(error);
+        res.status(500).json({
+            message: 'Erreur lors de la recherche des réservations.',
+            error: error.message,
+        });
+    }
+};
+
+export const searchBookings = async (req: Request, res: Response): Promise<void> => {
+    try {
+        const { query, page = 1, limit = 10, sortBy = 'start_date', order = 'asc', filters } = req.query;
+
+        const pageNumber = parseInt(page as string, 10);
+        const limitNumber = parseInt(limit as string, 10);
+        const sortOrder = order === 'desc' ? 'desc' : 'asc';
+
+        // Valider les paramètres
+        const filterOptions = typeof filters === 'string' ? JSON.parse(filters) : {};
+        const searchQuery = typeof query === 'string' ? query : '';
+
+        const bookings = await bookingService.searchBookingsWithFilters(
+            searchQuery,
+            pageNumber,
+            limitNumber,
+            sortBy as string,
+            sortOrder,
+            filterOptions
+        );
+
+        // Envoyer la réponse
+        res.status(200).json(bookings);
     } catch (error: any) {
         console.error(error);
         res.status(500).json({
