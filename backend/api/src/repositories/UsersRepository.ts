@@ -5,7 +5,7 @@ const prisma = new PrismaClient();
 export class UsersRepository {
   
   async getAllUsers() {
-    const utilisateurs = await prisma.users.findMany({
+    const users = await prisma.users.findMany({
       include: {
         UserRole_UserRole_user_idToUsers: {
           select: {
@@ -41,7 +41,7 @@ export class UsersRepository {
         }
       },
     });
-    return JSON.stringify(utilisateurs);
+    return JSON.stringify(users);
   }
 
   async getUserById(id: number) {
@@ -94,10 +94,10 @@ export class UsersRepository {
   }
 
   async deleteUser(id: number) {
-    const deletedUtilisateur = await prisma.users.delete({
+    const deletedUser = await prisma.users.delete({
       where: { id },
     });
-    return JSON.stringify(deletedUtilisateur);
+    return JSON.stringify(deletedUser);
   }
 
   async updateProfilePicture(id: number, imagePath: string) {

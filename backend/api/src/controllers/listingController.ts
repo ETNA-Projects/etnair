@@ -1,13 +1,16 @@
 import { Request, Response } from 'express';
-import ListingRepository from '../repositories/listingRepository';
 import CommentaireRepository from '../repositories/reviewRepository';
 import { listing_status, property_type } from '../models/index';
 import reviewRepository from '../repositories/reviewRepository';
-import listingRepository from '../repositories/listingRepository';
+import { ListingRepository } from '../repositories/listingRepository';
+import { ListingService } from '../services/listingService';
+
+const listingRepository = new ListingRepository();
+const listingService = new ListingService();
 
 const getListings = async (req: Request, res: Response): Promise<void> => {
   try {
-    const listings = await ListingRepository.getAll();
+    const listings = await listingRepository.getAll();
     res.json(listings);
   } catch (error: any) {
     console.error('Erreur de récupération des annonces:', error);
@@ -18,7 +21,7 @@ const getListings = async (req: Request, res: Response): Promise<void> => {
 const getListingById = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
   try {
-    const listing = await ListingRepository.getById(parseInt(id, 10));
+    const listing = await listingRepository.getById(parseInt(id, 10));
     if (!listing) {
       res.status(404).json({ error: 'Annonce non trouvée' });
       return;
@@ -76,7 +79,7 @@ const createListing = async (req: Request, res: Response): Promise<void> => {
       return;
     }
 
-    const newListing = await ListingRepository.create({
+    const newListing = await listingRepository.create({
       title,
       description,
       price,
@@ -116,8 +119,7 @@ const updateListing = async (req: Request, res: Response): Promise<void> => {
     property_type,
     area,
     capacity,
-    available_from,
-    available_until,
+    availabilities,
     status,
     images,
   } = req.body;
@@ -146,20 +148,28 @@ const updateListing = async (req: Request, res: Response): Promise<void> => {
       }
       updateData.status = enumStatus;
     }
-    if (available_from || available_until) {
-      updateData.available_from = available_from ? new Date(available_from) : undefined;
-      updateData.available_until = available_until ? new Date(available_until) : undefined;
-    }
-    if (images && Array.isArray(images)) {
-      updateData.images = images.map((img: any) => ({
-        id: img.id,
-        url: img.url,
-        description: img.description,
-        order: img.order,
+    if (availabilities && Array.isArray(availabilities)) {
+      updateData.availabilities = availabilities.map((availability: any) => ({
+        id: availability.id,
+        start_date: new Date(availability.start_date),
+        end_date: new Date(availability.end_date),
       }));
     }
+    
+    if (images && Array.isArray(images)) {
+      updateData.images = images.map((img: any) => ({
+        where: { id: img.id || -1 },
+        update: img.id
+          ? { url: img.url, description: img.description, order: img.order }
+          : {},
+        create: img.id
+          ? undefined
+          : { url: img.url, description: img.description, order: img.order }, // Créez une nouvelle image si aucun ID n'est fourni
+      }));
+    }
+    
 
-    const updatedListing = await ListingRepository.update(parseInt(id, 10), updateData);
+    const updatedListing = await listingRepository.update(parseInt(id, 10), updateData);
 
     if (!updatedListing) {
       res.status(404).json({ error: 'Annonce non trouvée' });
@@ -177,7 +187,7 @@ const deleteListing = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
 
   try {
-    await ListingRepository.delete(parseInt(id, 10));
+    await listingRepository.delete(parseInt(id, 10));
     res.json({ message: 'Annonce supprimée avec succès' });
   } catch (error: any) {
     console.error("Erreur lors de la suppression de l'annonce:", error);
@@ -195,7 +205,7 @@ const searchListings = async (req: Request, res: Response): Promise<void> => {
   } = req.query;
 
   try {
-    const listings = await ListingRepository.searchWithPagingAndOrder(
+    const listings = await listingRepository.searchWithPagingAndOrder(
       query as string,
       parseInt(page as string, 10),
       parseInt(limit as string, 10),
@@ -233,6 +243,57 @@ const getReviewsByListingId = async (
     res.status(500).json({ error: 'Erreur de récupération des commentaires' });
   }
 };
+
+
+const addImageToListing = async (req: Request, res: Response): Promise<void> => {
+  const file = req.file;
+  const { id } = req.params;
+
+  console.log('File received:', req.file);
+  if (!file) {
+    res.status(400).json({ error: 'Image est requise' });
+    return;
+  }
+
+  try {
+    const user = (req as any).user;
+    // Enregistrer l'image dans la base de données
+    await listingService.addImageToListing(parseInt(id, 10), file,user.id);
+
+    const updatedBien = await listingService.getListingById(parseInt(id, 10));
+    res.status(201).json({
+      message: 'Image ajoutée avec succès',
+      bien: updatedBien,
+    });
+  } catch (error: any) {
+    console.error("Erreur lors de l'ajout de l'image:", error);
+    res.status(500).json({ error: "Erreur lors de l'ajout de l'image" });
+  }
+};
+
+const deleteImageFromListing = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  const { id, imageId } = req.params;
+
+  try {
+    const image = await listingService.getListingById(parseInt(id, 10));
+    if (!image) {
+      res.status(404).json({ error: 'Image non trouvée' });
+      return;
+    }
+
+    // Supprimer l'image de la base de données
+    await listingService.deleteImageFromBien(parseInt(id, 10), parseInt(imageId, 10));
+
+    res.json({ message: 'Image supprimée avec succès' });
+  } catch (error: any) {
+    console.error("Erreur lors de la suppression de l'image:", error);
+    res.status(500).json({ error: "Erreur lors de la suppression de l'image" });
+  }
+};
+
 
 export {
   getListings,

@@ -1,8 +1,8 @@
-import { PrismaClient, listing_status, property_type } from '../models/index'; // Assurez-vous que l'import est correct
+import { PrismaClient, listing_status, property_type } from '../models/index';
 
 const prisma = new PrismaClient();
 
-class ListingRepository {
+export class ListingRepository {
 
   async getAll() {
     return prisma.listings.findMany({
@@ -97,7 +97,7 @@ class ListingRepository {
     capacity: number;
     available_from: Date;
     available_until: Date;
-    status: listing_status// Utilisez l'enum ici
+    status: listing_status;
     created_by: number;
     images: Array<{
       url: string;
@@ -182,8 +182,11 @@ class ListingRepository {
       capacity?: number;
       status?: listing_status; // Utilisez l'enum ici
       updated_by: number;
-      available_from?: Date;
-      available_until?: Date;
+      availabilities?: Array<{
+        id?: number;
+        start_date: Date;
+        end_date: Date;
+      }>;
       images?: Array<{
         id?: number;
         url: string;
@@ -204,8 +207,27 @@ class ListingRepository {
         property_type: data.property_type,
         area: data.area,
         capacity: data.capacity,
-        status: data.status, // Assignment correct de l'enum
+        status: data.status,
         updated_by: data.updated_by,
+        Availability: data.availabilities
+        ? {
+            upsert: data.availabilities.map((availability) => ({
+              where: availability.id
+                ? { id: availability.id }
+                : { id: -1 }, 
+              update: availability.id
+                ? {
+                    start_date: availability.start_date,
+                    end_date: availability.end_date,
+                  }
+                : {},
+              create: {
+                start_date: availability.start_date,
+                end_date: availability.end_date,
+              },
+            })),
+          }
+        : undefined,
         ListingImages: data.images ? {
           upsert: data.images.map(image => ({
             where: { id: image.id || 0 },
@@ -366,6 +388,34 @@ class ListingRepository {
       take: limit,
     });
   }
-}
 
-export default new ListingRepository();
+  async addImage(listing_id: number, imagePath: string, created_by: number) {
+    return prisma.listingImages.create({
+      data: {
+        listing_id,
+        url: imagePath,
+        created_at: new Date(),
+        created_by: created_by,
+      },
+    });
+  }
+
+  async deleteImage(listing_id: number, imageId: number ) {
+    return prisma.listingImages.deleteMany({
+      where: {
+        id: imageId,
+        listing_id,
+      },
+    });
+  }
+
+  async getPathImage(listing_id: number, imageId: number) {
+    return prisma.listingImages.findUnique({
+      where: {
+        id: imageId,
+        listing_id,
+      },
+    });
+  }
+
+}

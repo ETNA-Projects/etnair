@@ -146,38 +146,6 @@ export const getMyBookings = async (req: Request, res: Response): Promise<void> 
     }
 };
 
-
-export const searchBookings2 = async (req: Request, res: Response): Promise<void> => {
-    try {
-        const { query, page = 1, limit = 10, sortBy = 'start_date', order = 'asc', filters } = req.query;
-
-        
-
-        const pageNumber = parseInt(page as string, 10);
-        const limitNumber = parseInt(limit as string, 10);
-        const sortOrder = order === 'desc' ? 'desc' : 'asc';
-
-        const filterOptions = filters ? JSON.parse(filters as string) : {};
-
-        const bookings = await bookingService.searchBookingsWithFilters(
-            query as string,
-            pageNumber,
-            limitNumber,
-            sortBy as string,
-            sortOrder,
-            filterOptions
-        );
-
-        res.status(200).json(JSON.parse(bookings));
-    } catch (error: any) {
-        console.error(error);
-        res.status(500).json({
-            message: 'Erreur lors de la recherche des réservations.',
-            error: error.message,
-        });
-    }
-};
-
 export const searchBookings = async (req: Request, res: Response): Promise<void> => {
     try {
         const { query, page = 1, limit = 10, sortBy = 'start_date', order = 'asc', filters } = req.query;
