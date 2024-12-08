@@ -3,7 +3,7 @@ import CommentaireRepository from '../repositories/reviewRepository';
 import { listing_status, property_type } from '../models/index';
 import reviewRepository from '../repositories/reviewRepository';
 import { ListingRepository } from '../repositories/listingRepository';
-import { ListingService } from '../services/listingService';
+import { ListingService } from '../services/ListingService';
 
 const listingRepository = new ListingRepository();
 const listingService = new ListingService();
@@ -34,142 +34,70 @@ const getListingById = async (req: Request, res: Response): Promise<void> => {
 };
 
 const createListing = async (req: Request, res: Response): Promise<void> => {
-  const {
-    title,
-    description,
-    price,
-    address,
-    city,
-    country,
-    property_type,
-    area,
-    capacity,
-    available_from,
-    available_until,
-    status,
-    images,
-  } = req.body;
-
-  const missingFields: string[] = [];
-  if (!title) missingFields.push('title');
-  if (!description) missingFields.push('description');
-  if (price === undefined) missingFields.push('price');
-  if (!address) missingFields.push('address');
-  if (!city) missingFields.push('city');
-  if (!country) missingFields.push('country');
-  if (!property_type) missingFields.push('property_type');
-  if (area === undefined) missingFields.push('area');
-  if (capacity === undefined) missingFields.push('capacity');
-  if (!available_from) missingFields.push('available_from');
-  if (!available_until) missingFields.push('available_until');
-  if (!status) missingFields.push('status');
-  if (!images || !Array.isArray(images)) missingFields.push('images');
-
-  if (missingFields.length > 0) {
-    res.status(400).json({ error: 'Tous les champs sont requis', missingFields });
-    return;
-  }
-
   try {
-    const user_creation = 1; // Adapter selon l'implémentation de l'auth
-
-    const enumStatus = listing_status[status as keyof typeof listing_status];
-    if (!enumStatus) {
-      res.status(400).json({ error: 'Valeur de statut invalide' });
+    const user = (req as any).user;
+    if (!user || !user.id) {
+      res.status(401).json({ error: 'Utilisateur non authentifié' });
       return;
     }
 
-    const newListing = await listingRepository.create({
-      title,
-      description,
-      price,
-      address,
-      city,
-      country,
-      property_type,
-      area,
-      capacity,
-      available_from: new Date(available_from),
-      available_until: new Date(available_until),
-      status: enumStatus,
-      created_by: user_creation,
-      images: images.map((img: any) => ({
-        url: img.url,
-        description: img.description,
-        order: img.order,
-      })),
-    });
+    // Récupération des images
+    const files = req.files as Express.Multer.File[];
+    const images = files.map((file, index) => ({
+      url: `/uploads/listings/${file.filename}`,
+      description: '',
+      order: index + 1,
+    }));
+    const availabilities = req.body.availabilities
+      ? JSON.parse(req.body.availabilities)
+      : [];
+    // Préparation des données
+    const listingData = {
+      ...req.body,
+      images,
+      availabilities,
+    };
+    const newListing = await listingService.createListing(listingData);
 
     res.status(201).json(newListing);
   } catch (error: any) {
-    console.error("Erreur lors de la création de l'annonce:", error);
-    res.status(500).json({ error: "Erreur lors de la création de l'annonce" });
+    console.error("Erreur lors de la création de l'annonce:", error.message);
+    res.status(400).json({ error: error.message });
   }
 };
 
 const updateListing = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
-  const {
-    title,
-    description,
-    price,
-    address,
-    city,
-    country,
-    property_type,
-    area,
-    capacity,
-    availabilities,
-    status,
-    images,
-  } = req.body;
 
   try {
-    const user_modification = 1; // Adapter selon l'implémentation de l'auth
+    const user = (req as any).user;
+    if (!user || !user.id) {
+      res.status(401).json({ error: 'Utilisateur non authentifié' });
+      return;
+    }
 
-    const updateData: any = {
-      updated_by: user_modification,
+    // Récupération des images
+    const files = (req.files as Express.Multer.File[]) || [];
+    const images = files.map((file, index) => ({
+      url: `/uploads/listings/${file.filename}`,
+      description: '',
+      order: index + 1,
+    }));
+    const availabilities = req.body.availabilities
+      ? JSON.parse(req.body.availabilities)
+      : [];
+
+    // Préparation des données pour la mise à jour
+    const listingData = {
+      ...req.body,
+      images, // Nouveaux fichiers d'images
+      availabilities, // Nouvelles disponibilités
     };
 
-    if (title !== undefined) updateData.title = title;
-    if (description !== undefined) updateData.description = description;
-    if (price !== undefined) updateData.price = price;
-    if (address !== undefined) updateData.address = address;
-    if (city !== undefined) updateData.city = city;
-    if (country !== undefined) updateData.country = country;
-    if (property_type !== undefined) updateData.property_type = property_type;
-    if (area !== undefined) updateData.area = area;
-    if (capacity !== undefined) updateData.capacity = capacity;
-    if (status !== undefined) {
-      const enumStatus = listing_status[status as keyof typeof listing_status];
-      if (!enumStatus) {
-        res.status(400).json({ error: 'Valeur de statut invalide' });
-        return;
-      }
-      updateData.status = enumStatus;
-    }
-    if (availabilities && Array.isArray(availabilities)) {
-      updateData.availabilities = availabilities.map((availability: any) => ({
-        id: availability.id,
-        start_date: new Date(availability.start_date),
-        end_date: new Date(availability.end_date),
-      }));
-    }
-    
-    if (images && Array.isArray(images)) {
-      updateData.images = images.map((img: any) => ({
-        where: { id: img.id || -1 },
-        update: img.id
-          ? { url: img.url, description: img.description, order: img.order }
-          : {},
-        create: img.id
-          ? undefined
-          : { url: img.url, description: img.description, order: img.order }, // Créez une nouvelle image si aucun ID n'est fourni
-      }));
-    }
-    
-
-    const updatedListing = await listingRepository.update(parseInt(id, 10), updateData);
+    const updatedListing = await listingService.updateListing(
+      parseInt(id, 10),
+      listingData
+    );
 
     if (!updatedListing) {
       res.status(404).json({ error: 'Annonce non trouvée' });
@@ -178,11 +106,10 @@ const updateListing = async (req: Request, res: Response): Promise<void> => {
 
     res.json(updatedListing);
   } catch (error: any) {
-    console.error("Erreur lors de la mise à jour de l'annonce:", error);
-    res.status(500).json({ error: "Erreur lors de la mise à jour de l'annonce" });
+    console.error("Erreur lors de la mise à jour de l'annonce:", error.message);
+    res.status(400).json({ error: error.message });
   }
 };
-
 const deleteListing = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
 
@@ -191,7 +118,9 @@ const deleteListing = async (req: Request, res: Response): Promise<void> => {
     res.json({ message: 'Annonce supprimée avec succès' });
   } catch (error: any) {
     console.error("Erreur lors de la suppression de l'annonce:", error);
-    res.status(500).json({ error: "Erreur lors de la suppression de l'annonce" });
+    res
+      .status(500)
+      .json({ error: "Erreur lors de la suppression de l'annonce" });
   }
 };
 
@@ -219,8 +148,7 @@ const searchListings = async (req: Request, res: Response): Promise<void> => {
       error
     );
     res.status(500).json({
-      error:
-        'Erreur lors de la recherche des annonces avec pagination et tri',
+      error: 'Erreur lors de la recherche des annonces avec pagination et tri',
     });
   }
 };
@@ -244,8 +172,10 @@ const getReviewsByListingId = async (
   }
 };
 
-
-const addImageToListing = async (req: Request, res: Response): Promise<void> => {
+const addImageToListing = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
   const file = req.file;
   const { id } = req.params;
 
@@ -258,7 +188,7 @@ const addImageToListing = async (req: Request, res: Response): Promise<void> => 
   try {
     const user = (req as any).user;
     // Enregistrer l'image dans la base de données
-    await listingService.addImageToListing(parseInt(id, 10), file,user.id);
+    await listingService.addImageToListing(parseInt(id, 10), file, user.id);
 
     const updatedBien = await listingService.getListingById(parseInt(id, 10));
     res.status(201).json({
@@ -285,7 +215,10 @@ const deleteImageFromListing = async (
     }
 
     // Supprimer l'image de la base de données
-    await listingService.deleteImageFromBien(parseInt(id, 10), parseInt(imageId, 10));
+    await listingService.deleteImageFromBien(
+      parseInt(id, 10),
+      parseInt(imageId, 10)
+    );
 
     res.json({ message: 'Image supprimée avec succès' });
   } catch (error: any) {
@@ -293,7 +226,6 @@ const deleteImageFromListing = async (
     res.status(500).json({ error: "Erreur lors de la suppression de l'image" });
   }
 };
-
 
 export {
   getListings,

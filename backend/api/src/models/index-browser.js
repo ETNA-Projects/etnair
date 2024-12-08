@@ -166,6 +166,7 @@ exports.Prisma.ListingImagesScalarFieldEnum = {
 
 exports.Prisma.ListingsScalarFieldEnum = {
   id: 'id',
+  user_id: 'user_id',
   title: 'title',
   description: 'description',
   price: 'price',

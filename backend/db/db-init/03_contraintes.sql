@@ -16,7 +16,7 @@ ALTER TABLE "Users"
 -- Assurer l'unicité du titre de l'annonce pour éviter les doublons
 ALTER TABLE "Listings" 
   ADD CONSTRAINT unique_title 
-  UNIQUE ("title");
+  UNIQUE ("title", "user_id");
 
 -- Rendre le nom et l'email de l'utilisateur obligatoires
 ALTER TABLE "Users"

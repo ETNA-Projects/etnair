@@ -8,6 +8,8 @@ import {
   searchListings,
   getReviewsByListingId,
 } from '../controllers/listingController';
+import { uploadListings } from '../middleware/upload';
+import { setUserFields } from '../middleware/setUserFields';
 
 const router = express.Router();
 
@@ -15,8 +17,19 @@ const router = express.Router();
 router.get('/', getListings); // Route to get all annonces
 router.get('/search', searchListings); // Route to search annonces
 router.get('/:id', getListingById); // Route to get an annonce by ID
-router.post('/', createListing); // Route to create a new annonce
-router.put('/:id', updateListing); // Route to update an annonce
+router.post(
+  '/',
+  uploadListings.array('images', 10),
+  setUserFields,
+  createListing
+);
+
+router.put(
+  '/:id',
+  uploadListings.array('images', 10),
+  setUserFields,
+  updateListing
+); // Route to update an annonce
 router.delete('/:id', deleteListing); // Route to delete an annonce
 router.get('/:id/commentaires', getReviewsByListingId);
 

@@ -6062,6 +6062,7 @@ export namespace Prisma {
 
   export type ListingsAvgAggregateOutputType = {
     id: number | null
+    user_id: number | null
     price: Decimal | null
     created_by: number | null
     updated_by: number | null
@@ -6071,6 +6072,7 @@ export namespace Prisma {
 
   export type ListingsSumAggregateOutputType = {
     id: number | null
+    user_id: number | null
     price: Decimal | null
     created_by: number | null
     updated_by: number | null
@@ -6080,6 +6082,7 @@ export namespace Prisma {
 
   export type ListingsMinAggregateOutputType = {
     id: number | null
+    user_id: number | null
     title: string | null
     description: string | null
     price: Decimal | null
@@ -6100,6 +6103,7 @@ export namespace Prisma {
 
   export type ListingsMaxAggregateOutputType = {
     id: number | null
+    user_id: number | null
     title: string | null
     description: string | null
     price: Decimal | null
@@ -6120,6 +6124,7 @@ export namespace Prisma {
 
   export type ListingsCountAggregateOutputType = {
     id: number
+    user_id: number
     title: number
     description: number
     price: number
@@ -6142,6 +6147,7 @@ export namespace Prisma {
 
   export type ListingsAvgAggregateInputType = {
     id?: true
+    user_id?: true
     price?: true
     created_by?: true
     updated_by?: true
@@ -6151,6 +6157,7 @@ export namespace Prisma {
 
   export type ListingsSumAggregateInputType = {
     id?: true
+    user_id?: true
     price?: true
     created_by?: true
     updated_by?: true
@@ -6160,6 +6167,7 @@ export namespace Prisma {
 
   export type ListingsMinAggregateInputType = {
     id?: true
+    user_id?: true
     title?: true
     description?: true
     price?: true
@@ -6180,6 +6188,7 @@ export namespace Prisma {
 
   export type ListingsMaxAggregateInputType = {
     id?: true
+    user_id?: true
     title?: true
     description?: true
     price?: true
@@ -6200,6 +6209,7 @@ export namespace Prisma {
 
   export type ListingsCountAggregateInputType = {
     id?: true
+    user_id?: true
     title?: true
     description?: true
     price?: true
@@ -6307,6 +6317,7 @@ export namespace Prisma {
 
   export type ListingsGroupByOutputType = {
     id: number
+    user_id: number | null
     title: string | null
     description: string | null
     price: Decimal
@@ -6346,6 +6357,7 @@ export namespace Prisma {
 
   export type ListingsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    user_id?: boolean
     title?: boolean
     description?: boolean
     price?: boolean
@@ -6373,6 +6385,7 @@ export namespace Prisma {
 
   export type ListingsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
     id?: boolean
+    user_id?: boolean
     title?: boolean
     description?: boolean
     price?: boolean
@@ -6395,6 +6408,7 @@ export namespace Prisma {
 
   export type ListingsSelectScalar = {
     id?: boolean
+    user_id?: boolean
     title?: boolean
     description?: boolean
     price?: boolean
@@ -6439,6 +6453,7 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
+      user_id: number | null
       title: string | null
       description: string | null
       price: Prisma.Decimal
@@ -6855,6 +6870,7 @@ export namespace Prisma {
    */ 
   interface ListingsFieldRefs {
     readonly id: FieldRef<"Listings", 'Int'>
+    readonly user_id: FieldRef<"Listings", 'Int'>
     readonly title: FieldRef<"Listings", 'String'>
     readonly description: FieldRef<"Listings", 'String'>
     readonly price: FieldRef<"Listings", 'Decimal'>
@@ -11009,6 +11025,7 @@ export namespace Prisma {
 
   export const ListingsScalarFieldEnum: {
     id: 'id',
+    user_id: 'user_id',
     title: 'title',
     description: 'description',
     price: 'price',
@@ -11545,6 +11562,7 @@ export namespace Prisma {
     OR?: ListingsWhereInput[]
     NOT?: ListingsWhereInput | ListingsWhereInput[]
     id?: IntFilter<"Listings"> | number
+    user_id?: IntNullableFilter<"Listings"> | number | null
     title?: StringNullableFilter<"Listings"> | string | null
     description?: StringNullableFilter<"Listings"> | string | null
     price?: DecimalFilter<"Listings"> | Decimal | DecimalJsLike | number | string
@@ -11571,6 +11589,7 @@ export namespace Prisma {
 
   export type ListingsOrderByWithRelationInput = {
     id?: SortOrder
+    user_id?: SortOrderInput | SortOrder
     title?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     price?: SortOrder
@@ -11597,10 +11616,12 @@ export namespace Prisma {
 
   export type ListingsWhereUniqueInput = Prisma.AtLeast<{
     id?: number
-    title?: string
+    title_user_id?: ListingsTitleUser_idCompoundUniqueInput
     AND?: ListingsWhereInput | ListingsWhereInput[]
     OR?: ListingsWhereInput[]
     NOT?: ListingsWhereInput | ListingsWhereInput[]
+    user_id?: IntNullableFilter<"Listings"> | number | null
+    title?: StringNullableFilter<"Listings"> | string | null
     description?: StringNullableFilter<"Listings"> | string | null
     price?: DecimalFilter<"Listings"> | Decimal | DecimalJsLike | number | string
     available_from?: DateTimeNullableFilter<"Listings"> | Date | string | null
@@ -11622,10 +11643,11 @@ export namespace Prisma {
     Users_Listings_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     Users_Listings_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     Reviews?: ReviewsListRelationFilter
-  }, "id" | "title">
+  }, "id" | "title_user_id">
 
   export type ListingsOrderByWithAggregationInput = {
     id?: SortOrder
+    user_id?: SortOrderInput | SortOrder
     title?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     price?: SortOrder
@@ -11654,6 +11676,7 @@ export namespace Prisma {
     OR?: ListingsScalarWhereWithAggregatesInput[]
     NOT?: ListingsScalarWhereWithAggregatesInput | ListingsScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Listings"> | number
+    user_id?: IntNullableWithAggregatesFilter<"Listings"> | number | null
     title?: StringNullableWithAggregatesFilter<"Listings"> | string | null
     description?: StringNullableWithAggregatesFilter<"Listings"> | string | null
     price?: DecimalWithAggregatesFilter<"Listings"> | Decimal | DecimalJsLike | number | string
@@ -12273,6 +12296,7 @@ export namespace Prisma {
   }
 
   export type ListingsCreateInput = {
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -12297,6 +12321,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateInput = {
     id?: number
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -12320,6 +12345,7 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateInput = {
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -12344,6 +12370,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -12368,6 +12395,7 @@ export namespace Prisma {
 
   export type ListingsCreateManyInput = {
     id?: number
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -12387,6 +12415,7 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateManyMutationInput = {
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -12405,6 +12434,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -13165,8 +13195,14 @@ export namespace Prisma {
     _count?: SortOrder
   }
 
+  export type ListingsTitleUser_idCompoundUniqueInput = {
+    title: string
+    user_id: number
+  }
+
   export type ListingsCountOrderByAggregateInput = {
     id?: SortOrder
+    user_id?: SortOrder
     title?: SortOrder
     description?: SortOrder
     price?: SortOrder
@@ -13187,6 +13223,7 @@ export namespace Prisma {
 
   export type ListingsAvgOrderByAggregateInput = {
     id?: SortOrder
+    user_id?: SortOrder
     price?: SortOrder
     created_by?: SortOrder
     updated_by?: SortOrder
@@ -13196,6 +13233,7 @@ export namespace Prisma {
 
   export type ListingsMaxOrderByAggregateInput = {
     id?: SortOrder
+    user_id?: SortOrder
     title?: SortOrder
     description?: SortOrder
     price?: SortOrder
@@ -13216,6 +13254,7 @@ export namespace Prisma {
 
   export type ListingsMinOrderByAggregateInput = {
     id?: SortOrder
+    user_id?: SortOrder
     title?: SortOrder
     description?: SortOrder
     price?: SortOrder
@@ -13236,6 +13275,7 @@ export namespace Prisma {
 
   export type ListingsSumOrderByAggregateInput = {
     id?: SortOrder
+    user_id?: SortOrder
     price?: SortOrder
     created_by?: SortOrder
     updated_by?: SortOrder
@@ -15446,6 +15486,7 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutAvailabilityInput = {
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -15469,6 +15510,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateWithoutAvailabilityInput = {
     id?: number
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -15507,6 +15549,7 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutAvailabilityInput = {
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -15530,6 +15573,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateWithoutAvailabilityInput = {
     id?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -15612,6 +15656,7 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutBookingsInput = {
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -15635,6 +15680,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateWithoutBookingsInput = {
     id?: number
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -15859,6 +15905,7 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutBookingsInput = {
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -15882,6 +15929,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateWithoutBookingsInput = {
     id?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -16096,6 +16144,7 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutListingImagesInput = {
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -16119,6 +16168,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateWithoutListingImagesInput = {
     id?: number
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -16283,6 +16333,7 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutListingImagesInput = {
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -16306,6 +16357,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateWithoutListingImagesInput = {
     id?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -16960,6 +17012,7 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutReviewsInput = {
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -16983,6 +17036,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateWithoutReviewsInput = {
     id?: number
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -17207,6 +17261,7 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutReviewsInput = {
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -17230,6 +17285,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateWithoutReviewsInput = {
     id?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -17983,6 +18039,7 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutUsers_Listings_created_byToUsersInput = {
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -18006,6 +18063,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput = {
     id?: number
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -18038,6 +18096,7 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutUsers_Listings_updated_byToUsersInput = {
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -18061,6 +18120,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput = {
     id?: number
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -18668,6 +18728,7 @@ export namespace Prisma {
     OR?: ListingsScalarWhereInput[]
     NOT?: ListingsScalarWhereInput | ListingsScalarWhereInput[]
     id?: IntFilter<"Listings"> | number
+    user_id?: IntNullableFilter<"Listings"> | number | null
     title?: StringNullableFilter<"Listings"> | string | null
     description?: StringNullableFilter<"Listings"> | string | null
     price?: DecimalFilter<"Listings"> | Decimal | DecimalJsLike | number | string
@@ -19298,6 +19359,7 @@ export namespace Prisma {
 
   export type ListingsCreateManyUsers_Listings_created_byToUsersInput = {
     id?: number
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -19317,6 +19379,7 @@ export namespace Prisma {
 
   export type ListingsCreateManyUsers_Listings_updated_byToUsersInput = {
     id?: number
+    user_id?: number | null
     title?: string | null
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
@@ -19614,6 +19677,7 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutUsers_Listings_created_byToUsersInput = {
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19637,6 +19701,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateWithoutUsers_Listings_created_byToUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19660,6 +19725,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19678,6 +19744,7 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutUsers_Listings_updated_byToUsersInput = {
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19701,6 +19768,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateWithoutUsers_Listings_updated_byToUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -19724,6 +19792,7 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
     title?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
