@@ -26,7 +26,9 @@ port : 5432
 docker build -t maxymc/etnair-api:latest .
 docker tag maxymc/etnair-api:latest maxymc/etnair-api:latest
 docker push maxymc/etnair-api:latest
-kubectl set image deployment/express-api express-api=maxymc/etnair-api:latest kubectl get pods -l app=express-api
+kubectl set image deployment/express-api express-api=maxymc/etnair-api:latest
+kubectl get pods -l app=express-api
+kubectl rollout restart deployment express-api
 
 kubectl logs -l app=express-api
 
