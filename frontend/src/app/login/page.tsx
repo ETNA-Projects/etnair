@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { LoginRequestDto } from "@/types/loginRequest.dto";
+import UserService from "@/services/user.service";
+import styles from "./LoginPage.module.css";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -14,36 +17,9 @@ export default function LoginPage() {
     setErrorMessage(null);
 
     try {
-      const response = await fetch("http://localhost:3000/api/auth/login", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ email: email, mot_de_passe: password }),
-      });
-
-      const data = await response.json();
-
-      if (!response.ok) {
-        setErrorMessage(data.error || "Une erreur est survenue.");
-        toast.error(data.error || "Une erreur est survenue.", {
-          position: "top-center",
-          autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          theme: "colored",
-        });
-        return;
-      }
-
-      if (!data.token) {
-        setErrorMessage("Token non reçu !");
-        return;
-      }
-
-      localStorage.setItem("token", data.token);
+      const loginRequest = new LoginRequestDto(email, password);
+      const response = await UserService.login(loginRequest);
+      localStorage.setItem("token", response.token);
 
       toast.success("Connexion réussie !", {
         position: "top-center",
@@ -59,9 +35,9 @@ export default function LoginPage() {
         window.location.href = "/";
       }, 2000);
     } catch (error: any) {
-      console.error("Erreur de connexion :", error);
-      setErrorMessage("Une erreur est survenue. Veuillez réessayer.");
-      toast.error("Une erreur est survenue. Veuillez réessayer.", {
+      console.error("Erreur lors de la connexion :", error);
+      setErrorMessage(error.message || "Une erreur est survenue.");
+      toast.error(error.message || "Une erreur est survenue.", {
         position: "top-center",
         autoClose: 3000,
         hideProgressBar: false,
@@ -74,51 +50,45 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-      <h1 className="text-3xl font-bold text-blue-600 mb-6">Connexion</h1>
-      <form
-        onSubmit={handleLogin}
-        className="bg-white p-6 rounded-lg shadow-md w-full max-w-sm"
-      >
-        <div className="mb-4">
-          <label htmlFor="email" className="block text-gray-700">
+    <main className={styles.main}>
+      <h1 className={styles.title}>Connexion</h1>
+      <form onSubmit={handleLogin} className={styles.form}>
+        <div className={styles.formGroup}>
+          <label htmlFor="email" className={styles.label}>
             Email
           </label>
           <input
             type="email"
             id="email"
-            className="mt-2 w-full p-2 border rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={styles.input}
             placeholder="Entrez votre email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
         </div>
-        <div className="mb-4">
-          <label htmlFor="password" className="block text-gray-700">
+        <div className={styles.formGroup}>
+          <label htmlFor="password" className={styles.label}>
             Mot de passe
           </label>
           <input
             type="password"
             id="password"
-            className="mt-2 w-full p-2 border rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={styles.input}
             placeholder="Entrez votre mot de passe"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>
         {errorMessage && (
-          <div className="mb-4 text-red-500 text-sm">{errorMessage}</div>
+          <div className={styles.errorMessage}>{errorMessage}</div>
         )}
-        <button
-          type="submit"
-          className="w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600 transition duration-200"
-        >
+        <button type="submit" className={styles.button}>
           Se connecter
         </button>
       </form>
-      <p className="mt-4 text-center">
+      <p className={styles.link}>
         Pas encore de compte ?{" "}
-        <a href="/register" className="text-blue-600 hover:underline">
+        <a href="/register" className={styles.linkUnderline}>
           S'inscrire ici
         </a>
       </p>

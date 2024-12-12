@@ -8,6 +8,9 @@ export default {
   ],
   theme: {
     extend: {
+      boxShadow: {
+        '3xl': '0 10px 25px rgba(0, 0, 0, 0.3)', // Ombre personnalisée
+      },
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",

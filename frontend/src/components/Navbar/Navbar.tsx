@@ -1,11 +1,15 @@
 "use client";
-import Link from 'next/link';
-import { useState, useEffect } from 'react';
-import { toast, ToastContainer } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+
+import Link from "next/link";
+import { useState, useEffect } from "react";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { PAGE_URL } from "@/constants/routes";
+import styles from "./NavbarPage.module.css";
 
 const Navbar = () => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem("token");
@@ -34,63 +38,72 @@ const Navbar = () => {
 
   return (
     <>
-      <nav style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 20px', backgroundColor: '#0070f3', color: '#fff' }}>
-        <h1>ETNAir</h1>
-        <ul style={{ display: 'flex', listStyle: 'none', gap: '15px', alignItems: 'center' }}>
+      <nav className={styles.navbar}>
+        <div className={styles.brand}>
+          <Link href={PAGE_URL.HOME} className={styles.brandLink}>
+            ETNAir
+          </Link>
+        </div>
+        {/* Hamburger menu for mobile */}
+        <button
+          className={styles.hamburger}
+          onClick={() => setIsMenuOpen((prev) => !prev)} // Toggle the menu
+        >
+          <span className={styles.hamburgerBar}></span>
+          <span className={styles.hamburgerBar}></span>
+          <span className={styles.hamburgerBar}></span>
+        </button>
+        <ul
+          className={`${styles.navLinks} ${isMenuOpen ? styles.active : ""
+            }`} // Add class 'active' when isMenuOpen is true
+        >
           <li>
-            <Link href="/">Accueil</Link>
+            <Link href={PAGE_URL.HOME} className={styles.navLink}>
+              Accueil
+            </Link>
           </li>
           <li>
-            <Link href="/about">À propos</Link>
+            <Link href={PAGE_URL.ABOUT} className={styles.navLink}>
+              À propos
+            </Link>
           </li>
           <li>
-            <Link href="/contact">Contact</Link>
+            <Link href={PAGE_URL.CONTACT} className={styles.navLink}>
+              Contact
+            </Link>
           </li>
           <li>
-            <Link href="/blog">Blog</Link>
+            <Link href={PAGE_URL.BLOG} className={styles.navLink}>
+              Blog
+            </Link>
           </li>
           <li>
-            <Link href="/annonces">Annonces</Link> {/* Lien vers la page des annonces */}
+            <Link href={PAGE_URL.ALL_LISTINGS} className={styles.navLink}>
+              Annonces
+            </Link>
           </li>
           <li>
-            <Link href="/bien">Mettre mon logement en ligne</Link> {/* Lien vers la page des annonces */}
+            <Link href={PAGE_URL.LISTING_CREATE} className={styles.navLink}>
+              Mettre mon logement en ligne
+            </Link>
           </li>
           {isLoggedIn ? (
             <>
               <li>
-                <Link href="/dashboard">Tableau de bord</Link>
+                <Link href={PAGE_URL.DASHBOARD} className={styles.navLink}>
+                  Tableau de bord
+                </Link>
               </li>
               <li>
-                <button
-                  onClick={handleLogout}
-                  style={{
-                    backgroundColor: 'transparent',
-                    border: '1px solid #fff',
-                    borderRadius: '5px',
-                    padding: '5px 10px',
-                    color: '#fff',
-                    cursor: 'pointer',
-                  }}
-                >
+                <button onClick={handleLogout} className={styles.logoutButton}>
                   Déconnexion
                 </button>
               </li>
             </>
           ) : (
             <li>
-              <Link href="/login">
-                <button
-                  style={{
-                    backgroundColor: '#fff',
-                    color: '#0070f3',
-                    border: 'none',
-                    borderRadius: '5px',
-                    padding: '5px 10px',
-                    cursor: 'pointer',
-                  }}
-                >
-                  Connexion
-                </button>
+              <Link href={PAGE_URL.LOGIN}>
+                <button className={styles.loginButton}>Connexion</button>
               </Link>
             </li>
           )}

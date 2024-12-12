@@ -1,5 +1,5 @@
 // Routes générales (front-end)
-export const ROUTES = {
+export const PAGE_URL = {
   // Pages principales
   HOME: "/",
   LOGIN: "/login",
@@ -27,7 +27,10 @@ export const ROUTES = {
   REVIEWS: "/reviews", // Page générale pour les avis
   REVIEWS_FOR_LISTING: (id: string) => `/listings/${id}/reviews`, // Avis pour une annonce
 
-  // Dashboard et profil
+  // Autres
+  ABOUT: "/about",
+  CONTACT: "/contact",
+  BLOG: "/blog",
   DASHBOARD: "/dashboard",
   PROFILE: "/profile",
   PROFILE_EDIT: "/profile/edit",
@@ -35,38 +38,43 @@ export const ROUTES = {
 
 // Routes spécifiques à l'API (back-end)
 export const API_ROUTES = {
+
+  // Authentification
+  REGISTER: "/auth/register",
+  LOGIN: "/auth/login",
+
   // Utilisateurs
-  USERS: "/api/users",
-  USER_BY_ID: (id: string) => `/api/users/${id}`,
-  USER_BOOKINGS: (userId: string) => `/api/users/${userId}/bookings`,
-  USER_LISTINGS: (userId: string) => `/api/users/${userId}/listings`,
+  USERS: "/users",
+  USER_BY_ID: (id: string) => `/users/${id}`,
+  USER_BOOKINGS: (userId: string) => `/users/${userId}/bookings`,
+  USER_LISTINGS: (userId: string) => `/users/${userId}/listings`,
 
   // Listings
-  LISTINGS: "/api/listings",
-  LISTING_BY_ID: (id: string) => `/api/listings/${id}`,
-  CREATE_LISTING: "/api/listings/create",
-  UPDATE_LISTING: (id: string) => `/api/listings/${id}/update`,
-  DELETE_LISTING: (id: string) => `/api/listings/${id}/delete`,
+  LISTINGS: "/listings",
+  LISTING_BY_ID: (id: string) => `/listings/${id}`,
+  CREATE_LISTING: "/listings/create",
+  UPDATE_LISTING: (id: string) => `/listings/${id}/update`,
+  DELETE_LISTING: (id: string) => `/listings/${id}/delete`,
 
   // Réservations
-  BOOKINGS: "/api/bookings",
-  BOOKING_BY_ID: (id: string) => `/api/bookings/${id}`,
-  CREATE_BOOKING: "/api/bookings/create",
-  UPDATE_BOOKING: (id: string) => `/api/bookings/${id}/update`,
-  CANCEL_BOOKING: (id: string) => `/api/bookings/${id}/cancel`,
+  BOOKINGS: "/bookings",
+  BOOKING_BY_ID: (id: string) => `/bookings/${id}`,
+  CREATE_BOOKING: "/bookings/create",
+  UPDATE_BOOKING: (id: string) => `/bookings/${id}/update`,
+  CANCEL_BOOKING: (id: string) => `/bookings/${id}/cancel`,
 
   // Avis (reviews)
-  REVIEWS: "/api/reviews",
-  REVIEW_BY_ID: (id: string) => `/api/reviews/${id}`,
+  REVIEWS: "/reviews",
+  REVIEW_BY_ID: (id: string) => `/reviews/${id}`,
   REVIEWS_FOR_LISTING: (listingId: string) =>
-    `/api/listings/${listingId}/reviews`,
-  ADD_REVIEW: (listingId: string) => `/api/listings/${listingId}/reviews/add`,
+    `/listings/${listingId}/reviews`,
+  ADD_REVIEW: (listingId: string) => `/listings/${listingId}/reviews/add`,
 
   // Disponibilités
   AVAILABILITY: (listingId: string) =>
-    `/api/listings/${listingId}/availability`,
+    `/listings/${listingId}/availability`,
   CREATE_AVAILABILITY: (listingId: string) =>
-    `/api/listings/${listingId}/availability/add`,
-  UPDATE_AVAILABILITY: (id: string) => `/api/availability/${id}/update`,
-  DELETE_AVAILABILITY: (id: string) => `/api/availability/${id}/delete`,
+    `/listings/${listingId}/availability/add`,
+  UPDATE_AVAILABILITY: (id: string) => `/availability/${id}/update`,
+  DELETE_AVAILABILITY: (id: string) => `/availability/${id}/delete`,
 };

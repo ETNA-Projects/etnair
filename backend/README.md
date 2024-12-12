@@ -18,9 +18,9 @@ docker exec -it etnair_postgres psql -U etnair_user -d etnair_db
 docker exec -it etnair_api bash
 
 Pour configué un nouveau server-base dans pgadmin (faire la connexion)
+name : etnair_db
 user : etnair_user
 password : etnair_pass
-name : etnair_db
 port : 5432
 
 docker build -t maxymc/etnair-api:latest .

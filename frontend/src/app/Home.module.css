@@ -1,0 +1,88 @@
+/* Conteneur principal */
+.main {
+  @apply flex flex-col items-center bg-gray-50;
+}
+
+/* Hero Section */
+.hero {
+  @apply relative w-full h-[80vh] flex items-center justify-center overflow-hidden;
+}
+
+.heroOverlay {
+  @apply absolute inset-0 bg-black bg-opacity-40 z-10;
+}
+
+.heroContent {
+  @apply relative z-20 text-center text-white;
+}
+
+.title {
+  @apply text-5xl font-extrabold mb-4 drop-shadow-lg;
+}
+
+.subtitle {
+  @apply text-lg font-medium mb-6 drop-shadow-md;
+}
+
+.heroButton {
+  @apply px-6 py-3 bg-blue-600 text-white font-semibold rounded-full shadow-lg hover:bg-blue-700 hover:scale-105 transition-transform duration-300 ease-in-out;
+}
+
+.heroImage {
+  @apply absolute inset-0;
+}
+
+.image {
+  @apply w-full h-full object-cover;
+}
+
+/* Gallery Section */
+.gallery {
+  @apply w-full max-w-7xl mx-auto mt-16 px-6;
+}
+
+.galleryTitle {
+  @apply text-3xl font-bold text-gray-800 mb-8 text-center;
+}
+
+.galleryGrid {
+  @apply grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8;
+}
+
+.galleryItem {
+  @apply bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300;
+}
+
+.galleryImage {
+  @apply w-full h-48 object-cover;
+}
+
+.galleryText {
+  @apply p-4 text-center text-gray-700 font-medium;
+}
+
+/* Call to Action Section */
+.cta {
+  @apply relative w-full h-[50vh] flex items-center justify-center overflow-hidden;
+  @apply mt-20 py-12; /* Padding et marges pour l'espacement avec les autres sections */
+  background-image: url('/images/rocheuse.jpg'); /* Vous pouvez changer cette image */
+  background-size: cover;
+  background-position: center;
+}
+
+.ctaOverlay {
+  @apply absolute inset-0 bg-black bg-opacity-50; /* Superposition sombre sur l'image */
+}
+
+.ctaContent {
+  @apply relative z-10 text-center text-white flex flex-col items-center px-4;
+}
+
+.ctaText {
+  @apply text-4xl sm:text-5xl font-extrabold mb-6 drop-shadow-lg;
+}
+
+.ctaButton {
+  @apply px-8 py-4 bg-blue-600 text-white font-semibold rounded-lg shadow-lg;
+  @apply hover:bg-blue-700 hover:scale-105 transition-transform duration-300;
+}

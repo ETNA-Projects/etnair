@@ -3,11 +3,14 @@
 import { useState } from "react";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import UserService from "@/services/user.service";
+import { RegisterRequestDto } from "@/types/registerRequest.dto";
+import styles from "./Register.module.css";
 
 export default function RegisterPage() {
+  const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleRegister = async (e: React.FormEvent) => {
@@ -15,29 +18,8 @@ export default function RegisterPage() {
     setErrorMessage(null);
 
     try {
-      const response = await fetch("http://localhost:3000/api/auth/register", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ nom: name, email, mot_de_passe: password }),
-      });
-      const data = await response.json();
-
-      if (!response.ok) {
-        const errorMessage = data.error || "Erreur inconnue.";
-        setErrorMessage(errorMessage);
-        toast.error(errorMessage, {
-          position: "top-center",
-          autoClose: 3000,
-          hideProgressBar: false,
-          closeOnClick: true,
-          pauseOnHover: true,
-          draggable: true,
-          theme: "colored",
-        });
-        return;
-      }
+      const registerRequest = new RegisterRequestDto(name, email, password);
+      await UserService.register(registerRequest);
 
       toast.success("Inscription réussie !", {
         position: "top-center",
@@ -48,15 +30,14 @@ export default function RegisterPage() {
         draggable: true,
         theme: "colored",
       });
-      console.log("Utilisateur inscrit :", data);
 
       setTimeout(() => {
         window.location.href = "/login";
       }, 2000);
-    } catch (error: unknown) {
-      console.error("Erreur d'inscription :", error);
-      setErrorMessage("Une erreur est survenue. Veuillez réessayer.");
-      toast.error("Une erreur est survenue. Veuillez réessayer.", {
+    } catch (error: any) {
+      console.error("Erreur lors de l'inscription :", error);
+      setErrorMessage(error.message || "Une erreur est survenue.");
+      toast.error(error.message || "Une erreur est survenue.", {
         position: "top-center",
         autoClose: 3000,
         hideProgressBar: false,
@@ -69,58 +50,52 @@ export default function RegisterPage() {
   };
 
   return (
-    <main className="flex flex-col items-center justify-center min-h-screen bg-gray-100">
-      <h1 className="text-3xl font-bold text-blue-600 mb-6">Inscription</h1>
-      <form
-        onSubmit={handleRegister}
-        className="bg-white p-6 rounded-lg shadow-md w-full max-w-sm"
-      >
-        <div className="mb-4">
-          <label htmlFor="name" className="block text-gray-700">
+    <main className={styles.main}>
+      <h1 className={styles.title}>Inscription</h1>
+      <form onSubmit={handleRegister} className={styles.form}>
+        <div className={styles.formGroup}>
+          <label htmlFor="name" className={styles.label}>
             Nom
           </label>
           <input
             type="text"
             id="name"
-            className="mt-2 w-full p-2 border rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={styles.input}
             placeholder="Entrez votre nom"
             value={name}
             onChange={(e) => setName(e.target.value)}
           />
         </div>
-        <div className="mb-4">
-          <label htmlFor="email" className="block text-gray-700">
+        <div className={styles.formGroup}>
+          <label htmlFor="email" className={styles.label}>
             Email
           </label>
           <input
             type="email"
             id="email"
-            className="mt-2 w-full p-2 border rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={styles.input}
             placeholder="Entrez votre email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
         </div>
-        <div className="mb-4">
-          <label htmlFor="password" className="block text-gray-700">
+        <div className={styles.formGroup}>
+          <label htmlFor="password" className={styles.label}>
             Mot de passe
           </label>
           <input
             type="password"
             id="password"
-            className="mt-2 w-full p-2 border rounded-md text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className={styles.input}
             placeholder="Entrez votre mot de passe"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>
         {errorMessage && (
-          <div className="mb-4 text-red-500 text-sm">{errorMessage}</div>
+          <div className={styles.errorMessage}>{errorMessage}</div>
         )}
-        <button
-          type="submit"
-          className="w-full bg-blue-500 text-white py-2 rounded-md hover:bg-blue-600 transition duration-200"
-        >
+        <button type="submit" className={styles.button}>
           S'inscrire
         </button>
       </form>

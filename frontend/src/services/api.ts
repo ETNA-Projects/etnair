@@ -4,6 +4,7 @@ const api = axios.create({
     baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3000/api",
     headers: {
         "Content-Type": "application/json",
+        'Authorization': 'Bearer ' + validToken()
     },
 });
 
@@ -17,3 +18,10 @@ api.interceptors.response.use(
 );
 
 export default api;
+
+function validToken() {
+    if (typeof window !== 'undefined') {
+        return localStorage.getItem('token');
+    }
+}
+
