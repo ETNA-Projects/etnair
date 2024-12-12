@@ -15,6 +15,11 @@ const ListingPage = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [totalResults, setTotalResults] = useState(0);
+    const [searchParams, setSearchParams] = useState({
+        location: '',
+        startDate: null,
+        endDate: null
+    });
     const listingsPerPage = 10;
 
     useEffect(() => {
@@ -23,13 +28,13 @@ const ListingPage = () => {
 
             try {
                 const response = await ListingService.searchListings(
-                    '', // location
-                    '', // startDate
-                    '', // endDate
-                    currentPage, // page
-                    listingsPerPage, // limit
-                    'created_at', // orderBy
-                    'desc' // order
+                    searchParams.location,
+                    searchParams.startDate ? searchParams.startDate.toISOString() : '',
+                    searchParams.endDate ? searchParams.endDate.toISOString() : '',
+                    currentPage,
+                    listingsPerPage,
+                    'created_at',
+                    'desc'
                 );
                 console.log("Response:", response);
                 const { data, pagination } = response;
@@ -44,7 +49,7 @@ const ListingPage = () => {
         };
 
         fetchListings();
-    }, [currentPage]);
+    }, [currentPage, searchParams]);
 
     const { listings, isLoading, error } = state;
 
@@ -60,7 +65,7 @@ const ListingPage = () => {
         router.push(`/listing/${id}`);
     };
 
-    const handleSearchResults = (results: { data: any[]; pagination: any }) => {
+    const handleSearchResults = (results: { data: any[]; pagination: any }, params: any) => {
         console.log("Results:", results);
 
         const { data, pagination } = results;
@@ -71,6 +76,8 @@ const ListingPage = () => {
                 payload: data,
                 pagination: pagination
             });
+
+            setSearchParams(params);
             setTotalResults(pagination.total);
             setTotalPages(pagination.totalPages);
             setCurrentPage(pagination.page);
@@ -90,7 +97,7 @@ const ListingPage = () => {
     return (
         <div className={styles.container}>
             <h1 className={styles.title}>Annonces</h1>
-            <Search onSearch={handleSearchResults} />
+            <Search onSearch={handleSearchResults} searchParams={searchParams} />
             <div className={styles.listings}>
                 {Array.isArray(listings) && listings.length > 0 ? (
                     listings.map((listing) => (
