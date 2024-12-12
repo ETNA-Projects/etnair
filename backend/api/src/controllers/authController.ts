@@ -35,8 +35,40 @@ export const login = async (req: Request, res: Response) => {
   }
 };
 
-// Déconnexion (optionnel)
+// Rafraîchir le token
+export const refreshToken = async (req: Request, res: Response) => {
+  const { refreshToken } = req.body;
+
+  if (!refreshToken) {
+    res.status(400).json({ error: 'Refresh token manquant' });
+    return;
+  }
+
+  try {
+    const result = await authService.refreshToken(refreshToken);
+    res.status(200).json(result);
+  } catch (error) {
+    if (error instanceof Error) {
+      res.status(401).json({ error: error.message });
+    } else {
+      res.status(401).json({ error: 'Une erreur inconnue est survenue' });
+    }
+  }
+};
+
+// Déconnexion
 export const logout = async (req: Request, res: Response) => {
-  // Pour une application stateless (sans sessions), le logout côté serveur peut être un no-op.
-  res.status(200).json({ message: 'Déconnexion réussie' });
+  const { refreshToken } = req.body;
+
+  if (!refreshToken) {
+    res.status(400).json({ error: 'Refresh token manquant' });
+    return;
+  }
+
+  try {
+    await authService.logout(refreshToken);
+    res.status(200).json({ message: 'Déconnexion réussie' });
+  } catch (error) {
+    res.status(500).json({ error: 'Erreur lors de la déconnexion' });
+  }
 };

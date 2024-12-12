@@ -2,3 +2,9 @@
 *.sh text eol=lf
 *.ts text eol=lf
 *.json text eol=lf
+
+# Traiter tous les fichiers dans le dossier prisma/
+prisma/* text eol=lf
+
+# Traiter tous les fichiers dans le dossier src/models/
+src/models/* text eol=lf

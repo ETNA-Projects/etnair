@@ -2,7 +2,12 @@
 import express from 'express';
 import { validate } from '../middleware/validateEndpoint'; // Assurez-vous que le chemin est correct
 import { body } from 'express-validator';
-import { register, login, logout } from '../controllers/authController';
+import {
+  register,
+  login,
+  logout,
+  refreshToken,
+} from '../controllers/authController';
 
 const router = express.Router();
 
@@ -63,7 +68,6 @@ const authController = require('../controllers/authController');
  *                 error:
  *                   type: string
  */
-
 
 router.post(
   '/register',
@@ -176,6 +180,20 @@ router.post(
  *   post:
  *     summary: Déconnexion de l'utilisateur
  *     tags: [Auth]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - refreshToken
+ *             properties:
+ *               refreshToken:
+ *                 type: string
+ *                 description: Le refresh token à invalider
  *     responses:
  *       200:
  *         description: Déconnexion réussie
@@ -186,7 +204,75 @@ router.post(
  *               properties:
  *                 message:
  *                   type: string
+ *       400:
+ *         description: Refresh token manquant
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
  */
 router.post('/logout', logout);
 
+/**
+ * @swagger
+ * /refresh-token:
+ *   post:
+ *     summary: Rafraîchit le token d'accès à l'aide d'un refresh token valide
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - refreshToken
+ *             properties:
+ *               refreshToken:
+ *                 type: string
+ *                 description: Le refresh token valide
+ *     responses:
+ *       200:
+ *         description: Nouveau token d'accès généré avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 accessToken:
+ *                   type: string
+ *                   description: Le nouveau token d'accès
+ *       400:
+ *         description: Erreur de validation ou refresh token manquant
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *       401:
+ *         description: Refresh token invalide ou expiré
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ */
+router.post(
+  '/refresh-token',
+  validate([
+    body('refreshToken')
+      .notEmpty()
+      .withMessage('Le refresh token est requis')
+      .isString()
+      .withMessage('Le refresh token doit être une chaîne de caractères'),
+  ]),
+  refreshToken
+);
 export default router;

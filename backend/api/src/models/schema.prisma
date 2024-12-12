@@ -1,6 +1,7 @@
 generator client {
-  provider = "prisma-client-js"
-  output   = "../src/models"
+  provider      = "prisma-client-js"
+  output        = "../src/models"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
 }
 
 datasource db {
@@ -152,6 +153,18 @@ model Users {
   createdUsers         Users[]         @relation("Users_created_byToUsers")
   updatedByUser        Users?          @relation("Users_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
   updatedUsers         Users[]         @relation("Users_updated_byToUsers")
+  RefreshToken         RefreshToken[]
+}
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  userId    Int
+  createdAt DateTime @default(now())
+
+  user Users @relation(fields: [userId], references: [id])
+
+  @@index([userId])
 }
 
 enum booking_status {
