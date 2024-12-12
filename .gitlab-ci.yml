@@ -4,10 +4,10 @@ stages:
   - deploy
 
 variables:
-  DOCKER_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+  DOCKER_IMAGE: "maxymc/etnair-api:$CI_COMMIT_SHA"
 
 before_script:
-  - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+  - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin
 
 test:
   stage: test
@@ -26,7 +26,7 @@ build:
   services:
     - docker:dind
   script:
-    - docker build -t $DOCKER_IMAGE ./api
+    - docker build -t $DOCKER_IMAGE ./backend/api
     - docker push $DOCKER_IMAGE
 
 deploy:
