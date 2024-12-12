@@ -105,6 +105,19 @@ CREATE TABLE "Availability" (
   "updated_by" int
 );
 
+-- CreateTable
+CREATE TABLE "RefreshToken" (
+    "id" SERIAL NOT NULL,
+    "token" TEXT NOT NULL,
+    "userId" INTEGER NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "RefreshToken_pkey" PRIMARY KEY ("id")
+);
+-- AddForeignKey
+ALTER TABLE "RefreshToken" ADD CONSTRAINT "RefreshToken_userId_fkey" FOREIGN KEY ("userId") REFERENCES "Users"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+
 ALTER TABLE "Availability" ADD FOREIGN KEY ("listing_id") REFERENCES "Listings" ("id");
 
 ALTER TABLE "Users" ADD FOREIGN KEY ("created_by") REFERENCES "Users" ("id");
