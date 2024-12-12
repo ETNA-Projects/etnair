@@ -36,64 +36,6 @@ export class ListingService {
   }
 
   async createListing(data: ListingData) {
-    // Validation des champs requis
-    const requiredFields = [
-      'title',
-      'description',
-      'price',
-      'address',
-      'city',
-      'country',
-      'property_type',
-      'area',
-      'capacity',
-      'status',
-    ];
-
-    const missingFields = requiredFields.filter(
-      (field) => !data[field as keyof ListingData]
-    );
-
-    if (missingFields.length > 0) {
-      throw new Error(
-        `Tous les champs sont requis: ${missingFields.join(', ')}`
-      );
-    }
-
-    // Conversion des valeurs numériques
-    const parsedPrice =
-      typeof data.price === 'string' ? parseFloat(data.price) : data.price;
-    const parsedArea =
-      typeof data.area === 'string' ? parseFloat(data.area) : data.area;
-    const parsedCapacity =
-      typeof data.capacity === 'string'
-        ? parseInt(data.capacity, 10)
-        : data.capacity;
-
-    if (isNaN(parsedPrice) || isNaN(parsedArea) || isNaN(parsedCapacity)) {
-      throw new Error(
-        'Les valeurs de prix, surface et capacité doivent être numériques.'
-      );
-    }
-
-    // Validation des enums
-    const enumStatus =
-      listing_status[data.status as keyof typeof listing_status];
-    if (!enumStatus) {
-      throw new Error('Valeur de statut invalide');
-    }
-
-    const enumPropertyType =
-      property_type[data.property_type as keyof typeof property_type];
-    if (!enumPropertyType) {
-      throw new Error('Valeur de type de propriété invalide');
-    }
-
-    data.price = parsedPrice;
-    data.area = parsedArea;
-    data.capacity = parsedCapacity;
-    data.status = enumStatus;
-    data.property_type = enumPropertyType;
     return this.repository.create({
       ...data,
       user_id: data.created_by,
@@ -106,31 +48,6 @@ async getAllListing() {
     // Validation des champs optionnels
     const updateData: any = {};
 
-    if (data.title !== undefined) updateData.title = data.title;
-    if (data.description !== undefined)
-      updateData.description = data.description;
-    if (data.price !== undefined) updateData.price = data.price;
-    if (data.address !== undefined) updateData.address = data.address;
-    if (data.city !== undefined) updateData.city = data.city;
-    if (data.country !== undefined) updateData.country = data.country;
-    if (data.property_type !== undefined) {
-      const enumPropertyType =
-        property_type[data.property_type as keyof typeof property_type];
-      if (!enumPropertyType) {
-        throw new Error('Valeur de type de propriété invalide');
-      }
-      updateData.property_type = enumPropertyType;
-    }
-    if (data.area !== undefined) updateData.area = data.area;
-    if (data.capacity !== undefined) updateData.capacity = data.capacity;
-    if (data.status !== undefined) {
-      const enumStatus =
-        listing_status[data.status as keyof typeof listing_status];
-      if (!enumStatus) {
-        throw new Error('Valeur de statut invalide');
-      }
-      updateData.status = enumStatus;
-    }
     if (data.availabilities && data.availabilities.length > 0) {
       updateData.availabilities = data.availabilities;
     }

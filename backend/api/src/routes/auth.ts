@@ -1,14 +1,192 @@
 // authRoutes.ts
 import express from 'express';
+import { validate } from '../middleware/validateEndpoint'; // Assurez-vous que le chemin est correct
+import { body } from 'express-validator';
+import { register, login, logout } from '../controllers/authController';
 
 const router = express.Router();
 
 // Importer le contrôleur des utilisateurs
 const authController = require('../controllers/authController');
+/**
+/**
+ *  @swagger
+ * /register:
+ *   post:
+ *     summary: Inscription d'un nouvel utilisateur
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *               - email
+ *               - password
+ *             properties:
+ *               name:
+ *                 type: string
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       201:
+ *         description: Utilisateur enregistré avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                 token:
+ *                   type: string
+ *                 user:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: integer
+ *                     name:
+ *                       type: string
+ *                     email:
+ *                       type: string
+ *       400:
+ *         description: Erreur de validation ou autre erreur
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ */
 
-router.post('/register', authController.register);
-router.post('/login', authController.login);
-router.post('/logout', authController.logout);
 
-module.exports = router;
+router.post(
+  '/register',
+  validate([
+    body('name')
+      .notEmpty()
+      .withMessage('Le nom est requis')
+      .isString()
+      .withMessage('Le nom doit être une chaîne de caractères')
+      .trim()
+      .escape(),
+    body('email')
+      .notEmpty()
+      .withMessage("L'email est requis")
+      .isEmail()
+      .withMessage('Email invalide')
+      .normalizeEmail(),
+    body('password')
+      .notEmpty()
+      .withMessage('Le mot de passe est requis')
+      .isLength({ min: 6 })
+      .withMessage('Le mot de passe doit contenir au moins 6 caractères'),
+  ]),
+  register
+);
+/**
+/**
+ * @swagger
+ * /login:
+ *   post:
+ *     summary: Connexion d'un utilisateur
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - password
+ *             properties:
+ *               email:
+ *                 type: string
+ *               password:
+ *                 type: string
+ *     responses:
+ *       200:
+ *         description: Authentification réussie
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                 token:
+ *                   type: string
+ *                 user:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: integer
+ *                     name:
+ *                       type: string
+ *                     email:
+ *                       type: string
+ *                     UserRole_UserRole_user_idToUsers:
+ *                       type: array
+ *                       items:
+ *                         type: object
+ *                         properties:
+ *                           Roles:
+ *                             type: object
+ *                             properties:
+ *                               name:
+ *                                 type: string
+ *       400:
+ *         description: Email ou mot de passe incorrect
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ */
 
+// Route pour la connexion avec validations
+router.post(
+  '/login',
+  validate([
+    body('email')
+      .notEmpty()
+      .withMessage("L'email est requis")
+      .isEmail()
+      .withMessage('Email invalide')
+      .normalizeEmail(),
+    body('password')
+      .notEmpty()
+      .withMessage('Le mot de passe est requis')
+      .isLength({ min: 6 })
+      .withMessage('Le mot de passe doit contenir au moins 6 caractères'),
+  ]),
+  login
+);
+/**
+ * @swagger
+ * /logout:
+ *   post:
+ *     summary: Déconnexion de l'utilisateur
+ *     tags: [Auth]
+ *     responses:
+ *       200:
+ *         description: Déconnexion réussie
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ */
+router.post('/logout', logout);
+
+export default router;

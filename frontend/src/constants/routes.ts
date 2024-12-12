@@ -10,6 +10,7 @@ export const PAGE_URL = {
   LISTING_DETAILS: (id: string) => `/listings/${id}`, // Page générique pour une annonce spécifique
   LISTING_CREATE: "/listings/create", // Formulaire de création
   LISTING_EDIT: (id: string) => `/listings/${id}/edit`, // Formulaire d'édition
+  LISTING_SEARCH: '/listings/search', // Route pour la recherche
 
   // My Listings (annonces de l'utilisateur connecté)
   MY_LISTINGS: "/my-listings", // Mes annonces
@@ -55,6 +56,7 @@ export const API_ROUTES = {
   CREATE_LISTING: "/listings/create",
   UPDATE_LISTING: (id: string) => `/listings/${id}/update`,
   DELETE_LISTING: (id: string) => `/listings/${id}/delete`,
+  LISTING_SEARCH: '/listings/search',
 
   // Réservations
   BOOKINGS: "/bookings",
