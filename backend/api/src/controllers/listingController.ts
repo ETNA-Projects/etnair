@@ -31,6 +31,22 @@ const getListingById = async (req: Request, res: Response): Promise<void> => {
   }
 };
 
+const getMyListings = async (req: Request, res: Response): Promise<void> => {
+  const user = (req as any).user;
+  if (!user || !user.id) {
+    res.status(401).json({ error: 'Utilisateur non authentifié' });
+    return;
+  }
+
+  try {
+    const listings = await listingService.getMyListings(user.id);
+    res.json(listings);
+  } catch (error: any) {
+    console.error('Erreur de récupération des annonces:', error);
+    res.status(500).json({ error: 'Erreur de récupération des annonces' });
+  }
+}
+
 const createListing = async (req: Request, res: Response): Promise<void> => {
   try {
     const user = (req as any).user;
@@ -177,6 +193,7 @@ const getReviewsByListingId = async (
 export {
   getListings,
   getListingById,
+  getMyListings,
   createListing,
   updateListing,
   deleteListing,

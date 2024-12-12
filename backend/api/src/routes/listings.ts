@@ -2,6 +2,7 @@ import express from 'express';
 import {
   getListings,
   getListingById,
+  getMyListings,
   createListing,
   updateListing,
   deleteListing,
@@ -14,6 +15,7 @@ import { body, param, query } from 'express-validator';
 import { validate, validateIdParam } from '../middleware/validateEndpoint';
 
 const router = express.Router();
+
 
 /**
  * @swagger
@@ -74,9 +76,16 @@ const router = express.Router();
  *         capacity:
  *           type: integer
  *         images:
- *           type: array
- *           items:
+ *           type: object
+ *           properties:
+ *            url:
  *             type: string
+ *            id:
+ *             type: integer
+ *            description:
+ *             type: string
+ *            order:
+ *             type: integer
  *         availabilities:
  *           type: array
  *           items:
@@ -88,6 +97,14 @@ const router = express.Router();
  *               end_date:
  *                 type: string
  *                 format: date
+ *         Bookings:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/Booking'
+ *         Reviews:
+ *           type: array
+ *           items:
+ *             $ref: '#/components/schemas/Review'
  */
 
 /**
@@ -106,7 +123,28 @@ const router = express.Router();
  *               items:
  *                 $ref: '#/components/schemas/Listing'
  */
-router.get('/', getListings);
+
+
+/**
+ * @swagger
+ * /listings/my-listings:
+ *   get:
+ *     summary: Obtenir les annonces de l'utilisateur connecté
+ *     tags: [Listing]
+ *     responses:
+ *       200:
+ *         description: Liste des annonces de l'utilisateur connecté
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Listing'
+ *       401:
+ *         description: Utilisateur non authentifié
+ */
+
+
 
 /**
  * @swagger
@@ -163,45 +201,6 @@ router.get('/', getListings);
  *               items:
  *                 $ref: '#/components/schemas/Listing'
  */
-// Route pour rechercher des listings avec validation des paramètres de requête si nécessaire
-router.get(
-  '/search',
-  validate([
-    query('location')
-      .optional({ nullable: true })
-      .isString()
-      .withMessage('Le paramètre location doit être une chaîne de caractères'),
-    query('startDate')
-      .optional({ nullable: true, checkFalsy: true })
-      .isISO8601()
-      .withMessage('Le paramètre startDate doit être une date valide'),
-    query('endDate')
-      .optional({ nullable: true, checkFalsy: true })
-      .isISO8601()
-      .withMessage('Le paramètre endDate doit être une date valide'),
-    query('page')
-      .optional({ nullable: true, checkFalsy: true })
-      .isInt({ gt: 0 })
-      .withMessage('Le paramètre page doit être un entier positif')
-      .toInt(),
-    query('limit')
-      .optional({ nullable: true, checkFalsy: true })
-      .isInt({ gt: 0 })
-      .withMessage('Le paramètre limit doit être un entier positif')
-      .toInt(),
-    query('orderBy')
-      .optional({ nullable: true, checkFalsy: true })
-      .isString()
-      .isIn(['price', 'created_at', 'title', 'city', 'country'])
-      .withMessage('Le paramètre orderBy doit être une chaîne de caractères valide (price, created_at, title, city, country)'),
-    query('order')
-      .optional({ nullable: true, checkFalsy: true })
-      .isString()
-      .isIn(['asc', 'desc'])
-      .withMessage('Le paramètre order doit être "asc" ou "desc"'),
-  ]),
-  searchListings
-);
 
 /**
  * @swagger
@@ -226,8 +225,6 @@ router.get(
  *       404:
  *         description: Annonce non trouvée
  */
-// Route pour obtenir un listing par ID avec validation
-router.get('/:id', validateIdParam, getListingById);
 
 /**
  * @swagger
@@ -280,39 +277,6 @@ router.get('/:id', validateIdParam, getListingById);
  *       400:
  *         description: Mauvaise requête
  */
-router.post(
-  '/',
-  uploadListings.array('images', 10),
-  setUserFields,
-  validate([
-    body('title').notEmpty().withMessage('Le titre est obligatoire'),
-    body('description')
-      .notEmpty()
-      .withMessage('La description est obligatoire'),
-    body('price')
-      .isFloat({ gt: 0 })
-      .withMessage('Le prix doit être un nombre positif')
-      .toFloat(),
-    body('address').notEmpty().withMessage("L'adresse est obligatoire"),
-    body('city').notEmpty().withMessage('La ville est obligatoire'),
-    body('country').notEmpty().withMessage('Le pays est obligatoire'),
-    body('property_type')
-      .isIn(['apartment', 'house', 'studio'])
-      .withMessage('Type de propriété invalide (apartment, house, studio)'),
-    body('area')
-      .isFloat({ gt: 0 })
-      .withMessage('La surface doit être un nombre positif')
-      .toFloat(),
-    body('capacity')
-      .isInt({ gt: 0 })
-      .withMessage('La capacité doit être un entier positif')
-      .toInt(),
-    body('status')
-      .isIn(['draft', 'published', 'archived'])
-      .withMessage('Statut invalide (draft, published, archived)')
-  ]),
-  createListing
-);
 
 /**
  * @swagger
@@ -375,6 +339,140 @@ router.post(
  *         description: Annonce non trouvée
  */
 
+/**
+ * @swagger
+ * /listings/{id}:
+ *   delete:
+ *     summary: Supprimer une annonce
+ *     tags: [Listing]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: ID de l'annonce
+ *     responses:
+ *       200:
+ *         description: Annonce supprimée avec succès
+ *       404:
+ *         description: Annonce non trouvée
+ */
+
+/**
+ * @swagger
+ * /listings/{id}/commentaires:
+ *   get:
+ *     summary: Obtenir les avis pour une annonce
+ *     tags: [Listing]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: ID de l'annonce
+ *       - in: query
+ *         name: orderBy
+ *         schema:
+ *           type: string
+ *         description: Champ de tri
+ *       - in: query
+ *         name: order
+ *         schema:
+ *           type: string
+ *           enum: [asc, desc]
+ *         description: Direction du tri
+ *     responses:
+ *       200:
+ *         description: Liste des avis
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Review'
+ *       404:
+ *         description: Annonce non trouvée
+ */
+
+router.get('/', getListings);
+
+router.get('/my-listings', getMyListings); 
+router.get(
+  '/search',
+  validate([
+    query('location')
+      .optional({ nullable: true })
+      .isString()
+      .withMessage('Le paramètre location doit être une chaîne de caractères'),
+    query('startDate')
+      .optional({ nullable: true, checkFalsy: true })
+      .isISO8601()
+      .withMessage('Le paramètre startDate doit être une date valide'),
+    query('endDate')
+      .optional({ nullable: true, checkFalsy: true })
+      .isISO8601()
+      .withMessage('Le paramètre endDate doit être une date valide'),
+    query('page')
+      .optional({ nullable: true, checkFalsy: true })
+      .isInt({ gt: 0 })
+      .withMessage('Le paramètre page doit être un entier positif')
+      .toInt(),
+    query('limit')
+      .optional({ nullable: true, checkFalsy: true })
+      .isInt({ gt: 0 })
+      .withMessage('Le paramètre limit doit être un entier positif')
+      .toInt(),
+    query('orderBy')
+      .optional({ nullable: true, checkFalsy: true })
+      .isString()
+      .isIn(['price', 'created_at', 'title', 'city', 'country'])
+      .withMessage('Le paramètre orderBy doit être une chaîne de caractères valide (price, created_at, title, city, country)'),
+    query('order')
+      .optional({ nullable: true, checkFalsy: true })
+      .isString()
+      .isIn(['asc', 'desc'])
+      .withMessage('Le paramètre order doit être "asc" ou "desc"'),
+  ]),
+  searchListings
+);
+router.get('/:id', validateIdParam, getListingById);
+
+router.post(
+  '/',
+  uploadListings.array('images', 10),
+  setUserFields,
+  validate([
+    body('title').notEmpty().withMessage('Le titre est obligatoire'),
+    body('description')
+      .notEmpty()
+      .withMessage('La description est obligatoire'),
+    body('price')
+      .isFloat({ gt: 0 })
+      .withMessage('Le prix doit être un nombre positif')
+      .toFloat(),
+    body('address').notEmpty().withMessage("L'adresse est obligatoire"),
+    body('city').notEmpty().withMessage('La ville est obligatoire'),
+    body('country').notEmpty().withMessage('Le pays est obligatoire'),
+    body('property_type')
+      .isIn(['apartment', 'house', 'studio'])
+      .withMessage('Type de propriété invalide (apartment, house, studio)'),
+    body('area')
+      .isFloat({ gt: 0 })
+      .withMessage('La surface doit être un nombre positif')
+      .toFloat(),
+    body('capacity')
+      .isInt({ gt: 0 })
+      .withMessage('La capacité doit être un entier positif')
+      .toInt(),
+    body('status')
+      .isIn(['draft', 'published', 'archived'])
+      .withMessage('Statut invalide (draft, published, archived)')
+  ]),
+  createListing
+);
+
 router.patch(
   '/:id',
   validateIdParam, // Valide le paramètre 'id'
@@ -430,63 +528,8 @@ router.patch(
   updateListing
 );
 
-/**
- * @swagger
- * /listings/{id}:
- *   delete:
- *     summary: Supprimer une annonce
- *     tags: [Listing]
- *     parameters:
- *       - in: path
- *         name: id
- *         schema:
- *           type: integer
- *         required: true
- *         description: ID de l'annonce
- *     responses:
- *       200:
- *         description: Annonce supprimée avec succès
- *       404:
- *         description: Annonce non trouvée
- */
 router.delete('/:id', validateIdParam, deleteListing);
 
-/**
- * @swagger
- * /listings/{id}/commentaires:
- *   get:
- *     summary: Obtenir les avis pour une annonce
- *     tags: [Listing]
- *     parameters:
- *       - in: path
- *         name: id
- *         schema:
- *           type: integer
- *         required: true
- *         description: ID de l'annonce
- *       - in: query
- *         name: orderBy
- *         schema:
- *           type: string
- *         description: Champ de tri
- *       - in: query
- *         name: order
- *         schema:
- *           type: string
- *           enum: [asc, desc]
- *         description: Direction du tri
- *     responses:
- *       200:
- *         description: Liste des avis
- *         content:
- *           application/json:
- *             schema:
- *               type: array
- *               items:
- *                 $ref: '#/components/schemas/Review'
- *       404:
- *         description: Annonce non trouvée
- */
 // Route pour obtenir les commentaires d'un listing par ID
 router.get('/:id/commentaires', validateIdParam,
   validate([
@@ -504,5 +547,8 @@ router.get('/:id/commentaires', validateIdParam,
     .escape(),
   ]),
   getReviewsByListingId);
+
+
+
 
 export default router;

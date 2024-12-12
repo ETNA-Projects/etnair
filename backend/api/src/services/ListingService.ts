@@ -28,7 +28,9 @@ interface ListingData {
 }
 
 export class ListingService {
-  
+  async getMyListings(userId: number) {
+    return await this.repository.getByUserId(userId);
+  }
   private repository: ListingRepository;
 
   constructor() {
