@@ -142,8 +142,6 @@ const router = express.Router();
  *       500:
  *         description: Erreur interne du serveur.
  * 
- * @swagger
- * /users/{id}:
  *   put:
  *     summary: Mettre à jour un utilisateur par ID
  *     tags: [Utilisateurs]
@@ -183,7 +181,6 @@ const router = express.Router();
  *         description: Utilisateur mis à jour avec succès.
  *         content:
  *           application/json:
- * /users/{id}:
  *   delete:
  *     summary: Supprimer un utilisateur par ID
  *     tags: [Utilisateurs]
