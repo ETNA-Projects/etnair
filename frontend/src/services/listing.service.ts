@@ -74,6 +74,28 @@ class ListingService {
 			);
 		}
 	};
+	searchListings = async (
+		location: string,
+		startDate: string,
+		endDate: string,
+		page: number = 1,
+		limit: number = 10,
+		orderBy: string = 'created_at',
+		order: 'asc' | 'desc' = 'desc'
+	): Promise<Listing[]> => {
+		try {
+			const response = await api.get<IListing[]>(API_ROUTES.LISTING_SEARCH, {
+				params: { location, startDate, endDate, page, limit, orderBy, order },
+			});
+			return response.data.map(Listing.fromJson);
+		} catch (error: any) {
+			console.error('Erreur dans le service searchListings:', error.message);
+			throw new Error(
+				error.response?.data?.message || 'Erreur pendant la recherche des annonces'
+			);
+		}
+	};
+	
 }
 
 export default new ListingService();
