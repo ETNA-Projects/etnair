@@ -451,7 +451,6 @@ router.patch(
  */
 router.delete('/:id', validateIdParam, deleteListing);
 
-
 /**
  * @swagger
  * /listings/{id}/commentaires:
@@ -505,8 +504,5 @@ router.get('/:id/commentaires', validateIdParam,
     .escape(),
   ]),
   getReviewsByListingId);
-
-
-
 
 export default router;

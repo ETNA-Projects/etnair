@@ -2,6 +2,19 @@ import { PrismaClient, listing_status, property_type } from '../models/index';
 
 const prisma = new PrismaClient();
 
+export const availabilitySelect = {
+  id: true,
+  start_date: true,
+  end_date: true,
+};
+
+export const imageListingSelect = {
+  id: true,
+  url: true,
+  description: true,
+  order: true,
+};
+
 interface ListingUpdateData {
   title?: string;
   description?: string;
@@ -45,20 +58,10 @@ export class ListingRepository {
         updated_at: true,
         updated_by: true,
         Availability: {
-          select: {
-            id: true,
-            start_date: true,
-            end_date: true,
-          },
+          select: availabilitySelect,
         },
         ListingImages: {
-          select: {
-            id: true,
-            url: true,
-            description: true,
-            order: true,
-            added_at: true,
-          },
+          select: imageListingSelect,
         },
         Bookings: true,
         Reviews: true,
@@ -86,20 +89,10 @@ export class ListingRepository {
         updated_at: true,
         updated_by: true,
         Availability: {
-          select: {
-            id: true,
-            start_date: true,
-            end_date: true,
-          },
+          select: availabilitySelect,
         },
         ListingImages: {
-          select: {
-            id: true,
-            url: true,
-            description: true,
-            order: true,
-            added_at: true,
-          },
+          select: imageListingSelect,
         },
         Bookings: true,
         Reviews: true,
@@ -175,20 +168,10 @@ export class ListingRepository {
         updated_at: true,
         updated_by: true,
         Availability: {
-          select: {
-            id: true,
-            start_date: true,
-            end_date: true,
-          },
+          select: availabilitySelect,
         },
         ListingImages: {
-          select: {
-            id: true,
-            url: true,
-            description: true,
-            order: true,
-            added_at: true,
-          },
+          select: imageListingSelect,
         },
       },
     });
@@ -251,9 +234,13 @@ export class ListingRepository {
               },
             }),
         },
-        include: {
-          Availability: true,
-          ListingImages: true,
+        select: {
+          Availability: {
+            select: availabilitySelect,
+          },
+          ListingImages: {
+            select: imageListingSelect,
+          },
         },
       });
 
@@ -299,20 +286,10 @@ export class ListingRepository {
         updated_at: true,
         updated_by: true,
         Availability: {
-          select: {
-            id: true,
-            start_date: true,
-            end_date: true,
-          },
+          select: availabilitySelect,
         },
         ListingImages: {
-          select: {
-            id: true,
-            url: true,
-            description: true,
-            order: true,
-            added_at: true,
-          },
+          select: imageListingSelect,
         },
         Bookings: true,
         Reviews: true,
@@ -351,20 +328,10 @@ export class ListingRepository {
         updated_at: true,
         updated_by: true,
         Availability: {
-          select: {
-            id: true,
-            start_date: true,
-            end_date: true,
-          },
+          select: availabilitySelect,
         },
         ListingImages: {
-          select: {
-            id: true,
-            url: true,
-            description: true,
-            order: true,
-            added_at: true,
-          },
+          select: imageListingSelect,
         },
         Bookings: true,
         Reviews: true,
@@ -469,20 +436,10 @@ async searchWithFilters(
         updated_at: true,
         updated_by: true,
         Availability: {
-          select: {
-            id: true,
-            start_date: true,
-            end_date: true,
-          },
+          select: availabilitySelect,
         },
         ListingImages: {
-          select: {
-            id: true,
-            url: true,
-            description: true,
-            order: true,
-            added_at: true,
-          },
+          select: imageListingSelect,
         },
         Bookings: true,
         Reviews: true,
@@ -519,15 +476,19 @@ async searchWithFilters(
       },
     }),
   ]);
+  
+    
+      
+    
 
-  return {
-    data: listings,
-    pagination: {
-      total: totalCount,
-      page,
-      limit,
-      totalPages: Math.ceil(totalCount / limit),
-    },
-  };
-}
+    return {
+      data: listings,
+      pagination: {
+        total: totalCount,
+        page,
+        limit,
+        totalPages: Math.ceil(totalCount / limit),
+      },
+    };
+  }
 }
