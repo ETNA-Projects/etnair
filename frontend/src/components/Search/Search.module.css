@@ -12,3 +12,49 @@
     background-color: white !important;
     /* Fond blanc pour éviter les problèmes */
 }
+.datepicker-custom {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    font-size: 16px;
+    height: 46px;
+    color: #333;
+    background-color: white;
+}
+.search-button {
+    flex: 1;
+    padding: 10px; /* Aligné avec `.input-field` */
+    background-color: #007bff; /* Couleur bleue plus neutre */
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: bold;
+    font-size: 16px;
+    height: 46px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.search-button:hover {
+    background-color: #0056b3; /* Plus sombre au survol */
+}
+.search-fields {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #000000;
+}
+.search-title {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #000000;
+    font-size: 24px;
+}
+.search-container {
+    margin: 1.5em auto 2em auto;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    background-color: white;
+}
