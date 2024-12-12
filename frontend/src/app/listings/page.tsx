@@ -19,32 +19,33 @@ const ListingPage = () => {
 
     useEffect(() => {
         const fetchListings = async () => {
-          dispatch({ type: 'FETCH_START' });
-      
-          try {
-            const response = await ListingService.searchListings(
-              '', // location
-              '', // startDate
-              '', // endDate
-              currentPage, // page
-              listingsPerPage, // limit
-              'created_at', // orderBy
-              'desc' // order
-            );
-            console.log("Response:", response);
-            const { data, pagination } = response; 
-            setTotalResults(pagination.total);
-            setTotalPages(pagination.totalPages);
-            setCurrentPage(pagination.page);
-      
-            dispatch({ type: 'FETCH_SUCCESS', payload: data }); 
-          } catch (error: any) {
-            dispatch({ type: 'FETCH_ERROR', payload: error.message });
-          }
+            dispatch({ type: 'FETCH_START' });
+
+            try {
+                const response = await ListingService.searchListings(
+                    '', // location
+                    '', // startDate
+                    '', // endDate
+                    currentPage, // page
+                    listingsPerPage, // limit
+                    'created_at', // orderBy
+                    'desc' // order
+                );
+                console.log("Response:", response);
+                const { data, pagination } = response;
+                setTotalResults(pagination.total);
+                setTotalPages(pagination.totalPages);
+                setCurrentPage(pagination.page);
+
+                // Mettre à jour les annonces dans le store via dispatch
+                dispatch({ type: 'FETCH_SUCCESS', payload: data }); // Ne stocke que les données des annonces
+            } catch (error: any) {
+                dispatch({ type: 'FETCH_ERROR', payload: error.message });
+            }
         };
-      
+
         fetchListings();
-      }, [currentPage]);
+    }, [currentPage]);
 
     const { listings, isLoading, error } = state;
 
@@ -60,8 +61,22 @@ const ListingPage = () => {
         router.push(`/listing/${id}`);
     };
 
-    const handleSearchResults = (results: any[]) => {
-        dispatch({ type: "FETCH_SUCCESS", payload: results });
+    const handleSearchResults = (results: { data: any[]; pagination: any }) => {
+        console.log("Results:", results);
+        // Extraire les données des annonces uniquement
+        const { data } = results;
+
+        if (data.length > 0) {
+            dispatch({
+                type: "FETCH_SUCCESS",
+                payload: data, // Envoi uniquement les données des annonces
+            });
+        } else {
+            dispatch({
+                type: "FETCH_SUCCESS",
+                payload: [], // Aucune annonce trouvée
+            });
+        }
     };
 
     const handlePageChange = (newPage: number) => {
@@ -73,16 +88,20 @@ const ListingPage = () => {
             <h1 className={styles.title}>Annonces</h1>
             <Search onSearch={handleSearchResults} />
             <div className={styles.listings}>
-                {listings.map((listing) => (
-                    <div
-                        key={listing.id}
-                        className={styles.listing}
-                        onClick={() => handleRedirect(listing.id)}
-                    >
-                        <h2>{listing.title}</h2>
-                        <p>{listing.description}</p>
-                    </div>
-                ))}
+                {Array.isArray(listings) && listings.length > 0 ? (
+                    listings.map((listing) => (
+                        <div
+                            key={listing.id}
+                            className={styles.listing}
+                            onClick={() => handleRedirect(listing.id)}
+                        >
+                            <h2>{listing.title}</h2>
+                            <p>{listing.description}</p>
+                        </div>
+                    ))
+                ) : (
+                    <div>Aucune annonce trouvée.</div>
+                )}
             </div>
 
             {totalPages > 1 && (
