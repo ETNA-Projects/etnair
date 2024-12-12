@@ -3,6 +3,28 @@ const fs = require('fs');
 const path = require('path');
 
 export class UsersService {
+  async getFilteredUsers({ page, limit, sort, order, filters }: { page: number; limit: number; sort: string; order: string; filters: any; }) {
+    // Validation des valeurs numériques
+    if (isNaN(page) || isNaN(limit)) {
+      throw new Error('Les valeurs de page et de limite doivent être numériques.');
+    }
+
+    // Validation des valeurs de tri
+    const validSortFields = ['name', 'email', 'created_at'];
+    if (!validSortFields.includes(sort)) {
+      throw new Error(`Le champ de tri doit être l'un des suivants: ${validSortFields.join(', ')}`);
+    }
+
+    // Validation de l'ordre de tri
+    if (order !== 'asc' && order !== 'desc') {
+      throw new Error("L'ordre de tri doit être 'asc' ou 'desc'.");
+    }
+
+    
+
+    // Appel au repository pour récupérer les utilisateurs filtrés
+    return this.repository.getFiltered({ page, limit, sort, order, filters: filters });
+  }
   private repository: UsersRepository;
 
   constructor() {
