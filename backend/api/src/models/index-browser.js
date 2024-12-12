@@ -117,105 +117,105 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
-exports.Prisma.AnnoncesScalarFieldEnum = {
-  id: 'id',
-  bien_id: 'bien_id',
-  titre: 'titre',
-  description: 'description',
-  prix: 'prix',
-  date_disponible_start: 'date_disponible_start',
-  date_disponible_end: 'date_disponible_end',
-  statut: 'statut',
-  date_creation: 'date_creation',
-  user_creation: 'user_creation',
-  date_modification: 'date_modification',
-  user_modification: 'user_modification'
-};
-
-exports.Prisma.BiensScalarFieldEnum = {
-  id: 'id',
-  utilisateur_id: 'utilisateur_id',
-  nom: 'nom',
-  description: 'description',
-  adresse: 'adresse',
-  ville: 'ville',
-  pays: 'pays',
-  type_logement: 'type_logement',
-  surface: 'surface',
-  capacite: 'capacite',
-  date_creation: 'date_creation',
-  user_creation: 'user_creation',
-  date_modification: 'date_modification',
-  user_modification: 'user_modification'
-};
-
-exports.Prisma.CommentairesScalarFieldEnum = {
-  id: 'id',
-  contenu: 'contenu',
-  note: 'note',
-  utilisateur_id: 'utilisateur_id',
-  annonce_id: 'annonce_id',
-  date_creation: 'date_creation',
-  user_creation: 'user_creation',
-  date_modification: 'date_modification',
-  user_modification: 'user_modification'
-};
-
-exports.Prisma.ImagesBiensScalarFieldEnum = {
-  id: 'id',
-  bien_id: 'bien_id',
-  url: 'url',
-  description: 'description',
-  ordre: 'ordre',
-  date_ajout: 'date_ajout',
-  date_creation: 'date_creation',
-  user_creation: 'user_creation',
-  date_modification: 'date_modification',
-  user_modification: 'user_modification'
-};
-
-exports.Prisma.ReservationsScalarFieldEnum = {
-  id: 'id',
-  date_debut: 'date_debut',
-  date_fin: 'date_fin',
-  utilisateur_id: 'utilisateur_id',
-  annonce_id: 'annonce_id',
-  statut: 'statut',
-  date_reservation: 'date_reservation',
-  date_creation: 'date_creation',
-  user_creation: 'user_creation',
-  date_modification: 'date_modification',
-  user_modification: 'user_modification'
-};
-
 exports.Prisma.RolesScalarFieldEnum = {
   id: 'id',
-  nom: 'nom',
-  date_creation: 'date_creation',
-  user_creation: 'user_creation',
-  date_modification: 'date_modification',
-  user_modification: 'user_modification'
+  name: 'name',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by'
 };
 
-exports.Prisma.UtilisateurRolesScalarFieldEnum = {
-  utilisateur_id: 'utilisateur_id',
+exports.Prisma.AvailabilityScalarFieldEnum = {
+  id: 'id',
+  listing_id: 'listing_id',
+  start_date: 'start_date',
+  end_date: 'end_date',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by'
+};
+
+exports.Prisma.BookingsScalarFieldEnum = {
+  id: 'id',
+  start_date: 'start_date',
+  end_date: 'end_date',
+  user_id: 'user_id',
+  listing_id: 'listing_id',
+  status: 'status',
+  booking_date: 'booking_date',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by'
+};
+
+exports.Prisma.ListingImagesScalarFieldEnum = {
+  id: 'id',
+  listing_id: 'listing_id',
+  url: 'url',
+  description: 'description',
+  order: 'order',
+  added_at: 'added_at',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by'
+};
+
+exports.Prisma.ListingsScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  title: 'title',
+  description: 'description',
+  price: 'price',
+  available_from: 'available_from',
+  available_until: 'available_until',
+  status: 'status',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  address: 'address',
+  city: 'city',
+  country: 'country',
+  property_type: 'property_type',
+  area: 'area',
+  capacity: 'capacity'
+};
+
+exports.Prisma.ReviewsScalarFieldEnum = {
+  id: 'id',
+  content: 'content',
+  rating: 'rating',
+  user_id: 'user_id',
+  listing_id: 'listing_id',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by'
+};
+
+exports.Prisma.UserRoleScalarFieldEnum = {
+  user_id: 'user_id',
   role_id: 'role_id',
   date_creation: 'date_creation',
-  user_creation: 'user_creation',
-  date_modification: 'date_modification',
-  user_modification: 'user_modification'
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by'
 };
 
-exports.Prisma.UtilisateursScalarFieldEnum = {
+exports.Prisma.UsersScalarFieldEnum = {
   id: 'id',
-  nom: 'nom',
+  name: 'name',
   email: 'email',
-  mot_de_passe: 'mot_de_passe',
-  image_profil: 'image_profil',
-  date_creation: 'date_creation',
-  user_creation: 'user_creation',
-  date_modification: 'date_modification',
-  user_modification: 'user_modification'
+  password: 'password',
+  profile_picture: 'profile_picture',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by'
 };
 
 exports.Prisma.SortOrder = {
@@ -232,33 +232,33 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-exports.statut_logement = exports.$Enums.statut_logement = {
-  brouillon: 'brouillon',
-  publi_e: 'publi_e',
-  archiv_e: 'archiv_e'
+exports.booking_status = exports.$Enums.booking_status = {
+  confirmed: 'confirmed',
+  pending: 'pending',
+  cancelled: 'cancelled'
 };
 
-exports.type_logement = exports.$Enums.type_logement = {
-  appartement: 'appartement',
-  maison: 'maison',
+exports.listing_status = exports.$Enums.listing_status = {
+  draft: 'draft',
+  published: 'published',
+  archived: 'archived'
+};
+
+exports.property_type = exports.$Enums.property_type = {
+  apartment: 'apartment',
+  house: 'house',
   studio: 'studio'
 };
 
-exports.statut_reservation = exports.$Enums.statut_reservation = {
-  confirm_e: 'confirm_e',
-  en_attente: 'en_attente',
-  annul_e: 'annul_e'
-};
-
 exports.Prisma.ModelName = {
-  Annonces: 'Annonces',
-  Biens: 'Biens',
-  Commentaires: 'Commentaires',
-  ImagesBiens: 'ImagesBiens',
-  Reservations: 'Reservations',
   Roles: 'Roles',
-  UtilisateurRoles: 'UtilisateurRoles',
-  Utilisateurs: 'Utilisateurs'
+  Availability: 'Availability',
+  Bookings: 'Bookings',
+  ListingImages: 'ListingImages',
+  Listings: 'Listings',
+  Reviews: 'Reviews',
+  UserRole: 'UserRole',
+  Users: 'Users'
 };
 
 /**

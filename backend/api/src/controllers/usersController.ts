@@ -1,11 +1,11 @@
 import { Request, Response } from 'express';
-import { UtilisateursService } from '../services/UtilisateursService';
+import { UsersService } from '../services/UsersService';
 
-const utilisateursService = new UtilisateursService();
+const usersService = new UsersService();
 
 const getUsers = async (req: Request, res: Response): Promise<void> => {
   try {
-    const users = await utilisateursService.getAllUsers();
+    const users = await usersService.getAllUsers();
     res.json(JSON.parse(users));
   } catch (error) {
     if (error instanceof Error) {
@@ -21,7 +21,7 @@ const getUsers = async (req: Request, res: Response): Promise<void> => {
 const getUserById = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
   try {
-    const user = await utilisateursService.getUserById(Number(id));
+    const user = await usersService.getUserById(Number(id));
     if (user) {
       res.json(JSON.parse(user));
     } else {
@@ -66,7 +66,7 @@ const updateUser = async (req: Request, res: Response): Promise<void> => {
   if (image_profil !== undefined) updateData.image_profil = image_profil;
 
   try {
-    res.json({ message: 'Utilisateur mis à jour avec succès', data: JSON.parse(await utilisateursService.updateUser(Number(id), updateData)) });
+    res.json({ message: 'Utilisateur mis à jour avec succès', data: JSON.parse(await usersService.updateUser(Number(id), updateData)) });
   } catch (error) {
     if (error instanceof Error) {
       console.error("Erreur lors de la mise à jour de l'utilisateur:", error.message);
@@ -92,7 +92,7 @@ const updateProfilePicture = async (req: Request, res: Response): Promise<void> 
   
 
   try {
-    res.json({ message: 'Image de profil mise à jour avec succès', data: JSON.parse(await utilisateursService.updateProfilePicture(Number(user.id), image.path)) });
+    res.json({ message: 'Image de profil mise à jour avec succès', data: JSON.parse(await usersService.updateProfilePicture(Number(user.id), image.path)) });
   } catch (error) {
     if (error instanceof Error) {
       console.error("Erreur lors de la mise à jour de l'image de profil de l'utilisateur:", error.message);
@@ -113,7 +113,7 @@ const deleteUser = async (req: Request, res: Response): Promise<void> => {
   }
 
   try {
-    await utilisateursService.deleteUser(Number(id));
+    await usersService.deleteUser(Number(id));
     res.json({ message: 'Utilisateur supprimé avec succès' });
   } catch (error) {
     if (error instanceof Error) {
@@ -130,7 +130,7 @@ const getUserByToken = async (req: Request, res: Response): Promise<void> => {
   const userID = (req as any).user.id;
 
   try {
-    const user = await utilisateursService.getUserById(userID);
+    const user = await usersService.getUserById(userID);
     if (user) {
       res.json(JSON.parse(user));
     } else {
@@ -150,7 +150,7 @@ const getUserByToken = async (req: Request, res: Response): Promise<void> => {
 const deleteProfilePicture = async (req: Request, res: Response): Promise<void> => {
   const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
   try {
-    res.json({ message: 'Image de profil supprimée avec succès', data: JSON.parse(await utilisateursService.deleteProfilePicture(Number(user.id))) });
+    res.json({ message: 'Image de profil supprimée avec succès', data: JSON.parse(await usersService.deleteProfilePicture(Number(user.id))) });
   } catch (error) {
     if (error instanceof Error) {
       console.error("Erreur lors de la suppression de l'image de profil de l'utilisateur:", error.message);

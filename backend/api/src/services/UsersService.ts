@@ -1,36 +1,27 @@
-import { UtilisateursRepository } from '../repositories/UtilisateursRepository';
+import { UsersRepository } from '../repositories/UsersRepository';
 const fs = require('fs');
 const path = require('path');
 
-export class UtilisateursService {
-  private repository: UtilisateursRepository;
+export class UsersService {
+  private repository: UsersRepository;
 
   constructor() {
-    this.repository = new UtilisateursRepository();
+    this.repository = new UsersRepository();
   }
 
   async getAllUsers() {
-    return this.repository.getAllUtilisateurs();
+    return this.repository.getAllUsers();
   }
 
   async getUserById(id: number) {
-    return this.repository.getUtilisateurById(id);
+    return this.repository.getUserById(id);
   }
-
-  async createUser(nom: string, email: string, mot_de_passe?: string, user_creation?: number) {
-    return this.repository.createUtilisateur({
-      nom,
-      email,
-      mot_de_passe,
-      user_creation,
-    });
-  }
-
+  
   async updateUser(id: number, data: any) {
-    return this.repository.updateUtilisateur(id, data);
+    return this.repository.updateUser(id, data);
   }
 
-  async updateProfilePicture(id: number, image_profil: string) {
+  async updateProfilePicture(id: number, profile_picture: string) {
     const imageDir = path.join(__dirname, '../images/profile');
     if (!fs.existsSync(imageDir)) {
       fs.mkdirSync(imageDir, { recursive: true });
@@ -38,7 +29,7 @@ export class UtilisateursService {
 
     const imagePath = path.join(imageDir, `${id}_profile.jpg`);
     await new Promise<void>((resolve, reject) => {
-      fs.copyFile(image_profil, imagePath, (err: any) => {
+      fs.copyFile(profile_picture, imagePath, (err: any) => {
           if (err) reject(err);
           else resolve();
       });
@@ -50,7 +41,7 @@ export class UtilisateursService {
   }
 
   async deleteUser(id: number) {
-    return this.repository.deleteUtilisateur(id);
+    return this.repository.deleteUser(id);
   }
 
   async deleteProfilePicture(id: number) {

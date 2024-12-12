@@ -1,16 +1,15 @@
 // app.js
-const express = require('express');
-const cors = require('cors');
-const bodyParser = require('body-parser');
-const dotenv = require('dotenv');
+import express from 'express';
+import cors from 'cors';
+import bodyParser from 'body-parser';
+import dotenv from 'dotenv';
+import path from 'path';
 const authRoutes = require('./routes/auth'); // Importer les routes d'authentification
 const usersRoutes = require('./routes/users'); // Importer les routes des utilisateurs
-const biensRoutes = require('./routes/biens'); // Importer les routes des biens
-const annoncesRoutes = require('./routes/annonces'); // Importer les routes des biens
-const commentairesRoutes = require('./routes/commentaires'); // Importer les routes des biens
-const reservationsRoutes = require('./routes/reservations'); // Importer les routes des biens
+const listingsRoutes = require('./routes/listings'); // Importer les routes des biens
+const reviewsRoutes = require('./routes/reviews'); // Importer les routes des biens
+const bookingsRoutes = require('./routes/bookings'); // Importer les routes des biens
 import { authenticate } from './middleware/auth';
-import { responseTransformer } from './middleware/responseTransformer';
 
 dotenv.config({ path: '../.env' }); // Charger les variables d'environnement à partir du fichier .env
 
@@ -21,28 +20,24 @@ const swaggerDocument = require('./swagger.json');
 
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
-
 // Middleware pour gérer les CORS (Cross-Origin Resource Sharing)
 app.use(cors());
 
 // Middleware pour analyser les corps des requêtes en JSON
 app.use(bodyParser.json());
 
-app.use(responseTransformer);
-
+// Middleware pour gérer les fichiers statiques
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 // Utiliser les routes des utilisateurs
 app.use('/api/auth', authRoutes);
 app.use('/api/users', authenticate, usersRoutes);
-app.use('/api/biens', authenticate, biensRoutes);
-app.use('/api/annonces', authenticate, annoncesRoutes);
-app.use('/api/commentaires', authenticate, commentairesRoutes);
-app.use('/api/reservations', authenticate, reservationsRoutes );
+app.use('/api/listings', authenticate, listingsRoutes);
+app.use('/api/reviews', authenticate, reviewsRoutes);
+app.use('/api/bookings', authenticate, bookingsRoutes);
 
 // Définir le port d'écoute de l'application
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
-
-

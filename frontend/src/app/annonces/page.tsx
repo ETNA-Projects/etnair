@@ -1,9 +1,16 @@
 "use client";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Annonce from "../../models/annonce.model";
+import Annonce from "../../models/annonce.interface";
 import AnnonceImpl from "../../models/annonce.model";
-import Bien from "../../models/bien.interface";
+import AnnonceService from "../../services/AnnonceService";
+import CommentaireImpl from "../../models/commentaire.model";
+import ImageBienImpl from "../../models/imageBien.model";
+import ReservationImpl from "@/models/reservation.model";
+import Slider from "react-slick";
+import Image from 'next/image';
+import BienImpl from "@/models/bien.model";
 
 const AnnoncesPage = () => {
   const [annonces, setAnnonces] = useState<Annonce[]>([]);
@@ -16,41 +23,37 @@ const AnnoncesPage = () => {
     const fetchAnnonces = async () => {
       setLoading(true);
       try {
-        const response = await fetch("http://localhost:3000/api/annonces", {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
-        });
-
-        if (!response.ok) {
-          throw new Error("Erreur de récupération des annonces");
-        }
-
-        const data: Annonce[] = await response.json();
-
-        const annoncesData = data.map((item) => 
+        const response = await AnnonceService.getAnnonces();
+        const annoncesData = response.map((item) => 
           new AnnonceImpl(
             item.id,
-            item.bien_id,
             item.titre,
             item.description,
-            item.prix,
-            new Date(item.date_disponible_start),
-            new Date(item.date_disponible_end),
-            item.statut,
-            new Date(),
-            "admin",
-            item.Biens as Bien
+            new BienImpl(
+              item.Biens.id,
+              item.Biens.utilisateur_id,
+              item.Biens.nom,
+              item.Biens.description,
+              item.Biens.adresse,
+              item.Biens.ville,
+              item.Biens.pays,
+              item.Biens.type_logement,
+              item.Biens.surface,
+              item.Biens.capacite,
+              item.Biens.ImagesBiens.map((image: any) => new ImageBienImpl(image.url, image.description, image.ordre, image.date_ajout))
+            ),
+            item.Commentaires.map((comment: any) => new CommentaireImpl(comment.id, comment.contenu, comment.note, comment.utilisateur_id, comment.annonce_id, comment.date_creation, comment.user_creation)),
+            item.Reservations.map((reservation: any) => new ReservationImpl(reservation.id, reservation.date_debut, reservation.date_fin, reservation.utilisateur_id, reservation.annonce_id, reservation.statut, reservation.date_reservation, reservation.date_creation, reservation.user_creation)),
           )
         );
-
         setAnnonces(annoncesData);
-      } catch {
+      } catch (error: any) {
         setError("Erreur lors du chargement des annonces.");
       } finally {
         setLoading(false);
       }
     };
+    
 
     fetchAnnonces();
   }, []);
@@ -59,43 +62,37 @@ const AnnoncesPage = () => {
     if (!query.trim()) return;
     setSearching(true);
     try {
-      const response = await fetch(
-        `http://localhost:3000/api/annonces/search?query=${query}`,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token")}`,
-          },
-        }
-      );
-
-      if (!response.ok) {
-        throw new Error("Erreur de recherche des annonces");
-      }
-
-      const data: Annonce[] = await response.json();
-      const annoncesData = data.map((item) => 
+      const response = await AnnonceService.searchAnnonces(query);
+      const annoncesData = response.map((item) => 
         new AnnonceImpl(
           item.id,
-          item.bien_id,
           item.titre,
           item.description,
-          item.prix,
-          new Date(item.date_disponible_start),
-          new Date(item.date_disponible_end),
-          item.statut,
-          new Date(),
-          "admin",
-          item.Biens as Bien
+          new BienImpl(
+            item.Biens.id,
+            item.Biens.utilisateur_id,
+            item.Biens.nom,
+            item.Biens.description,
+            item.Biens.adresse,
+            item.Biens.ville,
+            item.Biens.pays,
+            item.Biens.type_logement,
+            item.Biens.surface,
+            item.Biens.capacite,
+            item.Biens.ImagesBiens.map((image: any) => new ImageBienImpl(image.url, image.description, image.ordre, image.date_ajout))
+          ),
+          item.Commentaires.map((comment: any) => new CommentaireImpl(comment.id, comment.contenu, comment.note, comment.utilisateur_id, comment.annonce_id, comment.date_creation, comment.user_creation)),
+          item.Reservations.map((reservation: any) => new ReservationImpl(reservation.id, reservation.date_debut, reservation.date_fin, reservation.utilisateur_id, reservation.annonce_id, reservation.statut, reservation.date_reservation, reservation.date_creation, reservation.user_creation)),
         )
       );
       setAnnonces(annoncesData);
-    } catch {
+    } catch (error: any) {
       setError("Erreur lors de la recherche des annonces.");
     } finally {
       setSearching(false);
     }
   };
-
+  
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setQuery(e.target.value);
   };
@@ -107,18 +104,14 @@ const AnnoncesPage = () => {
     }
   };
 
-  const formatDate = (date: Date) => {
-    return date.toLocaleDateString("fr-FR", {
-      weekday: "long",
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-    });
-  };
-
-  const formatPrix = (prix: string) => {
-    const prixNumber = parseFloat(prix);
-    return prixNumber.toFixed(2);
+  const carouselSettings = {
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
   };
 
   if (loading) {
@@ -132,7 +125,7 @@ const AnnoncesPage = () => {
   return (
     <div className="container mx-auto p-6 bg-gray-800">
       <h1 className="text-3xl font-bold text-center mb-8">Liste des Annonces</h1>
-
+  
       <div className="mb-4">
         <label htmlFor="search" className="text-lg font-semibold mr-2">
           Filtrer :
@@ -154,7 +147,7 @@ const AnnoncesPage = () => {
         </button>
         {searching && <p>Recherche en cours...</p>}
       </div>
-
+  
       <div>
         {annonces.length === 0 ? (
           <p>Aucune annonce disponible</p>
@@ -168,46 +161,14 @@ const AnnoncesPage = () => {
                 <h2 className="text-2xl font-semibold hover:underline">{annonce.titre}</h2>
               </Link>
               <p className="text-blue-700 mt-2">{annonce.description}</p>
-              <div className="mt-4">
-                {annonce.Biens ? (
+                <div className="mt-6">
+                {annonce.Biens && (
                   <>
-                    <p>
-                      <strong>Bien :</strong> {annonce.Biens.nom}
-                    </p>
-                    <p>
-                      <strong>Adresse :</strong> {annonce.Biens.adresse},{" "}
-                      {annonce.Biens.ville}, {annonce.Biens.pays}
-                    </p>
-                    <p>
-                      <strong>Type :</strong> {annonce.Biens.type_logement}
-                    </p>
-                    <p>
-                      <strong>Surface :</strong> {annonce.Biens.surface} m²
-                    </p>
-                    <p>
-                      <strong>Capacité :</strong> {annonce.Biens.capacite}{" "}
-                      personnes
-                    </p>
+                    <p>{annonce.Biens.ville},<strong>  {annonce.Biens.pays}</strong></p>
+                      <div className="mt-4">
+                    </div>
                   </>
-                ) : (
-                  <p className="text-red-500">
-                    Les informations sur le bien ne sont pas disponibles.
-                  </p>
                 )}
-              </div>
-              <div className="mt-4">
-                <p>
-                  <strong>Prix :</strong> {formatPrix(annonce.prix)} €
-                </p>
-                <p>
-                  <strong>Date de début :</strong> {formatDate(annonce.date_disponible_start)}
-                </p>
-                <p>
-                  <strong>Date de fin :</strong> {formatDate(annonce.date_disponible_end)}
-                </p>
-                <p>
-                  <strong>Statut :</strong> {annonce.getFormattedStatut()}
-                </p>
               </div>
             </div>
           ))
@@ -215,6 +176,7 @@ const AnnoncesPage = () => {
       </div>
     </div>
   );
+  
 };
 
 export default AnnoncesPage;

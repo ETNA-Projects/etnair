@@ -8,9 +8,9 @@ const SECRET_KEY = process.env.JWT_SECRET || 'Ckb3rhyfQwcp7dS0BLTkjrIQozDbfWmrGY
 const TOKEN_EXPIRATION = '7D'; 
 
 export class AuthService {
-  async register(nom: string, email: string, mot_de_passe: string) {
+  async register(name: string, email: string, password: string) {
     // Vérifiez si l'utilisateur existe déjà
-    const existingUser = await prisma.utilisateurs.findUnique({
+    const existingUser = await prisma.users.findUnique({
       where: { email },
     });
     if (existingUser) {
@@ -18,14 +18,14 @@ export class AuthService {
     }
 
     // Hash du mot de passe
-    const hashedPassword = await bcrypt.hash(mot_de_passe, 10);
+    const hashedPassword = await bcrypt.hash(password, 10);
 
     // Création de l'utilisateur
-    const newUser = await prisma.utilisateurs.create({
+    const newUser = await prisma.users.create({
       data: {
-        nom,
+        name,
         email,
-        mot_de_passe: hashedPassword,
+        password: hashedPassword,
       },
     });
 
@@ -37,24 +37,38 @@ export class AuthService {
       token,
       user: {
         id: newUser.id,
-        nom: newUser.nom,
+        name: newUser.name,
         email: newUser.email,
       },
     };
   }
 
-  async login(email: string, mot_de_passe: string) {
+  async login(email: string, password: string) {
     // Recherche de l'utilisateur par email
-    const user = await prisma.utilisateurs.findUnique({ where: { email } });
+    const user = await prisma.users.findUnique({ 
+      where: { email },
+      include: {
+      UserRole_UserRole_user_idToUsers: {
+        select: {
+          Roles: {
+            select: {
+              name: true,
+            },
+          },
+        },
+      },
+      },
+    });
+
     if (!user) {
       throw new Error('Email ou mot de passe incorrect.');
     }
 
     // Vérification du mot de passe
     const isPasswordValid = await bcrypt.compare(
-      mot_de_passe,
-      user.mot_de_passe || ''
-    ) || mot_de_passe == user.mot_de_passe;
+      password,
+      user.password || ''
+    ) || password == user.password;
     if (!isPasswordValid) {
       throw new Error('Email ou mot de passe incorrect.');
     }
@@ -66,9 +80,7 @@ export class AuthService {
       message: 'Authentification réussie',
       token,
       user: {
-        id: user.id,
-        nom: user.nom,
-        email: user.email,
+        user
       },
     };
   }
