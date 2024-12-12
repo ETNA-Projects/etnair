@@ -7,12 +7,38 @@ export class ReviewRepository {
     const skip = (page - 1) * limit;
     const orderBy = { [sort]: order };
 
-    return prisma.reviews.findMany({
+    const reviews = await prisma.reviews.findMany({
       where: filters,
       skip,
       take: limit,
       orderBy,
+      select: {
+        id: true,
+        content: true,
+        rating: true,
+        listing_id: true,
+        created_at: true,
+        Users_Reviews_user_idToUsers: {
+          select: {
+            id: true,
+            name: true,
+            profile_picture: true,
+            created_at: true,
+          },
+        },
+      },
     });
+
+    const totalReviews = await prisma.reviews.count({ where: filters });
+
+    return {
+      data: reviews,
+      pagination: {
+        total: totalReviews,
+        page,
+        limit,
+      },
+    };
   }
   async getAll() {
     return prisma.reviews.findMany();
