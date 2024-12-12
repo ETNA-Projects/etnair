@@ -19,11 +19,12 @@ const getUsers = async (req: Request, res: Response): Promise<void> => {
 };
 const getFilteredUsers = async (req: Request, res: Response): Promise<void> => {
   try {
-    const { page = 1, limit = 10, sort = 'created_at', order = 'desc', name, email } = req.query;
+    const { page = 1, limit = 10, sort = 'created_at', order = 'desc', query } = req.query;
 
     const filters: any = {};
-    if (name) filters.name = name as string;
-    if (email) filters.email = email as string;
+    if (query) {
+      filters.query = query;
+    }
 
     const users = await usersService.getFilteredUsers({
       page: parseInt(page as string, 10),

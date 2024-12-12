@@ -19,7 +19,7 @@ import {
 
 // Définir les routes pour les utilisateurs
 router.get('/', getUsers); // Route pour obtenir tous les utilisateurs
-router.get('/filter', getFilteredUsers)
+router.get('/search', getFilteredUsers)
 router.get('/currentUser', getUserByToken); // Route pour obtenir les informations de l'utilisateur avec le token
 router.get('/:id', getUserById); // Route pour obtenir un utilisateur par ID
 router.put('/:id', updateUser); // Route pour mettre à jour un utilisateur

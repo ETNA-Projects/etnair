@@ -13,7 +13,7 @@ const router = express.Router();
 
 // Routes publiques
 router.get('/', getAllReviews);
-router.get('/filter', getFilteredReviews);
+router.get('/search', getFilteredReviews);
 router.get('/:id', getReviewById);
 
 // Routes protégées (nécessitent une authentification)

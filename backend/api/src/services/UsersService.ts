@@ -20,16 +20,10 @@ export class UsersService {
       throw new Error("L'ordre de tri doit être 'asc' ou 'desc'.");
     }
 
-    // Application des filtres
-    const filterConditions: any = {};
-    for (const key in filters) {
-      if (filters.hasOwnProperty(key)) {
-        filterConditions[key] = filters[key];
-      }
-    }
+    
 
     // Appel au repository pour récupérer les utilisateurs filtrés
-    return this.repository.getFiltered({ page, limit, sort, order, filters: filterConditions });
+    return this.repository.getFiltered({ page, limit, sort, order, filters: filters });
   }
   private repository: UsersRepository;
 

@@ -8,19 +8,15 @@ export class UsersRepository {
     const skip = (page - 1) * limit;
     const orderBy = { [sort]: order };
 
-    const where: any = {};
-    if (filters.name) {
-      where.name = { contains: filters.name, mode: 'insensitive' };
-    }
-    if (filters.email) {
-      where.email = { contains: filters.email, mode: 'insensitive' };
-    }
-    if (filters.created_at) {
-      where.created_at = { gte: new Date(filters.created_at) };
-    }
+    
 
     const users = await prisma.users.findMany({
-      where,
+      where: {
+        OR: [
+          { name: { contains: filters, mode: 'insensitive' } },
+          { email: { contains: filters, mode: 'insensitive' } },
+        ],
+      },
       skip,
       take: limit,
       orderBy,
@@ -60,7 +56,7 @@ export class UsersRepository {
       },
     });
 
-    const totalUsers = await prisma.users.count({ where });
+    const totalUsers = await prisma.users.count({ where: { OR: [{ name: { contains: filters, mode: 'insensitive' } }, { email: { contains: filters, mode: 'insensitive' } }] } });
 
     return {
       data: users,
