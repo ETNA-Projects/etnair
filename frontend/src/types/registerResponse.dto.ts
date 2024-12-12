@@ -1,11 +1,11 @@
 import { IRegisterResponse } from "@/interfaces/registerResponse.interface";
-import { IRegisterRequest } from "@/interfaces/registerRequest.interface";
+import { IUserRegisterResponse } from "@/interfaces/userRegisterResponse.interface";
 
 export class RegisterResponseDto {
     constructor(
         public message: string,
         public token: string,
-        public user: IRegisterRequest
+        public user: IUserRegisterResponse
     ) { }
 
     static fromJson(data: IRegisterResponse): RegisterResponseDto {
