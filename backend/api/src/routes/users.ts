@@ -33,7 +33,7 @@ const router = express.Router();
  *           type: string
  *           description: Le chemin vers la photo de profil de l'utilisateur.
  *           example: /images/profile/1_profile.jpg
- * 
+ *
  * @swagger
  * /users:
  *   get:
@@ -50,7 +50,7 @@ const router = express.Router();
  *                 $ref: '#/components/schemas/Utilisateurs'
  *       500:
  *         description: Erreur interne du serveur.
- * 
+ *
  * @swagger
  * /users/search:
  *   get:
@@ -116,7 +116,7 @@ const router = express.Router();
  *                       example: 10
  *       500:
  *         description: Erreur interne du serveur.
- * 
+ *
  * @swagger
  * /users/{id}:
  *   get:
@@ -141,7 +141,7 @@ const router = express.Router();
  *         description: Utilisateur non trouvé.
  *       500:
  *         description: Erreur interne du serveur.
- * 
+ *
  *   put:
  *     summary: Mettre à jour un utilisateur par ID
  *     tags: [Utilisateurs]
@@ -206,9 +206,9 @@ const router = express.Router();
  *         description: Mauvaise requête.
  *       500:
  *         description: Erreur interne du serveur.
- * 
+ *
  * @swagger
- * /users/images:
+ * /users/profilePicture:
  *   post:
  *     summary: Mettre à jour la photo de profil de l'utilisateur authentifié
  *     tags: [Utilisateurs]
@@ -240,7 +240,7 @@ const router = express.Router();
  *         description: Mauvaise requête.
  *       500:
  *         description: Erreur interne du serveur.
- * 
+ *
  *   delete:
  *     summary: Supprimer la photo de profil de l'utilisateur authentifié
  *     tags: [Utilisateurs]
@@ -259,7 +259,7 @@ const router = express.Router();
  *                   $ref: '#/components/schemas/Utilisateurs'
  *       500:
  *         description: Erreur interne du serveur.
- * 
+ *
  * @swagger
  * /users/currentUser:
  *   get:
@@ -365,14 +365,9 @@ router.get('/search', validate(getFilteredUsersValidation), getFilteredUsers);
 router.get('/:id', validateIdParam, getUserById); // Route pour obtenir un utilisateur par ID avec validation
 router.put('/:id', validate(updateUserValidation), updateUser); // Route pour mettre à jour un utilisateur avec validation
 router.delete('/:id', validate(deleteUserValidation), deleteUser); // Route pour supprimer un utilisateur avec validation
-router.post(
-  '/:id/images',
-  upload.single('image'),
-  validate(updateProfilePictureValidation),
-  updateProfilePicture
-); // Route pour mettre à jour l'image de profil avec validation
+router.post('/profilePicture', upload.single('image'), updateProfilePicture); // Route pour mettre à jour l'image de profil avec validation
 router.delete(
-  '/:id/images',
+  '/profilePicture',
   validate(deleteProfilePictureValidation),
   deleteProfilePicture
 ); // Route pour supprimer l'image de profil avec validation
