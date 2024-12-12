@@ -1,0 +1,39 @@
+stages:
+  - test
+  - build
+  - deploy
+
+variables:
+  DOCKER_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+
+before_script:
+  - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin $CI_REGISTRY
+
+test:
+  stage: test
+  image: node:22.11.0
+  script:
+    - npm install
+    - npm test
+  artifacts:
+    paths:
+      - coverage/
+    expire_in: 1 week
+
+build:
+  stage: build
+  image: docker:latest
+  services:
+    - docker:dind
+  script:
+    - docker build -t $DOCKER_IMAGE ./api
+    - docker push $DOCKER_IMAGE
+
+deploy:
+  stage: deploy
+  image: lachlanevenson/kubectl:latest
+  script:
+    - kubectl apply -f k8s/deployment.yaml
+    - kubectl rollout status deployment/etnair-api
+  only:
+    - main
