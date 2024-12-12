@@ -15,13 +15,25 @@ const Search = ({ onSearch }: SearchProps) => {
     const [endDate, setEndDate] = useState<Date | null>(null);
 
     const handleSearch = async () => {
+        // Vérifiez si tous les champs sont vides
+        if (!location && !startDate && !endDate) {
+            return;
+        }
+    
+        // Vérifiez la cohérence des dates si elles sont définies
+        if (startDate && endDate && startDate > endDate) {
+            console.error("La date de départ doit être après la date d'arrivée.");
+            return;
+        }
+    
         try {
+            // Appelez le service avec des valeurs conditionnelles
             const results = await ListingService.searchListings(
-                location,
-                startDate?.toISOString() || null,
-                endDate?.toISOString() || null
+                location || '', // Lieu vide si non défini
+                startDate ? startDate.toISOString() : '', // Date de début vide si non définie
+                endDate ? endDate.toISOString() : '' // Date de fin vide si non définie
             );
-            onSearch(results); // Envoie les résultats au parent
+            onSearch(results);
         } catch (error) {
             console.error('Erreur lors de la recherche :', error);
         }

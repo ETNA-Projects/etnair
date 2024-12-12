@@ -40,10 +40,16 @@ const ListingPage = () => {
         router.push(`/listing/${id}`); // Utilisation correcte avec `next/navigation`
     };
 
+    // Gestion des résultats de la recherche
+    const handleSearchResults = (results: any[]) => {
+        dispatch({ type: "FETCH_SUCCESS", payload: results });
+    };
+
     return (
         <div className={styles.container}>
             <h1 className={styles.title}>Annonces</h1>
-            {<Search />}
+            {/* Passage de la fonction onSearch */}
+            <Search onSearch={handleSearchResults} />
             <div className={styles.listings}>
                 {listings.map((listing) => (
                     <div

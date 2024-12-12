@@ -56,6 +56,7 @@ export const API_ROUTES = {
   CREATE_LISTING: "/listings/create",
   UPDATE_LISTING: (id: string) => `/listings/${id}/update`,
   DELETE_LISTING: (id: string) => `/listings/${id}/delete`,
+  LISTING_SEARCH: '/listings/search',
 
   // Réservations
   BOOKINGS: "/bookings",
