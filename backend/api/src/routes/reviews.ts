@@ -2,7 +2,7 @@
 import express from 'express';
 import { query } from 'express-validator';
 import { body, param } from 'express-validator';
-import { validate, validateIdParam } from '../middleware/validateEndoint';
+import { validate, validateIdParam } from '../middleware/validateEndpoint';
 import {
   getFilteredReviews,
   getAllReviews,

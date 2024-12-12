@@ -9,7 +9,7 @@ import {
   getMyBookings,
 } from '../controllers/bookingController';
 import { body, param, query } from 'express-validator';
-import { validate, validateIdParam } from '../middleware/validateEndoint'; // Assurez-vous que le chemin est correct
+import { validate, validateIdParam } from '../middleware/validateEndpoint';
 
 const router = express.Router();
 

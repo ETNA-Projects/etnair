@@ -1,6 +1,6 @@
 // authRoutes.ts
 import express from 'express';
-import { validate } from '../middleware/validateEndoint'; // Assurez-vous que le chemin est correct
+import { validate } from '../middleware/validateEndpoint';
 import { body } from 'express-validator';
 import { register, login, logout } from '../controllers/authController';
 

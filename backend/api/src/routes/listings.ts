@@ -11,7 +11,7 @@ import {
 import { uploadListings } from '../middleware/upload';
 import { setUserFields } from '../middleware/setUserFields';
 import { body, param, query } from 'express-validator';
-import { validate, validateIdParam } from '../middleware/validateEndoint';
+import { validate, validateIdParam } from '../middleware/validateEndpoint';
 
 const router = express.Router();
 
