@@ -32,9 +32,10 @@ const swaggerOptions = {
           { url: 'http://localhost:3000' }
       ],
   },
-  apis: ['./routes/*.js'], // Path to your route files
+  apis: ['./src/routes/*.ts'], // Path to your route files
 };
 const swaggerDocs = swaggerJsdoc(swaggerOptions);
+
 app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 // Middleware pour gérer les CORS (Cross-Origin Resource Sharing)
