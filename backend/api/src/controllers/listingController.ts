@@ -144,7 +144,7 @@ const searchListings = async (req: Request, res: Response): Promise<void> => {
     startDate,
     endDate,
     page = '1',
-    limit = '10',
+    limit = '20',
     orderBy = 'created_at',
     order = 'desc',
   } = req.query;

@@ -141,7 +141,7 @@ export const searchBookings = async (
     const {
       query,
       page = 1,
-      limit = 10,
+      limit = 20,
       sortBy = 'start_date',
       order = 'asc',
       filters,

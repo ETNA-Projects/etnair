@@ -22,7 +22,7 @@ const getFilteredReviews = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { page = 1, limit = 10, sort = 'created_by', order = 'desc', rating, listing_id } = req.query;
+    const { page = 1, limit = 20, sort = 'created_by', order = 'desc', rating, listing_id } = req.query;
 
     const filters: any = {};
     if (rating) filters.rating = parseInt(rating as string, 10);
