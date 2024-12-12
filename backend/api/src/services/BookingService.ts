@@ -4,15 +4,15 @@ import { BookingRepository } from '../repositories/BookingRepository';
 export class BookingService {
   private repository: BookingRepository;
 
-  constructor() {
-    this.repository = new BookingRepository();
+  constructor(BookingsRepository: BookingRepository) {
+    this.repository = BookingsRepository;
   }
 
   async getAllBookings() {
     return this.repository.getAll();
   }
 
-  async getBookingById(id: number) {
+  async getBookingById(id: number) : Promise<any> {
     return this.repository.getById(id);
   }
 
@@ -31,7 +31,7 @@ export class BookingService {
     return this.repository.update(id, data);
   }
 
-  async deleteBooking(id: number) {
+  async deleteBooking(id: number) : Promise<any> {
     return this.repository.delete(id);
   }
 

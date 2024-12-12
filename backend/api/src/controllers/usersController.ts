@@ -1,12 +1,13 @@
 import { Request, Response } from 'express';
 import { UsersService } from '../services/UsersService';
+import { UsersRepository } from '../repositories/UsersRepository';
 
-const usersService = new UsersService();
+const usersService = new UsersService(new UsersRepository());
 
 const getUsers = async (req: Request, res: Response): Promise<void> => {
   try {
     const users = await usersService.getAllUsers();
-    res.json(JSON.parse(users));
+    res.status(200).json(JSON.parse(users));
   } catch (error) {
     if (error instanceof Error) {
       console.error(
@@ -62,7 +63,7 @@ const getUserById = async (req: Request, res: Response): Promise<void> => {
   try {
     const user = await usersService.getUserById(Number(id));
     if (user) {
-      res.json(JSON.parse(user));
+      res.status(200).json(JSON.parse(user));
     } else {
       res.status(404).json({ error: 'Utilisateur non trouvé' });
     }
@@ -101,7 +102,7 @@ const updateUser = async (req: Request, res: Response): Promise<void> => {
   if (image_profil !== undefined) updateData.image_profil = image_profil;
 
   try {
-    res.json({
+    res.status(200).json({
       message: 'Utilisateur mis à jour avec succès',
       data: JSON.parse(await usersService.updateUser(Number(id), updateData)),
     });
@@ -138,7 +139,7 @@ const updateProfilePicture = async (
   const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
 
   try {
-    res.json({
+    res.status(200).json({
       message: 'Image de profil mise à jour avec succès',
       data: JSON.parse(
         await usersService.updateProfilePicture(Number(user.id), image.path)
@@ -167,7 +168,7 @@ const deleteUser = async (req: Request, res: Response): Promise<void> => {
 
   try {
     await usersService.deleteUser(Number(id));
-    res.json({ message: 'Utilisateur supprimé avec succès' });
+    res.status(200).json({ message: 'Utilisateur supprimé avec succès' });
   } catch (error) {
     if (error instanceof Error) {
       console.error(
@@ -190,7 +191,7 @@ const getUserByToken = async (req: Request, res: Response): Promise<void> => {
   try {
     const user = await usersService.getUserById(userID);
     if (user) {
-      res.json(JSON.parse(user));
+      res.status(200).json(JSON.parse(user));
     } else {
       res.status(404).json({ error: 'Utilisateur non trouvé' });
     }
@@ -219,7 +220,7 @@ const deleteProfilePicture = async (
 ): Promise<void> => {
   const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
   try {
-    res.json({
+    res.status(200).json({
       message: 'Image de profil supprimée avec succès',
       data: JSON.parse(
         await usersService.deleteProfilePicture(Number(user.id))

@@ -16,6 +16,10 @@ interface UpdateReviewData {
 }
 
 export class ReviewService {
+    private reviewRepository: ReviewRepository;
+    constructor(reviewRepository: ReviewRepository) {
+        this.reviewRepository = reviewRepository;
+    }
 
     async getFilteredReviews({ page, limit, sort, order, filters }: { page: number; limit: number; sort: string; order: string; filters: any; }) {
         // Validation des valeurs numériques
@@ -45,11 +49,8 @@ export class ReviewService {
         // Appel au repository pour récupérer les avis filtrés
         return this.reviewRepository.getFiltered({ page, limit, sort, order, filters: filterConditions });
     }
-    private reviewRepository: ReviewRepository;
 
-    constructor() {
-        this.reviewRepository = new ReviewRepository();
-    }
+    
 
     async createReview(data: ReviewData) {
         // Validation des champs requis
@@ -104,4 +105,4 @@ export class ReviewService {
     }
 }
 
-export default new ReviewService();
+export default new ReviewService( new ReviewRepository() );
