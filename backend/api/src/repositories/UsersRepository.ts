@@ -3,29 +3,38 @@ import { PrismaClient } from '../models/index';
 const prisma = new PrismaClient();
 
 export class UsersRepository {
-  
-  async getFiltered({ page, limit, sort, order, filters }: { page: number; limit: number; sort: string; order: string; filters: any; }) {
+  async getFiltered({
+    page,
+    limit,
+    sort,
+    order,
+    filters,
+  }: {
+    page: number;
+    limit: number;
+    sort: string;
+    order: string;
+    filters: any;
+  }) {
     const skip = (page - 1) * limit;
     const orderBy = { [sort]: order };
 
-    
-
     const users = await prisma.users.findMany({
       where: {
-      OR: [
-        {
-        name: {
-          contains: filters.query || '',
-          mode: 'insensitive'
-        }
-        },
-        {
-        email: {
-          contains: filters.query || '',
-          mode: 'insensitive'
-        }
-        }
-      ]
+        OR: [
+          {
+            name: {
+              contains: filters.query || '',
+              mode: 'insensitive',
+            },
+          },
+          {
+            email: {
+              contains: filters.query || '',
+              mode: 'insensitive',
+            },
+          },
+        ],
       },
       skip,
       take: limit,
@@ -66,7 +75,14 @@ export class UsersRepository {
       },
     });
 
-    const totalUsers = await prisma.users.count({ where: { OR: [{ name: { contains: filters.query, mode: 'insensitive' } }, { email: { contains: filters.query, mode: 'insensitive' } }] } });
+    const totalUsers = await prisma.users.count({
+      where: {
+        OR: [
+          { name: { contains: filters.query, mode: 'insensitive' } },
+          { email: { contains: filters.query, mode: 'insensitive' } },
+        ],
+      },
+    });
 
     return {
       data: users,
@@ -77,7 +93,7 @@ export class UsersRepository {
       },
     };
   }
-  
+
   async getAllUsers() {
     const users = await prisma.users.findMany({
       include: {
@@ -159,10 +175,19 @@ export class UsersRepository {
     return JSON.stringify(user);
   }
 
-  async updateUser(id: number, data: any) {
+  async updateUser(
+    id: number,
+    data: {
+      name?: string;
+      email?: string;
+    }
+  ) {
     const updatedUser = await prisma.users.update({
       where: { id },
-      data,
+      data: {
+        name: data.name,
+        email: data.email,
+      },
     });
     return JSON.stringify(updatedUser);
   }
@@ -175,17 +200,17 @@ export class UsersRepository {
   }
 
   async updateProfilePicture(id: number, imagePath: string) {
-
-  
+    console.log('imagePath', imagePath);
+    console.log('id', id);
     const updatedUser = await prisma.users.update({
       where: { id },
-      data: { 
-      profile_picture: imagePath,
-      updated_by: id,
-      updated_at: new Date()
+      data: {
+        profile_picture: imagePath,
+        updated_by: id,
+        updated_at: new Date(),
       },
     });
-    return JSON.stringify(updatedUser);
+    return updatedUser;
   }
 
   async deleteProfilePicture(id: number) {

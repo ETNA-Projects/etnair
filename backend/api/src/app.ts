@@ -18,19 +18,16 @@ const app = express();
 const swaggerUi = require('swagger-ui-express');
 const swaggerJsdoc = require('swagger-jsdoc');
 
-
 // Configuration Swagger
 const swaggerOptions = {
   definition: {
-      openapi: '3.0.0',
-      info: {
-          title: 'API Documentation',
-          version: '1.0.0',
-          description: 'API auto-generated documentation',
-      },
-      servers: [
-          { url: 'http://localhost:3000/api/' }
-      ],
+    openapi: '3.0.0',
+    info: {
+      title: 'API Documentation',
+      version: '1.0.0',
+      description: 'API auto-generated documentation',
+    },
+    servers: [{ url: 'http://localhost:3000/api/' }],
   },
   apis: ['./src/routes/*.ts'], // Path to your route files
 };

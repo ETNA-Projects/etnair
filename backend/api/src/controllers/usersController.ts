@@ -84,26 +84,13 @@ const getUserById = async (req: Request, res: Response): Promise<void> => {
 };
 
 const updateUser = async (req: Request, res: Response): Promise<void> => {
-  const { id } = req.params;
-  const { nom, email, mot_de_passe, image_profil } = req.body;
-
   const user = (req as any).user;
-  const user_modification = user.id;
-  const date_modification = new Date();
-
-  const updateData: any = {
-    user_modification,
-  };
-
-  if (nom !== undefined) updateData.nom = nom;
-  if (email !== undefined) updateData.email = email;
-  if (mot_de_passe !== undefined) updateData.mot_de_passe = mot_de_passe;
-  if (image_profil !== undefined) updateData.image_profil = image_profil;
+  const data = req.body;
 
   try {
     res.json({
       message: 'Utilisateur mis à jour avec succès',
-      data: JSON.parse(await usersService.updateUser(Number(id), updateData)),
+      data: JSON.parse(await usersService.updateUser(user.id, data)),
     });
   } catch (error) {
     if (error instanceof Error) {
@@ -140,9 +127,7 @@ const updateProfilePicture = async (
   try {
     res.json({
       message: 'Image de profil mise à jour avec succès',
-      data: JSON.parse(
-        await usersService.updateProfilePicture(Number(user.id), image.path)
-      ),
+      data: await usersService.updateProfilePicture(user.id, image.path),
     });
   } catch (error) {
     if (error instanceof Error) {
@@ -186,7 +171,6 @@ const deleteUser = async (req: Request, res: Response): Promise<void> => {
 
 const getUserByToken = async (req: Request, res: Response): Promise<void> => {
   const userID = (req as any).user.id;
-
   try {
     const user = await usersService.getUserById(userID);
     if (user) {

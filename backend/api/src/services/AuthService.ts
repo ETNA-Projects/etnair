@@ -84,7 +84,6 @@ export class AuthService {
       throw new Error('Email ou mot de passe incorrect.');
     }
 
-    // Dans la méthode login
     const existingTokens = await prisma.refreshToken.count({
       where: { userId: user.id },
     });
@@ -127,7 +126,11 @@ export class AuthService {
       const secret = isRefreshToken
         ? REFRESH_TOKEN_SECRET
         : ACCESS_TOKEN_SECRET;
-      return jwt.verify(token, secret);
+      const decoded = jwt.verify(token, secret);
+      return {
+        valid: true,
+        data: decoded,
+      };
     } catch (error) {
       throw new Error('Token invalide ou expiré');
     }
@@ -135,7 +138,7 @@ export class AuthService {
 
   // Générer un Access Token
   private generateAccessToken(userId: number): string {
-    const payload = { sub: userId };
+    const payload = { id: userId };
     return jwt.sign(payload, ACCESS_TOKEN_SECRET, {
       expiresIn: ACCESS_TOKEN_EXPIRATION,
     });
@@ -143,7 +146,7 @@ export class AuthService {
 
   // Générer un Refresh Token
   private generateRefreshToken(userId: number): string {
-    const payload = { sub: userId };
+    const payload = { id: userId };
     return jwt.sign(payload, REFRESH_TOKEN_SECRET, {
       expiresIn: REFRESH_TOKEN_EXPIRATION,
     });
@@ -152,7 +155,7 @@ export class AuthService {
   // Rafraîchir le token
   async refreshToken(token: string) {
     // Vérifier le refresh token
-    const payload = this.verifyToken(token, true);
+    const payload = this.verifyToken(token, true) as { id: number };
 
     const storedToken = await prisma.refreshToken.findUnique({
       where: { token },
@@ -162,7 +165,7 @@ export class AuthService {
     }
 
     // Générer un nouveau access token
-    const newAccessToken = this.generateAccessToken(payload.sub);
+    const newAccessToken = this.generateAccessToken(payload.id);
 
     return { accessToken: newAccessToken };
   }
