@@ -159,10 +159,18 @@ async function seedDatabase() {
         users.filter((u) => u.id !== listing.user_id)
       );
 
+      // Générer les dates en s'assurant que end_date > start_date
+      const startDate = faker.date.future();
+      // Ajoute une durée aléatoire entre 1 et 14 jours
+      const endDate = new Date(startDate);
+      endDate.setDate(
+        endDate.getDate() + faker.number.int({ min: 1, max: 14 })
+      );
+
       await prisma.bookings.create({
         data: {
-          start_date: faker.date.future(),
-          end_date: faker.date.future(),
+          start_date: startDate,
+          end_date: endDate,
           user_id: bookingUser.id,
           listing_id: listing.id,
           status: faker.helpers.arrayElement([
