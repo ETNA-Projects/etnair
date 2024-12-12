@@ -16,9 +16,26 @@ dotenv.config({ path: '../.env' }); // Charger les variables d'environnement à 
 const app = express();
 
 const swaggerUi = require('swagger-ui-express');
-const swaggerDocument = require('./swagger.json');
+const swaggerJsdoc = require('swagger-jsdoc');
 
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
+
+// Configuration Swagger
+const swaggerOptions = {
+  definition: {
+      openapi: '3.0.0',
+      info: {
+          title: 'API Documentation',
+          version: '1.0.0',
+          description: 'API auto-generated documentation',
+      },
+      servers: [
+          { url: 'http://localhost:3000' }
+      ],
+  },
+  apis: ['./routes/*.js'], // Path to your route files
+};
+const swaggerDocs = swaggerJsdoc(swaggerOptions);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocs));
 
 // Middleware pour gérer les CORS (Cross-Origin Resource Sharing)
 app.use(cors());
