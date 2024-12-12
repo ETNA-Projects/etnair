@@ -4982,7 +4982,6 @@ export namespace Prisma {
     url: string | null
     description: string | null
     order: number | null
-    added_at: Date | null
     created_at: Date | null
     created_by: number | null
     updated_at: Date | null
@@ -4995,7 +4994,6 @@ export namespace Prisma {
     url: string | null
     description: string | null
     order: number | null
-    added_at: Date | null
     created_at: Date | null
     created_by: number | null
     updated_at: Date | null
@@ -5008,7 +5006,6 @@ export namespace Prisma {
     url: number
     description: number
     order: number
-    added_at: number
     created_at: number
     created_by: number
     updated_at: number
@@ -5039,7 +5036,6 @@ export namespace Prisma {
     url?: true
     description?: true
     order?: true
-    added_at?: true
     created_at?: true
     created_by?: true
     updated_at?: true
@@ -5052,7 +5048,6 @@ export namespace Prisma {
     url?: true
     description?: true
     order?: true
-    added_at?: true
     created_at?: true
     created_by?: true
     updated_at?: true
@@ -5065,7 +5060,6 @@ export namespace Prisma {
     url?: true
     description?: true
     order?: true
-    added_at?: true
     created_at?: true
     created_by?: true
     updated_at?: true
@@ -5165,7 +5159,6 @@ export namespace Prisma {
     url: string | null
     description: string | null
     order: number | null
-    added_at: Date | null
     created_at: Date | null
     created_by: number | null
     updated_at: Date | null
@@ -5197,7 +5190,6 @@ export namespace Prisma {
     url?: boolean
     description?: boolean
     order?: boolean
-    added_at?: boolean
     created_at?: boolean
     created_by?: boolean
     updated_at?: boolean
@@ -5213,7 +5205,6 @@ export namespace Prisma {
     url?: boolean
     description?: boolean
     order?: boolean
-    added_at?: boolean
     created_at?: boolean
     created_by?: boolean
     updated_at?: boolean
@@ -5229,7 +5220,6 @@ export namespace Prisma {
     url?: boolean
     description?: boolean
     order?: boolean
-    added_at?: boolean
     created_at?: boolean
     created_by?: boolean
     updated_at?: boolean
@@ -5260,7 +5250,6 @@ export namespace Prisma {
       url: string | null
       description: string | null
       order: number | null
-      added_at: Date | null
       created_at: Date | null
       created_by: number | null
       updated_at: Date | null
@@ -5666,7 +5655,6 @@ export namespace Prisma {
     readonly url: FieldRef<"ListingImages", 'String'>
     readonly description: FieldRef<"ListingImages", 'String'>
     readonly order: FieldRef<"ListingImages", 'Int'>
-    readonly added_at: FieldRef<"ListingImages", 'DateTime'>
     readonly created_at: FieldRef<"ListingImages", 'DateTime'>
     readonly created_by: FieldRef<"ListingImages", 'Int'>
     readonly updated_at: FieldRef<"ListingImages", 'DateTime'>
@@ -6086,8 +6074,6 @@ export namespace Prisma {
     title: string | null
     description: string | null
     price: Decimal | null
-    available_from: Date | null
-    available_until: Date | null
     status: $Enums.listing_status | null
     created_at: Date | null
     created_by: number | null
@@ -6107,8 +6093,6 @@ export namespace Prisma {
     title: string | null
     description: string | null
     price: Decimal | null
-    available_from: Date | null
-    available_until: Date | null
     status: $Enums.listing_status | null
     created_at: Date | null
     created_by: number | null
@@ -6128,8 +6112,6 @@ export namespace Prisma {
     title: number
     description: number
     price: number
-    available_from: number
-    available_until: number
     status: number
     created_at: number
     created_by: number
@@ -6171,8 +6153,6 @@ export namespace Prisma {
     title?: true
     description?: true
     price?: true
-    available_from?: true
-    available_until?: true
     status?: true
     created_at?: true
     created_by?: true
@@ -6192,8 +6172,6 @@ export namespace Prisma {
     title?: true
     description?: true
     price?: true
-    available_from?: true
-    available_until?: true
     status?: true
     created_at?: true
     created_by?: true
@@ -6213,8 +6191,6 @@ export namespace Prisma {
     title?: true
     description?: true
     price?: true
-    available_from?: true
-    available_until?: true
     status?: true
     created_at?: true
     created_by?: true
@@ -6317,12 +6293,10 @@ export namespace Prisma {
 
   export type ListingsGroupByOutputType = {
     id: number
-    user_id: number | null
-    title: string | null
+    user_id: number
+    title: string
     description: string | null
     price: Decimal
-    available_from: Date | null
-    available_until: Date | null
     status: $Enums.listing_status | null
     created_at: Date | null
     created_by: number | null
@@ -6361,8 +6335,6 @@ export namespace Prisma {
     title?: boolean
     description?: boolean
     price?: boolean
-    available_from?: boolean
-    available_until?: boolean
     status?: boolean
     created_at?: boolean
     created_by?: boolean
@@ -6389,8 +6361,6 @@ export namespace Prisma {
     title?: boolean
     description?: boolean
     price?: boolean
-    available_from?: boolean
-    available_until?: boolean
     status?: boolean
     created_at?: boolean
     created_by?: boolean
@@ -6412,8 +6382,6 @@ export namespace Prisma {
     title?: boolean
     description?: boolean
     price?: boolean
-    available_from?: boolean
-    available_until?: boolean
     status?: boolean
     created_at?: boolean
     created_by?: boolean
@@ -6453,12 +6421,10 @@ export namespace Prisma {
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
-      user_id: number | null
-      title: string | null
+      user_id: number
+      title: string
       description: string | null
       price: Prisma.Decimal
-      available_from: Date | null
-      available_until: Date | null
       status: $Enums.listing_status | null
       created_at: Date | null
       created_by: number | null
@@ -6874,8 +6840,6 @@ export namespace Prisma {
     readonly title: FieldRef<"Listings", 'String'>
     readonly description: FieldRef<"Listings", 'String'>
     readonly price: FieldRef<"Listings", 'Decimal'>
-    readonly available_from: FieldRef<"Listings", 'DateTime'>
-    readonly available_until: FieldRef<"Listings", 'DateTime'>
     readonly status: FieldRef<"Listings", 'listing_status'>
     readonly created_at: FieldRef<"Listings", 'DateTime'>
     readonly created_by: FieldRef<"Listings", 'Int'>
@@ -9682,7 +9646,7 @@ export namespace Prisma {
     id: number
     name: string
     email: string
-    password: string | null
+    password: string
     profile_picture: string | null
     created_at: Date | null
     created_by: number | null
@@ -9821,7 +9785,7 @@ export namespace Prisma {
       id: number
       name: string
       email: string
-      password: string | null
+      password: string
       profile_picture: string | null
       created_at: Date | null
       created_by: number | null
@@ -11013,7 +10977,6 @@ export namespace Prisma {
     url: 'url',
     description: 'description',
     order: 'order',
-    added_at: 'added_at',
     created_at: 'created_at',
     created_by: 'created_by',
     updated_at: 'updated_at',
@@ -11029,8 +10992,6 @@ export namespace Prisma {
     title: 'title',
     description: 'description',
     price: 'price',
-    available_from: 'available_from',
-    available_until: 'available_until',
     status: 'status',
     created_at: 'created_at',
     created_by: 'created_by',
@@ -11478,7 +11439,6 @@ export namespace Prisma {
     url?: StringNullableFilter<"ListingImages"> | string | null
     description?: StringNullableFilter<"ListingImages"> | string | null
     order?: IntNullableFilter<"ListingImages"> | number | null
-    added_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     created_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     created_by?: IntNullableFilter<"ListingImages"> | number | null
     updated_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
@@ -11494,7 +11454,6 @@ export namespace Prisma {
     url?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     order?: SortOrderInput | SortOrder
-    added_at?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
     updated_at?: SortOrderInput | SortOrder
@@ -11513,7 +11472,6 @@ export namespace Prisma {
     url?: StringNullableFilter<"ListingImages"> | string | null
     description?: StringNullableFilter<"ListingImages"> | string | null
     order?: IntNullableFilter<"ListingImages"> | number | null
-    added_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     created_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     created_by?: IntNullableFilter<"ListingImages"> | number | null
     updated_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
@@ -11529,7 +11487,6 @@ export namespace Prisma {
     url?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     order?: SortOrderInput | SortOrder
-    added_at?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
     updated_at?: SortOrderInput | SortOrder
@@ -11550,7 +11507,6 @@ export namespace Prisma {
     url?: StringNullableWithAggregatesFilter<"ListingImages"> | string | null
     description?: StringNullableWithAggregatesFilter<"ListingImages"> | string | null
     order?: IntNullableWithAggregatesFilter<"ListingImages"> | number | null
-    added_at?: DateTimeNullableWithAggregatesFilter<"ListingImages"> | Date | string | null
     created_at?: DateTimeNullableWithAggregatesFilter<"ListingImages"> | Date | string | null
     created_by?: IntNullableWithAggregatesFilter<"ListingImages"> | number | null
     updated_at?: DateTimeNullableWithAggregatesFilter<"ListingImages"> | Date | string | null
@@ -11562,12 +11518,10 @@ export namespace Prisma {
     OR?: ListingsWhereInput[]
     NOT?: ListingsWhereInput | ListingsWhereInput[]
     id?: IntFilter<"Listings"> | number
-    user_id?: IntNullableFilter<"Listings"> | number | null
-    title?: StringNullableFilter<"Listings"> | string | null
+    user_id?: IntFilter<"Listings"> | number
+    title?: StringFilter<"Listings"> | string
     description?: StringNullableFilter<"Listings"> | string | null
     price?: DecimalFilter<"Listings"> | Decimal | DecimalJsLike | number | string
-    available_from?: DateTimeNullableFilter<"Listings"> | Date | string | null
-    available_until?: DateTimeNullableFilter<"Listings"> | Date | string | null
     status?: Enumlisting_statusNullableFilter<"Listings"> | $Enums.listing_status | null
     created_at?: DateTimeNullableFilter<"Listings"> | Date | string | null
     created_by?: IntNullableFilter<"Listings"> | number | null
@@ -11589,12 +11543,10 @@ export namespace Prisma {
 
   export type ListingsOrderByWithRelationInput = {
     id?: SortOrder
-    user_id?: SortOrderInput | SortOrder
-    title?: SortOrderInput | SortOrder
+    user_id?: SortOrder
+    title?: SortOrder
     description?: SortOrderInput | SortOrder
     price?: SortOrder
-    available_from?: SortOrderInput | SortOrder
-    available_until?: SortOrderInput | SortOrder
     status?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
@@ -11620,12 +11572,10 @@ export namespace Prisma {
     AND?: ListingsWhereInput | ListingsWhereInput[]
     OR?: ListingsWhereInput[]
     NOT?: ListingsWhereInput | ListingsWhereInput[]
-    user_id?: IntNullableFilter<"Listings"> | number | null
-    title?: StringNullableFilter<"Listings"> | string | null
+    user_id?: IntFilter<"Listings"> | number
+    title?: StringFilter<"Listings"> | string
     description?: StringNullableFilter<"Listings"> | string | null
     price?: DecimalFilter<"Listings"> | Decimal | DecimalJsLike | number | string
-    available_from?: DateTimeNullableFilter<"Listings"> | Date | string | null
-    available_until?: DateTimeNullableFilter<"Listings"> | Date | string | null
     status?: Enumlisting_statusNullableFilter<"Listings"> | $Enums.listing_status | null
     created_at?: DateTimeNullableFilter<"Listings"> | Date | string | null
     created_by?: IntNullableFilter<"Listings"> | number | null
@@ -11647,12 +11597,10 @@ export namespace Prisma {
 
   export type ListingsOrderByWithAggregationInput = {
     id?: SortOrder
-    user_id?: SortOrderInput | SortOrder
-    title?: SortOrderInput | SortOrder
+    user_id?: SortOrder
+    title?: SortOrder
     description?: SortOrderInput | SortOrder
     price?: SortOrder
-    available_from?: SortOrderInput | SortOrder
-    available_until?: SortOrderInput | SortOrder
     status?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
@@ -11676,12 +11624,10 @@ export namespace Prisma {
     OR?: ListingsScalarWhereWithAggregatesInput[]
     NOT?: ListingsScalarWhereWithAggregatesInput | ListingsScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Listings"> | number
-    user_id?: IntNullableWithAggregatesFilter<"Listings"> | number | null
-    title?: StringNullableWithAggregatesFilter<"Listings"> | string | null
+    user_id?: IntWithAggregatesFilter<"Listings"> | number
+    title?: StringWithAggregatesFilter<"Listings"> | string
     description?: StringNullableWithAggregatesFilter<"Listings"> | string | null
     price?: DecimalWithAggregatesFilter<"Listings"> | Decimal | DecimalJsLike | number | string
-    available_from?: DateTimeNullableWithAggregatesFilter<"Listings"> | Date | string | null
-    available_until?: DateTimeNullableWithAggregatesFilter<"Listings"> | Date | string | null
     status?: Enumlisting_statusNullableWithAggregatesFilter<"Listings"> | $Enums.listing_status | null
     created_at?: DateTimeNullableWithAggregatesFilter<"Listings"> | Date | string | null
     created_by?: IntNullableWithAggregatesFilter<"Listings"> | number | null
@@ -11860,7 +11806,7 @@ export namespace Prisma {
     id?: IntFilter<"Users"> | number
     name?: StringFilter<"Users"> | string
     email?: StringFilter<"Users"> | string
-    password?: StringNullableFilter<"Users"> | string | null
+    password?: StringFilter<"Users"> | string
     profile_picture?: StringNullableFilter<"Users"> | string | null
     created_at?: DateTimeNullableFilter<"Users"> | Date | string | null
     created_by?: IntNullableFilter<"Users"> | number | null
@@ -11891,7 +11837,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     email?: SortOrder
-    password?: SortOrderInput | SortOrder
+    password?: SortOrder
     profile_picture?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
@@ -11925,7 +11871,7 @@ export namespace Prisma {
     OR?: UsersWhereInput[]
     NOT?: UsersWhereInput | UsersWhereInput[]
     name?: StringFilter<"Users"> | string
-    password?: StringNullableFilter<"Users"> | string | null
+    password?: StringFilter<"Users"> | string
     profile_picture?: StringNullableFilter<"Users"> | string | null
     created_at?: DateTimeNullableFilter<"Users"> | Date | string | null
     created_by?: IntNullableFilter<"Users"> | number | null
@@ -11956,7 +11902,7 @@ export namespace Prisma {
     id?: SortOrder
     name?: SortOrder
     email?: SortOrder
-    password?: SortOrderInput | SortOrder
+    password?: SortOrder
     profile_picture?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
@@ -11976,7 +11922,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"Users"> | number
     name?: StringWithAggregatesFilter<"Users"> | string
     email?: StringWithAggregatesFilter<"Users"> | string
-    password?: StringNullableWithAggregatesFilter<"Users"> | string | null
+    password?: StringWithAggregatesFilter<"Users"> | string
     profile_picture?: StringNullableWithAggregatesFilter<"Users"> | string | null
     created_at?: DateTimeNullableWithAggregatesFilter<"Users"> | Date | string | null
     created_by?: IntNullableWithAggregatesFilter<"Users"> | number | null
@@ -12214,7 +12160,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     Users_ListingImages_created_byToUsers?: UsersCreateNestedOneWithoutListingImages_ListingImages_created_byToUsersInput
@@ -12228,7 +12173,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
@@ -12239,7 +12183,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Users_ListingImages_created_byToUsers?: UsersUpdateOneWithoutListingImages_ListingImages_created_byToUsersNestedInput
@@ -12253,7 +12196,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12266,7 +12208,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
@@ -12277,7 +12218,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -12288,7 +12228,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12296,12 +12235,10 @@ export namespace Prisma {
   }
 
   export type ListingsCreateInput = {
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -12321,12 +12258,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -12345,12 +12280,10 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12370,12 +12303,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -12395,12 +12326,10 @@ export namespace Prisma {
 
   export type ListingsCreateManyInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -12415,12 +12344,10 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateManyMutationInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12434,12 +12361,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -12592,7 +12517,7 @@ export namespace Prisma {
   export type UsersCreateInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -12621,7 +12546,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -12649,7 +12574,7 @@ export namespace Prisma {
   export type UsersUpdateInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12678,7 +12603,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -12707,7 +12632,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -12718,7 +12643,7 @@ export namespace Prisma {
   export type UsersUpdateManyMutationInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12728,7 +12653,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -13070,7 +12995,6 @@ export namespace Prisma {
     url?: SortOrder
     description?: SortOrder
     order?: SortOrder
-    added_at?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
     updated_at?: SortOrder
@@ -13091,7 +13015,6 @@ export namespace Prisma {
     url?: SortOrder
     description?: SortOrder
     order?: SortOrder
-    added_at?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
     updated_at?: SortOrder
@@ -13104,7 +13027,6 @@ export namespace Prisma {
     url?: SortOrder
     description?: SortOrder
     order?: SortOrder
-    added_at?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
     updated_at?: SortOrder
@@ -13117,6 +13039,21 @@ export namespace Prisma {
     order?: SortOrder
     created_by?: SortOrder
     updated_by?: SortOrder
+  }
+
+  export type StringFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringFilter<$PrismaModel> | string
   }
 
   export type DecimalFilter<$PrismaModel = never> = {
@@ -13206,8 +13143,6 @@ export namespace Prisma {
     title?: SortOrder
     description?: SortOrder
     price?: SortOrder
-    available_from?: SortOrder
-    available_until?: SortOrder
     status?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
@@ -13237,8 +13172,6 @@ export namespace Prisma {
     title?: SortOrder
     description?: SortOrder
     price?: SortOrder
-    available_from?: SortOrder
-    available_until?: SortOrder
     status?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
@@ -13258,8 +13191,6 @@ export namespace Prisma {
     title?: SortOrder
     description?: SortOrder
     price?: SortOrder
-    available_from?: SortOrder
-    available_until?: SortOrder
     status?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
@@ -13281,6 +13212,24 @@ export namespace Prisma {
     updated_by?: SortOrder
     area?: SortOrder
     capacity?: SortOrder
+  }
+
+  export type StringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
   }
 
   export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
@@ -13445,21 +13394,6 @@ export namespace Prisma {
     updated_by?: SortOrder
   }
 
-  export type StringFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringFilter<$PrismaModel> | string
-  }
-
   export type ListingsListRelationFilter = {
     every?: ListingsWhereInput
     some?: ListingsWhereInput
@@ -13536,24 +13470,6 @@ export namespace Prisma {
     id?: SortOrder
     created_by?: SortOrder
     updated_by?: SortOrder
-  }
-
-  export type StringWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
   }
 
   export type UsersCreateNestedOneWithoutRoles_Roles_created_byToUsersInput = {
@@ -13854,6 +13770,10 @@ export namespace Prisma {
     connectOrCreate?: ReviewsCreateOrConnectWithoutListingsInput | ReviewsCreateOrConnectWithoutListingsInput[]
     createMany?: ReviewsCreateManyListingsInputEnvelope
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
+  }
+
+  export type StringFieldUpdateOperationsInput = {
+    set?: string
   }
 
   export type DecimalFieldUpdateOperationsInput = {
@@ -14384,10 +14304,6 @@ export namespace Prisma {
     connectOrCreate?: UsersCreateOrConnectWithoutUsers_Users_updated_byToUsersInput | UsersCreateOrConnectWithoutUsers_Users_updated_byToUsersInput[]
     createMany?: UsersCreateManyUsers_Users_updated_byToUsersInputEnvelope
     connect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
-  }
-
-  export type StringFieldUpdateOperationsInput = {
-    set?: string
   }
 
   export type BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput = {
@@ -15060,6 +14976,20 @@ export namespace Prisma {
     _max?: NestedEnumbooking_statusNullableFilter<$PrismaModel>
   }
 
+  export type NestedStringFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringFilter<$PrismaModel> | string
+  }
+
   export type NestedDecimalFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
@@ -15094,6 +15024,23 @@ export namespace Prisma {
     gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
   }
 
   export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
@@ -15148,41 +15095,10 @@ export namespace Prisma {
     _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
-  export type NestedStringFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringFilter<$PrismaModel> | string
-  }
-
-  export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
-  }
-
   export type UsersCreateWithoutRoles_Roles_created_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -15210,7 +15126,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -15242,7 +15158,7 @@ export namespace Prisma {
   export type UsersCreateWithoutRoles_Roles_updated_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -15270,7 +15186,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -15339,7 +15255,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutRoles_Roles_created_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15367,7 +15283,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -15405,7 +15321,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutRoles_Roles_updated_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15433,7 +15349,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -15486,12 +15402,10 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutAvailabilityInput = {
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -15510,12 +15424,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateWithoutAvailabilityInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -15549,12 +15461,10 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutAvailabilityInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15573,12 +15483,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateWithoutAvailabilityInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -15598,7 +15506,7 @@ export namespace Prisma {
   export type UsersCreateWithoutBookings_Bookings_created_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -15626,7 +15534,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -15656,12 +15564,10 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutBookingsInput = {
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -15680,12 +15586,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateWithoutBookingsInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -15710,7 +15614,7 @@ export namespace Prisma {
   export type UsersCreateWithoutBookings_Bookings_updated_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -15738,7 +15642,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -15770,7 +15674,7 @@ export namespace Prisma {
   export type UsersCreateWithoutBookings_Bookings_user_idToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -15798,7 +15702,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -15841,7 +15745,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutBookings_Bookings_created_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15869,7 +15773,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -15905,12 +15809,10 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutBookingsInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15929,12 +15831,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateWithoutBookingsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -15965,7 +15865,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutBookings_Bookings_updated_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15993,7 +15893,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -16031,7 +15931,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutBookings_Bookings_user_idToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16059,7 +15959,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -16086,7 +15986,7 @@ export namespace Prisma {
   export type UsersCreateWithoutListingImages_ListingImages_created_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -16114,7 +16014,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -16144,12 +16044,10 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutListingImagesInput = {
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -16168,12 +16066,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateWithoutListingImagesInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -16198,7 +16094,7 @@ export namespace Prisma {
   export type UsersCreateWithoutListingImages_ListingImages_updated_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -16226,7 +16122,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -16269,7 +16165,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutListingImages_ListingImages_created_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16297,7 +16193,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -16333,12 +16229,10 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutListingImagesInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16357,12 +16251,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateWithoutListingImagesInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -16393,7 +16285,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutListingImages_ListingImages_updated_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16421,7 +16313,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -16513,7 +16405,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     Users_ListingImages_created_byToUsers?: UsersCreateNestedOneWithoutListingImages_ListingImages_created_byToUsersInput
@@ -16525,7 +16416,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
@@ -16545,7 +16435,7 @@ export namespace Prisma {
   export type UsersCreateWithoutListings_Listings_created_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -16573,7 +16463,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -16605,7 +16495,7 @@ export namespace Prisma {
   export type UsersCreateWithoutListings_Listings_updated_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -16633,7 +16523,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -16781,7 +16671,6 @@ export namespace Prisma {
     url?: StringNullableFilter<"ListingImages"> | string | null
     description?: StringNullableFilter<"ListingImages"> | string | null
     order?: IntNullableFilter<"ListingImages"> | number | null
-    added_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     created_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     created_by?: IntNullableFilter<"ListingImages"> | number | null
     updated_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
@@ -16802,7 +16691,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutListings_Listings_created_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16830,7 +16719,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -16868,7 +16757,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutListings_Listings_updated_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16896,7 +16785,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -16954,7 +16843,7 @@ export namespace Prisma {
   export type UsersCreateWithoutReviews_Reviews_created_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -16982,7 +16871,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -17012,12 +16901,10 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutReviewsInput = {
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -17036,12 +16923,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateWithoutReviewsInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -17066,7 +16951,7 @@ export namespace Prisma {
   export type UsersCreateWithoutReviews_Reviews_updated_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -17094,7 +16979,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -17126,7 +17011,7 @@ export namespace Prisma {
   export type UsersCreateWithoutReviews_Reviews_user_idToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -17154,7 +17039,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -17197,7 +17082,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutReviews_Reviews_created_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17225,7 +17110,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17261,12 +17146,10 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutReviewsInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17285,12 +17168,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateWithoutReviewsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17321,7 +17202,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutReviews_Reviews_updated_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17349,7 +17230,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17387,7 +17268,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutReviews_Reviews_user_idToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17415,7 +17296,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17442,7 +17323,7 @@ export namespace Prisma {
   export type UsersCreateWithoutUserRole_UserRole_created_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -17470,7 +17351,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -17524,7 +17405,7 @@ export namespace Prisma {
   export type UsersCreateWithoutUserRole_UserRole_updated_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -17552,7 +17433,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -17584,7 +17465,7 @@ export namespace Prisma {
   export type UsersCreateWithoutUserRole_UserRole_user_idToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -17612,7 +17493,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -17655,7 +17536,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutUserRole_UserRole_created_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17683,7 +17564,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17749,7 +17630,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutUserRole_UserRole_updated_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17777,7 +17658,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17815,7 +17696,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutUserRole_UserRole_user_idToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17843,7 +17724,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17976,7 +17857,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     Listings?: ListingsCreateNestedOneWithoutListingImagesInput
@@ -17989,7 +17869,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     updated_by?: number | null
@@ -18009,7 +17888,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     Users_ListingImages_created_byToUsers?: UsersCreateNestedOneWithoutListingImages_ListingImages_created_byToUsersInput
@@ -18022,7 +17900,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
@@ -18039,12 +17916,10 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutUsers_Listings_created_byToUsersInput = {
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -18063,12 +17938,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -18096,12 +17969,10 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutUsers_Listings_updated_byToUsersInput = {
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -18120,12 +17991,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -18380,7 +18249,7 @@ export namespace Prisma {
   export type UsersCreateWithoutOther_Users_Users_created_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -18408,7 +18277,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -18440,7 +18309,7 @@ export namespace Prisma {
   export type UsersCreateWithoutUsers_Users_created_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -18468,7 +18337,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -18505,7 +18374,7 @@ export namespace Prisma {
   export type UsersCreateWithoutOther_Users_Users_updated_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -18533,7 +18402,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -18565,7 +18434,7 @@ export namespace Prisma {
   export type UsersCreateWithoutUsers_Users_updated_byToUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -18593,7 +18462,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -18728,12 +18597,10 @@ export namespace Prisma {
     OR?: ListingsScalarWhereInput[]
     NOT?: ListingsScalarWhereInput | ListingsScalarWhereInput[]
     id?: IntFilter<"Listings"> | number
-    user_id?: IntNullableFilter<"Listings"> | number | null
-    title?: StringNullableFilter<"Listings"> | string | null
+    user_id?: IntFilter<"Listings"> | number
+    title?: StringFilter<"Listings"> | string
     description?: StringNullableFilter<"Listings"> | string | null
     price?: DecimalFilter<"Listings"> | Decimal | DecimalJsLike | number | string
-    available_from?: DateTimeNullableFilter<"Listings"> | Date | string | null
-    available_until?: DateTimeNullableFilter<"Listings"> | Date | string | null
     status?: Enumlisting_statusNullableFilter<"Listings"> | $Enums.listing_status | null
     created_at?: DateTimeNullableFilter<"Listings"> | Date | string | null
     created_by?: IntNullableFilter<"Listings"> | number | null
@@ -18917,7 +18784,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutOther_Users_Users_created_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -18945,7 +18812,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -18992,7 +18859,7 @@ export namespace Prisma {
     id?: IntFilter<"Users"> | number
     name?: StringFilter<"Users"> | string
     email?: StringFilter<"Users"> | string
-    password?: StringNullableFilter<"Users"> | string | null
+    password?: StringFilter<"Users"> | string
     profile_picture?: StringNullableFilter<"Users"> | string | null
     created_at?: DateTimeNullableFilter<"Users"> | Date | string | null
     created_by?: IntNullableFilter<"Users"> | number | null
@@ -19014,7 +18881,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutOther_Users_Users_updated_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19042,7 +18909,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19142,7 +19009,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
@@ -19231,7 +19097,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Users_ListingImages_created_byToUsers?: UsersUpdateOneWithoutListingImages_ListingImages_created_byToUsersNestedInput
@@ -19243,7 +19108,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19255,7 +19119,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19339,7 +19202,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     updated_by?: number | null
@@ -19351,7 +19213,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
@@ -19359,12 +19220,10 @@ export namespace Prisma {
 
   export type ListingsCreateManyUsers_Listings_created_byToUsersInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -19379,12 +19238,10 @@ export namespace Prisma {
 
   export type ListingsCreateManyUsers_Listings_updated_byToUsersInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -19474,7 +19331,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -19485,7 +19342,7 @@ export namespace Prisma {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -19610,7 +19467,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Listings?: ListingsUpdateOneWithoutListingImagesNestedInput
@@ -19623,7 +19479,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19635,7 +19490,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19645,7 +19499,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     Users_ListingImages_created_byToUsers?: UsersUpdateOneWithoutListingImages_ListingImages_created_byToUsersNestedInput
@@ -19658,7 +19511,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19670,19 +19522,16 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
   export type ListingsUpdateWithoutUsers_Listings_created_byToUsersInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19701,12 +19550,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateWithoutUsers_Listings_created_byToUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19725,12 +19572,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19744,12 +19589,10 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutUsers_Listings_updated_byToUsersInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19768,12 +19611,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateWithoutUsers_Listings_updated_byToUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19792,12 +19633,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -20031,7 +19870,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutUsers_Users_created_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20059,7 +19898,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20087,7 +19926,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20097,7 +19936,7 @@ export namespace Prisma {
   export type UsersUpdateWithoutUsers_Users_updated_byToUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20125,7 +19964,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -20153,7 +19992,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
