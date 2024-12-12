@@ -37,8 +37,7 @@ const ListingPage = () => {
                 setTotalPages(pagination.totalPages);
                 setCurrentPage(pagination.page);
 
-                // Mettre à jour les annonces dans le store via dispatch
-                dispatch({ type: 'FETCH_SUCCESS', payload: data }); // Ne stocke que les données des annonces
+                dispatch({ type: 'FETCH_SUCCESS', payload: data, pagination: pagination });
             } catch (error: any) {
                 dispatch({ type: 'FETCH_ERROR', payload: error.message });
             }
@@ -63,18 +62,23 @@ const ListingPage = () => {
 
     const handleSearchResults = (results: { data: any[]; pagination: any }) => {
         console.log("Results:", results);
-        // Extraire les données des annonces uniquement
-        const { data } = results;
+
+        const { data, pagination } = results;
 
         if (data.length > 0) {
             dispatch({
                 type: "FETCH_SUCCESS",
-                payload: data, // Envoi uniquement les données des annonces
+                payload: data,
+                pagination: pagination
             });
+            setTotalResults(pagination.total);
+            setTotalPages(pagination.totalPages);
+            setCurrentPage(pagination.page);
         } else {
             dispatch({
                 type: "FETCH_SUCCESS",
-                payload: [], // Aucune annonce trouvée
+                payload: [],
+                pagination: { total: 0, totalPages: 1, page: 1 }
             });
         }
     };
