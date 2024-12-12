@@ -2,15 +2,13 @@ import { Request, Response } from 'express';
 import CommentaireRepository from '../repositories/reviewRepository';
 import { listing_status, property_type } from '../models/index';
 import reviewRepository from '../repositories/reviewRepository';
-import { ListingRepository } from '../repositories/listingRepository';
 import { ListingService } from '../services/ListingService';
 
-const listingRepository = new ListingRepository();
 const listingService = new ListingService();
 
 const getListings = async (req: Request, res: Response): Promise<void> => {
   try {
-    const listings = await listingRepository.getAll();
+    const listings = await listingService.getAllListing();
     res.json(listings);
   } catch (error: any) {
     console.error('Erreur de récupération des annonces:', error);
@@ -21,7 +19,7 @@ const getListings = async (req: Request, res: Response): Promise<void> => {
 const getListingById = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
   try {
-    const listing = await listingRepository.getById(parseInt(id, 10));
+    const listing = await listingService.getListingById(parseInt(id, 10));
     if (!listing) {
       res.status(404).json({ error: 'Annonce non trouvée' });
       return;
@@ -114,7 +112,7 @@ const deleteListing = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
 
   try {
-    await listingRepository.delete(parseInt(id, 10));
+    await listingService.deleteListing(parseInt(id, 10));
     res.json({ message: 'Annonce supprimée avec succès' });
   } catch (error: any) {
     console.error("Erreur lors de la suppression de l'annonce:", error);
@@ -126,7 +124,9 @@ const deleteListing = async (req: Request, res: Response): Promise<void> => {
 
 const searchListings = async (req: Request, res: Response): Promise<void> => {
   const {
-    query,
+    location,
+    startDate,
+    endDate,
     page = '1',
     limit = '10',
     orderBy = 'created_at',
@@ -134,8 +134,10 @@ const searchListings = async (req: Request, res: Response): Promise<void> => {
   } = req.query;
 
   try {
-    const listings = await listingRepository.searchWithPagingAndOrder(
-      query as string,
+    const listings = await listingService.searchWithFilters(
+      location as string,
+      startDate as string,
+      endDate as string,
       parseInt(page as string, 10),
       parseInt(limit as string, 10),
       orderBy as string,
@@ -144,11 +146,11 @@ const searchListings = async (req: Request, res: Response): Promise<void> => {
     res.json(listings);
   } catch (error: any) {
     console.error(
-      'Erreur lors de la recherche des annonces avec pagination et tri:',
+      'Erreur lors de la recherche des annonces avec filtres:',
       error
     );
     res.status(500).json({
-      error: 'Erreur lors de la recherche des annonces avec pagination et tri',
+      error: 'Erreur lors de la recherche des annonces avec filtres',
     });
   }
 };

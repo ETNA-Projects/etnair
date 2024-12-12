@@ -79,9 +79,7 @@ export class AuthService {
     return {
       message: 'Authentification réussie',
       token,
-      user: {
         user
-      },
     };
   }
 

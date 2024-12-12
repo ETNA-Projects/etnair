@@ -28,6 +28,7 @@ interface ListingData {
 }
 
 export class ListingService {
+  
   private repository: ListingRepository;
 
   constructor() {
@@ -98,7 +99,9 @@ export class ListingService {
       user_id: data.created_by,
     });
   }
-
+async getAllListing() {
+  return await this.repository.getAll();
+}
   async updateListing(id: number, data: ListingData) {
     // Validation des champs optionnels
     const updateData: any = {};
@@ -136,6 +139,47 @@ export class ListingService {
     }
 
     return await this.repository.update(id, updateData);
+  }
+
+  async getListingById(id: number) {
+    return await this.repository.getById(id);
+  }
+
+  async deleteListing(id: number) {
+    return await this.repository.delete(id);
+  }
+
+  async searchWithFilters(
+    location: string,
+    startDate: string,
+    endDate: string,
+    page: number,
+    limit: number,
+    orderBy: string,
+    order: 'asc' | 'desc'
+  ) {
+    return await this.repository.searchWithFilters(
+      location,
+      startDate,
+      endDate,
+      page,
+      limit,
+      orderBy,
+      order
+    );
+  }
+
+  async addImageToListing(id: number, file: Express.Multer.File, userId: number) {
+    const image = {
+      url: `/uploads/listings/${file.filename}`,
+      description: '',
+      order: 1,
+    };
+    return await this.repository.addImage(id, image, userId);
+  }
+
+  async deleteImageFromBien(id: number, imageId: number) {
+    return await this.repository.deleteImage(id, imageId);
   }
 }
 
