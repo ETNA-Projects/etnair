@@ -4,6 +4,74 @@ const prisma = new PrismaClient();
 
 export class UsersRepository {
   
+  async getFiltered({ page, limit, sort, order, filters }: { page: number; limit: number; sort: string; order: string; filters: any; }) {
+    const skip = (page - 1) * limit;
+    const orderBy = { [sort]: order };
+
+    const where: any = {};
+    if (filters.name) {
+      where.name = { contains: filters.name, mode: 'insensitive' };
+    }
+    if (filters.email) {
+      where.email = { contains: filters.email, mode: 'insensitive' };
+    }
+    if (filters.created_at) {
+      where.created_at = { gte: new Date(filters.created_at) };
+    }
+
+    const users = await prisma.users.findMany({
+      where,
+      skip,
+      take: limit,
+      orderBy,
+      include: {
+        UserRole_UserRole_user_idToUsers: {
+          select: {
+            Roles: {
+              select: {
+                name: true,
+              },
+            },
+          },
+        },
+        Listings_Listings_created_byToUsers: {
+          select: {
+            id: true,
+            title: true,
+            description: true,
+            address: true,
+            city: true,
+            country: true,
+            property_type: true,
+            area: true,
+            capacity: true,
+            created_at: true,
+          },
+        },
+        Bookings_Bookings_user_idToUsers: true,
+        Reviews_Reviews_user_idToUsers: {
+          select: {
+            id: true,
+            content: true,
+            created_at: true,
+            listing_id: true,
+          },
+        },
+      },
+    });
+
+    const totalUsers = await prisma.users.count({ where });
+
+    return {
+      data: users,
+      pagination: {
+        total: totalUsers,
+        page,
+        limit,
+      },
+    };
+  }
+  
   async getAllUsers() {
     const users = await prisma.users.findMany({
       include: {

@@ -17,7 +17,31 @@ const getUsers = async (req: Request, res: Response): Promise<void> => {
     }
   }
 };
+const getFilteredUsers = async (req: Request, res: Response): Promise<void> => {
+  try {
+    const { page = 1, limit = 10, sort = 'created_at', order = 'desc', name, email } = req.query;
 
+    const filters: any = {};
+    if (name) filters.name = name as string;
+    if (email) filters.email = email as string;
+
+    const users = await usersService.getFilteredUsers({
+      page: parseInt(page as string, 10),
+      limit: parseInt(limit as string, 10),
+      sort: sort as string,
+      order: order as string,
+      filters,
+    });
+
+    res.status(200).json(users);
+  } catch (error: any) {
+    console.error('Erreur lors de la récupération des utilisateurs filtrés:', error.message);
+    res.status(500).json({
+      message: 'Erreur lors de la récupération des utilisateurs filtrés.',
+      error: error.message,
+    });
+  }
+};
 const getUserById = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
   try {
@@ -163,4 +187,4 @@ const deleteProfilePicture = async (req: Request, res: Response): Promise<void> 
 }
 
 
-export { getUsers, getUserById, updateUser, deleteUser, getUserByToken, updateProfilePicture, deleteProfilePicture};
+export {getFilteredUsers, getUsers, getUserById, updateUser, deleteUser, getUserByToken, updateProfilePicture, deleteProfilePicture};
