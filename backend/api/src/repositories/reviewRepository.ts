@@ -24,7 +24,7 @@ export class ReviewRepository {
       rating: true,
       listing_id: true,
       created_at: true,
-      Users_Reviews_user_idToUsers: {
+      user: {
         select: {
         id: true,
         name: true,
@@ -104,7 +104,7 @@ export class ReviewRepository {
         rating: true,
         listing_id: true,
         created_at: true,
-        Users_Reviews_user_idToUsers: {
+        user: {
           select: {
             id: true,
             name: true,

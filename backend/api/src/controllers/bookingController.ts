@@ -1,8 +1,9 @@
 import { Request, Response } from 'express';
 
 import { BookingService } from '../services/BookingService';
+import { BookingRepository } from '../repositories/BookingRepository';
 
-const bookingService = new BookingService();
+const bookingService = new BookingService(new BookingRepository());
 export const getBookings = async (
   req: Request,
   res: Response
@@ -11,7 +12,6 @@ export const getBookings = async (
     const bookings = await bookingService.getAllBookings();
     res.status(200).json(JSON.parse(bookings));
   } catch (error: any) {
-    console.error(error);
     res.status(500).json({
       message: 'Erreur lors de la récupération des réservations.',
       error: error.message,
@@ -32,7 +32,6 @@ export const getBookingById = async (
     }
     res.status(200).json(JSON.parse(reservation));
   } catch (error: any) {
-    console.error(error);
     res.status(500).json({
       message: 'Erreur lors de la récupération de la réservation.',
       error: error.message,
@@ -60,7 +59,6 @@ export const createBooking = async (
     );
     res.status(201).json(JSON.parse(newReservation));
   } catch (error: any) {
-    console.error(error);
     res.status(500).json({
       message: 'Erreur lors de la création de la réservation.',
       error: error.message,
@@ -91,7 +89,6 @@ export const updateBooking = async (
 
     res.status(200).json(JSON.parse(updatedReservation));
   } catch (error: any) {
-    console.error(error);
     res.status(500).json({
       message: 'Erreur lors de la mise à jour de la réservation.',
       error: error.message,
@@ -108,7 +105,6 @@ export const deleteBooking = async (
     await bookingService.deleteBooking(id);
     res.status(204).json({ message: 'Réservation supprimée avec succès.' });
   } catch (error: any) {
-    console.error(error);
     res.status(500).json({
       message: 'Erreur lors de la suppression de la réservation.',
       error: error.message,
@@ -125,7 +121,6 @@ export const getMyBookings = async (
     const bookings = await bookingService.getMyBookings(user_id);
     res.status(200).json(JSON.parse(bookings));
   } catch (error: any) {
-    console.error(error);
     res.status(500).json({
       message: 'Erreur lors de la récupération de vos réservations.',
       error: error.message,
@@ -158,7 +153,6 @@ export const searchBookings = async (
       typeof filters === 'string' ? JSON.parse(filters) : {};
     }
     catch(error){
-      console.error(error);
     }
     
     const searchQuery = typeof query === 'string' ? query : '';
@@ -175,7 +169,6 @@ export const searchBookings = async (
     // Envoyer la réponse
     res.status(200).json(JSON.parse(bookings));
   } catch (error: any) {
-    console.error(error);
     res.status(500).json({
       message: 'Erreur lors de la recherche des réservations.',
       error: error.message,

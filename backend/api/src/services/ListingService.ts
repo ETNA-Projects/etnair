@@ -28,14 +28,15 @@ interface ListingData {
 }
 
 export class ListingService {
+  constructor(ListingRepository: ListingRepository) {
+    this.repository = ListingRepository;
+  }
   async getMyListings(userId: number) {
     return await this.repository.getByUserId(userId);
   }
   private repository: ListingRepository;
 
-  constructor() {
-    this.repository = new ListingRepository();
-  }
+  
 
   async createListing(data: ListingData) {
     return this.repository.create({
@@ -102,4 +103,4 @@ async getAllListing() {
   }
 }
 
-export default new ListingService();
+export default new ListingService(new ListingRepository());

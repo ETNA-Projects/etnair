@@ -3,6 +3,11 @@ const fs = require('fs');
 const path = require('path');
 
 export class UsersService {
+  private repository: UsersRepository;
+
+  constructor(repository: UsersRepository) {
+    this.repository = repository;
+  }
   async getFilteredUsers({ page, limit, sort, order, filters }: { page: number; limit: number; sort: string; order: string; filters: any; }) {
     // Validation des valeurs numériques
     if (isNaN(page) || isNaN(limit)) {
@@ -24,11 +29,6 @@ export class UsersService {
 
     // Appel au repository pour récupérer les utilisateurs filtrés
     return this.repository.getFiltered({ page, limit, sort, order, filters: filters });
-  }
-  private repository: UsersRepository;
-
-  constructor() {
-    this.repository = new UsersRepository();
   }
 
   async getAllUsers() {

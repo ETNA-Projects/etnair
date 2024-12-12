@@ -137,7 +137,6 @@ export class BookingRepository {
                 user: true
             }
         });
-        console.log(reservations);
         return JSON.stringify(reservations);
     }
 }
