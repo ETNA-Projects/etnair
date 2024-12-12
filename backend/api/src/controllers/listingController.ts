@@ -174,61 +174,6 @@ const getReviewsByListingId = async (
   }
 };
 
-const addImageToListing = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  const file = req.file;
-  const { id } = req.params;
-
-  console.log('File received:', req.file);
-  if (!file) {
-    res.status(400).json({ error: 'Image est requise' });
-    return;
-  }
-
-  try {
-    const user = (req as any).user;
-    // Enregistrer l'image dans la base de données
-    await listingService.addImageToListing(parseInt(id, 10), file, user.id);
-
-    const updatedBien = await listingService.getListingById(parseInt(id, 10));
-    res.status(201).json({
-      message: 'Image ajoutée avec succès',
-      bien: updatedBien,
-    });
-  } catch (error: any) {
-    console.error("Erreur lors de l'ajout de l'image:", error);
-    res.status(500).json({ error: "Erreur lors de l'ajout de l'image" });
-  }
-};
-
-const deleteImageFromListing = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  const { id, imageId } = req.params;
-
-  try {
-    const image = await listingService.getListingById(parseInt(id, 10));
-    if (!image) {
-      res.status(404).json({ error: 'Image non trouvée' });
-      return;
-    }
-
-    // Supprimer l'image de la base de données
-    await listingService.deleteImageFromBien(
-      parseInt(id, 10),
-      parseInt(imageId, 10)
-    );
-
-    res.json({ message: 'Image supprimée avec succès' });
-  } catch (error: any) {
-    console.error("Erreur lors de la suppression de l'image:", error);
-    res.status(500).json({ error: "Erreur lors de la suppression de l'image" });
-  }
-};
-
 export {
   getListings,
   getListingById,

@@ -4,11 +4,11 @@ import cors from 'cors';
 import bodyParser from 'body-parser';
 import dotenv from 'dotenv';
 import path from 'path';
-const authRoutes = require('./routes/auth'); // Importer les routes d'authentification
-const usersRoutes = require('./routes/users'); // Importer les routes des utilisateurs
-const listingsRoutes = require('./routes/listings'); // Importer les routes des biens
-const reviewsRoutes = require('./routes/reviews'); // Importer les routes des biens
-const bookingsRoutes = require('./routes/bookings'); // Importer les routes des biens
+import authRoutes from './routes/auth'; // Importer les routes d'authentification
+import usersRoutes from './routes/users'; // Importer les routes des utilisateurs
+import listingsRoutes from './routes/listings'; // Importer les routes des biens
+import reviewsRoutes from './routes/reviews'; // Importer les routes des biens
+import bookingsRoutes from './routes/bookings'; // Importer les routes des biens
 import { authenticate } from './middleware/auth';
 
 dotenv.config({ path: '../.env' }); // Charger les variables d'environnement à partir du fichier .env
