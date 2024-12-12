@@ -12,7 +12,7 @@ interface UpdateReviewData {
     content?: string;
     rating?: number;
     listing_id?: number;
-    updated_by: number;
+    modified_by: number;
 }
 
 export class ReviewService {
@@ -82,7 +82,7 @@ export class ReviewService {
         if (data.content !== undefined) updateData.content = data.content;
         if (data.rating !== undefined) updateData.rating = data.rating;
         if (data.listing_id !== undefined) updateData.listing_id = data.listing_id;
-        updateData.modified_by = data.updated_by;
+        updateData.modified_by = data.modified_by;
 
         return this.reviewRepository.update(id, updateData);
     }
