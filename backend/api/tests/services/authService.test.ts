@@ -9,12 +9,18 @@ jest.mock('../../src/models/index', () => {
         users: {
             findUnique: jest.fn(),
             create: jest.fn(),
-        },
+        count: jest.fn(),
+    },
+    refreshToken: {
+        count: jest.fn(), // Ajout du mock pour refreshToken.count
+        create: jest.fn(),
+    },
     };
     return { PrismaClient: jest.fn(() => mockPrisma) };
 });
 
 import { PrismaClient } from '../../src/models/index';
+import { count } from "console";
 
 const prisma = require('../../src/models/index').PrismaClient();
 
@@ -41,21 +47,22 @@ describe('AuthService', () => {
             expect(prisma.users.findUnique).toHaveBeenCalledWith({ where: { email: 'john@example.com' } });
             expect(bcrypt.hash).toHaveBeenCalledWith('password', 10);
             expect(prisma.users.create).toHaveBeenCalledWith({
-                data: {
-                    name: 'John Doe',
-                    email: 'john@example.com',
-                    password: 'hashedPassword',
-                },
+            data: {
+                name: 'John Doe',
+                email: 'john@example.com',
+                password: 'hashedPassword',
+            },
             });
-            expect(jwt.sign).toHaveBeenCalledWith({ id: 1, email: 'john@example.com' }, expect.any(String), { expiresIn: '7D' });
+            expect(jwt.sign).toHaveBeenCalledWith({ sub: 1 }, expect.any(String), { expiresIn: '7D' });
             expect(result).toEqual({
-                message: 'Utilisateur enregistré avec succès',
-                token: 'token',
-                user: {
-                    id: 1,
-                    name: 'John Doe',
-                    email: 'john@example.com',
-                },
+            message: 'Utilisateur enregistré avec succès',
+            accessToken: 'token',
+            refreshToken: 'token',
+            user: {
+                id: 1,
+                name: 'John Doe',
+                email: 'john@example.com',
+            },
             });
         });
 
@@ -90,10 +97,11 @@ describe('AuthService', () => {
                 },
             });
             expect(bcrypt.compare).toHaveBeenCalledWith('password', 'hashedPassword');
-            expect(jwt.sign).toHaveBeenCalledWith({ id: 1, email: 'john@example.com' }, expect.any(String), { expiresIn: '7D' });
+            expect(jwt.sign).toHaveBeenCalledWith({ sub: 1 }, expect.any(String), { expiresIn: '7D' });
             expect(result).toEqual({
                 message: 'Authentification réussie',
-                token: 'token',
+                accessToken: 'token',
+                refreshToken: 'token',
                 user: mockUser,
             });
         });
@@ -115,16 +123,13 @@ describe('AuthService', () => {
 
     describe('verifyToken', () => {
         it('devrait vérifier un token valide', () => {
-            const decoded = { id: 1, email: 'john@example.com' };
+            const decoded = { sub: 1 };
             jwt.verify = jest.fn().mockReturnValue(decoded);
 
             const result = authService.verifyToken('token');
 
             expect(jwt.verify).toHaveBeenCalledWith('token', expect.any(String));
-            expect(result).toEqual({
-                valid: true,
-                data: decoded,
-            });
+            expect(result).toEqual(decoded);
         });
 
         it('devrait retourner une erreur pour un token invalide', () => {
@@ -135,10 +140,7 @@ describe('AuthService', () => {
             const result = authService.verifyToken('invalidToken');
 
             expect(jwt.verify).toHaveBeenCalledWith('invalidToken', expect.any(String));
-            expect(result).toEqual({
-                valid: false,
-                error: 'Token invalide ou expiré',
-            });
+            expect(result).toEqual({ error: 'Token invalide ou expiré' });
         });
     });
 });

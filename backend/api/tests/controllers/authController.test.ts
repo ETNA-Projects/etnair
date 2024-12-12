@@ -21,7 +21,7 @@ describe('module authController', () => {
         let next: jest.Mock;
 
         beforeEach(() => {
-            req = {};
+            req = { };
             res = {
                 status: jest.fn().mockReturnThis() as unknown as (code: number) => Response,
                 json: jest.fn() as unknown as (body: any) => Response
@@ -38,7 +38,8 @@ describe('module authController', () => {
                 req.body = { name: 'John Doe', email: 'john@example.com', password: 'password123' };
                 const mockRegister = jest.spyOn(AuthService.prototype, 'register')
                     .mockResolvedValue({ message: "Utilisateur enregistré avec succès", 
-                        token: 'some-token', 
+                        accessToken: 'some-access-token',
+                        refreshToken: 'some-refresh-token',
                         user: { id: 1, name: 'John Doe', email: 'john@example.com' } 
                     });
 
@@ -48,7 +49,8 @@ describe('module authController', () => {
                 expect(res.status).toHaveBeenCalledWith(201);
                 expect(res.json).toHaveBeenCalledWith({
                     message: "Utilisateur enregistré avec succès",
-                    token: 'some-token',
+                    accessToken: 'some-access-token',
+                    refreshToken: 'some-refresh-token',
                     user: { id: 1, name: 'John Doe', email: 'john@example.com' }
                 });
             });
@@ -71,12 +73,13 @@ describe('module authController', () => {
                 req.body = { email: 'john@example.com', password: 'password123' };
                 const mockLogin = jest.spyOn(AuthService.prototype, 'login').mockResolvedValue({
                     message: 'Login successful',
-                    token: 'some-token',
+                    accessToken: 'some-access-token',
+                    refreshToken: 'some-refresh-token',
                     user: {
                         id: 1,
                         email: 'john@example.com',
                         name: 'John Doe',
-                        password: null,
+                        password: 'some-password',
                         profile_picture: null,
                         created_at: null,
                         created_by: null,
@@ -92,12 +95,13 @@ describe('module authController', () => {
                 expect(res.status).toHaveBeenCalledWith(200);
                 expect(res.json).toHaveBeenCalledWith({ 
                     message: 'Login successful',
-                    token: 'some-token',
+                    accessToken: 'some-access-token',
+                    refreshToken: 'some-refresh-token',
                     user: {
                         id: 1,
                         email: 'john@example.com',
                         name: 'John Doe',
-                        password: null,
+                        password: "some-password",
                         profile_picture: null,
                         created_at: null,
                         created_by: null,
@@ -125,10 +129,34 @@ describe('module authController', () => {
 
         describe('logout', () => {
             it('devrait retourner 200 et un message de succès', async () => {
-                await authController.logout(req as Request, res as Response);
+            req.body = { refreshToken: 'some-refresh-token' };
+            const mockLogout = jest.spyOn(AuthService.prototype, 'logout').mockResolvedValue();
 
-                expect(res.status).toHaveBeenCalledWith(200);
-                expect(res.json).toHaveBeenCalledWith({ message: 'Déconnexion réussie' });
+            await authController.logout(req as Request, res as Response);
+
+            expect(mockLogout).toHaveBeenCalledWith('some-refresh-token');
+            expect(res.status).toHaveBeenCalledWith(200);
+            expect(res.json).toHaveBeenCalledWith({ message: 'Déconnexion réussie' });
+            });
+
+            it('devrait retourner 400 si le refresh token est manquant', async () => {
+            req.body = {};
+            
+            await authController.logout(req as Request, res as Response);
+
+            expect(res.status).toHaveBeenCalledWith(400);
+            expect(res.json).toHaveBeenCalledWith({ error: 'Refresh token manquant' });
+            });
+
+            it('devrait retourner 500 en cas d\'erreur lors de la déconnexion', async () => {
+            req.body = { refreshToken: 'some-refresh-token' };
+            const mockLogout = jest.spyOn(AuthService.prototype, 'logout').mockRejectedValue(new Error('Erreur lors de la déconnexion'));
+
+            await authController.logout(req as Request, res as Response);
+
+            expect(mockLogout).toHaveBeenCalledWith('some-refresh-token');
+            expect(res.status).toHaveBeenCalledWith(500);
+            expect(res.json).toHaveBeenCalledWith({ error: 'Erreur lors de la déconnexion' });
             });
         });
     });

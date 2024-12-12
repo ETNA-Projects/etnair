@@ -129,7 +129,7 @@ export class AuthService {
         : ACCESS_TOKEN_SECRET;
       return jwt.verify(token, secret);
     } catch (error) {
-      throw new Error('Token invalide ou expiré');
+      return { error: 'Token invalide ou expiré' };
     }
   }
 

@@ -5,7 +5,7 @@ const authService = new AuthService();
 
 // Inscription
 export const register = async (req: Request, res: Response) => {
-  const { name, email, password } = req.body;
+  const { name, email, password } = req.body || {};
 
   try {
     const result = await authService.register(name, email, password);
@@ -21,7 +21,7 @@ export const register = async (req: Request, res: Response) => {
 
 // Connexion
 export const login = async (req: Request, res: Response) => {
-  const { email, password } = req.body;
+  const { email, password } = req.body || {};
 
   try {
     const result = await authService.login(email, password);
@@ -37,7 +37,7 @@ export const login = async (req: Request, res: Response) => {
 
 // Rafraîchir le token
 export const refreshToken = async (req: Request, res: Response) => {
-  const { refreshToken } = req.body;
+  const { refreshToken } = req.body || {};
 
   if (!refreshToken) {
     res.status(400).json({ error: 'Refresh token manquant' });
@@ -58,7 +58,7 @@ export const refreshToken = async (req: Request, res: Response) => {
 
 // Déconnexion
 export const logout = async (req: Request, res: Response) => {
-  const { refreshToken } = req.body;
+  const { refreshToken } = req.body || {};
 
   if (!refreshToken) {
     res.status(400).json({ error: 'Refresh token manquant' });
