@@ -1,22 +1,40 @@
 "use client";
 
-import React, { useReducer, useEffect } from "react";
-import { useRouter } from "next/navigation"; // Remplace `next/router` par `next/navigation`
+import React, { useReducer, useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import styles from "./ListingPage.module.css";
 import ListingService from "@/services/listing.service";
 import { listingsReducer, initialState } from "@/reducer/listings.reducer";
 import Search from "@/components/Search/Search";
+import Pagination from "@/components/Pagination/Pagination";
 
 const ListingPage = () => {
-    const router = useRouter(); // Correct usage for Next.js app directory
+    const router = useRouter();
     const [state, dispatch] = useReducer(listingsReducer, initialState);
+
+    const [currentPage, setCurrentPage] = useState(1);
+    const [totalPages, setTotalPages] = useState(1);
+    const [totalResults, setTotalResults] = useState(0);
+    const listingsPerPage = 10;
 
     useEffect(() => {
         const fetchListings = async () => {
             dispatch({ type: "FETCH_START" });
 
             try {
-                const listings = await ListingService.getListings();
+                const listings = await ListingService.searchListings(
+                    '', // location
+                    '', // startDate
+                    '', // endDate
+                    currentPage, // page
+                    listingsPerPage, // limit
+                    'created_at', // orderBy
+                    'desc' // order
+                );
+
+                setTotalResults(listings.length);
+                setTotalPages(Math.ceil(totalResults / listingsPerPage));
+
                 dispatch({ type: "FETCH_SUCCESS", payload: listings });
             } catch (error: any) {
                 dispatch({ type: "FETCH_ERROR", payload: error.message });
@@ -24,7 +42,7 @@ const ListingPage = () => {
         };
 
         fetchListings();
-    }, []);
+    }, [currentPage]);
 
     const { listings, isLoading, error } = state;
 
@@ -37,31 +55,42 @@ const ListingPage = () => {
     }
 
     const handleRedirect = (id: number) => {
-        router.push(`/listing/${id}`); // Utilisation correcte avec `next/navigation`
+        router.push(`/listing/${id}`);
     };
 
-    // Gestion des résultats de la recherche
     const handleSearchResults = (results: any[]) => {
         dispatch({ type: "FETCH_SUCCESS", payload: results });
+    };
+
+    const handlePageChange = (newPage: number) => {
+        setCurrentPage(newPage);
     };
 
     return (
         <div className={styles.container}>
             <h1 className={styles.title}>Annonces</h1>
-            {/* Passage de la fonction onSearch */}
             <Search onSearch={handleSearchResults} />
             <div className={styles.listings}>
                 {listings.map((listing) => (
                     <div
                         key={listing.id}
                         className={styles.listing}
-                        onClick={() => handleRedirect(listing.id)} // Redirection au clic
+                        onClick={() => handleRedirect(listing.id)}
                     >
                         <h2>{listing.title}</h2>
                         <p>{listing.description}</p>
                     </div>
                 ))}
             </div>
+
+            {/* Intégration du composant Pagination */}
+            {totalPages > 1 && (
+                <Pagination
+                    currentPage={currentPage}
+                    totalPages={totalPages}
+                    onPageChange={handlePageChange}
+                />
+            )}
         </div>
     );
 };
