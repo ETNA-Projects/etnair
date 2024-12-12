@@ -22,4 +22,5 @@ export const validateIdParam = validate([
     .isInt({ gt: 0 })
     .withMessage("L'ID doit être un entier positif")
     .toInt(),
+
 ]);

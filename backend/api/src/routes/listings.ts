@@ -106,7 +106,7 @@ const router = express.Router();
  *               items:
  *                 $ref: '#/components/schemas/Listing'
  */
-router.get('/listings/', getListings);
+router.get('/', getListings);
 
 /**
  * @swagger
@@ -167,26 +167,38 @@ router.get('/listings/', getListings);
 router.get(
   '/search',
   validate([
-    query('q')
-      .optional()
+    query('location')
+      .optional({ nullable: true })
       .isString()
-      .withMessage(
-        'Le paramètre de recherche doit être une chaîne de caractères'
-      ),
-    query('city')
-      .optional()
+      .withMessage('Le paramètre location doit être une chaîne de caractères'),
+    query('startDate')
+      .optional({ nullable: true, checkFalsy: true })
+      .isISO8601()
+      .withMessage('Le paramètre startDate doit être une date valide'),
+    query('endDate')
+      .optional({ nullable: true, checkFalsy: true })
+      .isISO8601()
+      .withMessage('Le paramètre endDate doit être une date valide'),
+    query('page')
+      .optional({ nullable: true, checkFalsy: true })
+      .isInt({ gt: 0 })
+      .withMessage('Le paramètre page doit être un entier positif')
+      .toInt(),
+    query('limit')
+      .optional({ nullable: true, checkFalsy: true })
+      .isInt({ gt: 0 })
+      .withMessage('Le paramètre limit doit être un entier positif')
+      .toInt(),
+    query('orderBy')
+      .optional({ nullable: true, checkFalsy: true })
       .isString()
-      .withMessage('Le paramètre city doit être une chaîne de caractères'),
-    query('priceMin')
-      .optional()
-      .isFloat({ gt: 0 })
-      .withMessage('priceMin doit être un nombre positif')
-      .toFloat(),
-    query('priceMax')
-      .optional()
-      .isFloat({ gt: 0 })
-      .withMessage('priceMax doit être un nombre positif')
-      .toFloat(),
+      .isIn(['price', 'created_at', 'title', 'city', 'country'])
+      .withMessage('Le paramètre orderBy doit être une chaîne de caractères valide (price, created_at, title, city, country)'),
+    query('order')
+      .optional({ nullable: true, checkFalsy: true })
+      .isString()
+      .isIn(['asc', 'desc'])
+      .withMessage('Le paramètre order doit être "asc" ou "desc"'),
   ]),
   searchListings
 );
@@ -269,7 +281,7 @@ router.get('/:id', validateIdParam, getListingById);
  *         description: Mauvaise requête
  */
 router.post(
-  '/listings/',
+  '/',
   uploadListings.array('images', 10),
   setUserFields,
   validate([
@@ -286,7 +298,7 @@ router.post(
     body('country').notEmpty().withMessage('Le pays est obligatoire'),
     body('property_type')
       .isIn(['apartment', 'house', 'studio'])
-      .withMessage('Type de propriété invalide'),
+      .withMessage('Type de propriété invalide (apartment, house, studio)'),
     body('area')
       .isFloat({ gt: 0 })
       .withMessage('La surface doit être un nombre positif')
@@ -297,7 +309,7 @@ router.post(
       .toInt(),
     body('status')
       .isIn(['draft', 'published', 'archived'])
-      .withMessage('Statut invalide'),
+      .withMessage('Statut invalide (draft, published, archived)')
   ]),
   createListing
 );
@@ -397,7 +409,7 @@ router.patch(
     body('property_type')
       .optional()
       .isIn(['apartment', 'house', 'studio'])
-      .withMessage('Type de propriété invalide'),
+      .withMessage('Type de propriété invalide (apartment, house, studio)'),
     body('area')
       .optional()
       .isFloat({ gt: 0 })
@@ -411,7 +423,7 @@ router.patch(
     body('status')
       .optional()
       .isIn(['draft', 'published', 'archived'])
-      .withMessage('Statut invalide')
+      .withMessage('Statut invalide (draft, published, archived)')
       .trim()
       .escape(),
   ]),
@@ -477,7 +489,22 @@ router.delete('/:id', validateIdParam, deleteListing);
  *         description: Annonce non trouvée
  */
 // Route pour obtenir les commentaires d'un listing par ID
-router.get('/:id/commentaires', validateIdParam, getReviewsByListingId);
+router.get('/:id/commentaires', validateIdParam,
+  validate([
+    query('orderBy')
+    .isIn(['created_at', 'updated_at', 'price'])
+    .withMessage("L'ordre doit être 'created_at', 'updated_at' ou 'price'")
+    .optional()
+    .trim()
+    .escape(),
+    query('order')
+    .isIn(['asc', 'desc'])
+    .withMessage("L'ordre doit être 'asc' ou 'desc'")
+    .optional()
+    .trim()
+    .escape(),
+  ]),
+  getReviewsByListingId);
 
 
 

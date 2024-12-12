@@ -208,8 +208,8 @@ const router = express.Router();
  *         description: Erreur interne du serveur.
  * 
  * @swagger
- * /users/photo-profil:
- *   put:
+ * /users/images:
+ *   post:
  *     summary: Mettre à jour la photo de profil de l'utilisateur authentifié
  *     tags: [Utilisateurs]
  *     requestBody:
@@ -241,8 +241,6 @@ const router = express.Router();
  *       500:
  *         description: Erreur interne du serveur.
  * 
- * @swagger
- * /users/photo-profil:
  *   delete:
  *     summary: Supprimer la photo de profil de l'utilisateur authentifié
  *     tags: [Utilisateurs]
@@ -345,9 +343,9 @@ const getFilteredUsersValidation = [
     .toInt(),
   query('sort')
     .optional()
-    .isIn(['created_at', 'nom', 'email'])
+    .isIn(['created_at', 'name', 'email'])
     .withMessage(
-      'Le paramètre "sort" doit être l\'un des suivants : "created_at", "nom", "email"'
+      'Le paramètre "sort" doit être l\'un des suivants : "created_at", "name", "email"'
     ),
   query('order')
     .optional()

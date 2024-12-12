@@ -263,6 +263,12 @@ export class ListingRepository {
   }
 
   async delete(id: number) {
+    await prisma.listingImages.deleteMany({
+      where: { listing_id: id },
+    });
+    await prisma.availability.deleteMany({
+      where: { listing_id: id },
+    });
     return prisma.listings.delete({
       where: { id },
     });
@@ -410,6 +416,17 @@ async searchWithFilters(
   orderBy: string,
   order: 'asc' | 'desc'
 ) {
+
+  console.log('Searching listings with filters:', {
+    location,
+    startDate,
+    endDate,
+    page,
+    limit,
+    orderBy,
+    order,
+  });
+
   const [listings, totalCount] = await prisma.$transaction([
     prisma.listings.findMany({
       where: {
@@ -421,14 +438,18 @@ async searchWithFilters(
               { country: { contains: location, mode: 'insensitive' } },
             ],
           },
-          {
-            Availability: {
-              some: {
-                start_date: { lte: new Date(startDate) },
-                end_date: { gte: new Date(endDate) },
-              },
-            },
-          },
+          ...(startDate && endDate
+            ? [
+                {
+                  Availability: {
+                    some: {
+                      start_date: { lte: new Date(startDate) },
+                      end_date: { gte: new Date(endDate) },
+                    },
+                  },
+                },
+              ]
+            : []),
         ],
       },
       select: {
@@ -482,14 +503,18 @@ async searchWithFilters(
               { country: { contains: location, mode: 'insensitive' } },
             ],
           },
-          {
-            Availability: {
-              some: {
-                start_date: { lte: new Date(startDate) },
-                end_date: { gte: new Date(endDate) },
-              },
-            },
-          },
+          ...(startDate && endDate
+            ? [
+                {
+                  Availability: {
+                    some: {
+                      start_date: { lte: new Date(startDate) },
+                      end_date: { gte: new Date(endDate) },
+                    },
+                  },
+                },
+              ]
+            : []),
         ],
       },
     }),
