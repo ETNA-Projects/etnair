@@ -78,11 +78,15 @@ export const updateBooking = async (
 
     // Vérification du statut de réservation
     const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
-    data.user_modification = user.id;
-    data.date_modification = new Date();
+    const { listing_id, start_date, end_date, statut } = data;
+    data.updated_by = user.id;
+    data.updated_at = new Date();
     const updatedReservation = await bookingService.updateBooking(id, {
       ...data,
-      statut: data.statut,
+      listing_id,
+      start_date,
+      end_date,
+      statut,
     });
 
     res.status(200).json(JSON.parse(updatedReservation));
@@ -148,8 +152,15 @@ export const searchBookings = async (
     const sortOrder = order === 'desc' ? 'desc' : 'asc';
 
     // Valider les paramètres
-    const filterOptions =
+    var filterOptions = {};
+    try{
+      filterOptions =
       typeof filters === 'string' ? JSON.parse(filters) : {};
+    }
+    catch(error){
+      console.error(error);
+    }
+    
     const searchQuery = typeof query === 'string' ? query : '';
 
     const bookings = await bookingService.searchBookingsWithFilters(
@@ -162,7 +173,7 @@ export const searchBookings = async (
     );
 
     // Envoyer la réponse
-    res.status(200).json(bookings);
+    res.status(200).json(JSON.parse(bookings));
   } catch (error: any) {
     console.error(error);
     res.status(500).json({

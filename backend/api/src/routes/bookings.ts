@@ -177,7 +177,7 @@ router.get(
       query('sortBy')
         .optional()
         .isIn(['start_date', 'end_date', 'statut'])
-        .withMessage('SortBy invalide'),
+        .withMessage('SortBy invalide (doit être start_date, end_date ou statut)'),
       query('order')
         .optional()
         .isIn(['asc', 'desc'])

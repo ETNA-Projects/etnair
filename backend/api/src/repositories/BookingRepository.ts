@@ -44,18 +44,24 @@ export class BookingRepository {
 
     async update(id: number, data: {
         listing_id?: number;
-        user_id?: number;
         start_date?: Date;
         end_date?: Date;
-        status?: 'confirmed' | 'cancelled';
-        modified_by?: number;
-        modified_at?: Date;
+        status?: 'confirmed' | 'cancelled' | 'pending';
+        updated_by?: number;
+        updated_at?: Date;
     }) {
+
+        console.log(data);
         const updatedBooking = await prisma.bookings.update({
             where: { id },
             data: {
-                ...data,
+                listing_id: data.listing_id,
+                start_date: data.start_date,
+                end_date: data.end_date,
                 status: data.status,
+                updated_by: data.updated_by,
+                updated_at: data.updated_at,
+
             },
         });
         return JSON.stringify(updatedBooking);
@@ -131,6 +137,7 @@ export class BookingRepository {
                 Users_Bookings_user_idToUsers: true
             }
         });
-        return reservations;
+        console.log(reservations);
+        return JSON.stringify(reservations);
     }
 }
