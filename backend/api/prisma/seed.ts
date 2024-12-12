@@ -211,12 +211,18 @@ async function seedDatabase() {
   for (const listing of listings) {
     const numberOfAvailabilities = 3;
     for (let o = 0; o < numberOfAvailabilities; o++) {
+      // Générer les dates en s'assurant que end_date > start_date
+      const startDate = faker.date.future();
+      // Ajoute une durée aléatoire entre 1 et 14 jours
+      const endDate = new Date(startDate);
+      endDate.setDate(
+        endDate.getDate() + faker.number.int({ min: 1, max: 14 })
+      );
       await prisma.availability.create({
         data: {
           listing_id: listing.id,
-          start_date: faker.date.future(),
-          end_date: faker.date.future(),
-          // Optionnel: vous pouvez attribuer created_by et updated_by si nécessaire
+          start_date: startDate,
+          end_date: endDate,
         },
       });
     }

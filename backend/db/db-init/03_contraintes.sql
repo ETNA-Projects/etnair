@@ -45,7 +45,7 @@ ALTER TABLE "Reviews"
 -- Assurer que la date de fin de disponibilité est après la date de début
 ALTER TABLE "Availability" 
   ADD CONSTRAINT available_start_after_available_end
-  CHECK (start_date > end_date);
+  CHECK (start_date < end_date);
 
 -- Lorsqu'une annonce est supprimée, supprimer les réservations et commentaires associés
 ALTER TABLE "Bookings" 
