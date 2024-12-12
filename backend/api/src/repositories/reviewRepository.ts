@@ -7,25 +7,31 @@ export class ReviewRepository {
     const skip = (page - 1) * limit;
     const orderBy = { [sort]: order };
 
+    console.log('filters', filters);
     const reviews = await prisma.reviews.findMany({
-      where: filters,
+      where: {
+      rating: {
+        gte: filters.rating, // Minimum rating filter
+      },
+      listing_id: filters.listing_id,
+      },
       skip,
       take: limit,
       orderBy,
       select: {
+      id: true,
+      content: true,
+      rating: true,
+      listing_id: true,
+      created_at: true,
+      Users_Reviews_user_idToUsers: {
+        select: {
         id: true,
-        content: true,
-        rating: true,
-        listing_id: true,
+        name: true,
+        profile_picture: true,
         created_at: true,
-        Users_Reviews_user_idToUsers: {
-          select: {
-            id: true,
-            name: true,
-            profile_picture: true,
-            created_at: true,
-          },
         },
+      },
       },
     });
 
@@ -67,7 +73,6 @@ export class ReviewRepository {
     data: {
       content?: string;
       rating?: number;
-      listing_id?: number;
       modified_by: number;
     }
   ) {

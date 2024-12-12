@@ -43,7 +43,6 @@ CREATE TABLE "ListingImages" (
   "url" VARCHAR(255),
   "description" varchar(255),
   "order" int,
-  "added_at" TIMESTAMP DEFAULT (now()),
   "created_at" TIMESTAMP DEFAULT (now()),
   "created_by" int,
   "updated_at" TIMESTAMP,

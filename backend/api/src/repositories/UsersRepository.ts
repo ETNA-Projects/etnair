@@ -12,51 +12,61 @@ export class UsersRepository {
 
     const users = await prisma.users.findMany({
       where: {
-        OR: [
-          { name: { contains: filters, mode: 'insensitive' } },
-          { email: { contains: filters, mode: 'insensitive' } },
-        ],
+      OR: [
+        {
+        name: {
+          contains: filters.query || '',
+          mode: 'insensitive'
+        }
+        },
+        {
+        email: {
+          contains: filters.query || '',
+          mode: 'insensitive'
+        }
+        }
+      ]
       },
       skip,
       take: limit,
       orderBy,
       include: {
-        UserRole_UserRole_user_idToUsers: {
+      UserRole_UserRole_user_idToUsers: {
+        select: {
+        Roles: {
           select: {
-            Roles: {
-              select: {
-                name: true,
-              },
-            },
-          },
-        },
-        Listings_Listings_created_byToUsers: {
-          select: {
-            id: true,
-            title: true,
-            description: true,
-            address: true,
-            city: true,
-            country: true,
-            property_type: true,
-            area: true,
-            capacity: true,
-            created_at: true,
-          },
-        },
-        Bookings_Bookings_user_idToUsers: true,
-        Reviews_Reviews_user_idToUsers: {
-          select: {
-            id: true,
-            content: true,
-            created_at: true,
-            listing_id: true,
-          },
-        },
+          name: true
+          }
+        }
+        }
       },
+      Listings_Listings_created_byToUsers: {
+        select: {
+        id: true,
+        title: true,
+        description: true,
+        address: true,
+        city: true,
+        country: true,
+        property_type: true,
+        area: true,
+        capacity: true,
+        created_at: true
+        }
+      },
+      Bookings_Bookings_user_idToUsers: true,
+      Reviews_Reviews_user_idToUsers: {
+        select: {
+        id: true,
+        content: true,
+        created_at: true,
+        listing_id: true
+        }
+      }
+      }
     });
 
-    const totalUsers = await prisma.users.count({ where: { OR: [{ name: { contains: filters, mode: 'insensitive' } }, { email: { contains: filters, mode: 'insensitive' } }] } });
+    const totalUsers = await prisma.users.count({ where: { OR: [{ name: { contains: filters.query, mode: 'insensitive' } }, { email: { contains: filters.query, mode: 'insensitive' } }] } });
 
     return {
       data: users,
@@ -169,7 +179,11 @@ export class UsersRepository {
   
     const updatedUser = await prisma.users.update({
       where: { id },
-      data: { profile_picture: imagePath },
+      data: { 
+      profile_picture: imagePath,
+      updated_by: id,
+      updated_at: new Date()
+      },
     });
     return JSON.stringify(updatedUser);
   }

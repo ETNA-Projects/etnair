@@ -120,8 +120,7 @@ const updateReview = async (
     const updatedReview = await ReviewService.updateReview(id, {
       content,
       rating,
-      listing_id,
-      updated_by: user_id,
+      modified_by: user_id,
     });
 
     if (!updatedReview) {
