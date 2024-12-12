@@ -29,7 +29,7 @@ const swaggerOptions = {
           description: 'API auto-generated documentation',
       },
       servers: [
-          { url: 'http://localhost:3000' }
+          { url: 'http://localhost:3000/api/' }
       ],
   },
   apis: ['./src/routes/*.ts'], // Path to your route files
