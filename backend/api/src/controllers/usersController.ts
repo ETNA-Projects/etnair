@@ -10,10 +10,10 @@ const getUsers = async (req: Request, res: Response): Promise<void> => {
   } catch (error) {
     if (error instanceof Error) {
       console.error('Erreur lors de la récupération des utilisateurs:', error.message);
-      res.status(500).json({ error: 'Erreur de récupération des Utilisateurs' });
+      res.status(500).json({ error: 'Erreur de récupération des Utilisateurs : ' + error.message });
     } else {
       console.error('Erreur inconnue:', error);
-      res.status(500).json({ error: 'Erreur inconnue' });
+      res.status(500).json({ error: 'Erreur inconnue : ' + error });
     }
   }
 };

@@ -1,6 +1,5 @@
 // src/services/listingService.ts
 
-import { MulterFile } from '../types/multer'; // Définissez un type si nécessaire
 import { ListingRepository } from '../repositories/listingRepository';
 import { listing_status, property_type } from '../models/index';
 
