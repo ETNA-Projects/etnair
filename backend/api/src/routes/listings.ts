@@ -269,7 +269,7 @@ router.get('/:id', validateIdParam, getListingById);
  *         description: Mauvaise requête
  */
 router.post(
-  '/listings/',
+  '/',
   uploadListings.array('images', 10),
   setUserFields,
   validate([
@@ -439,7 +439,6 @@ router.patch(
  */
 router.delete('/:id', validateIdParam, deleteListing);
 
-
 /**
  * @swagger
  * /listings/{id}/commentaires:
@@ -478,8 +477,5 @@ router.delete('/:id', validateIdParam, deleteListing);
  */
 // Route pour obtenir les commentaires d'un listing par ID
 router.get('/:id/commentaires', validateIdParam, getReviewsByListingId);
-
-
-
 
 export default router;
