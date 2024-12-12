@@ -34,6 +34,7 @@ deploy:
   image: lachlanevenson/kubectl:latest
   script:
     - kubectl apply -f k8s/deployment.yaml
+    - kubectl apply -f k8s/service.yaml
     - kubectl rollout status deployment/etnair-api
   only:
     - main

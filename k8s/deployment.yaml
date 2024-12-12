@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: etnair-api
+  namespace: default
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: etnair-api
+  template:
+    metadata:
+      labels:
+        app: etnair-api
+    spec:
+      containers:
+        - name: etnair-api
+          image: maxymc/etnair-api:$CI_COMMIT_SHA
+          ports:
+            - containerPort: 3000
+          env:
+            - name: DB_HOST
+              value: 'db'
+            - name: DB_USER
+              value: 'etnair_user'
+            - name: DB_PASSWORD
+              value: 'etnair_pass'
+            - name: DB_NAME
+              value: 'etnair_db'
+            - name: DATABASE_URL
+              value: 'postgresql://etnair_user:etnair_pass@db:5432/etnair_db?schema=public'
