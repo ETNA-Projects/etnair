@@ -19,30 +19,32 @@ const ListingPage = () => {
 
     useEffect(() => {
         const fetchListings = async () => {
-            dispatch({ type: "FETCH_START" });
-
-            try {
-                const listings = await ListingService.searchListings(
-                    '', // location
-                    '', // startDate
-                    '', // endDate
-                    currentPage, // page
-                    listingsPerPage, // limit
-                    'created_at', // orderBy
-                    'desc' // order
-                );
-
-                setTotalResults(listings.length);
-                setTotalPages(Math.ceil(totalResults / listingsPerPage));
-
-                dispatch({ type: "FETCH_SUCCESS", payload: listings });
-            } catch (error: any) {
-                dispatch({ type: "FETCH_ERROR", payload: error.message });
-            }
+          dispatch({ type: 'FETCH_START' });
+      
+          try {
+            const response = await ListingService.searchListings(
+              '', // location
+              '', // startDate
+              '', // endDate
+              currentPage, // page
+              listingsPerPage, // limit
+              'created_at', // orderBy
+              'desc' // order
+            );
+            console.log("Response:", response);
+            const { data, pagination } = response; 
+            setTotalResults(pagination.total);
+            setTotalPages(pagination.totalPages);
+            setCurrentPage(pagination.page);
+      
+            dispatch({ type: 'FETCH_SUCCESS', payload: data }); 
+          } catch (error: any) {
+            dispatch({ type: 'FETCH_ERROR', payload: error.message });
+          }
         };
-
+      
         fetchListings();
-    }, [currentPage]);
+      }, [currentPage]);
 
     const { listings, isLoading, error } = state;
 
@@ -83,7 +85,6 @@ const ListingPage = () => {
                 ))}
             </div>
 
-            {/* Intégration du composant Pagination */}
             {totalPages > 1 && (
                 <Pagination
                     currentPage={currentPage}

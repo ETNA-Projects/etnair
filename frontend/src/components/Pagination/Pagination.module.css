@@ -1,28 +1,31 @@
-
-.pagination {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    margin-top: 20px;
-}
-
 .pagination button {
-    padding: 5px 10px;
-    border: 1px solid #ccc;
-    background-color: #f5f5f5;
+    padding: 10px 20px;
+    margin: 0 10px;
+    font-size: 16px;
     cursor: pointer;
-}
-
-.pagination button:hover {
-    background-color: #ddd;
-}
-
-.active {
-    font-weight: bold;
+    border: none;
+    border-radius: 5px;
     background-color: #007bff;
     color: white;
-}
-
-.prevNext {
-    padding: 5px 15px;
-}
+  }
+  
+  .pagination button:disabled {
+    background-color: #d3d3d3;
+    cursor: not-allowed;
+  }
+  
+  .pagination button.active {
+    background-color: #333;
+    color: white;
+  }
+  
+  .pagination span {
+    font-size: 16px;
+    margin: 0 10px;
+    color: black; /* Mettre la couleur noire pour les numéros de page */
+  }
+  
+  .pagination .page-number {
+    color: black; /* Ajout de la couleur noire spécifiquement pour les numéros de page */
+  }
+  

@@ -1,50 +1,48 @@
 import React from 'react';
 import styles from './Pagination.module.css';
 
+
 interface PaginationProps {
-    currentPage: number;
-    totalPages: number;
-    onPageChange: (newPage: number) => void;
+  currentPage: number;
+  totalPages: number;
+  onPageChange: (newPage: number) => void;
 }
 
-const Pagination: React.FC<PaginationProps> = ({ currentPage, totalPages, onPageChange }) => {
-    const handlePageClick = (page: number) => {
-        if (page >= 1 && page <= totalPages) {
-            onPageChange(page);
-        }
+const Pagination: React.FC<PaginationProps> = ({
+    currentPage,
+    totalPages,
+    onPageChange,
+  }) => {
+    const handlePrev = () => {
+      if (currentPage > 1) {
+        onPageChange(currentPage - 1);
+      }
     };
-
-    const renderPageNumbers = () => {
-        const pageNumbers = [];
-        for (let i = 1; i <= totalPages; i++) {
-            pageNumbers.push(
-                <button
-                    key={i}
-                    onClick={() => handlePageClick(i)}
-                    className={currentPage === i ? styles.active : ''}
-                >
-                    {i}
-                </button>
-            );
-        }
-        return pageNumbers;
+  
+    const handleNext = () => {
+      if (currentPage < totalPages) {
+        onPageChange(currentPage + 1);
+      }
     };
-
+  
     return (
-        <div className={styles.pagination}>
-            {currentPage > 1 && (
-                <button onClick={() => handlePageClick(currentPage - 1)} className={styles.prevNext}>
-                    Précédent
-                </button>
-            )}
-            {renderPageNumbers()}
-            {currentPage < totalPages && (
-                <button onClick={() => handlePageClick(currentPage + 1)} className={styles.prevNext}>
-                    Suivant
-                </button>
-            )}
-        </div>
+      <div className={styles.pagination}>
+        <button 
+          onClick={handlePrev} 
+          disabled={currentPage === 1} 
+          className="prev-button">
+          Précédent
+        </button>
+        <span className="page-number">{currentPage} / {totalPages}</span>
+        <button 
+          onClick={handleNext} 
+          disabled={currentPage === totalPages} 
+          className="next-button">
+          Suivant
+        </button>
+      </div>
     );
-};
+  };
 
-export default Pagination;
+  export default Pagination;
+  
