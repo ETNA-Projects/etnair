@@ -1,7 +1,19 @@
 import { PrismaClient } from '../models/index';
 const prisma = new PrismaClient();
 
-class ReviewRepository {
+export class ReviewRepository {
+
+  async getFiltered({ page, limit, sort, order, filters }: { page: number; limit: number; sort: string; order: string; filters: any; }) {
+    const skip = (page - 1) * limit;
+    const orderBy = { [sort]: order };
+
+    return prisma.reviews.findMany({
+      where: filters,
+      skip,
+      take: limit,
+      orderBy,
+    });
+  }
   async getAll() {
     return prisma.reviews.findMany();
   }

@@ -1,12 +1,12 @@
 import { Request, Response } from 'express';
-import ReviewRepository from '../repositories/reviewRepository';
+import ReviewService from '../services/ReviewService';
 
 const getAllReviews = async (
   req: Request,
   res: Response
 ): Promise<void> => {
   try {
-    const reviews = await ReviewRepository.getAll();
+    const reviews = await ReviewService.getAllReviews();
     res.status(200).json(reviews);
   } catch (error: any) {
     console.error(error);
@@ -17,13 +17,41 @@ const getAllReviews = async (
   }
 };
 
+const getFilteredReviews = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const { page = 1, limit = 10, sort = 'created_by', order = 'desc', rating, listing_id } = req.query;
+
+    const filters: any = {};
+    if (rating) filters.rating = parseInt(rating as string, 10);
+    if (listing_id) filters.listing_id = parseInt(listing_id as string, 10);
+
+    const reviews = await ReviewService.getFilteredReviews({
+      page: parseInt(page as string, 10),
+      limit: parseInt(limit as string, 10),
+      sort: sort as string,
+      order: order as string,
+      filters,
+    });
+
+    res.status(200).json(reviews);
+  } catch (error: any) {
+    console.error(error);
+    res.status(500).json({
+      message: 'Erreur lors de la récupération des commentaires filtrés.',
+      error: error.message,
+    });
+  }
+};
 const getReviewById = async (
   req: Request,
   res: Response
 ): Promise<void> => {
   try {
     const id = parseInt(req.params.id, 10);
-    const review = await ReviewRepository.getById(id);
+    const review = await ReviewService.getReviewById(id);
     if (!review) {
       res.status(404).json({ message: 'Commentaire non trouvé.' });
       return;
@@ -56,10 +84,8 @@ const createReview = async (
 
     const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
     const user_id = user.id;
-  
-   
-  
-    const newReview = await ReviewRepository.create({
+
+    const newReview = await ReviewService.createReview({
       content,
       rating,
       user_id: user_id,
@@ -91,11 +117,11 @@ const updateReview = async (
     const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
     const user_id = user.id;
 
-    const updatedReview = await ReviewRepository.update(id, {
+    const updatedReview = await ReviewService.updateReview(id, {
       content,
       rating,
       listing_id,
-      modified_by: user_id,
+      updated_by: user_id,
     });
 
     if (!updatedReview) {
@@ -122,7 +148,7 @@ const deleteReview = async (
 ): Promise<void> => {
   try {
     const id = parseInt(req.params.id, 10);
-    const success = await ReviewRepository.delete(id);
+    const success = await ReviewService.deleteReview(id);
     if (!success) {
       res.status(404).json({ message: 'Commentaire non trouvé.' });
       return;
@@ -138,6 +164,7 @@ const deleteReview = async (
 };
 
 export {
+  getFilteredReviews,
   getAllReviews,
   getReviewById,
   createReview,

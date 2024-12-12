@@ -1,6 +1,7 @@
 // src/routes/commentaireRoutes.ts
 import express from 'express';
 import {
+  getFilteredReviews,
   getAllReviews,
   getReviewById,
   createReview,
@@ -12,6 +13,7 @@ const router = express.Router();
 
 // Routes publiques
 router.get('/', getAllReviews);
+router.get('/filter', getFilteredReviews);
 router.get('/:id', getReviewById);
 
 // Routes protégées (nécessitent une authentification)
