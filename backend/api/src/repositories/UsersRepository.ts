@@ -31,39 +31,39 @@ export class UsersRepository {
       take: limit,
       orderBy,
       include: {
-      UserRole_UserRole_user_idToUsers: {
-        select: {
-        Roles: {
+        userRoles: {
           select: {
-          name: true
-          }
-        }
-        }
+            role: {
+              select: {
+                name: true,
+              },
+            },
+          },
+        },
+        createdListings: {
+          select: {
+            id: true,
+            title: true,
+            description: true,
+            address: true,
+            city: true,
+            country: true,
+            property_type: true,
+            area: true,
+            capacity: true,
+            created_at: true,
+          },
+        },
+        userBookings: true,
+        userReviews: {
+          select: {
+            id: true,
+            content: true,
+            created_at: true,
+            listing_id: true,
+          },
+        },
       },
-      Listings_Listings_created_byToUsers: {
-        select: {
-        id: true,
-        title: true,
-        description: true,
-        address: true,
-        city: true,
-        country: true,
-        property_type: true,
-        area: true,
-        capacity: true,
-        created_at: true
-        }
-      },
-      Bookings_Bookings_user_idToUsers: true,
-      Reviews_Reviews_user_idToUsers: {
-        select: {
-        id: true,
-        content: true,
-        created_at: true,
-        listing_id: true
-        }
-      }
-      }
     });
 
     const totalUsers = await prisma.users.count({ where: { OR: [{ name: { contains: filters.query, mode: 'insensitive' } }, { email: { contains: filters.query, mode: 'insensitive' } }] } });
@@ -81,16 +81,16 @@ export class UsersRepository {
   async getAllUsers() {
     const users = await prisma.users.findMany({
       include: {
-        UserRole_UserRole_user_idToUsers: {
+        userRoles: {
           select: {
-            Roles: {
+            role: {
               select: {
                 name: true,
               },
             },
           },
         },
-        Listings_Listings_created_byToUsers: {
+        createdListings: {
           select: {
             id: true,
             title: true,
@@ -104,34 +104,34 @@ export class UsersRepository {
             created_at: true,
           },
         },
-        Bookings_Bookings_user_idToUsers: true,
-        Reviews_Reviews_user_idToUsers: {
+        userBookings: true,
+        userReviews: {
           select: {
             id: true,
             content: true,
             created_at: true,
-            listing_id: true
-          }
-        }
+            listing_id: true,
+          },
+        },
       },
     });
     return JSON.stringify(users);
   }
 
   async getUserById(id: number) {
-    const user_id = await prisma.users.findUnique({
+    const user = await prisma.users.findUnique({
       where: { id },
       include: {
-        UserRole_UserRole_user_idToUsers: {
+        userRoles: {
           select: {
-            Roles: {
+            role: {
               select: {
                 name: true,
               },
             },
           },
         },
-        Listings_Listings_created_byToUsers: {
+        createdListings: {
           select: {
             id: true,
             title: true,
@@ -145,18 +145,18 @@ export class UsersRepository {
             created_at: true,
           },
         },
-        Bookings_Bookings_user_idToUsers: true,
-        Reviews_Reviews_user_idToUsers: {
+        userBookings: true,
+        userReviews: {
           select: {
             id: true,
             content: true,
             created_at: true,
-            listing_id: true
-          }
-        }
+            listing_id: true,
+          },
+        },
       },
     });
-    return JSON.stringify(user_id);
+    return JSON.stringify(user);
   }
 
   async updateUser(id: number, data: any) {

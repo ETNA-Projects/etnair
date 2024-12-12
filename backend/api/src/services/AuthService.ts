@@ -48,13 +48,13 @@ export class AuthService {
     const user = await prisma.users.findUnique({ 
       where: { email },
       include: {
-      UserRole_UserRole_user_idToUsers: {
+      userRoles: {
         select: {
-          Roles: {
-            select: {
-              name: true,
-            },
+        role: {
+          select: {
+          name: true,
           },
+        },
         },
       },
       },
