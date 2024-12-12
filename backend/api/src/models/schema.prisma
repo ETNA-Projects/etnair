@@ -56,7 +56,6 @@ model ListingImages {
   url           String?   @db.VarChar(255)
   description   String?   @db.VarChar(255)
   order         Int?
-  added_at      DateTime? @default(now()) @db.Timestamp(6)
   created_at    DateTime? @default(now()) @db.Timestamp(6)
   created_by    Int?
   updated_at    DateTime? @db.Timestamp(6)
@@ -67,30 +66,28 @@ model ListingImages {
 }
 
 model Listings {
-  id              Int             @id @default(autoincrement())
-  user_id         Int?
-  title           String?         @db.VarChar(200)
-  description     String?
-  price           Decimal         @db.Decimal(10, 2)
-  available_from  DateTime?       @db.Date
-  available_until DateTime?       @db.Date
-  status          listing_status?
-  created_at      DateTime?       @default(now()) @db.Timestamp(6)
-  created_by      Int?
-  updated_at      DateTime?       @db.Timestamp(6)
-  updated_by      Int?
-  address         String?         @db.VarChar(255)
-  city            String?         @db.VarChar(100)
-  country         String?         @db.VarChar(100)
-  property_type   property_type?
-  area            Decimal?        @db.Decimal(10, 2)
-  capacity        Int?
-  Availability    Availability[]
-  Bookings        Bookings[]
-  ListingImages   ListingImages[]
-  createdByUser   Users?          @relation("Listings_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  updatedByUser   Users?          @relation("Listings_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Reviews         Reviews[]
+  id            Int             @id @default(autoincrement())
+  user_id       Int
+  title         String          @db.VarChar(200)
+  description   String?
+  price         Decimal         @db.Decimal(10, 2)
+  status        listing_status?
+  created_at    DateTime?       @default(now()) @db.Timestamp(6)
+  created_by    Int?
+  updated_at    DateTime?       @db.Timestamp(6)
+  updated_by    Int?
+  address       String?         @db.VarChar(255)
+  city          String?         @db.VarChar(100)
+  country       String?         @db.VarChar(100)
+  property_type property_type?
+  area          Decimal?        @db.Decimal(10, 2)
+  capacity      Int?
+  Availability  Availability[]
+  Bookings      Bookings[]
+  ListingImages ListingImages[]
+  createdByUser Users?          @relation("Listings_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedByUser Users?          @relation("Listings_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Reviews       Reviews[]
 
   @@unique([title, user_id], map: "unique_title")
 }
@@ -130,7 +127,7 @@ model Users {
   id                   Int             @id @default(autoincrement())
   name                 String          @db.VarChar(100)
   email                String          @unique @db.VarChar(150)
-  password             String?         @db.VarChar(255)
+  password             String          @db.VarChar(255)
   profile_picture      String?         @db.VarChar(255)
   created_at           DateTime?       @default(now()) @db.Timestamp(6)
   created_by           Int?

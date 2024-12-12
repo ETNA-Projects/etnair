@@ -22,7 +22,7 @@ services:
     volumes:
       - ./api:/usr/src/app
       - /usr/src/app/node_modules
-      - ./api/.env:/usr/src/app/.env    
+      - ./api/.env:/usr/src/app/.env
     ports:
       - '3000:3000'
     environment:
