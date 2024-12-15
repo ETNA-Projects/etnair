@@ -43,7 +43,7 @@ const getMyListings = async (req: Request, res: Response): Promise<void> => {
   } catch (error: any) {
     res.status(500).json({ error: 'Erreur de récupération des annonces' });
   }
-}
+};
 
 const createListing = async (req: Request, res: Response): Promise<void> => {
   try {
@@ -56,19 +56,17 @@ const createListing = async (req: Request, res: Response): Promise<void> => {
     // Récupération des images
     const files = req.files as Express.Multer.File[];
     const images = files.map((file, index) => ({
-      url: `/uploads/listings/${file.filename}`,
+      originalname: file.originalname,
+      buffer: file.buffer,
       description: '',
       order: index + 1,
     }));
     var availabilities = [];
-    try{
-    availabilities = req.body.availabilities
-      ? JSON.parse(req.body.availabilities)
-      : [];
-    }
-    catch (error: any) {
-
-    }
+    try {
+      availabilities = req.body.availabilities
+        ? JSON.parse(req.body.availabilities)
+        : [];
+    } catch (error: any) {}
     // Préparation des données
     const listingData = {
       ...req.body,
@@ -101,14 +99,11 @@ const updateListing = async (req: Request, res: Response): Promise<void> => {
       order: index + 1,
     }));
     var availabilities = [];
-    try{
-     availabilities = req.body.availabilities
-      ? JSON.parse(req.body.availabilities)
-      : [];
-    }
-    catch (error: any) {
-
-    }
+    try {
+      availabilities = req.body.availabilities
+        ? JSON.parse(req.body.availabilities)
+        : [];
+    } catch (error: any) {}
     // Préparation des données pour la mise à jour
     const listingData = {
       ...req.body,
@@ -116,19 +111,17 @@ const updateListing = async (req: Request, res: Response): Promise<void> => {
       availabilities, // Nouvelles disponibilités
     };
 
-
     const listing = await listingService.getListingById(parseInt(id, 10));
     if (!listing) {
       res.status(404).json({ error: 'Annonce non trouvée' });
       return;
     }
-    
+
     const updatedListing = await listingService.updateListing(
       parseInt(id, 10),
       listingData
     );
 
-   
     res.status(200).json(updatedListing);
   } catch (error: any) {
     res.status(400).json({ error: error.message });

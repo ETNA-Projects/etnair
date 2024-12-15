@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { UsersService } from '../services/UsersService';
 import { UsersRepository } from '../repositories/UsersRepository';
 
-const usersService = new UsersService(new UsersRepository());
+const usersService = new UsersService();
 
 const getUsers = async (req: Request, res: Response): Promise<void> => {
   try {

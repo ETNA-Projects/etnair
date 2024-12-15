@@ -2,6 +2,18 @@
 
 import { ListingRepository } from '../repositories/listingRepository';
 import { listing_status, property_type } from '../models/index';
+import minioClient from '../config/minio/minioClient';
+
+async function generatePresignedUrl(objectName: string): Promise<string> {
+  const bucketName = 'etnair-bucket';
+  const expirySeconds = 60 * 60; // URL valide pendant 1 heure
+
+  return await minioClient.presignedGetObject(
+    bucketName,
+    objectName,
+    expirySeconds
+  );
+}
 
 interface ListingData {
   title: string;
@@ -20,6 +32,8 @@ interface ListingData {
     url: string;
     description?: string;
     order: number;
+    originalname: string;
+    buffer: Buffer;
   }>;
   availabilities?: Array<{
     start_date: Date;
@@ -36,17 +50,44 @@ export class ListingService {
   }
   private repository: ListingRepository;
 
-  
-
   async createListing(data: ListingData) {
-    return this.repository.create({
+    const uploadedImages = [];
+    for (const file of data.images) {
+      const fileName = `${Date.now()}-${file.originalname}`; // Assurez-vous de créer un nom unique pour le fichier
+      const fileStream = file.buffer; // En supposant que vous utilisez `multer` avec `memoryStorage` pour récupérer le fichier dans un buffer
+
+      // Upload sur MinIO
+      await minioClient.putObject('etnair-bucket', fileName, fileStream);
+
+      // Ajouter l'URL de l'image sur MinIO
+      const imageUrl = `http://minio.etnair.website/etnair-bucket/${fileName}`;
+      uploadedImages.push({
+        url: fileName,
+        description: file.description || '',
+        order: file.order || 1,
+      });
+    }
+
+    // Prépare les données de l'annonce
+    const listingData = {
       ...data,
+      images: uploadedImages, // Remplace data.images par uploadedImages
       user_id: data.created_by,
-    });
+    };
+
+    const listing = await this.repository.create(listingData);
+
+    for (const image of listing.ListingImages) {
+      if (image.url) {
+        image.url = await generatePresignedUrl(image.url);
+      }
+    }
+
+    return listing;
   }
-async getAllListing() {
-  return await this.repository.getAll();
-}
+  async getAllListing() {
+    return await this.repository.getAll();
+  }
   async updateListing(id: number, data: ListingData) {
     // Validation des champs optionnels
     const updateData: any = {};
@@ -89,7 +130,11 @@ async getAllListing() {
     );
   }
 
-  async addImageToListing(id: number, file: Express.Multer.File, userId: number) {
+  async addImageToListing(
+    id: number,
+    file: Express.Multer.File,
+    userId: number
+  ) {
     const image = {
       url: `/uploads/listings/${file.filename}`,
       description: '',

@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 import jwt from 'jsonwebtoken';
 import { PrismaClient } from '../models/index';
+import { v4 as uuidv4 } from 'uuid';
 
 const prisma = new PrismaClient();
 
@@ -138,7 +139,7 @@ export class AuthService {
 
   // Générer un Access Token
   private generateAccessToken(userId: number): string {
-    const payload = { id: userId };
+    const payload = { id: userId, jti: uuidv4() };
     return jwt.sign(payload, ACCESS_TOKEN_SECRET, {
       expiresIn: ACCESS_TOKEN_EXPIRATION,
     });
@@ -146,7 +147,7 @@ export class AuthService {
 
   // Générer un Refresh Token
   private generateRefreshToken(userId: number): string {
-    const payload = { id: userId };
+    const payload = { id: userId, jti: uuidv4() };
     return jwt.sign(payload, REFRESH_TOKEN_SECRET, {
       expiresIn: REFRESH_TOKEN_EXPIRATION,
     });
