@@ -7,7 +7,7 @@ const usersService = new UsersService();
 const getUsers = async (req: Request, res: Response): Promise<void> => {
   try {
     const users = await usersService.getAllUsers();
-    res.status(200).json(JSON.parse(users));
+    res.status(200).json(users);
   } catch (error) {
     if (error instanceof Error) {
       console.error(
@@ -23,47 +23,13 @@ const getUsers = async (req: Request, res: Response): Promise<void> => {
     }
   }
 };
-const getFilteredUsers = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const {
-      page = 1,
-      limit = 10,
-      sort = 'created_at',
-      order = 'desc',
-      query,
-    } = req.query;
 
-    const filters: any = {};
-    if (query) {
-      filters.query = query;
-    }
-
-    const users = await usersService.getFilteredUsers({
-      page: parseInt(page as string, 10),
-      limit: parseInt(limit as string, 10),
-      sort: sort as string,
-      order: order as string,
-      filters,
-    });
-
-    res.status(200).json(users);
-  } catch (error: any) {
-    console.error(
-      'Erreur lors de la récupération des utilisateurs filtrés:',
-      error.message
-    );
-    res.status(500).json({
-      message: 'Erreur lors de la récupération des utilisateurs filtrés.',
-      error: error.message,
-    });
-  }
-};
 const getUserById = async (req: Request, res: Response): Promise<void> => {
   const { id } = req.params;
   try {
     const user = await usersService.getUserById(Number(id));
     if (user) {
-      res.status(200).json(JSON.parse(user));
+      res.status(200).json(user);
     } else {
       res.status(404).json({ error: 'Utilisateur non trouvé' });
     }
@@ -128,7 +94,7 @@ const updateProfilePicture = async (
   try {
     res.status(200).json({
       message: 'Image de profil mise à jour avec succès',
-      data: await usersService.updateProfilePicture(user.id, image.path),
+      data: await usersService.updateProfilePicture(user.id, image),
     });
   } catch (error) {
     if (error instanceof Error) {
@@ -175,7 +141,7 @@ const getUserByToken = async (req: Request, res: Response): Promise<void> => {
   try {
     const user = await usersService.getUserById(userID);
     if (user) {
-      res.status(200).json(JSON.parse(user));
+      res.status(200).json(user);
     } else {
       res.status(404).json({ error: 'Utilisateur non trouvé' });
     }
@@ -206,9 +172,7 @@ const deleteProfilePicture = async (
   try {
     res.status(200).json({
       message: 'Image de profil supprimée avec succès',
-      data: JSON.parse(
-        await usersService.deleteProfilePicture(Number(user.id))
-      ),
+      data: await usersService.deleteProfilePicture(Number(user.id)),
     });
   } catch (error) {
     if (error instanceof Error) {
@@ -236,5 +200,4 @@ export {
   getUserByToken,
   updateProfilePicture,
   deleteProfilePicture,
-  getFilteredUsers,
 };

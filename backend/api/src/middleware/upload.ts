@@ -45,8 +45,9 @@ const uploadListings = multer({
 });
 
 const uploadUsers = multer({
-  storage: createStorage('users'),
+  storage: multer.memoryStorage(),
   fileFilter,
+  limits: { fileSize: 5 * 1024 * 1024 },
 });
 
 export { uploadListings, uploadUsers };

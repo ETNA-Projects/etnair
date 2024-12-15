@@ -2,7 +2,31 @@ import { UsersRepository } from '../repositories/UsersRepository';
 const fs = require('fs');
 const path = require('path');
 
+import minioClient from '../config/minio/minioClient';
+import { Users } from '../models/index';
+
+async function generatePresignedUrl(objectName: string): Promise<string> {
+  const bucketName = 'etnair-bucket';
+  const expirySeconds = 60 * 60;
+
+  return await minioClient.presignedGetObject(
+    bucketName,
+    objectName,
+    expirySeconds
+  );
+}
+
 export class UsersService {
+  private repository: UsersRepository;
+  constructor() {
+    this.repository = new UsersRepository();
+  }
+
+  async getProfilePictureObjectName(userId: number): Promise<string | null> {
+    const user = await this.repository.getUserById(userId);
+    return user?.profile_picture || null;
+  }
+
   async getFilteredUsers({
     page,
     limit,
@@ -48,35 +72,67 @@ export class UsersService {
     });
   }
 
-  async getAllUsers() {
-    return this.repository.getAllUsers();
+  async getAllUsers(): Promise<Users[]> {
+    const users: Users[] = await this.repository.getAllUsers();
+
+    // Générer les URLs présignées pour chaque utilisateur
+    return await Promise.all(
+      users.map(async (user: Users) => {
+        if (user.profile_picture) {
+          user.profile_picture = await generatePresignedUrl(
+            user.profile_picture
+          );
+        }
+        return user;
+      })
+    );
   }
 
   async getUserById(id: number) {
-    return this.repository.getUserById(id);
+    const user = await this.repository.getUserById(id);
+    if (user && user.profile_picture) {
+      user.profile_picture = await generatePresignedUrl(user.profile_picture);
+    }
+    return user;
   }
 
   async updateUser(id: number, data: any) {
     return this.repository.updateUser(id, data);
   }
 
-  async updateProfilePicture(userId: any, profile_picture: string) {
-    const imageDir = path.join(__dirname, '../images/profile');
-    if (!fs.existsSync(imageDir)) {
-      fs.mkdirSync(imageDir, { recursive: true });
+  async updateProfilePicture(
+    userId: number,
+    profile_picture: Express.Multer.File
+  ) {
+    const bucketName = 'etnair-bucket';
+    const objectName = `profile-pictures/${userId}_profile_${Date.now()}.jpg`;
+
+    try {
+      // Upload du fichier vers MinIO
+      await minioClient.putObject(
+        bucketName,
+        objectName,
+        profile_picture.buffer,
+        profile_picture.size,
+        {
+          'Content-Type': profile_picture.mimetype,
+        }
+      );
+      console.log(`Profile picture uploaded: ${objectName}`);
+
+      // Mettre à jour le chemin de l'image dans la base de données
+      await this.repository.updateProfilePicture(userId, objectName);
+
+      // Générer l'URL présignée
+      const presignedUrl = await generatePresignedUrl(objectName);
+      return presignedUrl;
+    } catch (error) {
+      console.error(
+        `Error uploading profile picture for user ${userId}:`,
+        error
+      );
+      throw new Error('Failed to upload profile picture.');
     }
-
-    const imagePath = path.join(imageDir, `${userId}_profile.jpg`);
-    await new Promise<void>((resolve, reject) => {
-      fs.copyFile(profile_picture, imagePath, (err: any) => {
-        if (err) reject(err);
-        else resolve();
-      });
-    }); // Vérifier et créer le répertoire cible si nécessaire
-
-    // Copier le fichier depuis son emplacement temporaire vers le répertoire final
-
-    return this.repository.updateProfilePicture(userId, imagePath);
   }
 
   async deleteUser(id: number) {
@@ -84,21 +140,23 @@ export class UsersService {
   }
 
   async deleteProfilePicture(id: number) {
-    const imagePath = await this.repository.getImagePath(id);
+    const objectName = await this.getProfilePictureObjectName(id);
 
-    if (fs.existsSync(imagePath)) {
-      let newImagePath;
-      let counter = 1;
-      do {
-        newImagePath = path.join(
-          path.dirname(imagePath),
-          `${id}_profile_deleted_${counter}.jpg`
-        );
-        counter++;
-      } while (fs.existsSync(newImagePath));
-      fs.renameSync(imagePath, newImagePath);
+    if (objectName) {
+      try {
+        // Supprimer l'objet de MinIO
+        await minioClient.removeObject('etnair-bucket', objectName);
+        console.log(`Profile picture deleted: ${objectName}`);
+
+        // Mettre à jour la base de données
+        await this.repository.deleteProfilePicture(id);
+        return { message: 'Profile picture deleted successfully.' };
+      } catch (error) {
+        console.error(`Error deleting profile picture for user ${id}:`, error);
+        throw new Error('Failed to delete profile picture.');
+      }
+    } else {
+      throw new Error('No profile picture found for this user.');
     }
-
-    return this.repository.deleteProfilePicture(id);
   }
 }

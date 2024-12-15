@@ -13,7 +13,6 @@ import {
   deleteUser,
   updateProfilePicture,
   deleteProfilePicture,
-  getFilteredUsers,
 } from '../controllers/usersController';
 
 const router = express.Router();
@@ -360,7 +359,6 @@ const getFilteredUsersValidation = [
 
 router.get('/', getUsers); //Route pour obtenir tous les utilisateurs
 router.get('/currentUser', getUserByToken); //Route pour obtenir l'utilisateur actuel
-router.get('/search', validate(getFilteredUsersValidation), getFilteredUsers);
 router.put(
   '/profilePicture',
   uploadUsers.single('image'),

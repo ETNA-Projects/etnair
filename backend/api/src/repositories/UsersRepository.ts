@@ -1,4 +1,4 @@
-import { PrismaClient } from '../models/index';
+import { PrismaClient, Users } from '../models/index';
 
 const prisma = new PrismaClient();
 
@@ -94,7 +94,7 @@ export class UsersRepository {
     };
   }
 
-  async getAllUsers() {
+  async getAllUsers(): Promise<any> {
     const users = await prisma.users.findMany({
       include: {
         userRoles: {
@@ -131,7 +131,7 @@ export class UsersRepository {
         },
       },
     });
-    return JSON.stringify(users);
+    return users;
   }
 
   async getUserById(id: number) {
@@ -172,7 +172,7 @@ export class UsersRepository {
         },
       },
     });
-    return JSON.stringify(user);
+    return user;
   }
 
   async updateUser(

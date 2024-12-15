@@ -42,13 +42,25 @@ interface ListingData {
 }
 
 export class ListingService {
+  private repository: ListingRepository;
+
   constructor(ListingRepository: ListingRepository) {
     this.repository = ListingRepository;
   }
   async getMyListings(userId: number) {
-    return await this.repository.getByUserId(userId);
+    const listings = await this.repository.getByUserId(userId);
+
+    // Générer les URLs signées pour les images
+    for (const listing of listings) {
+      for (const image of listing.ListingImages) {
+        if (image.url) {
+          image.url = await generatePresignedUrl(image.url);
+        }
+      }
+    }
+
+    return listings;
   }
-  private repository: ListingRepository;
 
   async createListing(data: ListingData) {
     const uploadedImages = [];
@@ -60,7 +72,6 @@ export class ListingService {
       await minioClient.putObject('etnair-bucket', fileName, fileStream);
 
       // Ajouter l'URL de l'image sur MinIO
-      const imageUrl = `http://minio.etnair.website/etnair-bucket/${fileName}`;
       uploadedImages.push({
         url: fileName,
         description: file.description || '',
@@ -71,7 +82,7 @@ export class ListingService {
     // Prépare les données de l'annonce
     const listingData = {
       ...data,
-      images: uploadedImages, // Remplace data.images par uploadedImages
+      images: uploadedImages,
       user_id: data.created_by,
     };
 
@@ -85,9 +96,22 @@ export class ListingService {
 
     return listing;
   }
+
   async getAllListing() {
-    return await this.repository.getAll();
+    const listings = await this.repository.getAll();
+
+    // Générer les URLs signées pour chaque annonce
+    for (const listing of listings) {
+      for (const image of listing.ListingImages) {
+        if (image.url) {
+          image.url = await generatePresignedUrl(image.url);
+        }
+      }
+    }
+
+    return listings;
   }
+
   async updateListing(id: number, data: ListingData) {
     // Validation des champs optionnels
     const updateData: any = {};
@@ -103,7 +127,18 @@ export class ListingService {
   }
 
   async getListingById(id: number) {
-    return await this.repository.getById(id);
+    const listing = await this.repository.getById(id);
+    if (!listing) {
+      return null;
+    }
+    // Générer les URLs signées pour les images
+    for (const image of listing.ListingImages) {
+      if (image.url) {
+        image.url = await generatePresignedUrl(image.url);
+      }
+    }
+
+    return listing;
   }
 
   async deleteListing(id: number) {
@@ -119,7 +154,7 @@ export class ListingService {
     orderBy: string,
     order: 'asc' | 'desc'
   ) {
-    return await this.repository.searchWithFilters(
+    const listings = await this.repository.searchWithFilters(
       location,
       startDate,
       endDate,
@@ -128,19 +163,17 @@ export class ListingService {
       orderBy,
       order
     );
-  }
 
-  async addImageToListing(
-    id: number,
-    file: Express.Multer.File,
-    userId: number
-  ) {
-    const image = {
-      url: `/uploads/listings/${file.filename}`,
-      description: '',
-      order: 1,
-    };
-    return await this.repository.addImage(id, image, userId);
+    // Générer les URLs signées pour chaque annonce
+    for (const listing of listings.data) {
+      for (const image of listing.ListingImages) {
+        if (image.url) {
+          image.url = await generatePresignedUrl(image.url);
+        }
+      }
+    }
+
+    return listings;
   }
 
   async deleteImageFromBien(id: number, imageId: number) {

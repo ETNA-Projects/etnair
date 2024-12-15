@@ -94,7 +94,8 @@ const updateListing = async (req: Request, res: Response): Promise<void> => {
     // Récupération des images
     const files = (req.files as Express.Multer.File[]) || [];
     const images = files.map((file, index) => ({
-      url: `/uploads/listings/${file.filename}`,
+      originalname: file.originalname,
+      buffer: file.buffer,
       description: '',
       order: index + 1,
     }));
