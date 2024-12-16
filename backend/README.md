@@ -1,6 +1,6 @@
 # ETNAir-API
 
-docker-compose down -v
+docker-compose down (-v)
 docker-compose up --build
 
 connexion pgAdmin 8080

@@ -1,0 +1,35 @@
+/* Conteneur principal */
+.progressBar {
+  @apply flex mt-7 justify-between items-center w-full py-4 mx-auto max-w-screen-lg mb-5;
+  /* Réduction de l'espacement vertical avec py-4 */
+}
+
+/* Conteneur d'une étape (cercle + label) */
+.stepContainer {
+  @apply flex flex-col items-center relative flex-1;
+  /* Chaque étape occupe un espace égal */
+}
+
+/* Cercle représentant une étape */
+.stepCircle {
+  @apply flex items-center justify-center w-12 h-12 border-4 rounded-full text-base font-bold bg-white text-gray-600 z-10 transition-all duration-300;
+  /* Plus gros avec w-12 h-12 et texte plus grand avec text-base */
+}
+
+.stepCircle.active {
+  @apply border-blue-500 text-blue-500;
+  /* Étape active */
+}
+
+.stepCircle.completed {
+  @apply border-green-700 bg-green-700 text-white;
+  /* Étape complétée */
+}
+
+/* Label sous chaque cercle */
+.stepLabel {
+  @apply mt-3 text-base text-gray-600 text-center;
+  /* Texte plus gros avec text-base, espacement réduit avec mt-1 */
+  white-space: nowrap;
+  /* Empêche les retours à la ligne */
+}

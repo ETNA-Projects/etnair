@@ -83,7 +83,7 @@ const Navbar = () => {
             </Link>
           </li>
           <li>
-            <Link href={PAGE_URL.LISTING_CREATE} className={styles.navLink}>
+            <Link href={PAGE_URL.MY_LISTING_CREATE} className={styles.navLink}>
               Mettre mon logement en ligne
             </Link>
           </li>
