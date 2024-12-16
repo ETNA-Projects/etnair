@@ -6,7 +6,7 @@ export class BookingRepository {
     async getAll() {
         const reservations = await prisma.bookings.findMany({
             include: {
-                listings: {
+                listing: {
                     include: {
                         ListingImages: true,
                     }
@@ -21,8 +21,8 @@ export class BookingRepository {
         const reservation = await prisma.bookings.findUnique({
             where: { id },
             include: {
-                listings: true,
-                Users_Bookings_user_idToUsers:true,
+                listing: true,
+                user:true,
             },
         });
         return JSON.stringify(reservation);
@@ -44,18 +44,24 @@ export class BookingRepository {
 
     async update(id: number, data: {
         listing_id?: number;
-        user_id?: number;
         start_date?: Date;
         end_date?: Date;
-        status?: 'confirmed' | 'cancelled';
-        modified_by?: number;
-        modified_at?: Date;
+        status?: 'confirmed' | 'cancelled' | 'pending';
+        updated_by?: number;
+        updated_at?: Date;
     }) {
+
+        console.log(data);
         const updatedBooking = await prisma.bookings.update({
             where: { id },
             data: {
-                ...data,
+                listing_id: data.listing_id,
+                start_date: data.start_date,
+                end_date: data.end_date,
                 status: data.status,
+                updated_by: data.updated_by,
+                updated_at: data.updated_at,
+
             },
         });
         return JSON.stringify(updatedBooking);
@@ -72,7 +78,7 @@ export class BookingRepository {
         const bookings = await prisma.bookings.findMany({
             where: { user_id },
             include: {
-                listings:{
+                listing:{
                     include: {
                         ListingImages: true,
                     }
@@ -101,8 +107,8 @@ export class BookingRepository {
             skip: (page - 1) * limit,
             take: limit,
             include: {
-                listings: true,
-                Users_Bookings_user_idToUsers: true,
+                listing: true,
+                user: true,
             },
         });
         return JSON.stringify(reservations);
@@ -127,10 +133,10 @@ export class BookingRepository {
             skip: (page - 1) * limit,
             take: limit,
             include: {
-                listings: true,
-                Users_Bookings_user_idToUsers: true
+                listing: true,
+                user: true
             }
         });
-        return reservations;
+        return JSON.stringify(reservations);
     }
 }

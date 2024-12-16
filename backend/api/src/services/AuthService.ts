@@ -1,11 +1,18 @@
 const bcrypt = require('bcryptjs');
 import jwt from 'jsonwebtoken';
 import { PrismaClient } from '../models/index';
+import { v4 as uuidv4 } from 'uuid';
 
 const prisma = new PrismaClient();
 
-const SECRET_KEY = process.env.JWT_SECRET || 'Ckb3rhyfQwcp7dS0BLTkjrIQozDbfWmrGYmS1ULvGcs';
-const TOKEN_EXPIRATION = '7D'; 
+const ACCESS_TOKEN_SECRET =
+  process.env.JWT_SECRET || 'Ckb3rhyfQwcp7dS0BLTkjrIQozDbfWmrGYmS1ULvGcs';
+const ACCESS_TOKEN_EXPIRATION = process.env.JWT_EXPIRATION || '7D';
+
+const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET as string;
+const REFRESH_TOKEN_EXPIRATION = process.env.REFRESH_TOKEN_EXPIRATION || '7d';
+
+const MAX_REFRESH_TOKENS = 5; // Connexions simultanées autorisées
 
 export class AuthService {
   async register(name: string, email: string, password: string) {
@@ -29,12 +36,18 @@ export class AuthService {
       },
     });
 
-    // Génération du token
-    const token = this.generateToken(newUser.id, newUser.email);
+    const accessToken = this.generateAccessToken(newUser.id);
+    const refreshToken = this.generateRefreshToken(newUser.id);
+
+    // Enregistrer le refreshToken dans la base de données
+    await prisma.refreshToken.create({
+      data: { token: refreshToken, userId: newUser.id },
+    });
 
     return {
       message: 'Utilisateur enregistré avec succès',
-      token,
+      accessToken,
+      refreshToken,
       user: {
         id: newUser.id,
         name: newUser.name,
@@ -45,18 +58,18 @@ export class AuthService {
 
   async login(email: string, password: string) {
     // Recherche de l'utilisateur par email
-    const user = await prisma.users.findUnique({ 
+    const user = await prisma.users.findUnique({
       where: { email },
       include: {
-      UserRole_UserRole_user_idToUsers: {
-        select: {
-          Roles: {
-            select: {
-              name: true,
+        userRoles: {
+          select: {
+            role: {
+              select: {
+                name: true,
+              },
             },
           },
         },
-      },
       },
     });
 
@@ -65,48 +78,101 @@ export class AuthService {
     }
 
     // Vérification du mot de passe
-    const isPasswordValid = await bcrypt.compare(
-      password,
-      user.password || ''
-    ) || password == user.password;
+    const isPasswordValid =
+      (await bcrypt.compare(password, user.password || '')) ||
+      password == user.password;
     if (!isPasswordValid) {
       throw new Error('Email ou mot de passe incorrect.');
     }
 
-    // Génération du token
-    const token = this.generateToken(user.id, user.email);
+    const existingTokens = await prisma.refreshToken.count({
+      where: { userId: user.id },
+    });
+
+    if (existingTokens >= MAX_REFRESH_TOKENS) {
+      // Trouver le plus ancien refresh token
+      const oldestToken = await prisma.refreshToken.findFirst({
+        where: { userId: user.id },
+        orderBy: { createdAt: 'asc' },
+      });
+
+      if (oldestToken) {
+        // Supprimer le plus ancien refresh token
+        await prisma.refreshToken.delete({
+          where: { id: oldestToken.id },
+        });
+      }
+    }
+
+    // Génération des tokens
+    const accessToken = this.generateAccessToken(user.id);
+    const refreshToken = this.generateRefreshToken(user.id);
+
+    // Enregistrer le refreshToken dans la base de données
+    await prisma.refreshToken.create({
+      data: { token: refreshToken, userId: user.id },
+    });
 
     return {
       message: 'Authentification réussie',
-      token,
-        user
+      user,
+      accessToken,
+      refreshToken,
     };
   }
 
-  verifyToken(token: string) {
+  // Vérifier le Token
+  verifyToken(token: string, isRefreshToken: boolean = false): any {
     try {
-      // Vérification du token
-      const decoded = jwt.verify(token, SECRET_KEY);
+      const secret = isRefreshToken
+        ? REFRESH_TOKEN_SECRET
+        : ACCESS_TOKEN_SECRET;
+      const decoded = jwt.verify(token, secret);
       return {
         valid: true,
         data: decoded,
       };
     } catch (error) {
-      return {
-        valid: false,
-        error: 'Token invalide ou expiré',
-      };
+      return { error: 'Token invalide ou expiré' };
     }
   }
 
-  private generateToken(id: number, email: string) {
-    return jwt.sign(
-      {
-        id,
-        email,
-      },
-      SECRET_KEY,
-      { expiresIn: TOKEN_EXPIRATION }
-    );
+  // Générer un Access Token
+  private generateAccessToken(userId: number): string {
+    const payload = { id: userId, jti: uuidv4() };
+    return jwt.sign(payload, ACCESS_TOKEN_SECRET, {
+      expiresIn: ACCESS_TOKEN_EXPIRATION,
+    });
+  }
+
+  // Générer un Refresh Token
+  private generateRefreshToken(userId: number): string {
+    const payload = { id: userId, jti: uuidv4() };
+    return jwt.sign(payload, REFRESH_TOKEN_SECRET, {
+      expiresIn: REFRESH_TOKEN_EXPIRATION,
+    });
+  }
+
+  // Rafraîchir le token
+  async refreshToken(token: string) {
+    // Vérifier le refresh token
+    const payload = this.verifyToken(token, true) as { id: number };
+
+    const storedToken = await prisma.refreshToken.findUnique({
+      where: { token },
+    });
+    if (!storedToken) {
+      throw new Error('Refresh token invalide');
+    }
+
+    // Générer un nouveau access token
+    const newAccessToken = this.generateAccessToken(payload.id);
+
+    return { accessToken: newAccessToken };
+  }
+
+  // Logout : supprimer le refresh token
+  async logout(token: string) {
+    await prisma.refreshToken.deleteMany({ where: { token } });
   }
 }

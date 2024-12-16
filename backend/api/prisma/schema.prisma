@@ -1,6 +1,7 @@
 generator client {
   provider = "prisma-client-js"
   output   = "../src/models"
+  binaryTargets   = ["native", "debian-openssl-3.0.x"]
 }
 
 datasource db {
@@ -9,15 +10,15 @@ datasource db {
 }
 
 model Roles {
-  id                            Int        @id @default(autoincrement())
-  name                          String?    @unique @db.VarChar(50)
-  created_at                    DateTime?  @default(now()) @db.Timestamp(6)
-  created_by                    Int?
-  updated_at                    DateTime?  @db.Timestamp(6)
-  updated_by                    Int?
-  Users_Roles_created_byToUsers Users?     @relation("Roles_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Users_Roles_updated_byToUsers Users?     @relation("Roles_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  UserRole                      UserRole[]
+  id            Int        @id @default(autoincrement())
+  name          String?    @unique @db.VarChar(50)
+  created_at    DateTime?  @default(now()) @db.Timestamp(6)
+  created_by    Int?
+  updated_at    DateTime?  @db.Timestamp(6)
+  updated_by    Int?
+  createdByUser Users?     @relation("Roles_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedByUser Users?     @relation("Roles_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  userRoles     UserRole[]
 }
 
 model Availability {
@@ -29,132 +30,141 @@ model Availability {
   created_by Int?
   updated_at DateTime? @db.Timestamp(6)
   updated_by Int?
-  Listings   Listings  @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  listing    Listings  @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
 model Bookings {
-  id                               Int             @id @default(autoincrement())
-  start_date                       DateTime?       @db.Date
-  end_date                         DateTime?       @db.Date
-  user_id                          Int?
-  listing_id                       Int?
-  status                           booking_status?
-  booking_date                     DateTime?       @default(now()) @db.Timestamp(6)
-  created_at                       DateTime?       @default(now()) @db.Timestamp(6)
-  created_by                       Int?
-  updated_at                       DateTime?       @db.Timestamp(6)
-  updated_by                       Int?
-  Users_Bookings_created_byToUsers Users?          @relation("Bookings_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  listings                         Listings?       @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Users_Bookings_updated_byToUsers Users?          @relation("Bookings_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Users_Bookings_user_idToUsers    Users?          @relation("Bookings_user_idToUsers", fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  id            Int             @id @default(autoincrement())
+  start_date    DateTime?       @db.Date
+  end_date      DateTime?       @db.Date
+  user_id       Int?
+  listing_id    Int?
+  status        booking_status?
+  booking_date  DateTime?       @default(now()) @db.Timestamp(6)
+  created_at    DateTime?       @default(now()) @db.Timestamp(6)
+  created_by    Int?
+  updated_at    DateTime?       @db.Timestamp(6)
+  updated_by    Int?
+  createdByUser Users?          @relation("Bookings_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  listing       Listings?       @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedByUser Users?          @relation("Bookings_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user          Users?          @relation("Bookings_user_idToUsers", fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
 model ListingImages {
-  id                                    Int       @id @default(autoincrement())
-  listing_id                            Int?
-  url                                   String?   @db.VarChar(255)
-  description                           String?   @db.VarChar(255)
-  order                                 Int?
-  added_at                              DateTime? @default(now()) @db.Timestamp(6)
-  created_at                            DateTime? @default(now()) @db.Timestamp(6)
-  created_by                            Int?
-  updated_at                            DateTime? @db.Timestamp(6)
-  updated_by                            Int?
-  Users_ListingImages_created_byToUsers Users?    @relation("ListingImages_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Listings                              Listings? @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Users_ListingImages_updated_byToUsers Users?    @relation("ListingImages_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  id            Int       @id @default(autoincrement())
+  listing_id    Int?
+  url           String?   @db.VarChar(255)
+  description   String?   @db.VarChar(255)
+  order         Int?
+  created_at    DateTime? @default(now()) @db.Timestamp(6)
+  created_by    Int?
+  updated_at    DateTime? @db.Timestamp(6)
+  updated_by    Int?
+  createdByUser Users?    @relation("ListingImages_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  listing       Listings? @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedByUser Users?    @relation("ListingImages_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
 model Listings {
-  id                               Int             @id @default(autoincrement())
-  user_id                          Int?
-  title                            String?         @db.VarChar(200)
-  description                      String?
-  price                            Decimal         @db.Decimal(10, 2)
-  available_from                   DateTime?       @db.Date
-  available_until                  DateTime?       @db.Date
-  status                           listing_status?
-  created_at                       DateTime?       @default(now()) @db.Timestamp(6)
-  created_by                       Int?
-  updated_at                       DateTime?       @db.Timestamp(6)
-  updated_by                       Int?
-  address                          String?         @db.VarChar(255)
-  city                             String?         @db.VarChar(100)
-  country                          String?         @db.VarChar(100)
-  property_type                    property_type?
-  area                             Decimal?        @db.Decimal(10, 2)
-  capacity                         Int?
-  Availability                     Availability[]
-  Bookings                         Bookings[]
-  ListingImages                    ListingImages[]
-  Users_Listings_created_byToUsers Users?          @relation("Listings_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Users_Listings_updated_byToUsers Users?          @relation("Listings_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Reviews                          Reviews[]
+  id            Int             @id @default(autoincrement())
+  user_id       Int
+  title         String          @db.VarChar(200)
+  description   String?
+  price         Decimal         @db.Decimal(10, 2)
+  status        listing_status?
+  created_at    DateTime?       @default(now()) @db.Timestamp(6)
+  created_by    Int?
+  updated_at    DateTime?       @db.Timestamp(6)
+  updated_by    Int?
+  address       String?         @db.VarChar(255)
+  city          String?         @db.VarChar(100)
+  country       String?         @db.VarChar(100)
+  property_type property_type?
+  area          Decimal?        @db.Decimal(10, 2)
+  capacity      Int?
+  Availability  Availability[]
+  Bookings      Bookings[]
+  ListingImages ListingImages[]
+  createdByUser Users?          @relation("Listings_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedByUser Users?          @relation("Listings_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  Reviews       Reviews[]
 
   @@unique([title, user_id], map: "unique_title")
 }
 
 model Reviews {
-  id                              Int       @id @default(autoincrement())
-  content                         String?
-  rating                          Int?
-  user_id                         Int?
-  listing_id                      Int?
-  created_at                      DateTime? @default(now()) @db.Timestamp(6)
-  created_by                      Int?
-  updated_at                      DateTime? @db.Timestamp(6)
-  updated_by                      Int?
-  Users_Reviews_created_byToUsers Users?    @relation("Reviews_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Listings                        Listings? @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Users_Reviews_updated_byToUsers Users?    @relation("Reviews_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Users_Reviews_user_idToUsers    Users?    @relation("Reviews_user_idToUsers", fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  id            Int       @id @default(autoincrement())
+  content       String?
+  rating        Int?
+  user_id       Int?
+  listing_id    Int?
+  created_at    DateTime? @default(now()) @db.Timestamp(6)
+  created_by    Int?
+  updated_at    DateTime? @db.Timestamp(6)
+  updated_by    Int?
+  createdByUser Users?    @relation("Reviews_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  listing       Listings? @relation(fields: [listing_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedByUser Users?    @relation("Reviews_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user          Users?    @relation("Reviews_user_idToUsers", fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
 model UserRole {
-  user_id                          Int
-  role_id                          Int
-  date_creation                    DateTime? @default(now()) @db.Timestamp(6)
-  created_by                       Int?
-  updated_at                       DateTime? @db.Timestamp(6)
-  updated_by                       Int?
-  Users_UserRole_created_byToUsers Users?    @relation("UserRole_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Roles                            Roles     @relation(fields: [role_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Users_UserRole_updated_byToUsers Users?    @relation("UserRole_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  Users_UserRole_user_idToUsers    Users     @relation("UserRole_user_idToUsers", fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user_id       Int
+  role_id       Int
+  date_creation DateTime? @default(now()) @db.Timestamp(6)
+  created_by    Int?
+  updated_at    DateTime? @db.Timestamp(6)
+  updated_by    Int?
+  createdByUser Users?    @relation("UserRole_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  role          Roles     @relation(fields: [role_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedByUser Users?    @relation("UserRole_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  user          Users     @relation("UserRole_user_idToUsers", fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@id([user_id, role_id])
 }
 
 model Users {
-  id                                            Int             @id @default(autoincrement())
-  name                                          String          @db.VarChar(100)
-  email                                         String          @unique @db.VarChar(150)
-  password                                      String?         @db.VarChar(255)
-  profile_picture                               String?         @db.VarChar(255)
-  created_at                                    DateTime?       @default(now()) @db.Timestamp(6)
-  created_by                                    Int?
-  updated_at                                    DateTime?       @db.Timestamp(6)
-  updated_by                                    Int?
-  Bookings_Bookings_created_byToUsers           Bookings[]      @relation("Bookings_created_byToUsers")
-  Bookings_Bookings_updated_byToUsers           Bookings[]      @relation("Bookings_updated_byToUsers")
-  Bookings_Bookings_user_idToUsers              Bookings[]      @relation("Bookings_user_idToUsers")
-  ListingImages_ListingImages_created_byToUsers ListingImages[] @relation("ListingImages_created_byToUsers")
-  ListingImages_ListingImages_updated_byToUsers ListingImages[] @relation("ListingImages_updated_byToUsers")
-  Listings_Listings_created_byToUsers           Listings[]      @relation("Listings_created_byToUsers")
-  Listings_Listings_updated_byToUsers           Listings[]      @relation("Listings_updated_byToUsers")
-  Reviews_Reviews_created_byToUsers             Reviews[]       @relation("Reviews_created_byToUsers")
-  Reviews_Reviews_updated_byToUsers             Reviews[]       @relation("Reviews_updated_byToUsers")
-  Reviews_Reviews_user_idToUsers                Reviews[]       @relation("Reviews_user_idToUsers")
-  Roles_Roles_created_byToUsers                 Roles[]         @relation("Roles_created_byToUsers")
-  Roles_Roles_updated_byToUsers                 Roles[]         @relation("Roles_updated_byToUsers")
-  UserRole_UserRole_created_byToUsers           UserRole[]      @relation("UserRole_created_byToUsers")
-  UserRole_UserRole_updated_byToUsers           UserRole[]      @relation("UserRole_updated_byToUsers")
-  UserRole_UserRole_user_idToUsers              UserRole[]      @relation("UserRole_user_idToUsers")
-  Users_Users_created_byToUsers                 Users?          @relation("Users_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  other_Users_Users_created_byToUsers           Users[]         @relation("Users_created_byToUsers")
-  Users_Users_updated_byToUsers                 Users?          @relation("Users_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  other_Users_Users_updated_byToUsers           Users[]         @relation("Users_updated_byToUsers")
+  id                   Int             @id @default(autoincrement())
+  name                 String          @db.VarChar(100)
+  email                String          @unique @db.VarChar(150)
+  password             String          @db.VarChar(255)
+  profile_picture      String?         @db.VarChar(255)
+  created_at           DateTime?       @default(now()) @db.Timestamp(6)
+  created_by           Int?
+  updated_at           DateTime?       @db.Timestamp(6)
+  updated_by           Int?
+  createdBookings      Bookings[]      @relation("Bookings_created_byToUsers")
+  updatedBookings      Bookings[]      @relation("Bookings_updated_byToUsers")
+  userBookings         Bookings[]      @relation("Bookings_user_idToUsers")
+  createdListingImages ListingImages[] @relation("ListingImages_created_byToUsers")
+  updatedListingImages ListingImages[] @relation("ListingImages_updated_byToUsers")
+  createdListings      Listings[]      @relation("Listings_created_byToUsers")
+  updatedListings      Listings[]      @relation("Listings_updated_byToUsers")
+  createdReviews       Reviews[]       @relation("Reviews_created_byToUsers")
+  updatedReviews       Reviews[]       @relation("Reviews_updated_byToUsers")
+  userReviews          Reviews[]       @relation("Reviews_user_idToUsers")
+  createdRoles         Roles[]         @relation("Roles_created_byToUsers")
+  updatedRoles         Roles[]         @relation("Roles_updated_byToUsers")
+  createdUserRoles     UserRole[]      @relation("UserRole_created_byToUsers")
+  updatedUserRoles     UserRole[]      @relation("UserRole_updated_byToUsers")
+  userRoles            UserRole[]      @relation("UserRole_user_idToUsers")
+  createdByUser        Users?          @relation("Users_created_byToUsers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  createdUsers         Users[]         @relation("Users_created_byToUsers")
+  updatedByUser        Users?          @relation("Users_updated_byToUsers", fields: [updated_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedUsers         Users[]         @relation("Users_updated_byToUsers")
+  RefreshToken         RefreshToken[]
+}
+
+model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  userId    Int
+  createdAt DateTime @default(now())
+
+  user Users @relation(fields: [userId], references: [id])
+
+  @@index([userId])
 }
 
 enum booking_status {

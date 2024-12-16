@@ -43,9 +43,9 @@ ALTER TABLE "Reviews"
   CHECK (rating >= 1 AND rating <= 5);
 
 -- Assurer que la date de fin de disponibilité est après la date de début
-ALTER TABLE "Listings" 
-  ADD CONSTRAINT available_until_after_available_from 
-  CHECK (available_until > available_from);
+ALTER TABLE "Availability" 
+  ADD CONSTRAINT available_start_after_available_end
+  CHECK (start_date < end_date);
 
 -- Lorsqu'une annonce est supprimée, supprimer les réservations et commentaires associés
 ALTER TABLE "Bookings" 

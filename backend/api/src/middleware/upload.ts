@@ -39,13 +39,15 @@ const fileFilter = (
 
 // Créer les middlewares Multer pour listings et users
 const uploadListings = multer({
-  storage: createStorage('listings'),
+  storage: multer.memoryStorage(),
   fileFilter,
+  limits: { fileSize: 5 * 1024 * 1024 },
 });
 
 const uploadUsers = multer({
-  storage: createStorage('users'),
+  storage: multer.memoryStorage(),
   fileFilter,
+  limits: { fileSize: 5 * 1024 * 1024 },
 });
 
 export { uploadListings, uploadUsers };
