@@ -31,16 +31,17 @@ const ListingPage = () => {
 
   return (
     <div className={styles.container}>
-    <h1 className={styles.title}>Annonces</h1>
+      <h1 className={styles.title}>Annonces</h1>
       <Search onSearch={handleSearch} searchParams={searchParams} />
-      <ListingsGrid listings={data?.data} />
-      <Pagination
-        currentPage={currentPage}
-        totalPages={data?.pagination.totalPages}
-        onPageChange={handlePageChange}
-      />
+        <ListingsGrid listings={data?.data} />
+      <div className={styles.paginationWrapper}>
+        <Pagination
+          currentPage={currentPage}
+          totalPages={data?.pagination.totalPages}
+          onPageChange={handlePageChange}
+        />
+      </div>
     </div>
-  );
-};
+  );};
 
 export default ListingPage;
