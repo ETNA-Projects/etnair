@@ -40,7 +40,6 @@ class ListingService {
 			// Convertir en FormData
 			const formData = Utils.objectToFormData(listing);
 			const response = await api.post<IListing>(API_ROUTES.CREATE_LISTING, formData);
-			console.log("Réponse de la création de l'annonce:", response.data);
 			return Listing.fromJson(response.data);
 		} catch (error: any) {
 			console.error("Erreur lors de la création de l'annonce:", error.message);

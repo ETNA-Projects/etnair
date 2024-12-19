@@ -1,5 +1,5 @@
 export interface IAvailability {
-    id: number | null;
+    id?: number | null;
     startDate: Date;
     endDate: Date | null;
     listingId?: number;

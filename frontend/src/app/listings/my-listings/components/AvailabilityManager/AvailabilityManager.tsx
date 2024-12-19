@@ -5,7 +5,7 @@ import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import styles from "./AvailabilityManager.module.css";
 import { IAvailability } from "@/interfaces/availability.interface";
-import { FaTrashAlt } from "react-icons/fa"; // Icône de suppression
+import { FaTrashAlt } from "react-icons/fa";
 
 interface AvailabilityManagerProps {
     availabilities: IAvailability[];
@@ -17,7 +17,6 @@ const AvailabilityManager: React.FC<AvailabilityManagerProps> = ({ availabilitie
 
     const handleAddAvailability = () => {
         const newAvailability = {
-            id: null,
             startDate: new Date(),
             endDate: null,
         };

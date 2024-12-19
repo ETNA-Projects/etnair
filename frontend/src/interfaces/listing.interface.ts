@@ -15,7 +15,7 @@ export interface IListing {
     area: number;
     capacity: number;
     availabilities: IAvailability[];
-    images?: IListingImage[];
+    images?: IListingImage[] | File[];
     createdAt?: Date;
     createdBy?: number;
     updatedAt?: Date;

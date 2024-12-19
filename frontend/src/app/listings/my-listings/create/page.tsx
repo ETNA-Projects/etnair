@@ -20,7 +20,6 @@ const CreateListingPage = () => {
 		area: 0,
 		capacity: 0,
 		availabilities: [],
-		images: [],
 	};
 
 	const handleCreateListing = async (listing: ListingCreationRequestDto) => {

@@ -45,60 +45,92 @@ export class Utils {
         return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
     }
 
-    static toSnakeCase(obj: Record<string, any>): Record<string, any> { // A Supprimer plus tard
+    static toSnakeCase(obj: Record<string, any>): Record<string, any> {
         const snakeCaseObject: Record<string, any> = {};
 
         Object.entries(obj).forEach(([key, value]) => {
             // Convertit chaque clé de camelCase à snake_case
             const snakeCaseKey = key.replace(/[A-Z]/g, letter => `_${letter.toLowerCase()}`);
 
-            if (Array.isArray(value)) {
-                // Si la valeur est un tableau, applique récursivement sur chaque élément
-                snakeCaseObject[snakeCaseKey] = value.map((item) =>
-                    typeof item === "object" && item !== null ? Utils.toSnakeCase(item) : item
-                );
+            if (value instanceof File || value instanceof Blob) {
+                // Si la valeur est un fichier, on la laisse telle quelle
+                snakeCaseObject[snakeCaseKey] = value;
+            } else if (value instanceof Date) {
+                // Convertir les dates en ISO string
+                snakeCaseObject[snakeCaseKey] = value.toISOString();
+            } else if (Array.isArray(value)) {
+                // Si c'est un tableau, on vérifie le type de chaque élément
+                if (value.every(item => item instanceof File || item instanceof Blob)) {
+                    // Si tous les éléments sont des files, on les laisse tels quels
+                    snakeCaseObject[snakeCaseKey] = value;
+                } else {
+                    // Sinon, on applique récursivement si objet, ou on laisse la valeur telle quelle si primitif
+                    snakeCaseObject[snakeCaseKey] = value.map(item => {
+                        if (item instanceof File || item instanceof Blob) {
+                            return item;
+                        } else if (item instanceof Date) {
+                            return item.toISOString();
+                        } else if (Array.isArray(item)) {
+                            // Si on a un tableau dans un tableau, on réapplique la logique
+                            return Utils.toSnakeCase({ temp: item }).temp;
+                        } else if (item && typeof item === "object") {
+                            return Utils.toSnakeCase(item);
+                        } else {
+                            return item;
+                        }
+                    });
+                }
             } else if (value && typeof value === "object" && !(value instanceof Date)) {
-                // Si la valeur est un objet (et pas une date), applique récursivement
+                // Si la valeur est un objet (et pas une date, ni un fichier)
                 snakeCaseObject[snakeCaseKey] = Utils.toSnakeCase(value);
             } else {
-                // Sinon, ajoute la valeur telle quelle (y compris les dates)
+                // Sinon, valeur primitif ou null/undefined, on laisse tel quel
                 snakeCaseObject[snakeCaseKey] = value;
             }
         });
+
         return snakeCaseObject;
     }
 
     static objectToFormData(obj: Record<string, any>, form?: FormData, namespace?: string): FormData {
         const formData = form || new FormData();
-
-        // Convertir les clés en snake_case
         const dataInSnakeCase = Utils.toSnakeCase(obj);
+
+        console.log("dataInSnakeCase:", dataInSnakeCase);
 
         Object.entries(dataInSnakeCase).forEach(([key, value]) => {
             const formKey = namespace ? `${namespace}[${key}]` : key;
 
             if (value instanceof Date) {
-                // Convertir les dates en ISO string
+                // Dates converties en ISO
                 formData.append(formKey, value.toISOString());
+
             } else if (value instanceof File || value instanceof Blob) {
-                // Ajouter directement les fichiers
+                // Un seul fichier
                 formData.append(formKey, value);
+
             } else if (Array.isArray(value)) {
-                if (value.every((item) => typeof item === "object" && item !== null)) {
-                    // Sérialiser les tableaux d'objets en JSON
-                    formData.append(key, JSON.stringify(value));
-                } else {
-                    // Gérer les tableaux de primitives
-                    value.forEach((item, index) => {
-                        const arrayKey = `${formKey}[${index}]`;
-                        formData.append(arrayKey, item.toString());
+                // Gérer les tableaux
+                const allFiles = value.length > 0 && value.every((item: any) => item instanceof File || item instanceof Blob);
+
+                if (allFiles) {
+                    // Tableau de fichiers : ajouter chaque fichier sous le nom 'images'
+                    // sans indexer, juste plusieurs `append('images', file)`
+                    value.forEach((file: File | Blob) => {
+                        formData.append(formKey, file);
                     });
+                } else {
+                    // Pour les autres tableaux, on les envoie sous forme de JSON
+                    // (pour le backend, les champs complexes sont souvent en JSON)
+                    formData.append(formKey, JSON.stringify(value));
                 }
+
             } else if (value && typeof value === "object") {
-                // Gérer les objets imbriqués
+                // Objet imbriqué : réappliquer récursivement
                 Utils.objectToFormData(value, formData, formKey);
+
             } else if (value !== undefined && value !== null) {
-                // Ajouter les champs simples
+                // Champ primitif ou string
                 formData.append(formKey, value.toString());
             }
         });

@@ -1,57 +1,58 @@
-import React, { useState } from "react";
-import { IListingImage } from "@/interfaces/listingImage.interface";
-import styles from "./ImageUploader.module.css"; // Import des styles modules
-import { FiUpload, FiX } from "react-icons/fi"; // Icônes
+import React, { useState, useEffect } from "react";
+import styles from "./ImageUploader.module.css";
+import { FiUpload, FiX } from "react-icons/fi";
 
 type ImageUploaderProps = {
-    images: IListingImage[];
-    onChange: (newImages: IListingImage[]) => void;
+    images: File[];
+    onChange: (newImages: File[]) => void; // Callback pour remonter les images mises à jour
 };
 
 const ImageUploader: React.FC<ImageUploaderProps> = ({ images, onChange }) => {
-    const [previewUrls, setPreviewUrls] = useState<string[]>(
-        images.map((image) => image.url)
-    );
+    const [previewUrls, setPreviewUrls] = useState<string[]>([]);
 
+    // Générer les URL de prévisualisation pour les images actuelles
+    useEffect(() => {
+        const urls = images.map((file) => URL.createObjectURL(file));
+        setPreviewUrls(urls);
+
+        // Nettoyer les URL pour éviter les fuites mémoire
+        return () => urls.forEach((url) => URL.revokeObjectURL(url));
+    }, [images]);
+
+    // Ajouter des images
     const handleAddImages = (event: React.ChangeEvent<HTMLInputElement>) => {
         const files = event.target.files;
         if (!files) return;
 
-        const newImages: IListingImage[] = Array.from(files).map((file, index) => ({
-            id: Date.now() + index,
-            url: URL.createObjectURL(file),
-            description: "",
-            order: images.length + index,
-            createdBy: 0,
-            updatedBy: 0,
-        }));
-
-        const updatedImages = [...images, ...newImages];
-        setPreviewUrls(updatedImages.map((img) => img.url));
-        onChange(updatedImages);
+        const newFiles = Array.from(files);
+        const updatedImages = [...images, ...newFiles];
+        onChange(updatedImages); // Mettre à jour les images avec la nouvelle sélection
     };
 
+    // Supprimer une image par son index
     const handleRemoveImage = (index: number) => {
         const updatedImages = images.filter((_, i) => i !== index);
-        const updatedPreviews = previewUrls.filter((_, i) => i !== index);
-
-        setPreviewUrls(updatedPreviews);
-        onChange(updatedImages);
+        onChange(updatedImages); // Mettre à jour la liste des images
     };
 
     return (
         <div className={styles.container}>
-            <label className={styles.uploadButton}>
-                <FiUpload size={16} className={styles.icon} />
-                Ajouter
-                <input
-                    type="file"
-                    multiple
-                    accept="image/*"
-                    onChange={handleAddImages}
-                    className={styles.fileInput}
-                />
-            </label>
+            {/* Section d'upload */}
+            <div className={styles.uploadSection}>
+                <label className={styles.uploadButton}>
+                    <FiUpload size={20} className={styles.icon} />
+                    <span>Ajouter des images</span>
+                    <input
+                        type="file"
+                        multiple
+                        accept="image/*"
+                        onChange={handleAddImages}
+                        className={styles.fileInput}
+                    />
+                </label>
+            </div>
+
+            {/* Prévisualisation des images */}
             <div className={styles.previewGrid}>
                 {previewUrls.map((url, index) => (
                     <div key={index} className={styles.previewItem}>
@@ -65,7 +66,7 @@ const ImageUploader: React.FC<ImageUploaderProps> = ({ images, onChange }) => {
                             className={styles.removeButton}
                             onClick={() => handleRemoveImage(index)}
                         >
-                            <FiX size={16} />
+                            <FiX size={20} />
                         </button>
                     </div>
                 ))}

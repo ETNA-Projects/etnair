@@ -1,7 +1,6 @@
 import { IAvailability } from "@/interfaces/availability.interface";
 import { ListingStatus } from "./enums";
 import { IListing } from "@/interfaces/listing.interface";
-import { IListingImage } from "@/interfaces/listingImage.interface";
 
 export class ListingCreationRequestDto {
     constructor(
@@ -15,7 +14,7 @@ export class ListingCreationRequestDto {
         public area: number,
         public capacity: number,
         public availabilities: IAvailability[],
-        public images: IListingImage[],
+        public images: File[],
         public status: ListingStatus
     ) { }
 
@@ -31,7 +30,7 @@ export class ListingCreationRequestDto {
             data.area,
             data.capacity,
             data.availabilities,
-            data.images || [] as IListingImage[],
+            data.images as File[] || [],
             data.status
         );
     }

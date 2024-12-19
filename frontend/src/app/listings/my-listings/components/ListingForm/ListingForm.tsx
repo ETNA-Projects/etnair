@@ -23,6 +23,7 @@ const ListingForm: React.FC<ListingFormParams> = ({ initialData, onSubmit, isUpd
     const [step, setStep] = useState(1);
     // Initialisation de formData avec l'interface IListing
     const [formData, setFormData] = useState<IListing>(initialData);
+    const [images, setImages] = useState<File[]>([]);
 
     const handleNextStep = () => setStep((prevStep) => prevStep + 1);
     const handlePreviousStep = () => setStep((prevStep) => Math.max(prevStep - 1, 1));
@@ -32,9 +33,8 @@ const ListingForm: React.FC<ListingFormParams> = ({ initialData, onSubmit, isUpd
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
 
-
     const handleFinalSubmit = () => {
-        onSubmit(ListingCreationRequestDto.fromJson(formData));
+        onSubmit(ListingCreationRequestDto.fromJson({ ...formData, images }));
     };
 
     const renderFormStep = () => {
@@ -44,12 +44,7 @@ const ListingForm: React.FC<ListingFormParams> = ({ initialData, onSubmit, isUpd
             if (currentStep.title === "Images") {
                 return (
                     <FormStep title={currentStep.title}>
-                        <ImageUploader
-                            images={formData.images || []}
-                            onChange={(updatedImages) =>
-                                setFormData((prev) => ({ ...prev, images: updatedImages }))
-                            }
-                        />
+                        <ImageUploader images={images} onChange={setImages} />
                     </FormStep>
                 );
             }

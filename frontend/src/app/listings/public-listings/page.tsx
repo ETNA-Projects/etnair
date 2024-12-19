@@ -1,14 +1,14 @@
 "use client";
 
 import React, { useReducer, useEffect } from "react";
-import { useRouter } from "next/navigation"; // Remplace `next/router` par `next/navigation`
+import { useRouter } from "next/navigation";
 import styles from "./PublicListings.module.css";
 import ListingService from "@/services/listing.service";
 import { listingsReducer, initialState } from "@/reducer/listings.reducer";
 import Search from "@/components/Search/Search";
 
 const PublicListings = () => {
-    const router = useRouter(); // Correct usage for Next.js app directory
+    const router = useRouter();
     const [state, dispatch] = useReducer(listingsReducer, initialState);
 
     useEffect(() => {
