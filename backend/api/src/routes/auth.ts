@@ -317,7 +317,7 @@ router.get('/me', getMe);
  * @swagger
  * /forgot-password:
  *   post:
- *     summary: Envoyer un email de réinitialisation du mot de passe
+ *     summary: Envoyer un email pour réinitialiser le mot de passe
  *     tags: [Auth]
  *     requestBody:
  *       required: true
@@ -330,9 +330,37 @@ router.get('/me', getMe);
  *             properties:
  *               email:
  *                 type: string
- *                 description: L'email de l'utilisateur
+ *                 description: Adresse email de l'utilisateur
+ *     responses:
+ *       200:
+ *         description: Email de réinitialisation envoyé avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Email de réinitialisation envoyé avec succès
+ *       400:
+ *         description: Requête invalide
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: Adresse email manquante ou invalide
  */
-router.post('/forgot-password', forgotPassword);
+router.post('/forgot-password', validate([
+  body('email')
+    .notEmpty()
+    .withMessage('L\'adresse email est requise')
+    .isEmail()
+    .withMessage('Adresse email invalide')
+    .normalizeEmail()
+]), forgotPassword);
 
 /**
  * @swagger
@@ -349,7 +377,41 @@ router.post('/forgot-password', forgotPassword);
  *             required:
  *               - token
  *               - newPassword
+ *             properties:
+ *               token:
+ *                 type: string
+ *                 description: Le jeton de réinitialisation du mot de passe
+ *               newPassword:
+ *                 type: string
+ *                 description: Le nouveau mot de passe de l'utilisateur
+ *     responses:
+ *       200:
+ *         description: Mot de passe réinitialisé avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Mot de passe réinitialisé avec succès
+ *       400:
+ *         description: Requête invalide
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ *                   example: Jeton invalide ou mot de passe manquant
  */
-router.post('/reset-password', resetPassword);
+router.post('/reset-password', validate([
+  body('token')
+    .notEmpty()
+    .withMessage('Le jeton de réinitialisation du mot de passe est requis')
+    .isString()
+    .withMessage('Le jeton de réinitialisation du mot de passe doit être une chaîne de caractères')
+]), resetPassword);
 
 export default router;
