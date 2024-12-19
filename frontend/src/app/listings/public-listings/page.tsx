@@ -26,22 +26,31 @@ const ListingPage = () => {
     setCurrentPage(1);
   };
 
-  if (isLoading) return <div className="loading">Chargement...</div>;
-  if (isError) return <div className="error">Erreur : {error.message}</div>;
+  const hasListings = data?.data && data.data.length > 0;
+
+  if (isLoading) return <div className={styles.loading}>Chargement...</div>;
+  if (isError) return <div className={styles.error}>Erreur : {error.message}</div>;
 
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>Annonces</h1>
       <Search onSearch={handleSearch} searchParams={searchParams} />
-        <ListingsGrid listings={data?.data} />
-      <div className={styles.paginationWrapper}>
-        <Pagination
-          currentPage={currentPage}
-          totalPages={data?.pagination.totalPages}
-          onPageChange={handlePageChange}
-        />
-      </div>
+      {hasListings ? (
+          <ListingsGrid listings={data?.data} />
+      ) : (
+        <div className={styles.noData}>Aucune annonce trouvée</div>
+      )}
+      {hasListings && (
+        <div className={styles.paginationWrapper}>
+          <Pagination
+            currentPage={currentPage}
+            totalPages={data?.pagination.totalPages}
+            onPageChange={handlePageChange}
+          />
+        </div>
+      )}
     </div>
-  );};
+  );
+};
 
 export default ListingPage;
