@@ -78,18 +78,26 @@ const ListingPage = () => {
             setTotalPages(pagination.totalPages);
             setCurrentPage(1);
         } else {
-            dispatch({
-                type: "FETCH_SUCCESS",
-                payload: [],
-                pagination: { total: 0, totalPages: 0, page: 1 }
-            });
+            if (currentPage > 1) {
+                dispatch({
+                    type: "FETCH_SUCCESS",
+                    payload: [],
+                    pagination: { total: 0, totalPages: 0, page: currentPage }
+                });
+            } else {
+                dispatch({
+                    type: "FETCH_SUCCESS",
+                    payload: [],
+                    pagination: { total: 0, totalPages: 0, page: 1 }
+                });
+            }
             setTotalResults(0);
             setTotalPages(0);
-            setCurrentPage(1);
         }
     };
 
     const handlePageChange = (newPage: number) => {
+        if (totalResults === 0 && newPage !== 1) return;
         setCurrentPage(newPage);
     };
 
