@@ -5,6 +5,7 @@ import { useListings } from "@/hooks/useListings";
 import ListingsGrid from "@/components/ListingGrid/ListingGrid";
 import Pagination from "@/components/Pagination/Pagination";
 import Search from "@/components/Search/Search";
+import styles from "./PublicListings.module.css";
 
 const ListingPage = () => {
   const [searchParams, setSearchParams] = useState({
@@ -22,15 +23,15 @@ const ListingPage = () => {
 
   const handleSearch = (results, params) => {
     setSearchParams(params);
-    setCurrentPage(1); // Réinitialise la page à 1 après une nouvelle recherche
+    setCurrentPage(1);
   };
 
   if (isLoading) return <div className="loading">Chargement...</div>;
   if (isError) return <div className="error">Erreur : {error.message}</div>;
 
   return (
-    <div className="container">
-      <h1 className="title">Annonces</h1>
+    <div className={styles.container}>
+    <h1 className={styles.title}>Annonces</h1>
       <Search onSearch={handleSearch} searchParams={searchParams} />
       <ListingsGrid listings={data?.data} />
       <Pagination
