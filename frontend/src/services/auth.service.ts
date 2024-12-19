@@ -46,14 +46,13 @@ export const authService = {
 
             const { accessToken, refreshToken, user } = response.data;
 
-            // Stocker les tokens
             storageService.setAccessToken(accessToken);
             storageService.setRefreshToken(refreshToken);
 
-            // Retourner les informations utilisateur
             return { name: user.name, email: user.email };
         } catch (error: any) {
-            throw new Error(error.response?.data?.message || "Erreur de connexion");
+            const errorMessage = error.response?.data?.error || "Erreur de connexion";
+            throw new Error(errorMessage);
         }
     },
 

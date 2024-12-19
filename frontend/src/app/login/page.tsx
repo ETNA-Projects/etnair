@@ -23,7 +23,6 @@ export default function LoginPage() {
     e.preventDefault();
     setErrorMessage(null);
 
-    // Vérification des champs vides
     if (!email || !password) {
       setErrorMessage("Veuillez remplir tous les champs.");
       return;
@@ -32,13 +31,14 @@ export default function LoginPage() {
     try {
       const credentials: ILoginRequest = { email, password };
       const user = await authService.login(credentials);
-      dispatch(login(user))
+      dispatch(login(user));
       showSuccessToast("Vous êtes connecté.");
-      router.push(PAGE_URL.HOME);
+      setTimeout(() => {
+        router.push(PAGE_URL.HOME);
+    }, 2000);
 
     } catch (error: any) {
-      console.error("Erreur lors de la connexion :", error);
-      const message = error.response?.data?.message || "Une erreur est survenue.";
+      const message = error.message;
       setErrorMessage(message);
       showErrorToast(message);
     }
