@@ -52,7 +52,7 @@ const createListing = async (req: Request, res: Response): Promise<void> => {
       res.status(401).json({ error: 'Utilisateur non authentifié' });
       return;
     }
-    console.log(req.body);
+
     // Récupération des images
     const files = req.files as Express.Multer.File[];
     const images = files.map((file, index) => ({
@@ -61,7 +61,7 @@ const createListing = async (req: Request, res: Response): Promise<void> => {
       description: '',
       order: index + 1,
     }));
-    var availabilities = [];
+    let availabilities = [];
     try {
       availabilities = req.body.availabilities
         ? JSON.parse(req.body.availabilities)
@@ -166,7 +166,7 @@ const searchListings = async (req: Request, res: Response): Promise<void> => {
     res.status(200).json(listings);
   } catch (error: any) {
     res.status(500).json({
-      error: 'Erreur lors de la recherche des annonces avec filtres',
+      error: 'Erreur lors de la recherche des annonces avec filtres' + error,
     });
   }
 };
