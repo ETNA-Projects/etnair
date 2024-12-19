@@ -1,6 +1,6 @@
 import { Request, Response } from 'express';
 import CommentaireRepository from '../repositories/reviewRepository';
-import { listing_status, property_type } from '../models/index';
+import { listingstatus, propertytype } from '../models/index';
 import reviewRepository from '../repositories/reviewRepository';
 import { ListingService } from '../services/ListingService';
 import { ListingRepository } from '../repositories/listingRepository';
@@ -61,7 +61,7 @@ const createListing = async (req: Request, res: Response): Promise<void> => {
       description: '',
       order: index + 1,
     }));
-    var availabilities = [];
+    let availabilities = [];
     try {
       availabilities = req.body.availabilities
         ? JSON.parse(req.body.availabilities)
@@ -72,6 +72,7 @@ const createListing = async (req: Request, res: Response): Promise<void> => {
       ...req.body,
       images,
       availabilities,
+      createdBy: user.id,
     };
     const newListing = await listingService.createListing(listingData);
 
@@ -148,7 +149,7 @@ const searchListings = async (req: Request, res: Response): Promise<void> => {
     endDate,
     page = '1',
     limit = '20',
-    orderBy = 'created_at',
+    orderBy = 'createdAt',
     order = 'desc',
   } = req.query;
 
@@ -165,7 +166,7 @@ const searchListings = async (req: Request, res: Response): Promise<void> => {
     res.status(200).json(listings);
   } catch (error: any) {
     res.status(500).json({
-      error: 'Erreur lors de la recherche des annonces avec filtres',
+      error: 'Erreur lors de la recherche des annonces avec filtres' + error,
     });
   }
 };
@@ -175,7 +176,7 @@ const getReviewsByListingId = async (
   res: Response
 ): Promise<void> => {
   const { id } = req.params;
-  const { orderBy = 'created_at', order = 'desc' } = req.query; // Par défaut, trier par date de création en ordre décroissant
+  const { orderBy = 'createdAt', order = 'desc' } = req.query; // Par défaut, trier par date de création en ordre décroissant
   try {
     const commentaires = await reviewRepository.getByListingId(
       parseInt(id, 10),

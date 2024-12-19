@@ -4,6 +4,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 interface UserInfo {
 	name: string;
 	email: string;
+	roles: Array<{ role: { name: string } }>;
 }
 
 // Interface pour l'état utilisateur
@@ -33,14 +34,13 @@ const loadUserStateFromLocalStorage = (): UserState => {
 const initialState: UserState = loadUserStateFromLocalStorage();
 
 // Définir le slice Redux
-const userSlice = createSlice({
+export const userSlice = createSlice({
 	name: "user",
 	initialState,
 	reducers: {
-		login(state, action: PayloadAction<UserInfo>) {
+		login: (state, action: PayloadAction<UserInfo>) => {
 			state.isLoggedIn = true;
 			state.userInfo = action.payload;
-
 			// Sauvegarder dans localStorage
 			localStorage.setItem("userState", JSON.stringify(state));
 		},

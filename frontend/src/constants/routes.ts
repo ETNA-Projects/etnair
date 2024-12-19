@@ -34,6 +34,7 @@ export const PAGE_URL = {
   DASHBOARD: "/dashboard",
   PROFILE: "/profile",
   PROFILE_EDIT: "/profile/edit",
+
 };
 
 // Routes spécifiques à l'API (back-end)
@@ -81,4 +82,16 @@ export const API_ROUTES = {
     `/listings/${listingId}/availability/add`,
   UPDATE_AVAILABILITY: (id: string) => `/availability/${id}/update`,
   DELETE_AVAILABILITY: (id: string) => `/availability/${id}/delete`,
+
+  // Dashboard
+  DASHBOARD: {
+    ALL: "/dashboard/all",
+    GLOBAL_STATISTICS: "/dashboard/global-statistics",
+    BOOKINGS_OVER_TIME: "/dashboard/bookings-over-time",
+    BOOKINGS_BY_STATUS: "/dashboard/bookings-by-status",
+    TOP_LISTINGS: "/dashboard/top-listings",
+    LISTINGS_BY_PROPERTY_TYPE: "/dashboard/listings-by-property-type",
+    USER_STATISTICS: "/dashboard/user-statistics",
+    RATINGS_OVER_TIME: "/dashboard/ratings-over-time",
+  },
 };

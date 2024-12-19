@@ -25,7 +25,7 @@ export class Booking implements IBooking {
             data.listing_id,
             data.status,
             new Date(data.booking_date),
-            new Date(data.created_at),
+            new Date(data.createdAt),
             data.created_by,
             data.updatedAt ? new Date(data.updatedAt) : undefined,
             data.updated_by

@@ -1,9 +1,10 @@
 import { Request, Response } from 'express';
 import { UsersService } from '../services/UsersService';
 import { UsersRepository } from '../repositories/UsersRepository';
+import { UserRolesService } from '../services/UserRolesService';
 
 const usersService = new UsersService();
-
+const userRolesService = new UserRolesService();
 const getUsers = async (req: Request, res: Response): Promise<void> => {
   try {
     const users = await usersService.getAllUsers();
@@ -89,7 +90,7 @@ const updateProfilePicture = async (
     return;
   }
 
-  const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
+  const user = (req as any).user;
 
   try {
     res.status(200).json({
@@ -137,9 +138,9 @@ const deleteUser = async (req: Request, res: Response): Promise<void> => {
 };
 
 const getUserByToken = async (req: Request, res: Response): Promise<void> => {
-  const userID = (req as any).user.id;
+  const userId = (req as any).user.id;
   try {
-    const user = await usersService.getUserById(userID);
+    const user = await usersService.getUserById(userId);
     if (user) {
       res.status(200).json(user);
     } else {
@@ -154,7 +155,7 @@ const getUserByToken = async (req: Request, res: Response): Promise<void> => {
       res.status(500).json({
         error:
           "Erreur de récupération de l'utilisateur pour l'id : {" +
-          userID +
+          userId +
           '}',
       });
     } else {
@@ -168,7 +169,7 @@ const deleteProfilePicture = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
+  const user = (req as any).user;
   try {
     res.status(200).json({
       message: 'Image de profil supprimée avec succès',
@@ -192,6 +193,53 @@ const deleteProfilePicture = async (
   }
 };
 
+// Changer le mot de passe
+const changePassword = async (req: Request, res: Response) => {
+  try {
+    const { newPassword } = req.body || {};
+    const user = (req as any).user;
+    await usersService.changePassword(user.id, newPassword);
+    res.status(200).json({ message: 'Mot de passe changé avec succès' });
+  } catch (error) {
+    if (error instanceof Error) {
+      res.status(500).json({ error: error.message });
+    } else {
+      res.status(500).json({ error: 'Une erreur est survenue lors du changement de mot de passe' });
+    }
+  }
+};
+
+const addRole = async (req: Request, res: Response) => {
+  try{
+    const { roleId } = req.body;
+    const user = (req as any).user;
+    await userRolesService.addRoleToUser(user.id, roleId);
+    res.status(200).json({ message: 'Rôle ajouté avec succès' });
+  }catch(error){
+    if (error instanceof Error) {
+      res.status(500).json({ error: error.message });
+    } else {
+      res.status(500).json({ error: 'Une erreur est survenue lors de l\'ajout du rôle' });
+    }
+  }
+};
+
+const removeRole = async (req: Request, res: Response) => {
+  try{
+    const { roleId } = req.body;
+    const user = (req as any).user;
+    await userRolesService.removeRoleFromUser(user.id, roleId);
+    res.status(200).json({ message: 'Rôle supprimé avec succès' });
+  }catch(error){
+    if (error instanceof Error) {
+      res.status(500).json({ error: error.message });
+    } else {
+      res.status(500).json({ error: 'Une erreur est survenue lors de la suppression du rôle' });
+    }
+  }
+};
+
+
 export {
   getUsers,
   getUserById,
@@ -200,4 +248,7 @@ export {
   getUserByToken,
   updateProfilePicture,
   deleteProfilePicture,
+  changePassword,
+  addRole,
+  removeRole
 };

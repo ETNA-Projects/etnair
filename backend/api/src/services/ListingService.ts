@@ -1,7 +1,7 @@
 // src/services/listingService.ts
 
 import { ListingRepository } from '../repositories/listingRepository';
-import { listing_status, property_type } from '../models/index';
+import { listingstatus, propertytype } from '../models/index';
 import minioClient from '../config/minio/minioClient';
 
 async function generatePresignedUrl(objectName: string): Promise<string> {
@@ -22,12 +22,12 @@ interface ListingData {
   address: string;
   city: string;
   country: string;
-  property_type: property_type;
+  propertytype: propertytype;
   area: number;
   capacity: number;
-  status: listing_status;
-  user_id: number;
-  created_by: number;
+  status: listingstatus;
+  userId: number;
+  createdBy: number;
   images: Array<{
     url: string;
     description?: string;
@@ -36,8 +36,8 @@ interface ListingData {
     buffer: Buffer;
   }>;
   availabilities?: Array<{
-    start_date: Date;
-    end_date: Date;
+    startDate: Date;
+    endDate: Date;
   }>;
 }
 
@@ -52,7 +52,7 @@ export class ListingService {
 
     // Générer les URLs signées pour les images
     for (const listing of listings) {
-      for (const image of listing.ListingImages) {
+      for (const image of listing.images) {
         if (image.url) {
           image.url = await generatePresignedUrl(image.url);
         }
@@ -63,8 +63,12 @@ export class ListingService {
   }
 
   async createListing(data: ListingData) {
-    const uploadedImages = [];
-    for (const file of data.images) {
+    const uploadedImages: {
+      url: string;
+      description: string;
+      order: number;
+    }[] = [];
+    const uploadPromises = data.images.map(async (file, index) => {
       const fileName = `${Date.now()}-${file.originalname}`; // Assurez-vous de créer un nom unique pour le fichier
       const fileStream = file.buffer; // En supposant que vous utilisez `multer` avec `memoryStorage` pour récupérer le fichier dans un buffer
 
@@ -75,20 +79,28 @@ export class ListingService {
       uploadedImages.push({
         url: fileName,
         description: file.description || '',
-        order: file.order || 1,
+        order: file.order || index + 1,
       });
-    }
+    });
+
+    // Attendre que tous les fichiers soient téléchargés
+    await Promise.all(uploadPromises);
 
     // Prépare les données de l'annonce
     const listingData = {
       ...data,
       images: uploadedImages,
-      user_id: data.created_by,
+      userId: data.createdBy,
+      availabilities: data.availabilities?.map((availability) => ({
+        startDate: new Date(availability.startDate),
+        endDate: new Date(availability.endDate),
+      })),
     };
+    console.log(listingData);
 
     const listing = await this.repository.create(listingData);
 
-    for (const image of listing.ListingImages) {
+    for (const image of listing.images) {
       if (image.url) {
         image.url = await generatePresignedUrl(image.url);
       }
@@ -102,7 +114,7 @@ export class ListingService {
 
     // Générer les URLs signées pour chaque annonce
     for (const listing of listings) {
-      for (const image of listing.ListingImages) {
+      for (const image of listing.images) {
         if (image.url) {
           image.url = await generatePresignedUrl(image.url);
         }
@@ -132,7 +144,7 @@ export class ListingService {
       return null;
     }
     // Générer les URLs signées pour les images
-    for (const image of listing.ListingImages) {
+    for (const image of listing.images) {
       if (image.url) {
         image.url = await generatePresignedUrl(image.url);
       }
@@ -166,7 +178,7 @@ export class ListingService {
 
     // Générer les URLs signées pour chaque annonce
     for (const listing of listings.data) {
-      for (const image of listing.ListingImages) {
+      for (const image of listing.images) {
         if (image.url) {
           image.url = await generatePresignedUrl(image.url);
         }

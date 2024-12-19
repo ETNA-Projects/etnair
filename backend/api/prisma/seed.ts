@@ -1,9 +1,9 @@
 // prisma/seed.ts
 import {
   PrismaClient,
-  property_type,
-  listing_status,
-  booking_status,
+  propertytype,
+  listingstatus, 
+  bookingstatus,
 } from '../src/models/index';
 import { faker } from '@faker-js/faker';
 const bcrypt = require('bcryptjs');
@@ -20,10 +20,10 @@ async function seedDatabase() {
   const createdRoles: Array<{
     id: number;
     name: string | null;
-    created_at: Date | null;
-    created_by: number | null;
-    updated_at: Date | null;
-    updated_by: number | null;
+    createdAt: Date | null;
+    createdBy: number | null;
+    updatedAt: Date | null;
+    updatedBy: number | null;
   }> = [];
 
   for (const roleName of roles) {
@@ -44,7 +44,7 @@ async function seedDatabase() {
     name: string;
     email: string;
     password: string;
-    profile_picture: string | null;
+    profilePicture: string | null;
   }> = [];
 
   for (let i = 0; i < 10; i++) {
@@ -55,7 +55,8 @@ async function seedDatabase() {
         name: faker.person.fullName(),
         email: faker.internet.email(),
         password: hashedPassword,
-        profile_picture: faker.image.avatar(),
+        profilePicture: faker.image.avatar(),
+        createdAt: faker.date.between({ from: '2023-01-01', to: '2025-12-31' })
       },
     });
     users.push(user);
@@ -74,8 +75,8 @@ async function seedDatabase() {
     for (const role of rolesToAssign) {
       await prisma.userRole.create({
         data: {
-          user_id: user.id,
-          role_id: role.id,
+          userId: user.id,
+          roleId: role.id,
         },
       });
     }
@@ -85,7 +86,7 @@ async function seedDatabase() {
   // 4. Créer les listings
   const listings: Array<{
     id: number;
-    user_id: number;
+    userId: number;
     title: string;
     description: string | null;
     price: Decimal | null;
@@ -93,7 +94,7 @@ async function seedDatabase() {
     address: string | null;
     city: string | null;
     country: string | null;
-    property_type: string | null;
+    propertytype: string | null;
     area: Decimal | null;
     capacity: number | null;
   }> = [];
@@ -102,7 +103,7 @@ async function seedDatabase() {
     for (let j = 0; j < 3; j++) {
       const listing = await prisma.listings.create({
         data: {
-          user_id: user.id,
+          userId: user.id,
           title: faker.lorem.words(3),
           description: faker.lorem.paragraph(),
           price: parseFloat(
@@ -110,22 +111,22 @@ async function seedDatabase() {
               .float({ min: 100, max: 1000, fractionDigits: 2 })
               .toString()
           ),
-          status: 'published' as listing_status, // Assurez-vous que ce statut existe dans votre ENUM
+          status: 'published' as listingstatus, // Assurez-vous que ce statut existe dans votre ENUM
           address: faker.location.street(),
           city: faker.location.city(),
           country: faker.location.country(),
-          property_type: faker.helpers.arrayElement([
+          propertytype: faker.helpers.arrayElement([
             'apartment',
             'house',
             'studio',
-          ]) as property_type,
+          ]) as propertytype,
           area: parseFloat(
             faker.number
               .float({ min: 20, max: 200, fractionDigits: 2 })
               .toFixed(2)
           ),
           capacity: faker.number.int({ min: 1, max: 10 }),
-          // Optionnel: vous pouvez attribuer created_by et updated_by si nécessaire
+          // Optionnel: vous pouvez attribuer createdBy et updatedBy si nécessaire
         },
       });
       listings.push(listing);
@@ -139,11 +140,11 @@ async function seedDatabase() {
     for (let k = 0; k < numberOfImages; k++) {
       await prisma.listingImages.create({
         data: {
-          listing_id: listing.id,
+          listingId: listing.id,
           url: faker.image.url(),
           description: faker.lorem.sentence(),
           order: k + 1,
-          // Optionnel: vous pouvez attribuer created_by et updated_by si nécessaire
+          // Optionnel: vous pouvez attribuer createdBy et updatedBy si nécessaire
         },
       });
     }
@@ -156,29 +157,40 @@ async function seedDatabase() {
     for (let m = 0; m < numberOfBookings; m++) {
       // Sélectionner un utilisateur aléatoire (différent du propriétaire)
       const bookingUser = faker.helpers.arrayElement(
-        users.filter((u) => u.id !== listing.user_id)
+        users.filter((u) => u.id !== listing.userId)
       );
 
-      // Générer les dates en s'assurant que end_date > start_date
-      const startDate = faker.date.future();
+      // Générer les dates en s'assurant que endDate > startDate
+      var startDate = faker.date.future();
       // Ajoute une durée aléatoire entre 1 et 14 jours
-      const endDate = new Date(startDate);
+      var endDate = new Date(startDate);
       endDate.setDate(
         endDate.getDate() + faker.number.int({ min: 1, max: 14 })
       );
 
       await prisma.bookings.create({
         data: {
-          start_date: startDate,
-          end_date: endDate,
-          user_id: bookingUser.id,
-          listing_id: listing.id,
+          startDate: startDate,
+          endDate: endDate,
+          userId: bookingUser.id,
+          listingId: listing.id,
           status: faker.helpers.arrayElement([
             'confirmed',
             'pending',
             'cancelled',
-          ]) as booking_status,
-          // Optionnel: vous pouvez attribuer created_by et updated_by si nécessaire
+          ]) as bookingstatus,
+          // Optionnel: vous pouvez attribuer createdBy et updatedBy si nécessaire
+        },
+      });
+
+      //Créer des bookings avant la date de début pour faire des données postérieures
+      startDate = faker.date.past();
+      endDate = new Date(startDate);
+      endDate.setDate(endDate.getDate() + faker.number.int({ min: 1, max: 14 }));
+      await prisma.bookings.create({
+        data: {
+          startDate: startDate,
+          endDate: endDate,
         },
       });
     }
@@ -191,16 +203,17 @@ async function seedDatabase() {
     for (let n = 0; n < numberOfReviews; n++) {
       // Sélectionner un utilisateur aléatoire (différent du propriétaire)
       const reviewUser = faker.helpers.arrayElement(
-        users.filter((u) => u.id !== listing.user_id)
+        users.filter((u) => u.id !== listing.userId)
       );
 
       await prisma.reviews.create({
         data: {
           content: faker.lorem.paragraph(),
           rating: faker.number.int({ min: 1, max: 5 }),
-          user_id: reviewUser.id,
-          listing_id: listing.id,
-          // Optionnel: vous pouvez attribuer created_by et updated_by si nécessaire
+          userId: reviewUser.id,
+          listingId: listing.id,
+          // Optionnel: vous pouvez attribuer createdBy et updatedBy si nécessaire
+          createdAt: faker.date.between({ from: '2023-01-01', to: '2025-12-31' }),
         },
       });
     }
@@ -211,7 +224,7 @@ async function seedDatabase() {
   for (const listing of listings) {
     const numberOfAvailabilities = 3;
     for (let o = 0; o < numberOfAvailabilities; o++) {
-      // Générer les dates en s'assurant que end_date > start_date
+      // Générer les dates en s'assurant que endDate > startDate
       const startDate = faker.date.future();
       // Ajoute une durée aléatoire entre 1 et 14 jours
       const endDate = new Date(startDate);
@@ -220,9 +233,9 @@ async function seedDatabase() {
       );
       await prisma.availability.create({
         data: {
-          listing_id: listing.id,
-          start_date: startDate,
-          end_date: endDate,
+          listingId: listing.id,
+          startDate: startDate,
+          endDate: endDate,
         },
       });
     }

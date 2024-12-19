@@ -5,8 +5,12 @@ import ListingForm from "../components/ListingForm/ListingForm";
 import { IListing } from "@/interfaces/listing.interface";
 import ListingService from "@/services/listing.service";
 import { ListingCreationRequestDto } from "@/types/listingCreationRequest.dto";
+import { useRouter } from "next/navigation";
+import { PAGE_URL } from "@/constants/routes";
 
 const CreateListingPage = () => {
+	const router = useRouter();
+
 	// Données initiales pour une nouvelle annonce
 	const initialData: IListing = {
 		title: "",
@@ -26,6 +30,7 @@ const CreateListingPage = () => {
 		try {
 			await ListingService.createListing(listing);
 			alert("Annonce créée avec succès !"); // Remplacer par un toast
+			router.push(PAGE_URL.MY_LISTINGS);
 		} catch (error) {
 			console.error("Erreur lors de la création de l'annonce :", error);
 			alert("Erreur lors de la création de l'annonce.");

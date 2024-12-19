@@ -8,7 +8,7 @@ export class BookingRepository {
             include: {
                 listing: {
                     include: {
-                        ListingImages: true,
+                        images: true,
                     }
                     
                 }
@@ -22,19 +22,19 @@ export class BookingRepository {
             where: { id },
             include: {
                 listing: true,
-                user:true,
+                user: true,
             },
         });
         return JSON.stringify(reservation);
     }
 
     async create(data: {
-        listing_id: number;
-        user_id: number;
-        start_date: Date;
-        end_date: Date;
+        listingId: number;
+        userId: number;
+        startDate: Date;
+        endDate: Date;
         status: 'confirmed' | 'cancelled' | 'pending';
-        created_by?: number;
+        createdBy?: number;
     }) {
         const newReservation = await prisma.bookings.create({
             data,
@@ -43,24 +43,24 @@ export class BookingRepository {
     }
 
     async update(id: number, data: {
-        listing_id?: number;
-        start_date?: Date;
-        end_date?: Date;
+        listingId?: number;
+        startDate?: Date;
+        endDate?: Date;
         status?: 'confirmed' | 'cancelled' | 'pending';
-        updated_by?: number;
-        updated_at?: Date;
+        updatedBy?: number;
+        updatedAt?: Date;
     }) {
 
         console.log(data);
         const updatedBooking = await prisma.bookings.update({
             where: { id },
             data: {
-                listing_id: data.listing_id,
-                start_date: data.start_date,
-                end_date: data.end_date,
+                listingId: data.listingId,
+                startDate: data.startDate,
+                endDate: data.endDate,
                 status: data.status,
-                updated_by: data.updated_by,
-                updated_at: data.updated_at,
+                updatedBy: data.updatedBy,
+                updatedAt: data.updatedAt,
 
             },
         });
@@ -74,13 +74,13 @@ export class BookingRepository {
         return JSON.stringify(deletedBooking);
     }
 
-    async getMyBookings(user_id: number) {
+    async getMyBookings(userId: number) {
         const bookings = await prisma.bookings.findMany({
-            where: { user_id },
+            where: { userId },
             include: {
                 listing:{
                     include: {
-                        ListingImages: true,
+                        images: true,
                     }
                 }
             }
@@ -95,7 +95,7 @@ export class BookingRepository {
                     {
                         OR: [
                             { listings: { title: { contains: query } } },
-                            { Bookings_Bookings_user_idToUsers: { name: { contains: query } } },
+                            { bookings_Bookings_userIdToUsers: { name: { contains: query } } },
                         ],
                     },
                     filters,
@@ -121,7 +121,7 @@ export class BookingRepository {
                     {
                         OR: [
                             { listings: { title: { contains: query } } },
-                            { Users_Bookings_user_idToUsers: { name: { contains: query } } },
+                            { users_Bookings_userIdToUsers: { name: { contains: query } } },
                         ],
                     },
                     filters,

@@ -2,19 +2,62 @@ const bcrypt = require('bcryptjs');
 import jwt from 'jsonwebtoken';
 import { PrismaClient } from '../models/index';
 import { v4 as uuidv4 } from 'uuid';
+import { sendEmail } from '../utils/email';
+import { UsersService } from './UsersService';
 
 const prisma = new PrismaClient();
+const usersService = new UsersService();
 
-const ACCESS_TOKEN_SECRET =
+const accessTokenSecret =
   process.env.JWT_SECRET || 'Ckb3rhyfQwcp7dS0BLTkjrIQozDbfWmrGYmS1ULvGcs';
-const ACCESS_TOKEN_EXPIRATION = process.env.JWT_EXPIRATION || '7D';
+const accessTokenExpiration = process.env.JWT_EXPIRATION || '7D';
 
-const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET as string;
-const REFRESH_TOKEN_EXPIRATION = process.env.REFRESH_TOKEN_EXPIRATION || '7d';
-
-const MAX_REFRESH_TOKENS = 5; // Connexions simultanées autorisées
+const refreshTokenSecret = process.env.REFRESH_TOKEN_SECRET || 'GEGg489er4g5r1g62rdf1g986re4g651sg26d468er';
+const refreshTokenExpiration = process.env.REFRESH_TOKEN_EXPIRATION || '7d';
+const resetTokenSecret = process.env.RESET_TOKEN_SECRET || 'GEGg489er4g5r1g62rdf1g986re4g651sg26d468er';
+const resetTokenExpiration = process.env.RESET_TOKEN_EXPIRATION || '1h';
+const maxRefreshTokens = 5; // Connexions simultanées autorisées
 
 export class AuthService {
+  async resetPassword(token: any, newPassword: any) {
+    const payload = this.verifyToken(token, 'reset') as { data: { id: number } };
+    const user = await usersService.getUserById(payload.data.id);
+    if (!user) {
+      return { error: 'Aucun utilisateur trouvé avec ce token' };
+    }
+      // Vérifier l'existence de l'utilisateur et du token
+    const resetToken = await prisma.resetToken.findFirst({
+      where: { userId: payload.data.id, token },
+    });
+
+    if (!resetToken) {
+      return { error: 'Aucun token de réinitialisation trouvé pour cet utilisateur' };
+    }
+
+    const hashedPassword = await bcrypt.hash(newPassword, 10);
+    await prisma.users.update({ where: { id: user.id }, data: { password: hashedPassword } });
+    await prisma.resetToken.deleteMany({ where: { userId: user.id } });
+
+    return { message: 'Mot de passe réinitialisé avec succès' };
+  }
+  async forgotPassword(email: any) {
+    const user = await prisma.users.findUnique({ where: { email } });
+    if (!user) {
+      throw new Error('Aucun utilisateur trouvé avec cet email');
+    }
+
+    
+    // Générer un token de réinitialisation
+    const resetToken = this.generateResetToken(user.id);
+    // Enregistrer le token dans la base de données
+    await prisma.resetToken.create({
+      data: { token: resetToken, userId: user.id },
+    });
+
+    // Envoyer l'email de réinitialisation
+    await sendEmail(user.email, resetToken);
+    return resetToken;
+  }
   async register(name: string, email: string, password: string) {
     // Vérifiez si l'utilisateur existe déjà
     const existingUser = await prisma.users.findUnique({
@@ -89,7 +132,7 @@ export class AuthService {
       where: { userId: user.id },
     });
 
-    if (existingTokens >= MAX_REFRESH_TOKENS) {
+    if (existingTokens >= maxRefreshTokens) {
       // Trouver le plus ancien refresh token
       const oldestToken = await prisma.refreshToken.findFirst({
         where: { userId: user.id },
@@ -108,6 +151,7 @@ export class AuthService {
     const accessToken = this.generateAccessToken(user.id);
     const refreshToken = this.generateRefreshToken(user.id);
 
+    
     // Enregistrer le refreshToken dans la base de données
     await prisma.refreshToken.create({
       data: { token: refreshToken, userId: user.id },
@@ -121,12 +165,25 @@ export class AuthService {
     };
   }
 
+
+
   // Vérifier le Token
-  verifyToken(token: string, isRefreshToken: boolean = false): any {
+  verifyToken(token: string, type: 'access' | 'refresh' | 'reset' = 'access'): any {
     try {
-      const secret = isRefreshToken
-        ? REFRESH_TOKEN_SECRET
-        : ACCESS_TOKEN_SECRET;
+      
+      let secret: string;
+      switch(type) {
+        case 'access':
+          secret = accessTokenSecret;
+          break;
+        case 'refresh':
+          secret = refreshTokenSecret;
+          break;
+        case 'reset':
+          secret = resetTokenSecret;
+          break;
+      }
+
       const decoded = jwt.verify(token, secret);
       return {
         valid: true,
@@ -140,23 +197,31 @@ export class AuthService {
   // Générer un Access Token
   private generateAccessToken(userId: number): string {
     const payload = { id: userId, jti: uuidv4() };
-    return jwt.sign(payload, ACCESS_TOKEN_SECRET, {
-      expiresIn: ACCESS_TOKEN_EXPIRATION,
+    return jwt.sign(payload, accessTokenSecret, {
+      expiresIn: accessTokenExpiration,
     });
   }
 
   // Générer un Refresh Token
   private generateRefreshToken(userId: number): string {
     const payload = { id: userId, jti: uuidv4() };
-    return jwt.sign(payload, REFRESH_TOKEN_SECRET, {
-      expiresIn: REFRESH_TOKEN_EXPIRATION,
+    return jwt.sign(payload, refreshTokenSecret, {
+      expiresIn: refreshTokenExpiration,
+    });
+  }
+
+  // Générer un token de réinitialisation
+  private generateResetToken(userId: number): string {
+    const payload = { id: userId, jti: uuidv4() };
+    return jwt.sign(payload, resetTokenSecret, {
+      expiresIn: resetTokenExpiration,
     });
   }
 
   // Rafraîchir le token
   async refreshToken(token: string) {
     // Vérifier le refresh token
-    const payload = this.verifyToken(token, true) as { id: number };
+    const payload = this.verifyToken(token, 'refresh') as { id: number };
 
     const storedToken = await prisma.refreshToken.findUnique({
       where: { token },

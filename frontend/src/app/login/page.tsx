@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import styles from "./LoginPage.module.css";
 import { authService } from "@/services/auth.service";
-import { useAppDispatch } from "@/redux/hooks";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { login } from "@/redux/slices/userSlice";
 import { showErrorToast, showSuccessToast } from "@/components/Toast/toast.utils";
 import Toast from "@/components/Toast/Toast";
@@ -14,6 +14,13 @@ import { ILoginRequest } from "@/interfaces/loginRequest.interface";
 export default function LoginPage() {
   const router = useRouter();
   const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.user.isLoggedIn);
+
+  useEffect(() => {
+    if (user) {
+      router.push(PAGE_URL.HOME);
+    }
+  }, [user, router]);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -37,8 +44,8 @@ export default function LoginPage() {
         router.push(PAGE_URL.HOME);
     }, 2000);
 
-    } catch (error: any) {
-      const message = error.message;
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Une erreur est survenue";
       setErrorMessage(message);
       showErrorToast(message);
     }
@@ -84,7 +91,7 @@ export default function LoginPage() {
       <p className={styles.link}>
         Pas encore de compte ?{" "}
         <a href="/register" className={styles.linkUnderline}>
-          S'inscrire ici
+          S&apos;inscrire ici
         </a>
       </p>
       <Toast />

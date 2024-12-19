@@ -23,7 +23,7 @@ const MyListingsPage: React.FC = () => {
 
 	// Gestion des clics sur un élément de la grille
 	const handleItemClick = (id: number) => {
-		router.push(`/listing/${id}`);
+		router.push(PAGE_URL.LISTING_DETAILS(id.toString()));
 	};
 
 	if (isLoading) {

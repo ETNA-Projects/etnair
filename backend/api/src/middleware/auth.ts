@@ -1,49 +1,32 @@
 import { Request, Response, NextFunction } from 'express';
-import jwt from 'jsonwebtoken';
-import { tokenBlacklist } from './tokenBlacklist';
+import jwt, { JwtPayload } from 'jsonwebtoken';
 
-const ACCESS_TOKEN_SECRET = process.env.JWT_SECRET || 'default_secret_key';
-
-interface AuthenticatedUser {
+interface User extends JwtPayload {
   id: number;
   email: string;
-  iat: number;
-  exp: number;
 }
 
 declare global {
   namespace Express {
     interface Request {
-      user?: AuthenticatedUser;
+      user?: User;
     }
   }
 }
 
-interface CustomRequest extends Request {
-  user?: any;
-}
-
-export const authenticate = (
-  req: CustomRequest,
-  res: Response,
-  next: NextFunction
-) => {
-  const token = req.headers.authorization?.split(' ')[1];
-
-  if (!token) {
-    return res.status(401).json({ error: 'Token manquant' });
-  }
-
+export const authenticate = (req: Request, res: Response, next: NextFunction): void => {
   try {
-    jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
-      if (err) {
-        return res.status(401).json({ error: 'Token invalide' });
-      }
+    const token = req.headers.authorization?.split(' ')[1];
+    if (!token) {
+      res.status(401).json({ message: 'Token manquant' });
+      return;
+    }
 
-      req.user = user;
-      next();
-    });
+    const decoded = jwt.verify(token, process.env.JWT_SECRET || 'Ckb3rhyfQwcp7dS0BLTkjrIQozDbfWmrGYmS1ULvGcs') as User;
+    req.user = decoded;
+    next();
   } catch (error) {
-    return res.status(401).json({ error: 'Token invalide ou expiré' });
+    res.status(401).json({ message: 'Token invalide' });
+    return;
   }
 };

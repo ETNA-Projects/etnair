@@ -16,7 +16,6 @@ import { validate, validateIdParam } from '../middleware/validateEndpoint';
 
 const router = express.Router();
 
-
 /**
  * @swagger
  * tags:
@@ -124,7 +123,6 @@ const router = express.Router();
  *                 $ref: '#/components/schemas/Listing'
  */
 
-
 /**
  * @swagger
  * /listings/my-listings:
@@ -143,8 +141,6 @@ const router = express.Router();
  *       401:
  *         description: Utilisateur non authentifié
  */
-
-
 
 /**
  * @swagger
@@ -398,7 +394,7 @@ const router = express.Router();
 
 router.get('/', getListings);
 
-router.get('/my-listings', getMyListings); 
+router.get('/my-listings', getMyListings);
 router.get(
   '/search',
   validate([
@@ -427,8 +423,10 @@ router.get(
     query('orderBy')
       .optional({ nullable: true, checkFalsy: true })
       .isString()
-      .isIn(['price', 'created_at', 'title', 'city', 'country'])
-      .withMessage('Le paramètre orderBy doit être une chaîne de caractères valide (price, created_at, title, city, country)'),
+      .isIn(['price', 'createdAt', 'title', 'city', 'country'])
+      .withMessage(
+        'Le paramètre orderBy doit être une chaîne de caractères valide (price, createdAt, title, city, country)'
+      ),
     query('order')
       .optional({ nullable: true, checkFalsy: true })
       .isString()
@@ -455,7 +453,7 @@ router.post(
     body('address').notEmpty().withMessage("L'adresse est obligatoire"),
     body('city').notEmpty().withMessage('La ville est obligatoire'),
     body('country').notEmpty().withMessage('Le pays est obligatoire'),
-    body('property_type')
+    body('propertytype')
       .isIn(['apartment', 'house', 'studio'])
       .withMessage('Type de propriété invalide (apartment, house, studio)'),
     body('area')
@@ -468,7 +466,7 @@ router.post(
       .toInt(),
     body('status')
       .isIn(['draft', 'published', 'archived'])
-      .withMessage('Statut invalide (draft, published, archived)')
+      .withMessage('Statut invalide (draft, published, archived)'),
   ]),
   createListing
 );
@@ -531,24 +529,24 @@ router.patch(
 router.delete('/:id', validateIdParam, deleteListing);
 
 // Route pour obtenir les commentaires d'un listing par ID
-router.get('/:id/commentaires', validateIdParam,
+router.get(
+  '/:id/commentaires',
+  validateIdParam,
   validate([
     query('orderBy')
-    .isIn(['created_at', 'updated_at', 'price'])
-    .withMessage("L'ordre doit être 'created_at', 'updated_at' ou 'price'")
-    .optional()
-    .trim()
-    .escape(),
+      .isIn(['created_at', 'updated_at', 'price'])
+      .withMessage("L'ordre doit être 'created_at', 'updated_at' ou 'price'")
+      .optional()
+      .trim()
+      .escape(),
     query('order')
-    .isIn(['asc', 'desc'])
-    .withMessage("L'ordre doit être 'asc' ou 'desc'")
-    .optional()
-    .trim()
-    .escape(),
+      .isIn(['asc', 'desc'])
+      .withMessage("L'ordre doit être 'asc' ou 'desc'")
+      .optional()
+      .trim()
+      .escape(),
   ]),
-  getReviewsByListingId);
-
-
-
+  getReviewsByListingId
+);
 
 export default router;

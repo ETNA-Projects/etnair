@@ -20,7 +20,7 @@ export class User implements IUser {
             data.email,
             data.password,
             data.profile_picture,
-            new Date(data.created_at),
+            new Date(data.createdAt),
             data.created_by,
             data.updated_at ? new Date(data.updated_at) : undefined,
             data.updated_by

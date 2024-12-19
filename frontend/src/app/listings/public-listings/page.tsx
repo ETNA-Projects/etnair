@@ -1,150 +1,68 @@
-"use client";
+'use client';
 
-import React, { useReducer, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import styles from "./PublicListings.module.css";
-import ListingService from "@/services/listing.service";
-import { listingsReducer, initialState } from "@/reducer/listings.reducer";
-import Search from "@/components/Search/Search";
-import Pagination from "@/components/Pagination/Pagination";
+import React, { useState } from 'react';
+import { useListings } from '@/hooks/useListings';
+import ListingsGrid from '@/components/ListingGrid/ListingGrid';
+import Pagination from '@/components/Pagination/Pagination';
+import Search from '@/components/Search/Search';
+import styles from './PublicListings.module.css';
+import { useRouter } from 'next/navigation';
+import { PAGE_URL } from '@/constants/routes';
 
 const ListingPage = () => {
-    const router = useRouter();
-    const [state, dispatch] = useReducer(listingsReducer, initialState);
+  const router = useRouter();
 
-    const [currentPage, setCurrentPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(0);
-    const [totalResults, setTotalResults] = useState(0);
-    const [searchParams, setSearchParams] = useState<{
-        location: string;
-        startDate: Date | null;
-        endDate: Date | null;
-    }>({
-        location: '',
-        startDate: null,
-        endDate: null
-    });
-    const listingsPerPage = 10;
+  const [searchParams, setSearchParams] = useState({
+    location: '',
+    startDate: null,
+    endDate: null,
+  });
+  const [currentPage, setCurrentPage] = useState(1);
 
-    useEffect(() => {
-        const fetchListings = async () => {
-            dispatch({ type: 'FETCH_START' });
+  const { data, isLoading, isError, error } = useListings(
+    searchParams,
+    currentPage
+  );
 
-            try {
-                const response = await ListingService.searchListings(
-                    searchParams.location,
-                    searchParams.startDate ? searchParams.startDate.toISOString() : '',
-                    searchParams.endDate ? searchParams.endDate.toISOString() : '',
-                    currentPage,
-                    listingsPerPage,
-                    'created_at',
-                    'desc'
-                );
-                console.log("Response:", response);
-                const { data, pagination } = response;                
-                setTotalResults(pagination.total);
-                setTotalPages(pagination.totalPages);
-                setCurrentPage(pagination.page);
+  const handlePageChange = (newPage) => {
+    setCurrentPage(newPage);
+  };
 
-                dispatch({ type: 'FETCH_SUCCESS', payload: data, pagination: pagination });
-            } catch (error: any) {
-                dispatch({ type: 'FETCH_ERROR', payload: error.message });
-            }
-        };
+  const handleSearch = (results, params) => {
+    setSearchParams(params);
+    setCurrentPage(1);
+  };
 
-        fetchListings();
-    }, [currentPage, searchParams]);
+  const handleItemClick = (id: number) => {
+    router.push(PAGE_URL.LISTING_DETAILS(id.toString()));
+  };
 
-    const { listings, isLoading, error } = state;
+  const hasListings = data?.data && data.data.length > 0;
 
-    const handleRedirect = (id: number) => {
-        router.push(`/listing/${id}`);
-    };
+  if (isLoading) return <div className={styles.loading}>Chargement...</div>;
+  if (isError)
+    return <div className={styles.error}>Erreur : {error.message}</div>;
 
-    const handleSearchResults = (results: { data: any[]; pagination: any }, params: any) => {
-        console.log("Results:", results);
-
-        const { data, pagination } = results;
-
-        if (data.length > 0) {
-            dispatch({
-                type: "FETCH_SUCCESS",
-                payload: data,
-                pagination: pagination
-            });
-
-            setSearchParams(params);
-            setTotalResults(pagination.total);
-            setTotalPages(pagination.totalPages);
-            setCurrentPage(1);
-        } else {
-            if (currentPage > 1) {
-                dispatch({
-                    type: "FETCH_SUCCESS",
-                    payload: [],
-                    pagination: { total: 0, totalPages: 0, page: currentPage }
-                });
-            } else {
-                dispatch({
-                    type: "FETCH_SUCCESS",
-                    payload: [],
-                    pagination: { total: 0, totalPages: 0, page: 1 }
-                });
-            }
-            setTotalResults(0);
-            setTotalPages(0);
-        }
-    };
-
-    const handlePageChange = (newPage: number) => {
-        if (totalResults === 0 && newPage !== 1) return;
-        setCurrentPage(newPage);
-    };
-
-    useEffect(() => {
-        if (totalPages > 0 || totalResults > 0) {
-            console.log('Pagination updated:', { totalPages, totalResults });
-        }
-    }, [totalPages, totalResults]);
-
-    if (isLoading) {
-        return <div className={styles.loading}>Chargement...</div>;
-    }
-
-    if (error) {
-        return <div className={styles.error}>Erreur : {error}</div>;
-    }
-
-    return (
-        <div className={styles.container}>
-            <h1 className={styles.title}>Annonces</h1>
-            <Search onSearch={handleSearchResults} searchParams={searchParams} />
-            <div className={styles.listings}>
-                {Array.isArray(listings) && listings.length > 0 ? (
-                    listings.map((listing) => (
-                        <div
-                            key={listing.id}
-                            className={styles.listing}
-                            onClick={() => handleRedirect(listing.id)}
-                        >
-                            <h2>{listing.title}</h2>
-                            <p>{listing.description}</p>
-                        </div>
-                    ))
-                ) : (
-                    <div>Aucune annonce trouvée.</div>
-                )}
-            </div>
-
-            {totalResults > 0 && totalPages > 1 && (
-                <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onPageChange={handlePageChange}
-                />
-            )}
+  return (
+    <div className={styles.container}>
+      <h1 className={styles.title}>Annonces</h1>
+      <Search onSearch={handleSearch} searchParams={searchParams} />
+      {hasListings ? (
+        <ListingsGrid listings={data?.data} onItemClick={handleItemClick} />
+      ) : (
+        <div className={styles.noData}>Aucune annonce trouvée</div>
+      )}
+      {hasListings && (
+        <div className={styles.paginationWrapper}>
+          <Pagination
+            currentPage={currentPage}
+            totalPages={data?.pagination.totalPages}
+            onPageChange={handlePageChange}
+          />
         </div>
-    );
+      )}
+    </div>
+  );
 };
 
 export default ListingPage;
