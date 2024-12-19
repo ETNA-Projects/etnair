@@ -1,5 +1,5 @@
 import React from 'react';
-import styles from './ListingsGrid.module.css';
+import styles from './ListingGrid.module.css';
 
 interface ListingsGridProps {
   listings: any[];
