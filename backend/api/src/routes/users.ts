@@ -13,6 +13,7 @@ import {
   deleteUser,
   updateProfilePicture,
   deleteProfilePicture,
+  changePassword
 } from '../controllers/usersController';
 
 const router = express.Router();
@@ -289,6 +290,49 @@ const router = express.Router();
  *         description: Erreur interne du serveur.
  */
 
+
+/**
+ * @swagger
+ * /change-password:
+ *   post:
+ *     summary: Change le mot de passe de l'utilisateur
+ *     tags: [Auth]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - newPassword
+ *             properties:
+ *               newPassword:
+ *                 type: string
+ *                 description: Nouveau mot de passe
+ *     responses:
+ *       200:
+ *         description: Mot de passe modifié avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *       401:
+ *         description: Non autorisé
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ */
+
+
 const updateUserValidation = [
   body('nom')
     .optional()
@@ -368,5 +412,18 @@ router.delete('/profilePicture', deleteProfilePicture); // Route pour supprimer 
 router.put('/', validate(updateUserValidation), updateUser); // Route pour mettre à jour un utilisateur
 router.get('/:id', validateIdParam, getUserById); // Route pour obtenir un utilisateur par ID
 router.delete('/:id', validate(deleteUserValidation), deleteUser); // Route pour supprimer un utilisateur
+
+router.post(
+  '/change-password',
+  validate([
+    body('newPassword')
+      .notEmpty()
+      .withMessage('Le nouveau mot de passe est requis')
+      .isLength({ min: 6 })
+      .withMessage('Le mot de passe doit contenir au moins 6 caractères'),
+
+  ]),
+  changePassword
+);
 
 export default router;

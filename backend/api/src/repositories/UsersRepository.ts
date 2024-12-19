@@ -227,4 +227,12 @@ export class UsersRepository {
     });
     return userId?.profilePicture;
   }
+
+  async changePassword(userId: number, newPassword: string) {
+    const updatedUser = await prisma.users.update({
+      where: { id: userId },
+      data: { password: newPassword },
+    });
+    return updatedUser;
+  }
 }

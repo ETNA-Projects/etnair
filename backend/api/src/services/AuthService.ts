@@ -3,8 +3,10 @@ import jwt from 'jsonwebtoken';
 import { PrismaClient } from '../models/index';
 import { v4 as uuidv4 } from 'uuid';
 import { sendEmail } from '../utils/email';
+import { UsersService } from './UsersService';
 
 const prisma = new PrismaClient();
+const usersService = new UsersService();
 
 const accessTokenSecret =
   process.env.JWT_SECRET || 'Ckb3rhyfQwcp7dS0BLTkjrIQozDbfWmrGYmS1ULvGcs';
@@ -18,11 +20,20 @@ const maxRefreshTokens = 5; // Connexions simultanées autorisées
 
 export class AuthService {
   async resetPassword(token: any, newPassword: any) {
-    const payload = this.verifyToken(token, 'reset') as { id: number };
-    const user = await prisma.users.findUnique({ where: { id: payload.id } });
+    const payload = this.verifyToken(token, 'reset') as { data: { id: number } };
+    const user = await usersService.getUserById(payload.data.id);
     if (!user) {
-      throw new Error('Aucun utilisateur trouvé avec ce token');
+      return { error: 'Aucun utilisateur trouvé avec ce token' };
     }
+      // Vérifier l'existence de l'utilisateur et du token
+    const resetToken = await prisma.resetToken.findFirst({
+      where: { userId: payload.data.id, token },
+    });
+
+    if (!resetToken) {
+      return { error: 'Aucun token de réinitialisation trouvé pour cet utilisateur' };
+    }
+
     const hashedPassword = await bcrypt.hash(newPassword, 10);
     await prisma.users.update({ where: { id: user.id }, data: { password: hashedPassword } });
     await prisma.resetToken.deleteMany({ where: { userId: user.id } });
@@ -35,9 +46,9 @@ export class AuthService {
       throw new Error('Aucun utilisateur trouvé avec cet email');
     }
 
+    
     // Générer un token de réinitialisation
     const resetToken = this.generateResetToken(user.id);
-
     // Enregistrer le token dans la base de données
     await prisma.resetToken.create({
       data: { token: resetToken, userId: user.id },
@@ -45,6 +56,7 @@ export class AuthService {
 
     // Envoyer l'email de réinitialisation
     await sendEmail(user.email, resetToken);
+    return resetToken;
   }
   async register(name: string, email: string, password: string) {
     // Vérifiez si l'utilisateur existe déjà
@@ -152,13 +164,7 @@ export class AuthService {
     };
   }
 
-  async changePassword(userId: number, newPassword: string) {
-    const hashedPassword = await bcrypt.hash(newPassword, 10);
-    await prisma.users.update({
-      where: { id: userId },
-      data: { password: hashedPassword },
-    });
-  }
+
 
   // Vérifier le Token
   verifyToken(token: string, type: 'access' | 'refresh' | 'reset' = 'access'): any {

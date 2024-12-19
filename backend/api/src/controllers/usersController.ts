@@ -192,6 +192,24 @@ const deleteProfilePicture = async (
   }
 };
 
+// Changer le mot de passe
+const changePassword = async (req: Request, res: Response) => {
+  try {
+    const { newPassword } = req.body || {};
+    const user = (req as any).user;
+    await usersService.changePassword(user.id, newPassword);
+    res.status(200).json({ message: 'Mot de passe changé avec succès' });
+  } catch (error) {
+    if (error instanceof Error) {
+      res.status(500).json({ error: error.message });
+    } else {
+      res.status(500).json({ error: 'Une erreur est survenue lors du changement de mot de passe' });
+    }
+  }
+};
+
+
+
 export {
   getUsers,
   getUserById,
@@ -200,4 +218,5 @@ export {
   getUserByToken,
   updateProfilePicture,
   deleteProfilePicture,
+  changePassword
 };

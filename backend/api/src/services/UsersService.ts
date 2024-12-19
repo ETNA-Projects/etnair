@@ -1,6 +1,7 @@
 import { UsersRepository } from '../repositories/UsersRepository';
 const fs = require('fs');
 const path = require('path');
+const bcrypt = require('bcryptjs');
 
 import minioClient from '../config/minio/minioClient';
 import { Users } from '../models/index';
@@ -144,6 +145,7 @@ export class UsersService {
 
     if (objectName) {
       try {
+
         // Supprimer l'objet de MinIO
         await minioClient.removeObject('etnair-bucket', objectName);
         console.log(`Profile picture deleted: ${objectName}`);
@@ -158,5 +160,10 @@ export class UsersService {
     } else {
       throw new Error('No profile picture found for this user.');
     }
+  }
+
+  async changePassword(userId: number, newPassword: string) {
+    var cryptPassword = await bcrypt.hash(newPassword, 10);
+    return this.repository.changePassword(userId, cryptPassword);
   }
 }
