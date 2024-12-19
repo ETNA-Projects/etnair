@@ -219,7 +219,7 @@ router.post('/logout', logout);
 
 /**
  * @swagger
- * /refresh-token:
+ * /refresh:
  *   post:
  *     summary: Rafraîchit le token d'accès à l'aide d'un refresh token valide
  *     tags: [Auth]
