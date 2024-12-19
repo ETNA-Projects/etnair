@@ -1,5 +1,7 @@
 # ETNAir-API
 
+chmod 777 api/wait-for-it.sh
+
 docker-compose down (-v)
 docker-compose up --build
 
