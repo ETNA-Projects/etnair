@@ -3,19 +3,23 @@ import { ReviewRepository } from '../repositories/reviewRepository';
 interface ReviewData {
     content: string;
     rating: number;
-    listing_id: number;
-    user_id: number;
-    created_by: number;
+    listingId: number;
+    userId: number;
+    createdBy: number;
 }
 
 interface UpdateReviewData {
     content?: string;
     rating?: number;
-    listing_id?: number;
-    updated_by: number;
+    listingId?: number;
+    modifiedBy: number;
 }
 
 export class ReviewService {
+    private reviewRepository: ReviewRepository;
+    constructor(reviewRepository: ReviewRepository) {
+        this.reviewRepository = reviewRepository;
+    }
 
     async getFilteredReviews({ page, limit, sort, order, filters }: { page: number; limit: number; sort: string; order: string; filters: any; }) {
         // Validation des valeurs numériques
@@ -24,7 +28,7 @@ export class ReviewService {
         }
 
         // Validation des valeurs de tri
-        const validSortFields = ['content', 'rating', 'listing_id', 'user_id', 'created_by'];
+        const validSortFields = ['content', 'rating', 'listingId', 'userId', 'createdBy'];
         if (!validSortFields.includes(sort)) {
             throw new Error(`Le champ de tri doit être l'un des suivants: ${validSortFields.join(', ')}`);
         }
@@ -45,15 +49,12 @@ export class ReviewService {
         // Appel au repository pour récupérer les avis filtrés
         return this.reviewRepository.getFiltered({ page, limit, sort, order, filters: filterConditions });
     }
-    private reviewRepository: ReviewRepository;
 
-    constructor() {
-        this.reviewRepository = new ReviewRepository();
-    }
+    
 
     async createReview(data: ReviewData) {
         // Validation des champs requis
-        const requiredFields = ['content', 'rating', 'listing_id', 'user_id', 'created_by'];
+        const requiredFields = ['content', 'rating', 'listingId', 'userId', 'createdBy'];
 
         const missingFields = requiredFields.filter(
             (field) => !data[field as keyof ReviewData]
@@ -81,8 +82,8 @@ export class ReviewService {
 
         if (data.content !== undefined) updateData.content = data.content;
         if (data.rating !== undefined) updateData.rating = data.rating;
-        if (data.listing_id !== undefined) updateData.listing_id = data.listing_id;
-        updateData.modified_by = data.updated_by;
+        if (data.listingId !== undefined) updateData.listingId = data.listingId;
+        updateData.modifiedBy = data.modifiedBy;
 
         return this.reviewRepository.update(id, updateData);
     }
@@ -104,4 +105,4 @@ export class ReviewService {
     }
 }
 
-export default new ReviewService();
+export default new ReviewService( new ReviewRepository() );
