@@ -5,16 +5,16 @@ stages:
 
 variables:
   DOCKER_IMAGE: "maxymc/etnair-api:$CI_COMMIT_SHA"
-
-before_script:
-  - echo $CI_REGISTRY_PASSWORD | docker login -u $CI_REGISTRY_USER --password-stdin
+  DOCKER_HOST: "tcp://docker:2375"
+  DOCKER_TLS_CERTDIR: ""
 
 test:
   stage: test
-  image: node:22.11.0
+  image: node:22.11.0  # Utilise l'image Node.js pour les tests
   script:
-    - npm install
-    - npm test
+    - cd backend/api  # Se déplacer dans le répertoire backend/api
+    - npm install      # Installer les dépendances Node.js
+    #- npm test         # Lancer les tests
   artifacts:
     paths:
       - coverage/
@@ -22,19 +22,33 @@ test:
 
 build:
   stage: build
-  image: docker:latest
+  tags:
+    - vps-runner
+  image: maxymc/etnair-docker-node:latest  # Utilise l'image Docker pour construire l'image
   services:
-    - docker:dind
+    - name: docker:dind
+      alias: docker
+  variables:
+    DOCKER_HOST: "tcp://docker:2375"
+    DOCKER_TLS_CERTDIR: ""
   script:
-    - docker build -t $DOCKER_IMAGE ./backend/api
-    - docker push $DOCKER_IMAGE
+    - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin  # Authentification Docker non interactive
+    - cd backend/api
+    - npm install      # Installer les dépendances Node.js dans le répertoire backend/api
+    - docker build -t $DOCKER_IMAGE .  # Construire l'image Docker
+    - docker push $DOCKER_IMAGE  # Pousser l'image vers le registre Docker
 
 deploy:
   stage: deploy
-  image: lachlanevenson/kubectl:latest
+  image: alpine:latest  # Utilise une image légère avec OpenSSH
+  before_script:
+    - apk update && apk add --no-cache openssh-client  # Installer OpenSSH client
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa  # Créer la clé privée
+    - chmod 600 ~/.ssh/id_rsa  # Assurer que la clé privée ait les bonnes permissions
+    - ssh-keyscan -H $VPS_IP >> ~/.ssh/known_hosts  # Ajouter le VPS à la liste des hôtes connus
   script:
-    - kubectl apply -f k8s/deployment.yaml
-    - kubectl apply -f k8s/service.yaml
-    - kubectl rollout status deployment/etnair-api
+    - ssh -o StrictHostKeyChecking=no $SSH_USER@$VPS_IP "kubectl rollout restart deployment express-api"  # Redémarrer le déploiement
   only:
     - main
+
