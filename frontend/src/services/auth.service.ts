@@ -49,10 +49,13 @@ export const authService = {
             storageService.setAccessToken(accessToken);
             storageService.setRefreshToken(refreshToken);
 
-            return { name: user.name, email: user.email };
-        } catch (error: any) {
-            const errorMessage = error.response?.data?.error || "Erreur de connexion";
-            throw new Error(errorMessage);
+            return { name: user.name, email: user.email , roles: user.userRoles};
+        } catch (error) {
+            if (error instanceof Error) {
+                const errorMessage = error.message || "Erreur de connexion";
+                throw new Error(errorMessage);
+            }
+            throw error;
         }
     },
 
@@ -70,10 +73,13 @@ export const authService = {
             storageService.setAccessToken(accessToken);
             storageService.setRefreshToken(refreshToken);
 
-            return { name: user.name, email: user.email };
-        } catch (error: any) {
-            const errorMessage = error.response?.data?.error || "Erreur de connexion";
-            throw new Error(errorMessage);
+            return { name: user.name, email: user.email , roles: []};
+        } catch (error) {
+            if (error instanceof Error) {
+                const errorMessage = error.message || "Erreur de connexion";
+                throw new Error(errorMessage);
+            }
+            throw error;
         }
     },
 };

@@ -56,6 +56,7 @@ async function seedDatabase() {
         email: faker.internet.email(),
         password: hashedPassword,
         profilePicture: faker.image.avatar(),
+        createdAt: faker.date.between({ from: '2023-01-01', to: '2025-12-31' })
       },
     });
     users.push(user);

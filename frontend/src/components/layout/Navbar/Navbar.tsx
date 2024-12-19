@@ -23,6 +23,10 @@ const Navbar = () => {
   const dispatch = useAppDispatch();
   const isLoggedIn = useAppSelector((state) => state.user.isLoggedIn);
 
+  const userRole = useAppSelector((state) => state.user.userInfo);
+
+  console.log(userRole);
+
   // Gérer l'initialisation avec useLoading
   useEffect(() => {
     if (typeof isLoggedIn !== "undefined") {
@@ -93,9 +97,11 @@ const Navbar = () => {
                 </Link>
               </li>
               <li>
-                <Link href={PAGE_URL.DASHBOARD} className={styles.navLink}>
-                  <FiUser className="w-4 h-4" />
-                </Link>
+                {userRole?.roles?.some(role => role.role.name === 'admin') && (
+                  <Link href={PAGE_URL.DASHBOARD} className={styles.navLink}>
+                    <FiUser className="w-4 h-4" />
+                  </Link>
+                )}
               </li>
               <li>
                 <button onClick={handleLogout} className={styles.logoutButton}>

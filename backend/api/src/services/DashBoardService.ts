@@ -20,21 +20,25 @@ export class DashboardService {
   async getBookingsOverTime() {
     const bookings = JSON.parse(await this.bookingRepository.getAll());
     const bookingsByMonth: { [key: string]: number } = {};
+    const today = new Date();
+    const sixMonthsAgo = new Date(today.getFullYear(), today.getMonth() - 6, today.getDate());
 
     bookings.forEach((booking: any) => {
       const date = new Date(booking.startDate);
-      const monthYear = `${date.getMonth() + 1}/${date.getFullYear()}`;
-      bookingsByMonth[monthYear] = (bookingsByMonth[monthYear] || 0) + 1;
+      if (date >= sixMonthsAgo && date <= today) {
+        const monthYear = `${date.getMonth() + 1}/${date.getFullYear()}`;
+        bookingsByMonth[monthYear] = (bookingsByMonth[monthYear] || 0) + 1;
+      }
     });
 
-    //Trier par date année puis mois
+    // Trier les réservations par date (année puis mois)
     const sortedBookingsByMonth = Object.entries(bookingsByMonth)
       .sort(([a], [b]) => {
         const [monthA, yearA] = a.split('/').map(Number);
         const [monthB, yearB] = b.split('/').map(Number);
         return yearA - yearB || monthA - monthB;
       })
-      .map(([monthYear]) => monthYear);
+      .map(([monthYear, count]) => ({ moisAnnee: monthYear, nombreDeReservations: count }));
 
     return sortedBookingsByMonth;
   }
@@ -63,7 +67,10 @@ export class DashboardService {
       listingCount[booking.listingId] = (listingCount[booking.listingId] || 0) + 1;
     });
 
-    const sortedListings = Object.entries(listingCount)
+    // Assurez-vous que les identifiants de listing sont des nombres valides
+    const validListings = Object.entries(listingCount).filter(([listingId]) => !isNaN(Number(listingId)));
+
+    const sortedListings = validListings
       .sort(([, a], [, b]) => b - a)
       .slice(0, 10)
       .map(([listingId]) => listingId);
@@ -75,7 +82,7 @@ export class DashboardService {
       })
     );
 
-    return topListings;
+    return topListings.filter(listing => listing !== null);
   }
 
   async getListingsByPropertyType() {
@@ -136,10 +143,31 @@ export class DashboardService {
 
     const averageBookingsPerUser = Object.values(bookingsPerUser).reduce((a, b) => a + b, 0) / users.length;
 
+    // Calculer le pourcentage d'évolution du nombre d'utilisateurs par rapport au mois précédent
+    const currentMonth = new Date().getMonth() + 1;
+    const currentYear = new Date().getFullYear();
+    const previousMonth = currentMonth === 1 ? 12 : currentMonth - 1;
+    const previousMonthYear = currentMonth === 1 ? currentYear - 1 : currentYear;
+
+    const usersPreviousMonth = users.filter((user: any) => {
+      const userDate = new Date(user.createdAt);
+      return userDate.getMonth() + 1 === previousMonth && userDate.getFullYear() === previousMonthYear;
+    });
+
+    const usersCurrentMonth = users.filter((user: any) => {
+      const userDate = new Date(user.createdAt);
+      return userDate.getMonth() + 1 === currentMonth && userDate.getFullYear() === currentYear;
+    });
+
+    const userGrowthRate = usersPreviousMonth.length > 0 
+      ? ((usersCurrentMonth.length - usersPreviousMonth.length) / usersPreviousMonth.length) * 100 
+      : 0; // Si le mois précédent n'a pas d'utilisateurs, éviter la division par zéro
+
     return {
       totalUsers: users.length,
       averageBookingsPerUser,
-      bookingsDistribution: bookingsPerUser
+      bookingsDistribution: bookingsPerUser,
+      userGrowthRate
     };
   }
 
@@ -152,12 +180,79 @@ export class DashboardService {
       await this.reviewRepository.getAll()
     ]);
 
+    // Calculer les statistiques d'évolution
+    const currentMonth = new Date().getMonth() + 1;
+    const currentYear = new Date().getFullYear();
+    const previousMonth = currentMonth === 1 ? 12 : currentMonth - 1;
+    const previousMonthYear = currentMonth === 1 ? currentYear - 1 : currentYear;
+
+    const usersPreviousMonth = users.filter((user: any) => {
+      const userDate = new Date(user.createdAt);
+      return userDate.getMonth() + 1 === previousMonth && userDate.getFullYear() === previousMonthYear;
+    });
+
+    const usersCurrentMonth = users.filter((user: any) => {
+      const userDate = new Date(user.createdAt);
+      return userDate.getMonth() + 1 === currentMonth && userDate.getFullYear() === currentYear;
+    });
+
+    const bookingsPreviousMonth = bookings.filter((booking: any) => {
+      const bookingDate = new Date(booking.createdAt);
+      return bookingDate.getMonth() + 1 === previousMonth && bookingDate.getFullYear() === previousMonthYear;
+    });
+
+    const bookingsCurrentMonth = bookings.filter((booking: any) => {
+      const bookingDate = new Date(booking.createdAt);
+      return bookingDate.getMonth() + 1 === currentMonth && bookingDate.getFullYear() === currentYear;
+    });
+
+    const listingsPreviousMonth = listings.filter((listing: any) => {
+      const listingDate = new Date(listing.createdAt);
+      return listingDate.getMonth() + 1 === previousMonth && listingDate.getFullYear() === previousMonthYear;
+    });
+
+    const listingsCurrentMonth = listings.filter((listing: any) => {
+      const listingDate = new Date(listing.createdAt);
+      return listingDate.getMonth() + 1 === currentMonth && listingDate.getFullYear() === currentYear;
+    });
+
+    const reviewsPreviousMonth = reviews.filter((review: any) => {
+      const reviewDate = new Date(review.createdAt);
+      return reviewDate.getMonth() + 1 === previousMonth && reviewDate.getFullYear() === previousMonthYear;
+    });
+
+    const reviewsCurrentMonth = reviews.filter((review: any) => {
+      const reviewDate = new Date(review.createdAt);
+      return reviewDate.getMonth() + 1 === currentMonth && reviewDate.getFullYear() === currentYear;
+    });
+
+    const userGrowthRate = usersPreviousMonth.length > 0 
+      ? (usersCurrentMonth.length - usersPreviousMonth.length)
+      : 0;
+
+    const bookingGrowthRate = bookingsPreviousMonth.length > 0 
+      ? ((bookingsCurrentMonth.length - bookingsPreviousMonth.length) / bookingsPreviousMonth.length) * 100 
+      : 0;
+
+    const listingGrowthRate = listingsPreviousMonth.length > 0 
+      ? ((listingsCurrentMonth.length - listingsPreviousMonth.length) / listingsPreviousMonth.length) * 100 
+      : 0;
+
+    const reviewGrowthRate = reviewsPreviousMonth.length > 0 
+      ? ((reviewsCurrentMonth.length - reviewsPreviousMonth.length) / reviewsPreviousMonth.length) * 100 
+      : 0;
+
+
     return {
       totalUsers: users.length,
       totalBookings: bookings.length,
       totalListings: listings.length,
       totalReviews: reviews.length,
-      averageRating: reviews.reduce((acc: number, review: any) => acc + review.rating, 0) / reviews.length
+      averageRating: reviews.reduce((acc: number, review: any) => acc + review.rating, 0) / reviews.length,
+      userGrowthRate,
+      bookingGrowthRate,
+      listingGrowthRate,
+      reviewGrowthRate
     };
   }
 }

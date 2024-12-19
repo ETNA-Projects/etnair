@@ -12,9 +12,9 @@ const accessTokenSecret =
   process.env.JWT_SECRET || 'Ckb3rhyfQwcp7dS0BLTkjrIQozDbfWmrGYmS1ULvGcs';
 const accessTokenExpiration = process.env.JWT_EXPIRATION || '7D';
 
-const refreshTokenSecret = process.env.REFRESH_TOKEN_SECRET as string;
+const refreshTokenSecret = process.env.REFRESH_TOKEN_SECRET || 'GEGg489er4g5r1g62rdf1g986re4g651sg26d468er';
 const refreshTokenExpiration = process.env.REFRESH_TOKEN_EXPIRATION || '7d';
-const resetTokenSecret = process.env.RESET_TOKEN_SECRET as string;
+const resetTokenSecret = process.env.RESET_TOKEN_SECRET || 'GEGg489er4g5r1g62rdf1g986re4g651sg26d468er';
 const resetTokenExpiration = process.env.RESET_TOKEN_EXPIRATION || '1h';
 const maxRefreshTokens = 5; // Connexions simultanées autorisées
 
@@ -151,6 +151,7 @@ export class AuthService {
     const accessToken = this.generateAccessToken(user.id);
     const refreshToken = this.generateRefreshToken(user.id);
 
+    
     // Enregistrer le refreshToken dans la base de données
     await prisma.refreshToken.create({
       data: { token: refreshToken, userId: user.id },
