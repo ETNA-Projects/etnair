@@ -13,7 +13,9 @@ import {
   deleteUser,
   updateProfilePicture,
   deleteProfilePicture,
-  changePassword
+  changePassword, 
+  addRole,
+  removeRole
 } from '../controllers/usersController';
 
 const router = express.Router();
@@ -332,6 +334,37 @@ const router = express.Router();
  *                   type: string
  */
 
+/**
+ * @swagger
+ * /users/add-role:
+ *   post:
+ *     summary: Ajouter un rôle à un utilisateur
+ *     tags: [Utilisateurs]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             properties:
+ *               roleId:
+ *                 type: integer
+ *                 description: L'ID du rôle
+ *                 example: 1
+ */
+
+/**
+ * @swagger
+ * /users/remove-role:
+ *   post:
+ *     summary: Supprimer un rôle à un utilisateur
+ *     tags: [Utilisateurs]
+ *     security:
+ *       - bearerAuth: []
+ */
+
 
 const updateUserValidation = [
   body('nom')
@@ -425,5 +458,8 @@ router.post(
   ]),
   changePassword
 );
+
+router.post('/add-role', addRole);
+router.post('/remove-role', removeRole);
 
 export default router;

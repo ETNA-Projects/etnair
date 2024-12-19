@@ -1,30 +1,27 @@
-const { PrismaClient } = require('@prisma/client');
-
+import { PrismaClient } from '../models/index';
 const prisma = new PrismaClient();
 
 export class UserRolesRepository {
   async getAllUserRoles() {
-    const roles = await prisma.userRoles.findMany({
+    const roles = await prisma.userRole.findMany({
       include: {
-        roles: true,
-        userRoleCreatedByUsers: true,
-        userRoleUpdatedByUsers: true,
-        userRoleUserIdToUsers: true,
+        role: true,
+       
       },
     });
     return JSON.stringify(roles);
   }
 
   async getUserRoleById(userId: number, roleId: number) {
-    const role = await prisma.userRoles.findUnique({
+    const role = await prisma.userRole.findUnique({
       where: {
-        userIdRoleId: {
+        userId_roleId: {
           userId,
           roleId,
         },
       },
       include: {
-        roles: true,
+        role: true,
       },
     });
     return JSON.stringify(role);
@@ -35,16 +32,16 @@ export class UserRolesRepository {
     roleId: number;
     createdBy?: number;
   }) {
-    const newRole = await prisma.userRoles.create({
+    const newRole = await prisma.userRole.create({
       data,
     });
     return JSON.stringify(newRole);
   }
 
   async updateUserRole(userId: number, roleId: number, data: any) {
-    const updatedRole = await prisma.userRoles.update({
+    const updatedRole = await prisma.userRole.update({
       where: {
-        userIdRoleId: {
+        userId_roleId: {
           userId,
           roleId,
         },
@@ -55,9 +52,9 @@ export class UserRolesRepository {
   }
 
   async deleteUserRole(userId: number, roleId: number) {
-    const deletedRole = await prisma.userRoles.delete({
+    const deletedRole = await prisma.userRole.delete({
       where: {
-        userIdRoleId: {
+        userId_roleId: {
           userId,
           roleId,
         },

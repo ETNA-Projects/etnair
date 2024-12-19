@@ -8,7 +8,7 @@ export class BookingRepository {
             include: {
                 listing: {
                     include: {
-                        listingImages: true,
+                        images: true,
                     }
                     
                 }
@@ -80,7 +80,7 @@ export class BookingRepository {
             include: {
                 listing:{
                     include: {
-                        listingImages: true,
+                        images: true,
                     }
                 }
             }

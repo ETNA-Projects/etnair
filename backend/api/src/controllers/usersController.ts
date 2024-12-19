@@ -1,9 +1,10 @@
 import { Request, Response } from 'express';
 import { UsersService } from '../services/UsersService';
 import { UsersRepository } from '../repositories/UsersRepository';
+import { UserRolesService } from '../services/UserRolesService';
 
 const usersService = new UsersService();
-
+const userRolesService = new UserRolesService();
 const getUsers = async (req: Request, res: Response): Promise<void> => {
   try {
     const users = await usersService.getAllUsers();
@@ -208,6 +209,35 @@ const changePassword = async (req: Request, res: Response) => {
   }
 };
 
+const addRole = async (req: Request, res: Response) => {
+  try{
+    const { roleId } = req.body;
+    const user = (req as any).user;
+    await userRolesService.addRoleToUser(user.id, roleId);
+    res.status(200).json({ message: 'Rôle ajouté avec succès' });
+  }catch(error){
+    if (error instanceof Error) {
+      res.status(500).json({ error: error.message });
+    } else {
+      res.status(500).json({ error: 'Une erreur est survenue lors de l\'ajout du rôle' });
+    }
+  }
+};
+
+const removeRole = async (req: Request, res: Response) => {
+  try{
+    const { roleId } = req.body;
+    const user = (req as any).user;
+    await userRolesService.removeRoleFromUser(user.id, roleId);
+    res.status(200).json({ message: 'Rôle supprimé avec succès' });
+  }catch(error){
+    if (error instanceof Error) {
+      res.status(500).json({ error: error.message });
+    } else {
+      res.status(500).json({ error: 'Une erreur est survenue lors de la suppression du rôle' });
+    }
+  }
+};
 
 
 export {
@@ -218,5 +248,7 @@ export {
   getUserByToken,
   updateProfilePicture,
   deleteProfilePicture,
-  changePassword
+  changePassword,
+  addRole,
+  removeRole
 };
