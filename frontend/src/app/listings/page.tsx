@@ -10,9 +10,6 @@ import Pagination from "@/components/Pagination/Pagination";
 
 const ListingPage = () => {
     const router = useRouter();
-    const [currentPage, setCurrentPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(1);
-    const [totalResults, setTotalResults] = useState(0);
     const [searchParams, setSearchParams] = useState<{
         location: string;
         startDate: Date | null;
@@ -23,28 +20,27 @@ const ListingPage = () => {
         endDate: null,
     });
 
-    const listingsPerPage = 10;
+    const [totalResults, setTotalResults] = useState(0);
+    const [totalPages, setTotalPages] = useState(1);
+    const [currentPage, setCurrentPage] = useState(1);
 
     const { data, isLoading, isError, error } = useQuery(
-        ['listings', currentPage, searchParams],
+        ['listings', searchParams],
         async () => {
             const response = await ListingService.searchListings(
                 searchParams.location,
                 searchParams.startDate ? searchParams.startDate.toISOString() : '',
                 searchParams.endDate ? searchParams.endDate.toISOString() : '',
                 currentPage,
-                listingsPerPage,
-                'created_at',
-                'desc'
             );
             return response;
         },
         {
+            keepPreviousData: true,
             onSuccess: (response) => {
                 const { data, pagination } = response;
                 setTotalResults(pagination.total);
                 setTotalPages(pagination.totalPages);
-                setCurrentPage(pagination.page);
             },
         }
     );
