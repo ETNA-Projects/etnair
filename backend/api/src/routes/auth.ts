@@ -8,13 +8,13 @@ import {
   logout,
   refreshToken,
   getMe,
+  changePassword,
+  forgotPassword,
+  resetPassword,
 } from '../controllers/authController';
 
 const router = express.Router();
 
-// Importer le contrôleur des utilisateurs
-const authController = require('../controllers/authController');
-/**
 /**
  *  @swagger
  * /register:
@@ -313,5 +313,97 @@ router.post(
  */
 
 router.get('/me', getMe);
+
+/**
+ * @swagger
+ * /change-password:
+ *   post:
+ *     summary: Change le mot de passe de l'utilisateur
+ *     tags: [Auth]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - newPassword
+ *             properties:
+ *               newPassword:
+ *                 type: string
+ *                 description: Nouveau mot de passe
+ *     responses:
+ *       200:
+ *         description: Mot de passe modifié avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *       401:
+ *         description: Non autorisé
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ */
+router.post(
+  '/change-password',
+  validate([
+    body('newPassword')
+      .notEmpty()
+      .withMessage('Le nouveau mot de passe est requis')
+      .isLength({ min: 6 })
+      .withMessage('Le mot de passe doit contenir au moins 6 caractères'),
+
+  ]),
+  changePassword
+);
+
+/**
+ * @swagger
+ * /forgot-password:
+ *   post:
+ *     summary: Envoyer un email de réinitialisation du mot de passe
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 description: L'email de l'utilisateur
+ */
+router.post('/forgot-password', forgotPassword);
+
+/**
+ * @swagger
+ * /reset-password:
+ *   post:
+ *     summary: Réinitialiser le mot de passe de l'utilisateur
+ *     tags: [Auth]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - token
+ *               - newPassword
+ */
+router.post('/reset-password', resetPassword);
 
 export default router;

@@ -154,9 +154,21 @@ model Users {
   updatedByUser        Users?          @relation("UsersUpdatedByToUsers", fields: [updatedBy], references: [id], onDelete: NoAction, onUpdate: NoAction)
   updatedUsers         Users[]         @relation("UsersUpdatedByToUsers")
   refreshToken         RefreshToken[]
+  resetToken           ResetToken[]
 }
 
 model RefreshToken {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  userId    Int
+  createdAt DateTime @default(now())
+
+  user Users @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+}
+
+model ResetToken {
   id        Int      @id @default(autoincrement())
   token     String   @unique
   userId    Int

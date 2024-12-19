@@ -222,6 +222,13 @@ exports.Prisma.RefreshTokenScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.ResetTokenScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  userId: 'userId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -263,7 +270,8 @@ exports.Prisma.ModelName = {
   Reviews: 'Reviews',
   UserRole: 'UserRole',
   Users: 'Users',
-  RefreshToken: 'RefreshToken'
+  RefreshToken: 'RefreshToken',
+  ResetToken: 'ResetToken'
 };
 
 /**

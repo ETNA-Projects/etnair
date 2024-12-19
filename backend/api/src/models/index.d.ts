@@ -58,6 +58,11 @@ export type Users = $Result.DefaultSelection<Prisma.$UsersPayload>
  * 
  */
 export type RefreshToken = $Result.DefaultSelection<Prisma.$RefreshTokenPayload>
+/**
+ * Model ResetToken
+ * 
+ */
+export type ResetToken = $Result.DefaultSelection<Prisma.$ResetTokenPayload>
 
 /**
  * Enums
@@ -315,6 +320,16 @@ export class PrismaClient<
     * ```
     */
   get refreshToken(): Prisma.RefreshTokenDelegate<ExtArgs>;
+
+  /**
+   * `prisma.resetToken`: Exposes CRUD operations for the **ResetToken** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ResetTokens
+    * const resetTokens = await prisma.resetToken.findMany()
+    * ```
+    */
+  get resetToken(): Prisma.ResetTokenDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -763,7 +778,8 @@ export namespace Prisma {
     Reviews: 'Reviews',
     UserRole: 'UserRole',
     Users: 'Users',
-    RefreshToken: 'RefreshToken'
+    RefreshToken: 'RefreshToken',
+    ResetToken: 'ResetToken'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -779,7 +795,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "roles" | "availability" | "bookings" | "listingImages" | "listings" | "reviews" | "userRole" | "users" | "refreshToken"
+      modelProps: "roles" | "availability" | "bookings" | "listingImages" | "listings" | "reviews" | "userRole" | "users" | "refreshToken" | "resetToken"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1413,6 +1429,76 @@ export namespace Prisma {
           }
         }
       }
+      ResetToken: {
+        payload: Prisma.$ResetTokenPayload<ExtArgs>
+        fields: Prisma.ResetTokenFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ResetTokenFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResetTokenPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ResetTokenFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResetTokenPayload>
+          }
+          findFirst: {
+            args: Prisma.ResetTokenFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResetTokenPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ResetTokenFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResetTokenPayload>
+          }
+          findMany: {
+            args: Prisma.ResetTokenFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResetTokenPayload>[]
+          }
+          create: {
+            args: Prisma.ResetTokenCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResetTokenPayload>
+          }
+          createMany: {
+            args: Prisma.ResetTokenCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ResetTokenCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResetTokenPayload>[]
+          }
+          delete: {
+            args: Prisma.ResetTokenDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResetTokenPayload>
+          }
+          update: {
+            args: Prisma.ResetTokenUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResetTokenPayload>
+          }
+          deleteMany: {
+            args: Prisma.ResetTokenDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ResetTokenUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.ResetTokenUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ResetTokenPayload>
+          }
+          aggregate: {
+            args: Prisma.ResetTokenAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateResetToken>
+          }
+          groupBy: {
+            args: Prisma.ResetTokenGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ResetTokenGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ResetTokenCountArgs<ExtArgs>
+            result: $Utils.Optional<ResetTokenCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1681,6 +1767,7 @@ export namespace Prisma {
     createdUsers: number
     updatedUsers: number
     refreshToken: number
+    resetToken: number
   }
 
   export type UsersCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -1702,6 +1789,7 @@ export namespace Prisma {
     createdUsers?: boolean | UsersCountOutputTypeCountCreatedUsersArgs
     updatedUsers?: boolean | UsersCountOutputTypeCountUpdatedUsersArgs
     refreshToken?: boolean | UsersCountOutputTypeCountRefreshTokenArgs
+    resetToken?: boolean | UsersCountOutputTypeCountResetTokenArgs
   }
 
   // Custom InputTypes
@@ -1839,6 +1927,13 @@ export namespace Prisma {
    */
   export type UsersCountOutputTypeCountRefreshTokenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RefreshTokenWhereInput
+  }
+
+  /**
+   * UsersCountOutputType without action
+   */
+  export type UsersCountOutputTypeCountResetTokenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ResetTokenWhereInput
   }
 
 
@@ -9798,6 +9893,7 @@ export namespace Prisma {
     updatedByUser?: boolean | Users$updatedByUserArgs<ExtArgs>
     updatedUsers?: boolean | Users$updatedUsersArgs<ExtArgs>
     refreshToken?: boolean | Users$refreshTokenArgs<ExtArgs>
+    resetToken?: boolean | Users$resetTokenArgs<ExtArgs>
     _count?: boolean | UsersCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["users"]>
 
@@ -9848,6 +9944,7 @@ export namespace Prisma {
     updatedByUser?: boolean | Users$updatedByUserArgs<ExtArgs>
     updatedUsers?: boolean | Users$updatedUsersArgs<ExtArgs>
     refreshToken?: boolean | Users$refreshTokenArgs<ExtArgs>
+    resetToken?: boolean | Users$resetTokenArgs<ExtArgs>
     _count?: boolean | UsersCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UsersIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9878,6 +9975,7 @@ export namespace Prisma {
       updatedByUser: Prisma.$UsersPayload<ExtArgs> | null
       updatedUsers: Prisma.$UsersPayload<ExtArgs>[]
       refreshToken: Prisma.$RefreshTokenPayload<ExtArgs>[]
+      resetToken: Prisma.$ResetTokenPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -10273,6 +10371,7 @@ export namespace Prisma {
     updatedByUser<T extends Users$updatedByUserArgs<ExtArgs> = {}>(args?: Subset<T, Users$updatedByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     updatedUsers<T extends Users$updatedUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$updatedUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findMany"> | Null>
     refreshToken<T extends Users$refreshTokenArgs<ExtArgs> = {}>(args?: Subset<T, Users$refreshTokenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findMany"> | Null>
+    resetToken<T extends Users$resetTokenArgs<ExtArgs> = {}>(args?: Subset<T, Users$resetTokenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResetTokenPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -11016,6 +11115,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: RefreshTokenScalarFieldEnum | RefreshTokenScalarFieldEnum[]
+  }
+
+  /**
+   * Users.resetToken
+   */
+  export type Users$resetTokenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResetToken
+     */
+    select?: ResetTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResetTokenInclude<ExtArgs> | null
+    where?: ResetTokenWhereInput
+    orderBy?: ResetTokenOrderByWithRelationInput | ResetTokenOrderByWithRelationInput[]
+    cursor?: ResetTokenWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ResetTokenScalarFieldEnum | ResetTokenScalarFieldEnum[]
   }
 
   /**
@@ -11993,6 +12112,965 @@ export namespace Prisma {
 
 
   /**
+   * Model ResetToken
+   */
+
+  export type AggregateResetToken = {
+    _count: ResetTokenCountAggregateOutputType | null
+    _avg: ResetTokenAvgAggregateOutputType | null
+    _sum: ResetTokenSumAggregateOutputType | null
+    _min: ResetTokenMinAggregateOutputType | null
+    _max: ResetTokenMaxAggregateOutputType | null
+  }
+
+  export type ResetTokenAvgAggregateOutputType = {
+    id: number | null
+    userId: number | null
+  }
+
+  export type ResetTokenSumAggregateOutputType = {
+    id: number | null
+    userId: number | null
+  }
+
+  export type ResetTokenMinAggregateOutputType = {
+    id: number | null
+    token: string | null
+    userId: number | null
+    createdAt: Date | null
+  }
+
+  export type ResetTokenMaxAggregateOutputType = {
+    id: number | null
+    token: string | null
+    userId: number | null
+    createdAt: Date | null
+  }
+
+  export type ResetTokenCountAggregateOutputType = {
+    id: number
+    token: number
+    userId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ResetTokenAvgAggregateInputType = {
+    id?: true
+    userId?: true
+  }
+
+  export type ResetTokenSumAggregateInputType = {
+    id?: true
+    userId?: true
+  }
+
+  export type ResetTokenMinAggregateInputType = {
+    id?: true
+    token?: true
+    userId?: true
+    createdAt?: true
+  }
+
+  export type ResetTokenMaxAggregateInputType = {
+    id?: true
+    token?: true
+    userId?: true
+    createdAt?: true
+  }
+
+  export type ResetTokenCountAggregateInputType = {
+    id?: true
+    token?: true
+    userId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ResetTokenAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ResetToken to aggregate.
+     */
+    where?: ResetTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResetTokens to fetch.
+     */
+    orderBy?: ResetTokenOrderByWithRelationInput | ResetTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ResetTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResetTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResetTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ResetTokens
+    **/
+    _count?: true | ResetTokenCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ResetTokenAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ResetTokenSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ResetTokenMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ResetTokenMaxAggregateInputType
+  }
+
+  export type GetResetTokenAggregateType<T extends ResetTokenAggregateArgs> = {
+        [P in keyof T & keyof AggregateResetToken]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateResetToken[P]>
+      : GetScalarType<T[P], AggregateResetToken[P]>
+  }
+
+
+
+
+  export type ResetTokenGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ResetTokenWhereInput
+    orderBy?: ResetTokenOrderByWithAggregationInput | ResetTokenOrderByWithAggregationInput[]
+    by: ResetTokenScalarFieldEnum[] | ResetTokenScalarFieldEnum
+    having?: ResetTokenScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ResetTokenCountAggregateInputType | true
+    _avg?: ResetTokenAvgAggregateInputType
+    _sum?: ResetTokenSumAggregateInputType
+    _min?: ResetTokenMinAggregateInputType
+    _max?: ResetTokenMaxAggregateInputType
+  }
+
+  export type ResetTokenGroupByOutputType = {
+    id: number
+    token: string
+    userId: number
+    createdAt: Date
+    _count: ResetTokenCountAggregateOutputType | null
+    _avg: ResetTokenAvgAggregateOutputType | null
+    _sum: ResetTokenSumAggregateOutputType | null
+    _min: ResetTokenMinAggregateOutputType | null
+    _max: ResetTokenMaxAggregateOutputType | null
+  }
+
+  type GetResetTokenGroupByPayload<T extends ResetTokenGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ResetTokenGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ResetTokenGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ResetTokenGroupByOutputType[P]>
+            : GetScalarType<T[P], ResetTokenGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ResetTokenSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    token?: boolean
+    userId?: boolean
+    createdAt?: boolean
+    user?: boolean | UsersDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["resetToken"]>
+
+  export type ResetTokenSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    token?: boolean
+    userId?: boolean
+    createdAt?: boolean
+    user?: boolean | UsersDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["resetToken"]>
+
+  export type ResetTokenSelectScalar = {
+    id?: boolean
+    token?: boolean
+    userId?: boolean
+    createdAt?: boolean
+  }
+
+  export type ResetTokenInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UsersDefaultArgs<ExtArgs>
+  }
+  export type ResetTokenIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UsersDefaultArgs<ExtArgs>
+  }
+
+  export type $ResetTokenPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ResetToken"
+    objects: {
+      user: Prisma.$UsersPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      token: string
+      userId: number
+      createdAt: Date
+    }, ExtArgs["result"]["resetToken"]>
+    composites: {}
+  }
+
+  type ResetTokenGetPayload<S extends boolean | null | undefined | ResetTokenDefaultArgs> = $Result.GetResult<Prisma.$ResetTokenPayload, S>
+
+  type ResetTokenCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<ResetTokenFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: ResetTokenCountAggregateInputType | true
+    }
+
+  export interface ResetTokenDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ResetToken'], meta: { name: 'ResetToken' } }
+    /**
+     * Find zero or one ResetToken that matches the filter.
+     * @param {ResetTokenFindUniqueArgs} args - Arguments to find a ResetToken
+     * @example
+     * // Get one ResetToken
+     * const resetToken = await prisma.resetToken.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ResetTokenFindUniqueArgs>(args: SelectSubset<T, ResetTokenFindUniqueArgs<ExtArgs>>): Prisma__ResetTokenClient<$Result.GetResult<Prisma.$ResetTokenPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one ResetToken that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {ResetTokenFindUniqueOrThrowArgs} args - Arguments to find a ResetToken
+     * @example
+     * // Get one ResetToken
+     * const resetToken = await prisma.resetToken.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ResetTokenFindUniqueOrThrowArgs>(args: SelectSubset<T, ResetTokenFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ResetTokenClient<$Result.GetResult<Prisma.$ResetTokenPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first ResetToken that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResetTokenFindFirstArgs} args - Arguments to find a ResetToken
+     * @example
+     * // Get one ResetToken
+     * const resetToken = await prisma.resetToken.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ResetTokenFindFirstArgs>(args?: SelectSubset<T, ResetTokenFindFirstArgs<ExtArgs>>): Prisma__ResetTokenClient<$Result.GetResult<Prisma.$ResetTokenPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first ResetToken that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResetTokenFindFirstOrThrowArgs} args - Arguments to find a ResetToken
+     * @example
+     * // Get one ResetToken
+     * const resetToken = await prisma.resetToken.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ResetTokenFindFirstOrThrowArgs>(args?: SelectSubset<T, ResetTokenFindFirstOrThrowArgs<ExtArgs>>): Prisma__ResetTokenClient<$Result.GetResult<Prisma.$ResetTokenPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more ResetTokens that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResetTokenFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ResetTokens
+     * const resetTokens = await prisma.resetToken.findMany()
+     * 
+     * // Get first 10 ResetTokens
+     * const resetTokens = await prisma.resetToken.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const resetTokenWithIdOnly = await prisma.resetToken.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ResetTokenFindManyArgs>(args?: SelectSubset<T, ResetTokenFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResetTokenPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a ResetToken.
+     * @param {ResetTokenCreateArgs} args - Arguments to create a ResetToken.
+     * @example
+     * // Create one ResetToken
+     * const ResetToken = await prisma.resetToken.create({
+     *   data: {
+     *     // ... data to create a ResetToken
+     *   }
+     * })
+     * 
+     */
+    create<T extends ResetTokenCreateArgs>(args: SelectSubset<T, ResetTokenCreateArgs<ExtArgs>>): Prisma__ResetTokenClient<$Result.GetResult<Prisma.$ResetTokenPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many ResetTokens.
+     * @param {ResetTokenCreateManyArgs} args - Arguments to create many ResetTokens.
+     * @example
+     * // Create many ResetTokens
+     * const resetToken = await prisma.resetToken.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ResetTokenCreateManyArgs>(args?: SelectSubset<T, ResetTokenCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ResetTokens and returns the data saved in the database.
+     * @param {ResetTokenCreateManyAndReturnArgs} args - Arguments to create many ResetTokens.
+     * @example
+     * // Create many ResetTokens
+     * const resetToken = await prisma.resetToken.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ResetTokens and only return the `id`
+     * const resetTokenWithIdOnly = await prisma.resetToken.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ResetTokenCreateManyAndReturnArgs>(args?: SelectSubset<T, ResetTokenCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ResetTokenPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a ResetToken.
+     * @param {ResetTokenDeleteArgs} args - Arguments to delete one ResetToken.
+     * @example
+     * // Delete one ResetToken
+     * const ResetToken = await prisma.resetToken.delete({
+     *   where: {
+     *     // ... filter to delete one ResetToken
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ResetTokenDeleteArgs>(args: SelectSubset<T, ResetTokenDeleteArgs<ExtArgs>>): Prisma__ResetTokenClient<$Result.GetResult<Prisma.$ResetTokenPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one ResetToken.
+     * @param {ResetTokenUpdateArgs} args - Arguments to update one ResetToken.
+     * @example
+     * // Update one ResetToken
+     * const resetToken = await prisma.resetToken.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ResetTokenUpdateArgs>(args: SelectSubset<T, ResetTokenUpdateArgs<ExtArgs>>): Prisma__ResetTokenClient<$Result.GetResult<Prisma.$ResetTokenPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more ResetTokens.
+     * @param {ResetTokenDeleteManyArgs} args - Arguments to filter ResetTokens to delete.
+     * @example
+     * // Delete a few ResetTokens
+     * const { count } = await prisma.resetToken.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ResetTokenDeleteManyArgs>(args?: SelectSubset<T, ResetTokenDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ResetTokens.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResetTokenUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ResetTokens
+     * const resetToken = await prisma.resetToken.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ResetTokenUpdateManyArgs>(args: SelectSubset<T, ResetTokenUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one ResetToken.
+     * @param {ResetTokenUpsertArgs} args - Arguments to update or create a ResetToken.
+     * @example
+     * // Update or create a ResetToken
+     * const resetToken = await prisma.resetToken.upsert({
+     *   create: {
+     *     // ... data to create a ResetToken
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ResetToken we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ResetTokenUpsertArgs>(args: SelectSubset<T, ResetTokenUpsertArgs<ExtArgs>>): Prisma__ResetTokenClient<$Result.GetResult<Prisma.$ResetTokenPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of ResetTokens.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResetTokenCountArgs} args - Arguments to filter ResetTokens to count.
+     * @example
+     * // Count the number of ResetTokens
+     * const count = await prisma.resetToken.count({
+     *   where: {
+     *     // ... the filter for the ResetTokens we want to count
+     *   }
+     * })
+    **/
+    count<T extends ResetTokenCountArgs>(
+      args?: Subset<T, ResetTokenCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ResetTokenCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ResetToken.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResetTokenAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ResetTokenAggregateArgs>(args: Subset<T, ResetTokenAggregateArgs>): Prisma.PrismaPromise<GetResetTokenAggregateType<T>>
+
+    /**
+     * Group by ResetToken.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ResetTokenGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ResetTokenGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ResetTokenGroupByArgs['orderBy'] }
+        : { orderBy?: ResetTokenGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ResetTokenGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetResetTokenGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ResetToken model
+   */
+  readonly fields: ResetTokenFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ResetToken.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ResetTokenClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UsersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsersDefaultArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ResetToken model
+   */ 
+  interface ResetTokenFieldRefs {
+    readonly id: FieldRef<"ResetToken", 'Int'>
+    readonly token: FieldRef<"ResetToken", 'String'>
+    readonly userId: FieldRef<"ResetToken", 'Int'>
+    readonly createdAt: FieldRef<"ResetToken", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ResetToken findUnique
+   */
+  export type ResetTokenFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResetToken
+     */
+    select?: ResetTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResetTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which ResetToken to fetch.
+     */
+    where: ResetTokenWhereUniqueInput
+  }
+
+  /**
+   * ResetToken findUniqueOrThrow
+   */
+  export type ResetTokenFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResetToken
+     */
+    select?: ResetTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResetTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which ResetToken to fetch.
+     */
+    where: ResetTokenWhereUniqueInput
+  }
+
+  /**
+   * ResetToken findFirst
+   */
+  export type ResetTokenFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResetToken
+     */
+    select?: ResetTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResetTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which ResetToken to fetch.
+     */
+    where?: ResetTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResetTokens to fetch.
+     */
+    orderBy?: ResetTokenOrderByWithRelationInput | ResetTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ResetTokens.
+     */
+    cursor?: ResetTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResetTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResetTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ResetTokens.
+     */
+    distinct?: ResetTokenScalarFieldEnum | ResetTokenScalarFieldEnum[]
+  }
+
+  /**
+   * ResetToken findFirstOrThrow
+   */
+  export type ResetTokenFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResetToken
+     */
+    select?: ResetTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResetTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which ResetToken to fetch.
+     */
+    where?: ResetTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResetTokens to fetch.
+     */
+    orderBy?: ResetTokenOrderByWithRelationInput | ResetTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ResetTokens.
+     */
+    cursor?: ResetTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResetTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResetTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ResetTokens.
+     */
+    distinct?: ResetTokenScalarFieldEnum | ResetTokenScalarFieldEnum[]
+  }
+
+  /**
+   * ResetToken findMany
+   */
+  export type ResetTokenFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResetToken
+     */
+    select?: ResetTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResetTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which ResetTokens to fetch.
+     */
+    where?: ResetTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ResetTokens to fetch.
+     */
+    orderBy?: ResetTokenOrderByWithRelationInput | ResetTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ResetTokens.
+     */
+    cursor?: ResetTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ResetTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ResetTokens.
+     */
+    skip?: number
+    distinct?: ResetTokenScalarFieldEnum | ResetTokenScalarFieldEnum[]
+  }
+
+  /**
+   * ResetToken create
+   */
+  export type ResetTokenCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResetToken
+     */
+    select?: ResetTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResetTokenInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ResetToken.
+     */
+    data: XOR<ResetTokenCreateInput, ResetTokenUncheckedCreateInput>
+  }
+
+  /**
+   * ResetToken createMany
+   */
+  export type ResetTokenCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ResetTokens.
+     */
+    data: ResetTokenCreateManyInput | ResetTokenCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ResetToken createManyAndReturn
+   */
+  export type ResetTokenCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResetToken
+     */
+    select?: ResetTokenSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many ResetTokens.
+     */
+    data: ResetTokenCreateManyInput | ResetTokenCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResetTokenIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ResetToken update
+   */
+  export type ResetTokenUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResetToken
+     */
+    select?: ResetTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResetTokenInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ResetToken.
+     */
+    data: XOR<ResetTokenUpdateInput, ResetTokenUncheckedUpdateInput>
+    /**
+     * Choose, which ResetToken to update.
+     */
+    where: ResetTokenWhereUniqueInput
+  }
+
+  /**
+   * ResetToken updateMany
+   */
+  export type ResetTokenUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ResetTokens.
+     */
+    data: XOR<ResetTokenUpdateManyMutationInput, ResetTokenUncheckedUpdateManyInput>
+    /**
+     * Filter which ResetTokens to update
+     */
+    where?: ResetTokenWhereInput
+  }
+
+  /**
+   * ResetToken upsert
+   */
+  export type ResetTokenUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResetToken
+     */
+    select?: ResetTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResetTokenInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ResetToken to update in case it exists.
+     */
+    where: ResetTokenWhereUniqueInput
+    /**
+     * In case the ResetToken found by the `where` argument doesn't exist, create a new ResetToken with this data.
+     */
+    create: XOR<ResetTokenCreateInput, ResetTokenUncheckedCreateInput>
+    /**
+     * In case the ResetToken was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ResetTokenUpdateInput, ResetTokenUncheckedUpdateInput>
+  }
+
+  /**
+   * ResetToken delete
+   */
+  export type ResetTokenDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResetToken
+     */
+    select?: ResetTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResetTokenInclude<ExtArgs> | null
+    /**
+     * Filter which ResetToken to delete.
+     */
+    where: ResetTokenWhereUniqueInput
+  }
+
+  /**
+   * ResetToken deleteMany
+   */
+  export type ResetTokenDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ResetTokens to delete
+     */
+    where?: ResetTokenWhereInput
+  }
+
+  /**
+   * ResetToken without action
+   */
+  export type ResetTokenDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ResetToken
+     */
+    select?: ResetTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ResetTokenInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -12136,6 +13214,16 @@ export namespace Prisma {
   };
 
   export type RefreshTokenScalarFieldEnum = (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum]
+
+
+  export const ResetTokenScalarFieldEnum: {
+    id: 'id',
+    token: 'token',
+    userId: 'userId',
+    createdAt: 'createdAt'
+  };
+
+  export type ResetTokenScalarFieldEnum = (typeof ResetTokenScalarFieldEnum)[keyof typeof ResetTokenScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -12920,6 +14008,7 @@ export namespace Prisma {
     updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     updatedUsers?: UsersListRelationFilter
     refreshToken?: RefreshTokenListRelationFilter
+    resetToken?: ResetTokenListRelationFilter
   }
 
   export type UsersOrderByWithRelationInput = {
@@ -12952,6 +14041,7 @@ export namespace Prisma {
     updatedByUser?: UsersOrderByWithRelationInput
     updatedUsers?: UsersOrderByRelationAggregateInput
     refreshToken?: RefreshTokenOrderByRelationAggregateInput
+    resetToken?: ResetTokenOrderByRelationAggregateInput
   }
 
   export type UsersWhereUniqueInput = Prisma.AtLeast<{
@@ -12987,6 +14077,7 @@ export namespace Prisma {
     updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     updatedUsers?: UsersListRelationFilter
     refreshToken?: RefreshTokenListRelationFilter
+    resetToken?: ResetTokenListRelationFilter
   }, "id" | "email">
 
   export type UsersOrderByWithAggregationInput = {
@@ -13071,6 +14162,58 @@ export namespace Prisma {
     token?: StringWithAggregatesFilter<"RefreshToken"> | string
     userId?: IntWithAggregatesFilter<"RefreshToken"> | number
     createdAt?: DateTimeWithAggregatesFilter<"RefreshToken"> | Date | string
+  }
+
+  export type ResetTokenWhereInput = {
+    AND?: ResetTokenWhereInput | ResetTokenWhereInput[]
+    OR?: ResetTokenWhereInput[]
+    NOT?: ResetTokenWhereInput | ResetTokenWhereInput[]
+    id?: IntFilter<"ResetToken"> | number
+    token?: StringFilter<"ResetToken"> | string
+    userId?: IntFilter<"ResetToken"> | number
+    createdAt?: DateTimeFilter<"ResetToken"> | Date | string
+    user?: XOR<UsersScalarRelationFilter, UsersWhereInput>
+  }
+
+  export type ResetTokenOrderByWithRelationInput = {
+    id?: SortOrder
+    token?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+    user?: UsersOrderByWithRelationInput
+  }
+
+  export type ResetTokenWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    token?: string
+    AND?: ResetTokenWhereInput | ResetTokenWhereInput[]
+    OR?: ResetTokenWhereInput[]
+    NOT?: ResetTokenWhereInput | ResetTokenWhereInput[]
+    userId?: IntFilter<"ResetToken"> | number
+    createdAt?: DateTimeFilter<"ResetToken"> | Date | string
+    user?: XOR<UsersScalarRelationFilter, UsersWhereInput>
+  }, "id" | "token">
+
+  export type ResetTokenOrderByWithAggregationInput = {
+    id?: SortOrder
+    token?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+    _count?: ResetTokenCountOrderByAggregateInput
+    _avg?: ResetTokenAvgOrderByAggregateInput
+    _max?: ResetTokenMaxOrderByAggregateInput
+    _min?: ResetTokenMinOrderByAggregateInput
+    _sum?: ResetTokenSumOrderByAggregateInput
+  }
+
+  export type ResetTokenScalarWhereWithAggregatesInput = {
+    AND?: ResetTokenScalarWhereWithAggregatesInput | ResetTokenScalarWhereWithAggregatesInput[]
+    OR?: ResetTokenScalarWhereWithAggregatesInput[]
+    NOT?: ResetTokenScalarWhereWithAggregatesInput | ResetTokenScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ResetToken"> | number
+    token?: StringWithAggregatesFilter<"ResetToken"> | string
+    userId?: IntWithAggregatesFilter<"ResetToken"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"ResetToken"> | Date | string
   }
 
   export type RolesCreateInput = {
@@ -13684,6 +14827,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateInput = {
@@ -13714,6 +14858,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersUpdateInput = {
@@ -13743,6 +14888,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateInput = {
@@ -13773,6 +14919,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersCreateManyInput = {
@@ -13847,6 +14994,51 @@ export namespace Prisma {
   }
 
   export type RefreshTokenUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResetTokenCreateInput = {
+    token: string
+    createdAt?: Date | string
+    user: UsersCreateNestedOneWithoutResetTokenInput
+  }
+
+  export type ResetTokenUncheckedCreateInput = {
+    id?: number
+    token: string
+    userId: number
+    createdAt?: Date | string
+  }
+
+  export type ResetTokenUpdateInput = {
+    token?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UsersUpdateOneRequiredWithoutResetTokenNestedInput
+  }
+
+  export type ResetTokenUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResetTokenCreateManyInput = {
+    id?: number
+    token: string
+    userId: number
+    createdAt?: Date | string
+  }
+
+  export type ResetTokenUpdateManyMutationInput = {
+    token?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResetTokenUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
     token?: StringFieldUpdateOperationsInput | string
     userId?: IntFieldUpdateOperationsInput | number
@@ -14610,6 +15802,12 @@ export namespace Prisma {
     none?: RefreshTokenWhereInput
   }
 
+  export type ResetTokenListRelationFilter = {
+    every?: ResetTokenWhereInput
+    some?: ResetTokenWhereInput
+    none?: ResetTokenWhereInput
+  }
+
   export type ListingsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -14623,6 +15821,10 @@ export namespace Prisma {
   }
 
   export type RefreshTokenOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ResetTokenOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -14701,6 +15903,37 @@ export namespace Prisma {
   }
 
   export type RefreshTokenSumOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type ResetTokenCountOrderByAggregateInput = {
+    id?: SortOrder
+    token?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ResetTokenAvgOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type ResetTokenMaxOrderByAggregateInput = {
+    id?: SortOrder
+    token?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ResetTokenMinOrderByAggregateInput = {
+    id?: SortOrder
+    token?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ResetTokenSumOrderByAggregateInput = {
     id?: SortOrder
     userId?: SortOrder
   }
@@ -15427,6 +16660,13 @@ export namespace Prisma {
     connect?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
   }
 
+  export type ResetTokenCreateNestedManyWithoutUserInput = {
+    create?: XOR<ResetTokenCreateWithoutUserInput, ResetTokenUncheckedCreateWithoutUserInput> | ResetTokenCreateWithoutUserInput[] | ResetTokenUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ResetTokenCreateOrConnectWithoutUserInput | ResetTokenCreateOrConnectWithoutUserInput[]
+    createMany?: ResetTokenCreateManyUserInputEnvelope
+    connect?: ResetTokenWhereUniqueInput | ResetTokenWhereUniqueInput[]
+  }
+
   export type BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput = {
     create?: XOR<BookingsCreateWithoutCreatedByUserInput, BookingsUncheckedCreateWithoutCreatedByUserInput> | BookingsCreateWithoutCreatedByUserInput[] | BookingsUncheckedCreateWithoutCreatedByUserInput[]
     connectOrCreate?: BookingsCreateOrConnectWithoutCreatedByUserInput | BookingsCreateOrConnectWithoutCreatedByUserInput[]
@@ -15551,6 +16791,13 @@ export namespace Prisma {
     connectOrCreate?: RefreshTokenCreateOrConnectWithoutUserInput | RefreshTokenCreateOrConnectWithoutUserInput[]
     createMany?: RefreshTokenCreateManyUserInputEnvelope
     connect?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
+  }
+
+  export type ResetTokenUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ResetTokenCreateWithoutUserInput, ResetTokenUncheckedCreateWithoutUserInput> | ResetTokenCreateWithoutUserInput[] | ResetTokenUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ResetTokenCreateOrConnectWithoutUserInput | ResetTokenCreateOrConnectWithoutUserInput[]
+    createMany?: ResetTokenCreateManyUserInputEnvelope
+    connect?: ResetTokenWhereUniqueInput | ResetTokenWhereUniqueInput[]
   }
 
   export type BookingsUpdateManyWithoutCreatedByUserNestedInput = {
@@ -15825,6 +17072,20 @@ export namespace Prisma {
     deleteMany?: RefreshTokenScalarWhereInput | RefreshTokenScalarWhereInput[]
   }
 
+  export type ResetTokenUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ResetTokenCreateWithoutUserInput, ResetTokenUncheckedCreateWithoutUserInput> | ResetTokenCreateWithoutUserInput[] | ResetTokenUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ResetTokenCreateOrConnectWithoutUserInput | ResetTokenCreateOrConnectWithoutUserInput[]
+    upsert?: ResetTokenUpsertWithWhereUniqueWithoutUserInput | ResetTokenUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ResetTokenCreateManyUserInputEnvelope
+    set?: ResetTokenWhereUniqueInput | ResetTokenWhereUniqueInput[]
+    disconnect?: ResetTokenWhereUniqueInput | ResetTokenWhereUniqueInput[]
+    delete?: ResetTokenWhereUniqueInput | ResetTokenWhereUniqueInput[]
+    connect?: ResetTokenWhereUniqueInput | ResetTokenWhereUniqueInput[]
+    update?: ResetTokenUpdateWithWhereUniqueWithoutUserInput | ResetTokenUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ResetTokenUpdateManyWithWhereWithoutUserInput | ResetTokenUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ResetTokenScalarWhereInput | ResetTokenScalarWhereInput[]
+  }
+
   export type BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput = {
     create?: XOR<BookingsCreateWithoutCreatedByUserInput, BookingsUncheckedCreateWithoutCreatedByUserInput> | BookingsCreateWithoutCreatedByUserInput[] | BookingsUncheckedCreateWithoutCreatedByUserInput[]
     connectOrCreate?: BookingsCreateOrConnectWithoutCreatedByUserInput | BookingsCreateOrConnectWithoutCreatedByUserInput[]
@@ -16077,6 +17338,20 @@ export namespace Prisma {
     deleteMany?: RefreshTokenScalarWhereInput | RefreshTokenScalarWhereInput[]
   }
 
+  export type ResetTokenUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ResetTokenCreateWithoutUserInput, ResetTokenUncheckedCreateWithoutUserInput> | ResetTokenCreateWithoutUserInput[] | ResetTokenUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ResetTokenCreateOrConnectWithoutUserInput | ResetTokenCreateOrConnectWithoutUserInput[]
+    upsert?: ResetTokenUpsertWithWhereUniqueWithoutUserInput | ResetTokenUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ResetTokenCreateManyUserInputEnvelope
+    set?: ResetTokenWhereUniqueInput | ResetTokenWhereUniqueInput[]
+    disconnect?: ResetTokenWhereUniqueInput | ResetTokenWhereUniqueInput[]
+    delete?: ResetTokenWhereUniqueInput | ResetTokenWhereUniqueInput[]
+    connect?: ResetTokenWhereUniqueInput | ResetTokenWhereUniqueInput[]
+    update?: ResetTokenUpdateWithWhereUniqueWithoutUserInput | ResetTokenUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ResetTokenUpdateManyWithWhereWithoutUserInput | ResetTokenUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: ResetTokenScalarWhereInput | ResetTokenScalarWhereInput[]
+  }
+
   export type UsersCreateNestedOneWithoutRefreshTokenInput = {
     create?: XOR<UsersCreateWithoutRefreshTokenInput, UsersUncheckedCreateWithoutRefreshTokenInput>
     connectOrCreate?: UsersCreateOrConnectWithoutRefreshTokenInput
@@ -16089,6 +17364,20 @@ export namespace Prisma {
     upsert?: UsersUpsertWithoutRefreshTokenInput
     connect?: UsersWhereUniqueInput
     update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutRefreshTokenInput, UsersUpdateWithoutRefreshTokenInput>, UsersUncheckedUpdateWithoutRefreshTokenInput>
+  }
+
+  export type UsersCreateNestedOneWithoutResetTokenInput = {
+    create?: XOR<UsersCreateWithoutResetTokenInput, UsersUncheckedCreateWithoutResetTokenInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutResetTokenInput
+    connect?: UsersWhereUniqueInput
+  }
+
+  export type UsersUpdateOneRequiredWithoutResetTokenNestedInput = {
+    create?: XOR<UsersCreateWithoutResetTokenInput, UsersUncheckedCreateWithoutResetTokenInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutResetTokenInput
+    upsert?: UsersUpsertWithoutResetTokenInput
+    connect?: UsersWhereUniqueInput
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutResetTokenInput, UsersUpdateWithoutResetTokenInput>, UsersUncheckedUpdateWithoutResetTokenInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -16410,6 +17699,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutCreatedRolesInput = {
@@ -16439,6 +17729,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutCreatedRolesInput = {
@@ -16472,6 +17763,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutUpdatedRolesInput = {
@@ -16501,6 +17793,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutUpdatedRolesInput = {
@@ -16571,6 +17864,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutCreatedRolesInput = {
@@ -16600,6 +17894,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUpsertWithoutUpdatedRolesInput = {
@@ -16639,6 +17934,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutUpdatedRolesInput = {
@@ -16668,6 +17964,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserRoleUpsertWithWhereUniqueWithoutRoleInput = {
@@ -16826,6 +18123,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutCreatedBookingsInput = {
@@ -16855,6 +18153,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutCreatedBookingsInput = {
@@ -16936,6 +18235,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutUpdatedBookingsInput = {
@@ -16965,6 +18265,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutUpdatedBookingsInput = {
@@ -16998,6 +18299,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutUserBookingsInput = {
@@ -17027,6 +18329,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutUserBookingsInput = {
@@ -17071,6 +18374,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutCreatedBookingsInput = {
@@ -17100,6 +18404,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ListingsUpsertWithoutBookingsInput = {
@@ -17193,6 +18498,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutUpdatedBookingsInput = {
@@ -17222,6 +18528,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUpsertWithoutUserBookingsInput = {
@@ -17261,6 +18568,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutUserBookingsInput = {
@@ -17290,6 +18598,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersCreateWithoutCreatedListingImagesInput = {
@@ -17318,6 +18627,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutCreatedListingImagesInput = {
@@ -17347,6 +18657,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutCreatedListingImagesInput = {
@@ -17428,6 +18739,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutUpdatedListingImagesInput = {
@@ -17457,6 +18769,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutUpdatedListingImagesInput = {
@@ -17501,6 +18814,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutCreatedListingImagesInput = {
@@ -17530,6 +18844,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ListingsUpsertWithoutImagesInput = {
@@ -17623,6 +18938,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutUpdatedListingImagesInput = {
@@ -17652,6 +18968,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type AvailabilityCreateWithoutListingInput = {
@@ -17775,6 +19092,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutCreatedListingsInput = {
@@ -17804,6 +19122,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutCreatedListingsInput = {
@@ -17837,6 +19156,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutUpdatedListingsInput = {
@@ -17866,6 +19186,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutUpdatedListingsInput = {
@@ -18035,6 +19356,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutCreatedListingsInput = {
@@ -18064,6 +19386,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUpsertWithoutUpdatedListingsInput = {
@@ -18103,6 +19426,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutUpdatedListingsInput = {
@@ -18132,6 +19456,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ReviewsUpsertWithWhereUniqueWithoutListingInput = {
@@ -18191,6 +19516,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutCreatedReviewsInput = {
@@ -18220,6 +19546,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutCreatedReviewsInput = {
@@ -18301,6 +19628,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutUpdatedReviewsInput = {
@@ -18330,6 +19658,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutUpdatedReviewsInput = {
@@ -18363,6 +19692,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutUserReviewsInput = {
@@ -18392,6 +19722,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutUserReviewsInput = {
@@ -18436,6 +19767,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutCreatedReviewsInput = {
@@ -18465,6 +19797,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ListingsUpsertWithoutReviewsInput = {
@@ -18558,6 +19891,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutUpdatedReviewsInput = {
@@ -18587,6 +19921,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUpsertWithoutUserReviewsInput = {
@@ -18626,6 +19961,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutUserReviewsInput = {
@@ -18655,6 +19991,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersCreateWithoutCreatedUserRolesInput = {
@@ -18683,6 +20020,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutCreatedUserRolesInput = {
@@ -18712,6 +20050,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutCreatedUserRolesInput = {
@@ -18767,6 +20106,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutUpdatedUserRolesInput = {
@@ -18796,6 +20136,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutUpdatedUserRolesInput = {
@@ -18829,6 +20170,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutUserRolesInput = {
@@ -18858,6 +20200,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutUserRolesInput = {
@@ -18902,6 +20245,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutCreatedUserRolesInput = {
@@ -18931,6 +20275,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type RolesUpsertWithoutUserRolesInput = {
@@ -18998,6 +20343,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutUpdatedUserRolesInput = {
@@ -19027,6 +20373,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUpsertWithoutUserRolesInput = {
@@ -19066,6 +20413,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutUserRolesInput = {
@@ -19095,6 +20443,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type BookingsCreateWithoutCreatedByUserInput = {
@@ -19621,6 +20970,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutCreatedUsersInput = {
@@ -19650,6 +21000,7 @@ export namespace Prisma {
     userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutCreatedUsersInput = {
@@ -19683,6 +21034,7 @@ export namespace Prisma {
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutCreatedByUserInput = {
@@ -19712,6 +21064,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutCreatedByUserInput = {
@@ -19750,6 +21103,7 @@ export namespace Prisma {
     createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutUpdatedUsersInput = {
@@ -19779,6 +21133,7 @@ export namespace Prisma {
     userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutUpdatedUsersInput = {
@@ -19812,6 +21167,7 @@ export namespace Prisma {
     createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutUpdatedByUserInput = {
@@ -19841,6 +21197,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
     refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutUpdatedByUserInput = {
@@ -19871,6 +21228,27 @@ export namespace Prisma {
 
   export type RefreshTokenCreateManyUserInputEnvelope = {
     data: RefreshTokenCreateManyUserInput | RefreshTokenCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ResetTokenCreateWithoutUserInput = {
+    token: string
+    createdAt?: Date | string
+  }
+
+  export type ResetTokenUncheckedCreateWithoutUserInput = {
+    id?: number
+    token: string
+    createdAt?: Date | string
+  }
+
+  export type ResetTokenCreateOrConnectWithoutUserInput = {
+    where: ResetTokenWhereUniqueInput
+    create: XOR<ResetTokenCreateWithoutUserInput, ResetTokenUncheckedCreateWithoutUserInput>
+  }
+
+  export type ResetTokenCreateManyUserInputEnvelope = {
+    data: ResetTokenCreateManyUserInput | ResetTokenCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
@@ -20185,6 +21563,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutCreatedUsersInput = {
@@ -20214,6 +21593,7 @@ export namespace Prisma {
     userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUpsertWithWhereUniqueWithoutCreatedByUserInput = {
@@ -20284,6 +21664,7 @@ export namespace Prisma {
     createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutUpdatedUsersInput = {
@@ -20313,6 +21694,7 @@ export namespace Prisma {
     userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUpsertWithWhereUniqueWithoutUpdatedByUserInput = {
@@ -20357,6 +21739,32 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"RefreshToken"> | Date | string
   }
 
+  export type ResetTokenUpsertWithWhereUniqueWithoutUserInput = {
+    where: ResetTokenWhereUniqueInput
+    update: XOR<ResetTokenUpdateWithoutUserInput, ResetTokenUncheckedUpdateWithoutUserInput>
+    create: XOR<ResetTokenCreateWithoutUserInput, ResetTokenUncheckedCreateWithoutUserInput>
+  }
+
+  export type ResetTokenUpdateWithWhereUniqueWithoutUserInput = {
+    where: ResetTokenWhereUniqueInput
+    data: XOR<ResetTokenUpdateWithoutUserInput, ResetTokenUncheckedUpdateWithoutUserInput>
+  }
+
+  export type ResetTokenUpdateManyWithWhereWithoutUserInput = {
+    where: ResetTokenScalarWhereInput
+    data: XOR<ResetTokenUpdateManyMutationInput, ResetTokenUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type ResetTokenScalarWhereInput = {
+    AND?: ResetTokenScalarWhereInput | ResetTokenScalarWhereInput[]
+    OR?: ResetTokenScalarWhereInput[]
+    NOT?: ResetTokenScalarWhereInput | ResetTokenScalarWhereInput[]
+    id?: IntFilter<"ResetToken"> | number
+    token?: StringFilter<"ResetToken"> | string
+    userId?: IntFilter<"ResetToken"> | number
+    createdAt?: DateTimeFilter<"ResetToken"> | Date | string
+  }
+
   export type UsersCreateWithoutRefreshTokenInput = {
     name: string
     email: string
@@ -20383,6 +21791,7 @@ export namespace Prisma {
     createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
     updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    resetToken?: ResetTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateWithoutRefreshTokenInput = {
@@ -20412,6 +21821,7 @@ export namespace Prisma {
     userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
     createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
     updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    resetToken?: ResetTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersCreateOrConnectWithoutRefreshTokenInput = {
@@ -20456,6 +21866,7 @@ export namespace Prisma {
     createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutRefreshTokenInput = {
@@ -20485,6 +21896,141 @@ export namespace Prisma {
     userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
+  }
+
+  export type UsersCreateWithoutResetTokenInput = {
+    name: string
+    email: string
+    password: string
+    profilePicture?: string | null
+    createdAt?: Date | string | null
+    updatedAt?: Date | string | null
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    refreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
+  }
+
+  export type UsersUncheckedCreateWithoutResetTokenInput = {
+    id?: number
+    name: string
+    email: string
+    password: string
+    profilePicture?: string | null
+    createdAt?: Date | string | null
+    createdBy?: number | null
+    updatedAt?: Date | string | null
+    updatedBy?: number | null
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    refreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
+  }
+
+  export type UsersCreateOrConnectWithoutResetTokenInput = {
+    where: UsersWhereUniqueInput
+    create: XOR<UsersCreateWithoutResetTokenInput, UsersUncheckedCreateWithoutResetTokenInput>
+  }
+
+  export type UsersUpsertWithoutResetTokenInput = {
+    update: XOR<UsersUpdateWithoutResetTokenInput, UsersUncheckedUpdateWithoutResetTokenInput>
+    create: XOR<UsersCreateWithoutResetTokenInput, UsersUncheckedCreateWithoutResetTokenInput>
+    where?: UsersWhereInput
+  }
+
+  export type UsersUpdateToOneWithWhereWithoutResetTokenInput = {
+    where?: UsersWhereInput
+    data: XOR<UsersUpdateWithoutResetTokenInput, UsersUncheckedUpdateWithoutResetTokenInput>
+  }
+
+  export type UsersUpdateWithoutResetTokenInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    profilePicture?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+  }
+
+  export type UsersUncheckedUpdateWithoutResetTokenInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    profilePicture?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdBy?: NullableIntFieldUpdateOperationsInput | number | null
+    updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updatedBy?: NullableIntFieldUpdateOperationsInput | number | null
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserRoleCreateManyRoleInput = {
@@ -20888,6 +22434,12 @@ export namespace Prisma {
   }
 
   export type RefreshTokenCreateManyUserInput = {
+    id?: number
+    token: string
+    createdAt?: Date | string
+  }
+
+  export type ResetTokenCreateManyUserInput = {
     id?: number
     token: string
     createdAt?: Date | string
@@ -21437,6 +22989,7 @@ export namespace Prisma {
     updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutCreatedByUserInput = {
@@ -21466,6 +23019,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateManyWithoutCreatedByUserInput = {
@@ -21505,6 +23059,7 @@ export namespace Prisma {
     createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateWithoutUpdatedByUserInput = {
@@ -21534,6 +23089,7 @@ export namespace Prisma {
     createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
     updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
+    resetToken?: ResetTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateManyWithoutUpdatedByUserInput = {
@@ -21559,6 +23115,23 @@ export namespace Prisma {
   }
 
   export type RefreshTokenUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResetTokenUpdateWithoutUserInput = {
+    token?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResetTokenUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ResetTokenUncheckedUpdateManyWithoutUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     token?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string

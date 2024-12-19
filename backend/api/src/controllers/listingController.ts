@@ -52,7 +52,7 @@ const createListing = async (req: Request, res: Response): Promise<void> => {
       res.status(401).json({ error: 'Utilisateur non authentifié' });
       return;
     }
-
+    console.log(req.body);
     // Récupération des images
     const files = req.files as Express.Multer.File[];
     const images = files.map((file, index) => ({
@@ -72,6 +72,7 @@ const createListing = async (req: Request, res: Response): Promise<void> => {
       ...req.body,
       images,
       availabilities,
+      createdBy: user.id,
     };
     const newListing = await listingService.createListing(listingData);
 
