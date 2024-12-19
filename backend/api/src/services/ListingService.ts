@@ -52,7 +52,7 @@ export class ListingService {
 
     // Générer les URLs signées pour les images
     for (const listing of listings) {
-      for (const image of listing.listingImages) {
+      for (const image of listing.images) {
         if (image.url) {
           image.url = await generatePresignedUrl(image.url);
         }
@@ -88,7 +88,7 @@ export class ListingService {
 
     const listing = await this.repository.create(listingData);
 
-    for (const image of listing.listingImages) {
+    for (const image of listing.images) {
       if (image.url) {
         image.url = await generatePresignedUrl(image.url);
       }
@@ -102,7 +102,7 @@ export class ListingService {
 
     // Générer les URLs signées pour chaque annonce
     for (const listing of listings) {
-      for (const image of listing.listingImages) {
+        for (const image of listing.images) {
         if (image.url) {
           image.url = await generatePresignedUrl(image.url);
         }
@@ -132,7 +132,7 @@ export class ListingService {
       return null;
     }
     // Générer les URLs signées pour les images
-    for (const image of listing.listingImages) {
+    for (const image of listing.images) {
       if (image.url) {
         image.url = await generatePresignedUrl(image.url);
       }
@@ -166,7 +166,7 @@ export class ListingService {
 
     // Générer les URLs signées pour chaque annonce
     for (const listing of listings.data) {
-      for (const image of listing.listingImages) {
+      for (const image of listing.images) {
         if (image.url) {
           image.url = await generatePresignedUrl(image.url);
         }

@@ -1607,14 +1607,14 @@ export namespace Prisma {
   export type ListingsCountOutputType = {
     availability: number
     bookings: number
-    listingImages: number
+    images: number
     reviews: number
   }
 
   export type ListingsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     availability?: boolean | ListingsCountOutputTypeCountAvailabilityArgs
     bookings?: boolean | ListingsCountOutputTypeCountBookingsArgs
-    listingImages?: boolean | ListingsCountOutputTypeCountListingImagesArgs
+    images?: boolean | ListingsCountOutputTypeCountImagesArgs
     reviews?: boolean | ListingsCountOutputTypeCountReviewsArgs
   }
 
@@ -1646,7 +1646,7 @@ export namespace Prisma {
   /**
    * ListingsCountOutputType without action
    */
-  export type ListingsCountOutputTypeCountListingImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ListingsCountOutputTypeCountImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ListingImagesWhereInput
   }
 
@@ -6443,7 +6443,7 @@ export namespace Prisma {
     capacity?: boolean
     availability?: boolean | Listings$availabilityArgs<ExtArgs>
     bookings?: boolean | Listings$bookingsArgs<ExtArgs>
-    listingImages?: boolean | Listings$listingImagesArgs<ExtArgs>
+    images?: boolean | Listings$imagesArgs<ExtArgs>
     createdByUser?: boolean | Listings$createdByUserArgs<ExtArgs>
     updatedByUser?: boolean | Listings$updatedByUserArgs<ExtArgs>
     reviews?: boolean | Listings$reviewsArgs<ExtArgs>
@@ -6493,7 +6493,7 @@ export namespace Prisma {
   export type ListingsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     availability?: boolean | Listings$availabilityArgs<ExtArgs>
     bookings?: boolean | Listings$bookingsArgs<ExtArgs>
-    listingImages?: boolean | Listings$listingImagesArgs<ExtArgs>
+    images?: boolean | Listings$imagesArgs<ExtArgs>
     createdByUser?: boolean | Listings$createdByUserArgs<ExtArgs>
     updatedByUser?: boolean | Listings$updatedByUserArgs<ExtArgs>
     reviews?: boolean | Listings$reviewsArgs<ExtArgs>
@@ -6509,7 +6509,7 @@ export namespace Prisma {
     objects: {
       availability: Prisma.$AvailabilityPayload<ExtArgs>[]
       bookings: Prisma.$BookingsPayload<ExtArgs>[]
-      listingImages: Prisma.$ListingImagesPayload<ExtArgs>[]
+      images: Prisma.$ListingImagesPayload<ExtArgs>[]
       createdByUser: Prisma.$UsersPayload<ExtArgs> | null
       updatedByUser: Prisma.$UsersPayload<ExtArgs> | null
       reviews: Prisma.$ReviewsPayload<ExtArgs>[]
@@ -6897,7 +6897,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     availability<T extends Listings$availabilityArgs<ExtArgs> = {}>(args?: Subset<T, Listings$availabilityArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvailabilityPayload<ExtArgs>, T, "findMany"> | Null>
     bookings<T extends Listings$bookingsArgs<ExtArgs> = {}>(args?: Subset<T, Listings$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingsPayload<ExtArgs>, T, "findMany"> | Null>
-    listingImages<T extends Listings$listingImagesArgs<ExtArgs> = {}>(args?: Subset<T, Listings$listingImagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ListingImagesPayload<ExtArgs>, T, "findMany"> | Null>
+    images<T extends Listings$imagesArgs<ExtArgs> = {}>(args?: Subset<T, Listings$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ListingImagesPayload<ExtArgs>, T, "findMany"> | Null>
     createdByUser<T extends Listings$createdByUserArgs<ExtArgs> = {}>(args?: Subset<T, Listings$createdByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     updatedByUser<T extends Listings$updatedByUserArgs<ExtArgs> = {}>(args?: Subset<T, Listings$updatedByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     reviews<T extends Listings$reviewsArgs<ExtArgs> = {}>(args?: Subset<T, Listings$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewsPayload<ExtArgs>, T, "findMany"> | Null>
@@ -7304,9 +7304,9 @@ export namespace Prisma {
   }
 
   /**
-   * Listings.listingImages
+   * Listings.images
    */
-  export type Listings$listingImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Listings$imagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the ListingImages
      */
@@ -12623,7 +12623,7 @@ export namespace Prisma {
     capacity?: IntNullableFilter<"Listings"> | number | null
     availability?: AvailabilityListRelationFilter
     bookings?: BookingsListRelationFilter
-    listingImages?: ListingImagesListRelationFilter
+    images?: ListingImagesListRelationFilter
     createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     reviews?: ReviewsListRelationFilter
@@ -12648,7 +12648,7 @@ export namespace Prisma {
     capacity?: SortOrderInput | SortOrder
     availability?: AvailabilityOrderByRelationAggregateInput
     bookings?: BookingsOrderByRelationAggregateInput
-    listingImages?: ListingImagesOrderByRelationAggregateInput
+    images?: ListingImagesOrderByRelationAggregateInput
     createdByUser?: UsersOrderByWithRelationInput
     updatedByUser?: UsersOrderByWithRelationInput
     reviews?: ReviewsOrderByRelationAggregateInput
@@ -12677,7 +12677,7 @@ export namespace Prisma {
     capacity?: IntNullableFilter<"Listings"> | number | null
     availability?: AvailabilityListRelationFilter
     bookings?: BookingsListRelationFilter
-    listingImages?: ListingImagesListRelationFilter
+    images?: ListingImagesListRelationFilter
     createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     reviews?: ReviewsListRelationFilter
@@ -13306,7 +13306,7 @@ export namespace Prisma {
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     createdByUser?: UsersCreateNestedOneWithoutCreatedListingImagesInput
-    listing?: ListingsCreateNestedOneWithoutListingImagesInput
+    listing?: ListingsCreateNestedOneWithoutImagesInput
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingImagesInput
   }
 
@@ -13329,7 +13329,7 @@ export namespace Prisma {
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdByUser?: UsersUpdateOneWithoutCreatedListingImagesNestedInput
-    listing?: ListingsUpdateOneWithoutListingImagesNestedInput
+    listing?: ListingsUpdateOneWithoutImagesNestedInput
     updatedByUser?: UsersUpdateOneWithoutUpdatedListingImagesNestedInput
   }
 
@@ -13393,7 +13393,7 @@ export namespace Prisma {
     capacity?: number | null
     availability?: AvailabilityCreateNestedManyWithoutListingInput
     bookings?: BookingsCreateNestedManyWithoutListingInput
-    listingImages?: ListingImagesCreateNestedManyWithoutListingInput
+    images?: ListingImagesCreateNestedManyWithoutListingInput
     createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
     reviews?: ReviewsCreateNestedManyWithoutListingInput
@@ -13418,7 +13418,7 @@ export namespace Prisma {
     capacity?: number | null
     availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
     bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
-    listingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
+    images?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
@@ -13438,7 +13438,7 @@ export namespace Prisma {
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     availability?: AvailabilityUpdateManyWithoutListingNestedInput
     bookings?: BookingsUpdateManyWithoutListingNestedInput
-    listingImages?: ListingImagesUpdateManyWithoutListingNestedInput
+    images?: ListingImagesUpdateManyWithoutListingNestedInput
     createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
     updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
     reviews?: ReviewsUpdateManyWithoutListingNestedInput
@@ -13463,7 +13463,7 @@ export namespace Prisma {
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
     bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
-    listingImages?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
+    images?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
 
@@ -14895,9 +14895,9 @@ export namespace Prisma {
     connect?: UsersWhereUniqueInput
   }
 
-  export type ListingsCreateNestedOneWithoutListingImagesInput = {
-    create?: XOR<ListingsCreateWithoutListingImagesInput, ListingsUncheckedCreateWithoutListingImagesInput>
-    connectOrCreate?: ListingsCreateOrConnectWithoutListingImagesInput
+  export type ListingsCreateNestedOneWithoutImagesInput = {
+    create?: XOR<ListingsCreateWithoutImagesInput, ListingsUncheckedCreateWithoutImagesInput>
+    connectOrCreate?: ListingsCreateOrConnectWithoutImagesInput
     connect?: ListingsWhereUniqueInput
   }
 
@@ -14917,14 +14917,14 @@ export namespace Prisma {
     update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutCreatedListingImagesInput, UsersUpdateWithoutCreatedListingImagesInput>, UsersUncheckedUpdateWithoutCreatedListingImagesInput>
   }
 
-  export type ListingsUpdateOneWithoutListingImagesNestedInput = {
-    create?: XOR<ListingsCreateWithoutListingImagesInput, ListingsUncheckedCreateWithoutListingImagesInput>
-    connectOrCreate?: ListingsCreateOrConnectWithoutListingImagesInput
-    upsert?: ListingsUpsertWithoutListingImagesInput
+  export type ListingsUpdateOneWithoutImagesNestedInput = {
+    create?: XOR<ListingsCreateWithoutImagesInput, ListingsUncheckedCreateWithoutImagesInput>
+    connectOrCreate?: ListingsCreateOrConnectWithoutImagesInput
+    upsert?: ListingsUpsertWithoutImagesInput
     disconnect?: ListingsWhereInput | boolean
     delete?: ListingsWhereInput | boolean
     connect?: ListingsWhereUniqueInput
-    update?: XOR<XOR<ListingsUpdateToOneWithWhereWithoutListingImagesInput, ListingsUpdateWithoutListingImagesInput>, ListingsUncheckedUpdateWithoutListingImagesInput>
+    update?: XOR<XOR<ListingsUpdateToOneWithWhereWithoutImagesInput, ListingsUpdateWithoutImagesInput>, ListingsUncheckedUpdateWithoutImagesInput>
   }
 
   export type UsersUpdateOneWithoutUpdatedListingImagesNestedInput = {
@@ -16713,7 +16713,7 @@ export namespace Prisma {
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
     bookings?: BookingsCreateNestedManyWithoutListingInput
-    listingImages?: ListingImagesCreateNestedManyWithoutListingInput
+    images?: ListingImagesCreateNestedManyWithoutListingInput
     createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
     reviews?: ReviewsCreateNestedManyWithoutListingInput
@@ -16737,7 +16737,7 @@ export namespace Prisma {
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
     bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
-    listingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
+    images?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
@@ -16772,7 +16772,7 @@ export namespace Prisma {
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     bookings?: BookingsUpdateManyWithoutListingNestedInput
-    listingImages?: ListingImagesUpdateManyWithoutListingNestedInput
+    images?: ListingImagesUpdateManyWithoutListingNestedInput
     createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
     updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
     reviews?: ReviewsUpdateManyWithoutListingNestedInput
@@ -16796,7 +16796,7 @@ export namespace Prisma {
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
-    listingImages?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
+    images?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
 
@@ -16877,7 +16877,7 @@ export namespace Prisma {
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
     availability?: AvailabilityCreateNestedManyWithoutListingInput
-    listingImages?: ListingImagesCreateNestedManyWithoutListingInput
+    images?: ListingImagesCreateNestedManyWithoutListingInput
     createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
     reviews?: ReviewsCreateNestedManyWithoutListingInput
@@ -16901,7 +16901,7 @@ export namespace Prisma {
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
     availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
-    listingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
+    images?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
@@ -17128,7 +17128,7 @@ export namespace Prisma {
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     availability?: AvailabilityUpdateManyWithoutListingNestedInput
-    listingImages?: ListingImagesUpdateManyWithoutListingNestedInput
+    images?: ListingImagesUpdateManyWithoutListingNestedInput
     createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
     updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
     reviews?: ReviewsUpdateManyWithoutListingNestedInput
@@ -17152,7 +17152,7 @@ export namespace Prisma {
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
-    listingImages?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
+    images?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
 
@@ -17354,7 +17354,7 @@ export namespace Prisma {
     create: XOR<UsersCreateWithoutCreatedListingImagesInput, UsersUncheckedCreateWithoutCreatedListingImagesInput>
   }
 
-  export type ListingsCreateWithoutListingImagesInput = {
+  export type ListingsCreateWithoutImagesInput = {
     userId: number
     title: string
     description?: string | null
@@ -17375,7 +17375,7 @@ export namespace Prisma {
     reviews?: ReviewsCreateNestedManyWithoutListingInput
   }
 
-  export type ListingsUncheckedCreateWithoutListingImagesInput = {
+  export type ListingsUncheckedCreateWithoutImagesInput = {
     id?: number
     userId: number
     title: string
@@ -17397,9 +17397,9 @@ export namespace Prisma {
     reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
-  export type ListingsCreateOrConnectWithoutListingImagesInput = {
+  export type ListingsCreateOrConnectWithoutImagesInput = {
     where: ListingsWhereUniqueInput
-    create: XOR<ListingsCreateWithoutListingImagesInput, ListingsUncheckedCreateWithoutListingImagesInput>
+    create: XOR<ListingsCreateWithoutImagesInput, ListingsUncheckedCreateWithoutImagesInput>
   }
 
   export type UsersCreateWithoutUpdatedListingImagesInput = {
@@ -17532,18 +17532,18 @@ export namespace Prisma {
     refreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type ListingsUpsertWithoutListingImagesInput = {
-    update: XOR<ListingsUpdateWithoutListingImagesInput, ListingsUncheckedUpdateWithoutListingImagesInput>
-    create: XOR<ListingsCreateWithoutListingImagesInput, ListingsUncheckedCreateWithoutListingImagesInput>
+  export type ListingsUpsertWithoutImagesInput = {
+    update: XOR<ListingsUpdateWithoutImagesInput, ListingsUncheckedUpdateWithoutImagesInput>
+    create: XOR<ListingsCreateWithoutImagesInput, ListingsUncheckedCreateWithoutImagesInput>
     where?: ListingsWhereInput
   }
 
-  export type ListingsUpdateToOneWithWhereWithoutListingImagesInput = {
+  export type ListingsUpdateToOneWithWhereWithoutImagesInput = {
     where?: ListingsWhereInput
-    data: XOR<ListingsUpdateWithoutListingImagesInput, ListingsUncheckedUpdateWithoutListingImagesInput>
+    data: XOR<ListingsUpdateWithoutImagesInput, ListingsUncheckedUpdateWithoutImagesInput>
   }
 
-  export type ListingsUpdateWithoutListingImagesInput = {
+  export type ListingsUpdateWithoutImagesInput = {
     userId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -17564,7 +17564,7 @@ export namespace Prisma {
     reviews?: ReviewsUpdateManyWithoutListingNestedInput
   }
 
-  export type ListingsUncheckedUpdateWithoutListingImagesInput = {
+  export type ListingsUncheckedUpdateWithoutImagesInput = {
     id?: IntFieldUpdateOperationsInput | number
     userId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
@@ -18243,7 +18243,7 @@ export namespace Prisma {
     capacity?: number | null
     availability?: AvailabilityCreateNestedManyWithoutListingInput
     bookings?: BookingsCreateNestedManyWithoutListingInput
-    listingImages?: ListingImagesCreateNestedManyWithoutListingInput
+    images?: ListingImagesCreateNestedManyWithoutListingInput
     createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
   }
@@ -18267,7 +18267,7 @@ export namespace Prisma {
     capacity?: number | null
     availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
     bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
-    listingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
+    images?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
   }
 
   export type ListingsCreateOrConnectWithoutReviewsInput = {
@@ -18494,7 +18494,7 @@ export namespace Prisma {
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     availability?: AvailabilityUpdateManyWithoutListingNestedInput
     bookings?: BookingsUpdateManyWithoutListingNestedInput
-    listingImages?: ListingImagesUpdateManyWithoutListingNestedInput
+    images?: ListingImagesUpdateManyWithoutListingNestedInput
     createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
     updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
   }
@@ -18518,7 +18518,7 @@ export namespace Prisma {
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
     bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
-    listingImages?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
+    images?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
   }
 
   export type UsersUpsertWithoutUpdatedReviewsInput = {
@@ -19208,7 +19208,7 @@ export namespace Prisma {
     order?: number | null
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
-    listing?: ListingsCreateNestedOneWithoutListingImagesInput
+    listing?: ListingsCreateNestedOneWithoutImagesInput
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingImagesInput
   }
 
@@ -19240,7 +19240,7 @@ export namespace Prisma {
     createdAt?: Date | string | null
     updatedAt?: Date | string | null
     createdByUser?: UsersCreateNestedOneWithoutCreatedListingImagesInput
-    listing?: ListingsCreateNestedOneWithoutListingImagesInput
+    listing?: ListingsCreateNestedOneWithoutImagesInput
   }
 
   export type ListingImagesUncheckedCreateWithoutUpdatedByUserInput = {
@@ -19280,7 +19280,7 @@ export namespace Prisma {
     capacity?: number | null
     availability?: AvailabilityCreateNestedManyWithoutListingInput
     bookings?: BookingsCreateNestedManyWithoutListingInput
-    listingImages?: ListingImagesCreateNestedManyWithoutListingInput
+    images?: ListingImagesCreateNestedManyWithoutListingInput
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
     reviews?: ReviewsCreateNestedManyWithoutListingInput
   }
@@ -19303,7 +19303,7 @@ export namespace Prisma {
     capacity?: number | null
     availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
     bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
-    listingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
+    images?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
@@ -19333,7 +19333,7 @@ export namespace Prisma {
     capacity?: number | null
     availability?: AvailabilityCreateNestedManyWithoutListingInput
     bookings?: BookingsCreateNestedManyWithoutListingInput
-    listingImages?: ListingImagesCreateNestedManyWithoutListingInput
+    images?: ListingImagesCreateNestedManyWithoutListingInput
     createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
     reviews?: ReviewsCreateNestedManyWithoutListingInput
   }
@@ -19356,7 +19356,7 @@ export namespace Prisma {
     capacity?: number | null
     availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
     bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
-    listingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
+    images?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
@@ -21013,7 +21013,7 @@ export namespace Prisma {
     order?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    listing?: ListingsUpdateOneWithoutListingImagesNestedInput
+    listing?: ListingsUpdateOneWithoutImagesNestedInput
     updatedByUser?: UsersUpdateOneWithoutUpdatedListingImagesNestedInput
   }
 
@@ -21046,7 +21046,7 @@ export namespace Prisma {
     createdAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdByUser?: UsersUpdateOneWithoutCreatedListingImagesNestedInput
-    listing?: ListingsUpdateOneWithoutListingImagesNestedInput
+    listing?: ListingsUpdateOneWithoutImagesNestedInput
   }
 
   export type ListingImagesUncheckedUpdateWithoutUpdatedByUserInput = {
@@ -21087,7 +21087,7 @@ export namespace Prisma {
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     availability?: AvailabilityUpdateManyWithoutListingNestedInput
     bookings?: BookingsUpdateManyWithoutListingNestedInput
-    listingImages?: ListingImagesUpdateManyWithoutListingNestedInput
+    images?: ListingImagesUpdateManyWithoutListingNestedInput
     updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
     reviews?: ReviewsUpdateManyWithoutListingNestedInput
   }
@@ -21110,7 +21110,7 @@ export namespace Prisma {
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
     bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
-    listingImages?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
+    images?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
 
@@ -21148,7 +21148,7 @@ export namespace Prisma {
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     availability?: AvailabilityUpdateManyWithoutListingNestedInput
     bookings?: BookingsUpdateManyWithoutListingNestedInput
-    listingImages?: ListingImagesUpdateManyWithoutListingNestedInput
+    images?: ListingImagesUpdateManyWithoutListingNestedInput
     createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
     reviews?: ReviewsUpdateManyWithoutListingNestedInput
   }
@@ -21171,7 +21171,7 @@ export namespace Prisma {
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
     availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
     bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
-    listingImages?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
+    images?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
 

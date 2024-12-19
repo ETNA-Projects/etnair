@@ -85,7 +85,7 @@ model Listings {
   capacity      Int?
   availability  Availability[]
   bookings      Bookings[]
-  listingImages ListingImages[]
+  images        ListingImages[]
   createdByUser Users?          @relation("ListingsCreatedByToUsers", fields: [createdBy], references: [id], onDelete: NoAction, onUpdate: NoAction)
   updatedByUser Users?          @relation("ListingsUpdatedByToUsers", fields: [updatedBy], references: [id], onDelete: NoAction, onUpdate: NoAction)
   reviews       Reviews[]

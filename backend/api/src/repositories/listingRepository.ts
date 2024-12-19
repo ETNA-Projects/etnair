@@ -63,7 +63,7 @@ export class ListingRepository {
         availability: {
           select: availabilitySelect,
         },
-        listingImages: {
+        images: {
           select: imageListingSelect,
         },
         bookings: true,
@@ -92,7 +92,7 @@ export class ListingRepository {
         availability: {
           select: availabilitySelect,
         },
-        listingImages: {
+        images: {
           select: imageListingSelect,
         },
         bookings: true,
@@ -123,7 +123,7 @@ export class ListingRepository {
         availability: {
           select: availabilitySelect,
         },
-        listingImages: {
+        images: {
           select: imageListingSelect,
         },
         bookings: true,
@@ -175,7 +175,7 @@ export class ListingRepository {
             endDate: availability.endDate,
           })),
         },
-        listingImages: {
+        images: {
           create: data.images.map((image) => ({
             url: image.url,
             description: image.description,
@@ -202,7 +202,7 @@ export class ListingRepository {
         availability: {
           select: availabilitySelect,
         },
-        listingImages: {
+        images: {
           select: imageListingSelect,
         },
       },
@@ -270,7 +270,7 @@ export class ListingRepository {
           availability: {
             select: availabilitySelect,
           },
-          listingImages: {
+          images: {
             select: imageListingSelect,
           },
         },
@@ -320,7 +320,7 @@ export class ListingRepository {
         availability: {
           select: availabilitySelect,
         },
-        listingImages: {
+        images: {
           select: imageListingSelect,
         },
         bookings: true,
@@ -362,7 +362,7 @@ export class ListingRepository {
         availability: {
           select: availabilitySelect,
         },
-        listingImages: {
+        images: {
           select: imageListingSelect,
         },
         bookings: true,
@@ -470,7 +470,7 @@ async searchWithFilters(
         availability: {
           select: availabilitySelect,
         },
-        listingImages: {
+        images: {
           select: imageListingSelect,
         },
         bookings: true,
