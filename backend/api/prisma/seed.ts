@@ -160,9 +160,9 @@ async function seedDatabase() {
       );
 
       // Générer les dates en s'assurant que endDate > startDate
-      const startDate = faker.date.future();
+      var startDate = faker.date.future();
       // Ajoute une durée aléatoire entre 1 et 14 jours
-      const endDate = new Date(startDate);
+      var endDate = new Date(startDate);
       endDate.setDate(
         endDate.getDate() + faker.number.int({ min: 1, max: 14 })
       );
@@ -179,6 +179,17 @@ async function seedDatabase() {
             'cancelled',
           ]) as bookingstatus,
           // Optionnel: vous pouvez attribuer createdBy et updatedBy si nécessaire
+        },
+      });
+
+      //Créer des bookings avant la date de début pour faire des données postérieures
+      startDate = faker.date.past();
+      endDate = new Date(startDate);
+      endDate.setDate(endDate.getDate() + faker.number.int({ min: 1, max: 14 }));
+      await prisma.bookings.create({
+        data: {
+          startDate: startDate,
+          endDate: endDate,
         },
       });
     }
@@ -201,6 +212,7 @@ async function seedDatabase() {
           userId: reviewUser.id,
           listingId: listing.id,
           // Optionnel: vous pouvez attribuer createdBy et updatedBy si nécessaire
+          createdAt: faker.date.between({ from: '2023-01-01', to: '2025-12-31' }),
         },
       });
     }

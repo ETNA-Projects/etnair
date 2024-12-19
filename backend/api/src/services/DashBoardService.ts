@@ -22,12 +22,21 @@ export class DashboardService {
     const bookingsByMonth: { [key: string]: number } = {};
 
     bookings.forEach((booking: any) => {
-      const date = new Date(booking.createdAt);
+      const date = new Date(booking.startDate);
       const monthYear = `${date.getMonth() + 1}/${date.getFullYear()}`;
       bookingsByMonth[monthYear] = (bookingsByMonth[monthYear] || 0) + 1;
     });
 
-    return bookingsByMonth;
+    //Trier par date année puis mois
+    const sortedBookingsByMonth = Object.entries(bookingsByMonth)
+      .sort(([a], [b]) => {
+        const [monthA, yearA] = a.split('/').map(Number);
+        const [monthB, yearB] = b.split('/').map(Number);
+        return yearA - yearB || monthA - monthB;
+      })
+      .map(([monthYear]) => monthYear);
+
+    return sortedBookingsByMonth;
   }
 
   async getBookingsByStatus() {
@@ -102,7 +111,17 @@ export class DashboardService {
       averageRatings[month] = data.total / data.count;
     }
 
-    return averageRatings;
+    //Trier par date année puis mois
+    const sortedAverageRatings = Object.entries(averageRatings)
+      .sort(([a], [b]) => {
+        const [monthA, yearA] = a.split('/').map(Number);
+        const [monthB, yearB] = b.split('/').map(Number);
+        return yearA - yearB || monthA - monthB;
+      })
+      .map(([monthYear, rating]) => ({ monthYear, rating }));
+
+
+    return sortedAverageRatings;
   }
 
   // Analyse des utilisateurs
