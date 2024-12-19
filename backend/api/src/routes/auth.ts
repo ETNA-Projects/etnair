@@ -7,6 +7,7 @@ import {
   login,
   logout,
   refreshToken,
+  getMe,
 } from '../controllers/authController';
 
 const router = express.Router();
@@ -265,7 +266,7 @@ router.post('/logout', logout);
  *                   type: string
  */
 router.post(
-  '/refresh-token',
+  '/refresh',
   validate([
     body('refreshToken')
       .notEmpty()
@@ -275,4 +276,42 @@ router.post(
   ]),
   refreshToken
 );
+
+// ...existing code...
+
+/**
+ * @swagger
+ * /me:
+ *   get:
+ *     summary: Récupère les informations de l'utilisateur actuel
+ *     tags: [Auth]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Informations utilisateur récupérées avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 id:
+ *                   type: integer
+ *                 name:
+ *                   type: string
+ *                 email:
+ *                   type: string
+ *       401:
+ *         description: Token d'accès manquant ou invalide
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 error:
+ *                   type: string
+ */
+
+router.get('/me', getMe);
+
 export default router;
