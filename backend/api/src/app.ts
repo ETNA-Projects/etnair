@@ -9,7 +9,9 @@ import usersRoutes from './routes/users'; // Importer les routes des utilisateur
 import listingsRoutes from './routes/listings'; // Importer les routes des biens
 import reviewsRoutes from './routes/reviews'; // Importer les routes des biens
 import bookingsRoutes from './routes/bookings'; // Importer les routes des biens
+import dashboardRoutes from './routes/dashboard'; // Importer les routes du tableau de bord
 import { authenticate } from './middleware/auth';
+import { checkRole } from './middleware/checkRole';
 
 dotenv.config({ path: '../.env' }); // Charger les variables d'environnement à partir du fichier .env
 
@@ -56,6 +58,8 @@ app.use('/api/users', authenticate, usersRoutes);
 app.use('/api/listings', authenticate, listingsRoutes);
 app.use('/api/reviews', authenticate, reviewsRoutes);
 app.use('/api/bookings', authenticate, bookingsRoutes);
+
+app.use('/api/dashboard', [authenticate, checkRole(['admin'])], dashboardRoutes);
 
 // Définir le port d'écoute de l'application
 const PORT = process.env.PORT || 3000;

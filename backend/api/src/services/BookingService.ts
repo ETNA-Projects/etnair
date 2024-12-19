@@ -4,8 +4,8 @@ import { BookingRepository } from '../repositories/BookingRepository';
 export class BookingService {
   private repository: BookingRepository;
 
-  constructor(BookingsRepository: BookingRepository) {
-    this.repository = BookingsRepository;
+  constructor(bookingsRepository: BookingRepository) {
+    this.repository = bookingsRepository;
   }
 
   async getAllBookings() {
@@ -16,14 +16,14 @@ export class BookingService {
     return this.repository.getById(id);
   }
 
-  async createReservation(listing_id: number, user_id: number, start_date: Date, end_date: Date, status: "confirmed" | "cancelled" | 'pending', created_by?: number) {
+  async createReservation(listingId: number, userId: number, startDate: Date, endDate: Date, status: "confirmed" | "cancelled" | 'pending', createdBy?: number) {
     return this.repository.create({
-      listing_id,
-      user_id,
-      start_date,
-      end_date,
+      listingId,
+      userId,
+      startDate,
+      endDate,
       status,
-      created_by,
+      createdBy,
     });
   }
 
@@ -35,8 +35,8 @@ export class BookingService {
     return this.repository.delete(id);
   }
 
-  async getMyBookings(user_id: number) {
-    return this.repository.getMyBookings(user_id);
+  async getMyBookings(userId: number) {
+    return this.repository.getMyBookings(userId);
   }
 
     async searchBookingsWithFilters(query: string, page: number, limit: number, sortBy: string, order: 'asc' | 'desc', filters: any) {

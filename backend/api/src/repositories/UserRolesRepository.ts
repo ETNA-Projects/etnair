@@ -1,52 +1,49 @@
-const { PrismaClient } = require('@prisma/client');
-
+import { PrismaClient } from '../models/index';
 const prisma = new PrismaClient();
 
 export class UserRolesRepository {
   async getAllUserRoles() {
-    const roles = await prisma.userRoles.findMany({
+    const roles = await prisma.userRole.findMany({
       include: {
-        Roles: true,
-        UserRole_UserRole_created_byToUsers: true,
-        UserRole_UserRole_updated_byToUsers: true,
-        UserRole_UserRole_user_idToUsers: true,
+        role: true,
+       
       },
     });
     return JSON.stringify(roles);
   }
 
-  async getUserRoleById(user_id: number, role_id: number) {
-    const role = await prisma.userRoles.findUnique({
+  async getUserRoleById(userId: number, roleId: number) {
+    const role = await prisma.userRole.findUnique({
       where: {
-        user_id_role_id: {
-          user_id,
-          role_id,
+        userId_roleId: {
+          userId,
+          roleId,
         },
       },
       include: {
-        Roles: true,
+        role: true,
       },
     });
     return JSON.stringify(role);
   }
 
   async createUserRole(data: {
-    user_id: number;
-    role_id: number;
-    created_by?: number;
+    userId: number;
+    roleId: number;
+    createdBy?: number;
   }) {
-    const newRole = await prisma.userRoles.create({
+    const newRole = await prisma.userRole.create({
       data,
     });
     return JSON.stringify(newRole);
   }
 
-  async updateUserRole(user_id: number, role_id: number, data: any) {
-    const updatedRole = await prisma.userRoles.update({
+  async updateUserRole(userId: number, roleId: number, data: any) {
+    const updatedRole = await prisma.userRole.update({
       where: {
-        user_id_role_id: {
-          user_id,
-          role_id,
+        userId_roleId: {
+          userId,
+          roleId,
         },
       },
       data,
@@ -54,12 +51,12 @@ export class UserRolesRepository {
     return JSON.stringify(updatedRole);
   }
 
-  async deleteUserRole(user_id: number, role_id: number) {
-    const deletedRole = await prisma.userRoles.delete({
+  async deleteUserRole(userId: number, roleId: number) {
+    const deletedRole = await prisma.userRole.delete({
       where: {
-        user_id_role_id: {
-          user_id,
-          role_id,
+        userId_roleId: {
+          userId,
+          roleId,
         },
       },
     });

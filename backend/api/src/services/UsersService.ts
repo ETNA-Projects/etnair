@@ -1,6 +1,7 @@
 import { UsersRepository } from '../repositories/UsersRepository';
 const fs = require('fs');
 const path = require('path');
+const bcrypt = require('bcryptjs');
 
 import minioClient from '../config/minio/minioClient';
 import { Users } from '../models/index';
@@ -24,7 +25,7 @@ export class UsersService {
 
   async getProfilePictureObjectName(userId: number): Promise<string | null> {
     const user = await this.repository.getUserById(userId);
-    return user?.profile_picture || null;
+    return user?.profilePicture || null;
   }
 
   async getFilteredUsers({
@@ -48,7 +49,7 @@ export class UsersService {
     }
 
     // Validation des valeurs de tri
-    const validSortFields = ['name', 'email', 'created_at'];
+    const validSortFields = ['name', 'email', 'createdAt'];
     if (!validSortFields.includes(sort)) {
       throw new Error(
         `Le champ de tri doit être l'un des suivants: ${validSortFields.join(
@@ -78,9 +79,9 @@ export class UsersService {
     // Générer les URLs présignées pour chaque utilisateur
     return await Promise.all(
       users.map(async (user: Users) => {
-        if (user.profile_picture) {
-          user.profile_picture = await generatePresignedUrl(
-            user.profile_picture
+        if (user.profilePicture) {
+          user.profilePicture = await generatePresignedUrl(
+            user.profilePicture
           );
         }
         return user;
@@ -90,8 +91,8 @@ export class UsersService {
 
   async getUserById(id: number) {
     const user = await this.repository.getUserById(id);
-    if (user && user.profile_picture) {
-      user.profile_picture = await generatePresignedUrl(user.profile_picture);
+    if (user && user.profilePicture) {
+      user.profilePicture = await generatePresignedUrl(user.profilePicture);
     }
     return user;
   }
@@ -102,7 +103,7 @@ export class UsersService {
 
   async updateProfilePicture(
     userId: number,
-    profile_picture: Express.Multer.File
+    profilePicture: Express.Multer.File
   ) {
     const bucketName = 'etnair-bucket';
     const objectName = `profile-pictures/${userId}_profile_${Date.now()}.jpg`;
@@ -112,10 +113,10 @@ export class UsersService {
       await minioClient.putObject(
         bucketName,
         objectName,
-        profile_picture.buffer,
-        profile_picture.size,
+        profilePicture.buffer,
+        profilePicture.size,
         {
-          'Content-Type': profile_picture.mimetype,
+          'Content-Type': profilePicture.mimetype,
         }
       );
       console.log(`Profile picture uploaded: ${objectName}`);
@@ -144,6 +145,7 @@ export class UsersService {
 
     if (objectName) {
       try {
+
         // Supprimer l'objet de MinIO
         await minioClient.removeObject('etnair-bucket', objectName);
         console.log(`Profile picture deleted: ${objectName}`);
@@ -158,5 +160,10 @@ export class UsersService {
     } else {
       throw new Error('No profile picture found for this user.');
     }
+  }
+
+  async changePassword(userId: number, newPassword: string) {
+    var cryptPassword = await bcrypt.hash(newPassword, 10);
+    return this.repository.changePassword(userId, cryptPassword);
   }
 }

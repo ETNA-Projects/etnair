@@ -1,7 +1,7 @@
 // src/services/listingService.ts
 
 import { ListingRepository } from '../repositories/listingRepository';
-import { listing_status, property_type } from '../models/index';
+import { listingstatus, propertytype } from '../models/index';
 import minioClient from '../config/minio/minioClient';
 
 async function generatePresignedUrl(objectName: string): Promise<string> {
@@ -22,12 +22,12 @@ interface ListingData {
   address: string;
   city: string;
   country: string;
-  property_type: property_type;
+  propertytype: propertytype;
   area: number;
   capacity: number;
-  status: listing_status;
-  user_id: number;
-  created_by: number;
+  status: listingstatus;
+  userId: number;
+  createdBy: number;
   images: Array<{
     url: string;
     description?: string;
@@ -36,8 +36,8 @@ interface ListingData {
     buffer: Buffer;
   }>;
   availabilities?: Array<{
-    start_date: Date;
-    end_date: Date;
+    startDate: Date;
+    endDate: Date;
   }>;
 }
 
@@ -52,7 +52,7 @@ export class ListingService {
 
     // Générer les URLs signées pour les images
     for (const listing of listings) {
-      for (const image of listing.ListingImages) {
+      for (const image of listing.images) {
         if (image.url) {
           image.url = await generatePresignedUrl(image.url);
         }
@@ -83,12 +83,12 @@ export class ListingService {
     const listingData = {
       ...data,
       images: uploadedImages,
-      user_id: data.created_by,
+      userId: data.createdBy,
     };
 
     const listing = await this.repository.create(listingData);
 
-    for (const image of listing.ListingImages) {
+    for (const image of listing.images) {
       if (image.url) {
         image.url = await generatePresignedUrl(image.url);
       }
@@ -102,7 +102,7 @@ export class ListingService {
 
     // Générer les URLs signées pour chaque annonce
     for (const listing of listings) {
-      for (const image of listing.ListingImages) {
+        for (const image of listing.images) {
         if (image.url) {
           image.url = await generatePresignedUrl(image.url);
         }
@@ -132,7 +132,7 @@ export class ListingService {
       return null;
     }
     // Générer les URLs signées pour les images
-    for (const image of listing.ListingImages) {
+    for (const image of listing.images) {
       if (image.url) {
         image.url = await generatePresignedUrl(image.url);
       }
@@ -166,7 +166,7 @@ export class ListingService {
 
     // Générer les URLs signées pour chaque annonce
     for (const listing of listings.data) {
-      for (const image of listing.ListingImages) {
+      for (const image of listing.images) {
         if (image.url) {
           image.url = await generatePresignedUrl(image.url);
         }
