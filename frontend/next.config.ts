@@ -8,6 +8,18 @@ const nextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'minio.etnair.website',
+        port: '',
+        pathname: '/**',
+      },
+      {
+        protocol: 'http',
+        hostname: 'minio.etnair.website',
+        port: '',
+        pathname: '/**',
+      },
     ],
   },
 };

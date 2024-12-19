@@ -1,56 +1,224 @@
+/* PublicListingsDetails.module.css */
+
 /* Conteneur principal */
 .main {
   @apply flex flex-col items-center bg-gray-50 text-gray-800;
 }
 
-/* Section Hero */
-.hero {
-  @apply relative w-full h-[60vh] overflow-hidden;
+/* Espace pour le header */
+.headerSpacer {
+  @apply h-20; /* Ajustez la hauteur selon la taille de votre header */
 }
 
-.heroImage {
+/* Section Galerie d'Images */
+.gallery {
+  @apply w-full max-w-5xl mb-8 px-4;
+}
+
+.galleryContainer {
+  @apply flex flex-col md:flex-row gap-4;
+}
+
+.mainImageContainer {
+  @apply md:w-1/2;
+}
+
+.mainImage {
+  @apply w-full h-full object-cover rounded-lg cursor-pointer hover:scale-105 transition-transform;
+}
+
+.otherImagesContainer {
+  @apply md:w-1/2 grid grid-cols-2 gap-2 justify-items-center;
+}
+
+.thumbnailWrapper {
+  @apply w-full h-24 overflow-hidden rounded-lg cursor-pointer hover:scale-105 transition-transform flex items-center justify-center;
+}
+
+.thumbnail {
   @apply w-full h-full object-cover;
 }
 
-.heroOverlay {
-  @apply absolute inset-0 bg-black bg-opacity-50;
-}
-
-.heroContent {
-  @apply absolute inset-0 flex flex-col items-center justify-center text-center text-white z-10;
-}
-
-.title {
-  @apply text-5xl font-extrabold mb-4;
-}
-
-.subtitle {
-  @apply text-lg font-medium;
+.showAllButton {
+  @apply mt-2 w-full bg-blue-500 text-white py-2 rounded hover:bg-blue-600;
 }
 
 /* Section Details */
 .details {
-  @apply w-full max-w-5xl px-4 py-8 grid grid-cols-1 md:grid-cols-2 gap-6;
+  @apply w-full max-w-5xl px-4 py-8 grid grid-cols-1 md:grid-cols-3 gap-6;
 }
 
-.info {
-  @apply bg-white shadow-lg rounded-lg p-6;
+.propertyInfo {
+  @apply md:col-span-2;
 }
 
-.infoTitle {
-  @apply text-xl font-semibold mb-4;
+.propertyTitle {
+  @apply text-3xl font-semibold mb-4;
 }
 
-.infoList {
-  @apply list-disc pl-5 space-y-2;
+/* Carte de réservation */
+.bookingCard {
+  @apply bg-white shadow-lg rounded-lg p-6 flex flex-col gap-4;
 }
 
-/* Section Additional Info */
-.additionalInfo {
-  @apply bg-white shadow-lg rounded-lg p-6;
+.pricePerNight {
+  @apply text-2xl font-bold;
+}
+
+.price {
+  @apply text-green-600;
+}
+
+.guestSelector {
+  @apply relative;
+}
+
+.guestDropdown {
+  @apply flex items-center justify-between bg-gray-100 p-3 rounded cursor-pointer;
+}
+
+.guestOptions {
+  @apply absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded shadow-lg z-10;
+}
+
+.guestOption {
+  @apply flex justify-between items-center p-3 hover:bg-gray-50;
+}
+
+.counter {
+  @apply flex items-center gap-2;
+}
+
+.counter button {
+  @apply bg-gray-200 p-1 rounded;
+}
+
+.reserveButton {
+  @apply bg-red-500 text-white py-2 rounded hover:bg-red-600;
+}
+
+.totalPrice {
+  @apply flex justify-between mt-4 text-lg font-semibold;
+}
+
+/* Personnalisation du Calendrier */
+.react-calendar {
+  @apply w-full rounded-lg shadow-lg bg-white p-4;
+}
+
+.react-calendar__tile--now {
+  @apply bg-blue-500 text-white font-bold;
+}
+
+.react-calendar__tile--active {
+  @apply bg-blue-300 text-white font-bold;
+}
+
+.react-calendar__tile--rangeStart,
+.react-calendar__tile--rangeEnd {
+  @apply bg-blue-400 text-white font-bold;
+}
+
+.react-calendar__tile--range {
+  @apply bg-blue-200 text-gray-800;
+}
+
+.react-calendar__tile--disabled {
+  @apply bg-gray-200 text-gray-400;
+}
+
+.selectedRange {
+  @apply mt-4 text-center text-lg;
 }
 
 /* Section Reviews */
 .reviews {
   @apply w-full max-w-5xl bg-white shadow-lg rounded-lg p-6 mt-8;
+}
+
+.reviews .infoTitle {
+  @apply text-xl font-semibold mb-4;
+}
+
+/* Loading et Error */
+.loading,
+.error {
+  @apply text-center text-lg mt-20;
+}
+
+/* Modal Styles */
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80%;
+  max-width: 800px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  outline: none;
+  z-index: 1000;
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  z-index: 999;
+}
+
+.closeButton {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #fff;
+}
+
+/* Styles pour le container du carousel */
+.carouselContainer {
+  max-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Styles pour les images du carousel */
+.carousel .slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+}
+
+.carousel .slide img {
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+/* Uniformiser la taille des images dans le carousel */
+.carouselImage {
+  width: 100%;
+  height: auto;
+  max-height: 60vh;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* Optionnel : Ajuster les contrôles du carousel */
+.carousel .control-arrow,
+.carousel.carousel-slider .control-arrow {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
 }

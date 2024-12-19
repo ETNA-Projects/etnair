@@ -1,11 +1,11 @@
-"use client";
+'use client';
 
-import React, { useState } from "react";
-import { useListings } from "@/hooks/useListings";
-import ListingsGrid from "@/components/ListingGrid/ListingGrid";
-import Pagination from "@/components/Pagination/Pagination";
-import Search from "@/components/Search/Search";
-import styles from "./PublicListings.module.css";
+import React, { useState } from 'react';
+import { useListings } from '@/hooks/useListings';
+import ListingsGrid from '@/components/ListingGrid/ListingGrid';
+import Pagination from '@/components/Pagination/Pagination';
+import Search from '@/components/Search/Search';
+import styles from './PublicListings.module.css';
 
 const ListingPage = () => {
   const [searchParams, setSearchParams] = useState({
@@ -15,7 +15,10 @@ const ListingPage = () => {
   });
   const [currentPage, setCurrentPage] = useState(1);
 
-  const { data, isLoading, isError, error } = useListings(searchParams, currentPage);
+  const { data, isLoading, isError, error } = useListings(
+    searchParams,
+    currentPage
+  );
 
   const handlePageChange = (newPage) => {
     setCurrentPage(newPage);
@@ -29,14 +32,15 @@ const ListingPage = () => {
   const hasListings = data?.data && data.data.length > 0;
 
   if (isLoading) return <div className={styles.loading}>Chargement...</div>;
-  if (isError) return <div className={styles.error}>Erreur : {error.message}</div>;
+  if (isError)
+    return <div className={styles.error}>Erreur : {error.message}</div>;
 
   return (
     <div className={styles.container}>
       <h1 className={styles.title}>Annonces</h1>
       <Search onSearch={handleSearch} searchParams={searchParams} />
       {hasListings ? (
-          <ListingsGrid listings={data?.data} />
+        <ListingsGrid listings={data?.data} />
       ) : (
         <div className={styles.noData}>Aucune annonce trouvée</div>
       )}
