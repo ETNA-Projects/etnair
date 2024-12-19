@@ -15,6 +15,7 @@ export const PAGE_URL = {
   MY_LISTING_DETAILS: (id: string) => `/listings/my-listings/${id}`,
   MY_LISTING_CREATE: "/listings/my-listings/create",
   MY_LISTING_EDIT: (id: string) => `/listings/my-listings/${id}/edit`,
+  LISTING_SEARCH: '/listings/search', // Route pour la recherche
 
   // Réservations
   MY_BOOKINGS: "/bookings", // Mes réservations
@@ -54,6 +55,7 @@ export const API_ROUTES = {
   CREATE_LISTING: "/listings",
   UPDATE_LISTING: (id: string) => `/listings/${id}`,
   DELETE_LISTING: (id: string) => `/listings/${id}`,
+  LISTING_SEARCH: '/listings/search',
 
   // Réservations
   BOOKINGS: "/bookings",

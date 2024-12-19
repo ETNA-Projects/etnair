@@ -15,29 +15,32 @@ import LoadingScreen from "@/components/LoadingScreen/LoadingScreen";
 import { useLoading } from "@/hooks/useLoading";
 
 const Navbar = () => {
-  const { isLoading, stopLoading, startLoading } = useLoading(); // Gestion dynamique du chargement
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const { isLoading, startLoading, stopLoading } = useLoading();
+  const [isInitialized, setIsInitialized] = React.useState(false);
 
   const router = useRouter();
   const dispatch = useAppDispatch();
   const isLoggedIn = useAppSelector((state) => state.user.isLoggedIn);
 
-  // Surveiller l'état d'hydratation et isLoggedIn pour arrêter dynamiquement le chargement
+  // Gérer l'initialisation avec useLoading
   useEffect(() => {
     if (typeof isLoggedIn !== "undefined") {
-      stopLoading(); // Une fois que Redux a déterminé si l'utilisateur est connecté ou non
+      stopLoading();
+      setIsInitialized(true);
     } else {
-      startLoading(); // En cas de transition ou chargement initial
+      startLoading();
     }
-  }, [isLoggedIn, stopLoading, startLoading]);
+  }, [isLoggedIn, startLoading, stopLoading]);
 
   const handleLogout = () => {
     dispatch(logout());
     router.push(PAGE_URL.LOGIN);
   };
 
-  if (isLoading) {
-    return <LoadingScreen />; // Affiche l'écran de chargement tant que l'état n'est pas résolu
+  // Afficher un écran de chargement tant que l'application n'est pas initialisée
+  if (!isInitialized || isLoading) {
+    return <LoadingScreen />;
   }
 
   return (

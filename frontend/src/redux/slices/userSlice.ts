@@ -14,6 +14,10 @@ interface UserState {
 
 // Charger l'état initial depuis localStorage
 const loadUserStateFromLocalStorage = (): UserState => {
+	if (typeof window === "undefined") {
+		// Si côté serveur, retourne l'état par défaut
+		return { isLoggedIn: false, userInfo: null };
+	}
 	try {
 		const serializedState = localStorage.getItem("userState");
 		if (serializedState === null) {
