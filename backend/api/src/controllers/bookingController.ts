@@ -44,18 +44,18 @@ export const createBooking = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { annonce_id, user_id, start_date, end_date, statut } = req.body;
+    const { annonceId, userId, startDate, endDate, status } = req.body;
 
-    const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
-    const user_creation = user.id;
+    const user = (req as any).user;
+    const userCreation = user.id;
 
     const newReservation = await bookingService.createReservation(
-      annonce_id,
-      user_id,
-      start_date,
-      end_date,
-      statut,
-      user_creation
+      annonceId,
+      userId,
+      startDate,
+      endDate,
+      status,
+      userCreation
     );
     res.status(201).json(JSON.parse(newReservation));
   } catch (error: any) {
@@ -74,17 +74,16 @@ export const updateBooking = async (
     const id = parseInt(req.params.id, 10);
     const data = req.body;
 
-    // Vérification du statut de réservation
-    const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
-    const { listing_id, start_date, end_date, statut } = data;
-    data.updated_by = user.id;
-    data.updated_at = new Date();
+    const user = (req as any).user;
+    const { listingId, startDate, endDate, status } = data;
+    data.updatedBy = user.id;
+    data.updatedAt = new Date();
     const updatedReservation = await bookingService.updateBooking(id, {
       ...data,
-      listing_id,
-      start_date,
-      end_date,
-      statut,
+      listingId,
+      startDate,
+      endDate,
+      status,
     });
 
     res.status(200).json(JSON.parse(updatedReservation));
@@ -117,8 +116,8 @@ export const getMyBookings = async (
   res: Response
 ): Promise<void> => {
   try {
-    const user_id = (req as any).user.id;
-    const bookings = await bookingService.getMyBookings(user_id);
+    const userId = (req as any).user.id;
+    const bookings = await bookingService.getMyBookings(userId);
     res.status(200).json(JSON.parse(bookings));
   } catch (error: any) {
     res.status(500).json({
@@ -137,7 +136,7 @@ export const searchBookings = async (
       query,
       page = 1,
       limit = 20,
-      sortBy = 'start_date',
+      sortBy = 'startDate',
       order = 'asc',
       filters,
     } = req.query;
@@ -146,13 +145,12 @@ export const searchBookings = async (
     const limitNumber = parseInt(limit as string, 10);
     const sortOrder = order === 'desc' ? 'desc' : 'asc';
 
-    // Valider les paramètres
     var filterOptions = {};
-    try{
+    try {
       filterOptions =
-      typeof filters === 'string' ? JSON.parse(filters) : {};
+        typeof filters === 'string' ? JSON.parse(filters) : {};
     }
-    catch(error){
+    catch(error) {
     }
     
     const searchQuery = typeof query === 'string' ? query : '';
@@ -166,7 +164,6 @@ export const searchBookings = async (
       filterOptions
     );
 
-    // Envoyer la réponse
     res.status(200).json(JSON.parse(bookings));
   } catch (error: any) {
     res.status(500).json({

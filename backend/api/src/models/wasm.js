@@ -120,64 +120,64 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 exports.Prisma.RolesScalarFieldEnum = {
   id: 'id',
   name: 'name',
-  created_at: 'created_at',
-  created_by: 'created_by',
-  updated_at: 'updated_at',
-  updated_by: 'updated_by'
+  createdAt: 'createdAt',
+  createdBy: 'createdBy',
+  updatedAt: 'updatedAt',
+  updatedBy: 'updatedBy'
 };
 
 exports.Prisma.AvailabilityScalarFieldEnum = {
   id: 'id',
-  listing_id: 'listing_id',
-  start_date: 'start_date',
-  end_date: 'end_date',
-  created_at: 'created_at',
-  created_by: 'created_by',
-  updated_at: 'updated_at',
-  updated_by: 'updated_by'
+  listingId: 'listingId',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  createdAt: 'createdAt',
+  createdBy: 'createdBy',
+  updatedAt: 'updatedAt',
+  updatedBy: 'updatedBy'
 };
 
 exports.Prisma.BookingsScalarFieldEnum = {
   id: 'id',
-  start_date: 'start_date',
-  end_date: 'end_date',
-  user_id: 'user_id',
-  listing_id: 'listing_id',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  userId: 'userId',
+  listingId: 'listingId',
   status: 'status',
-  booking_date: 'booking_date',
-  created_at: 'created_at',
-  created_by: 'created_by',
-  updated_at: 'updated_at',
-  updated_by: 'updated_by'
+  bookingDate: 'bookingDate',
+  createdAt: 'createdAt',
+  createdBy: 'createdBy',
+  updatedAt: 'updatedAt',
+  updatedBy: 'updatedBy'
 };
 
 exports.Prisma.ListingImagesScalarFieldEnum = {
   id: 'id',
-  listing_id: 'listing_id',
+  listingId: 'listingId',
   url: 'url',
   description: 'description',
   order: 'order',
-  created_at: 'created_at',
-  created_by: 'created_by',
-  updated_at: 'updated_at',
-  updated_by: 'updated_by'
+  createdAt: 'createdAt',
+  createdBy: 'createdBy',
+  updatedAt: 'updatedAt',
+  updatedBy: 'updatedBy'
 };
 
 exports.Prisma.ListingsScalarFieldEnum = {
   id: 'id',
-  user_id: 'user_id',
+  userId: 'userId',
   title: 'title',
   description: 'description',
   price: 'price',
   status: 'status',
-  created_at: 'created_at',
-  created_by: 'created_by',
-  updated_at: 'updated_at',
-  updated_by: 'updated_by',
+  createdAt: 'createdAt',
+  createdBy: 'createdBy',
+  updatedAt: 'updatedAt',
+  updatedBy: 'updatedBy',
   address: 'address',
   city: 'city',
   country: 'country',
-  property_type: 'property_type',
+  propertytype: 'propertytype',
   area: 'area',
   capacity: 'capacity'
 };
@@ -186,21 +186,21 @@ exports.Prisma.ReviewsScalarFieldEnum = {
   id: 'id',
   content: 'content',
   rating: 'rating',
-  user_id: 'user_id',
-  listing_id: 'listing_id',
-  created_at: 'created_at',
-  created_by: 'created_by',
-  updated_at: 'updated_at',
-  updated_by: 'updated_by'
+  userId: 'userId',
+  listingId: 'listingId',
+  createdAt: 'createdAt',
+  createdBy: 'createdBy',
+  updatedAt: 'updatedAt',
+  updatedBy: 'updatedBy'
 };
 
 exports.Prisma.UserRoleScalarFieldEnum = {
-  user_id: 'user_id',
-  role_id: 'role_id',
-  date_creation: 'date_creation',
-  created_by: 'created_by',
-  updated_at: 'updated_at',
-  updated_by: 'updated_by'
+  userId: 'userId',
+  roleId: 'roleId',
+  dateCreation: 'dateCreation',
+  createdBy: 'createdBy',
+  updatedAt: 'updatedAt',
+  updatedBy: 'updatedBy'
 };
 
 exports.Prisma.UsersScalarFieldEnum = {
@@ -208,11 +208,11 @@ exports.Prisma.UsersScalarFieldEnum = {
   name: 'name',
   email: 'email',
   password: 'password',
-  profile_picture: 'profile_picture',
-  created_at: 'created_at',
-  created_by: 'created_by',
-  updated_at: 'updated_at',
-  updated_by: 'updated_by'
+  profilePicture: 'profilePicture',
+  createdAt: 'createdAt',
+  createdBy: 'createdBy',
+  updatedAt: 'updatedAt',
+  updatedBy: 'updatedBy'
 };
 
 exports.Prisma.RefreshTokenScalarFieldEnum = {
@@ -236,19 +236,19 @@ exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
 };
-exports.booking_status = exports.$Enums.booking_status = {
+exports.bookingstatus = exports.$Enums.bookingstatus = {
   confirmed: 'confirmed',
   pending: 'pending',
   cancelled: 'cancelled'
 };
 
-exports.listing_status = exports.$Enums.listing_status = {
+exports.listingstatus = exports.$Enums.listingstatus = {
   draft: 'draft',
   published: 'published',
   archived: 'archived'
 };
 
-exports.property_type = exports.$Enums.property_type = {
+exports.propertytype = exports.$Enums.propertytype = {
   apartment: 'apartment',
   house: 'house',
   studio: 'studio'

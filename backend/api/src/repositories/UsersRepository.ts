@@ -57,10 +57,10 @@ export class UsersRepository {
             address: true,
             city: true,
             country: true,
-            property_type: true,
+            propertytype: true,
             area: true,
             capacity: true,
-            created_at: true,
+            createdAt: true,
           },
         },
         userBookings: true,
@@ -68,8 +68,8 @@ export class UsersRepository {
           select: {
             id: true,
             content: true,
-            created_at: true,
-            listing_id: true,
+            createdAt: true,
+            listingId: true,
           },
         },
       },
@@ -114,10 +114,10 @@ export class UsersRepository {
             address: true,
             city: true,
             country: true,
-            property_type: true,
+            propertytype: true,
             area: true,
             capacity: true,
-            created_at: true,
+            createdAt: true,
           },
         },
         userBookings: true,
@@ -125,8 +125,8 @@ export class UsersRepository {
           select: {
             id: true,
             content: true,
-            created_at: true,
-            listing_id: true,
+            createdAt: true,
+            listingId: true,
           },
         },
       },
@@ -155,10 +155,10 @@ export class UsersRepository {
             address: true,
             city: true,
             country: true,
-            property_type: true,
+            propertytype: true,
             area: true,
             capacity: true,
-            created_at: true,
+            createdAt: true,
           },
         },
         userBookings: true,
@@ -166,8 +166,8 @@ export class UsersRepository {
           select: {
             id: true,
             content: true,
-            created_at: true,
-            listing_id: true,
+            createdAt: true,
+            listingId: true,
           },
         },
       },
@@ -205,9 +205,9 @@ export class UsersRepository {
     const updatedUser = await prisma.users.update({
       where: { id },
       data: {
-        profile_picture: imagePath,
-        updated_by: id,
-        updated_at: new Date(),
+        profilePicture: imagePath,
+        updatedBy: id,
+        updatedAt: new Date(),
       },
     });
     return updatedUser;
@@ -216,15 +216,15 @@ export class UsersRepository {
   async deleteProfilePicture(id: number) {
     const updatedUser = await prisma.users.update({
       where: { id },
-      data: { profile_picture: null },
+      data: { profilePicture: null },
     });
     return JSON.stringify(updatedUser);
   }
 
   async getImagePath(id: number) {
-    const user_id = await prisma.users.findUnique({
+    const userId = await prisma.users.findUnique({
       where: { id },
     });
-    return user_id?.profile_picture;
+    return userId?.profilePicture;
   }
 }

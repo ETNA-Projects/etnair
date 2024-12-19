@@ -1,11 +1,11 @@
-import { PrismaClient, listing_status, property_type } from '../models/index';
+import { PrismaClient, listingstatus, propertytype } from '../models/index';
 
 const prisma = new PrismaClient();
 
 export const availabilitySelect = {
   id: true,
-  start_date: true,
-  end_date: true,
+  startDate: true,
+  endDate: true,
 };
 
 export const imageListingSelect = {
@@ -22,19 +22,19 @@ interface ListingUpdateData {
   address?: string;
   city?: string;
   country?: string;
-  property_type?: property_type;
+  propertytype?: propertytype;
   area?: number;
   capacity?: number;
-  status?: listing_status;
-  updated_by?: number;
+  status?: listingstatus;
+  updatedBy?: number;
   images?: Array<{
     url: string;
     description?: string;
     order?: number;
   }>;
   availabilities?: Array<{
-    start_date: Date;
-    end_date: Date;
+    startDate: Date;
+    endDate: Date;
   }>;
 }
 
@@ -42,7 +42,7 @@ export class ListingRepository {
   async getByUserId(userId: number) {
     return prisma.listings.findMany({
       where: {
-        user_id: userId,
+        userId: userId,
       },
       select: {
         id: true,
@@ -52,22 +52,22 @@ export class ListingRepository {
         address: true,
         city: true,
         country: true,
-        property_type: true,
+        propertytype: true,
         area: true,
         capacity: true,
         status: true,
-        created_at: true,
-        created_by: true,
-        updated_at: true,
-        updated_by: true,
-        Availability: {
+        createdAt: true,
+        createdBy: true,
+        updatedAt: true,
+        updatedBy: true,
+        availability: {
           select: availabilitySelect,
         },
-        ListingImages: {
+        listingImages: {
           select: imageListingSelect,
         },
-        Bookings: true,
-        Reviews: true,
+        bookings: true,
+        reviews: true,
       },
     });
   }
@@ -81,22 +81,22 @@ export class ListingRepository {
         address: true,
         city: true,
         country: true,
-        property_type: true,
+        propertytype: true,
         area: true,
         capacity: true,
         status: true,
-        created_at: true,
-        created_by: true,
-        updated_at: true,
-        updated_by: true,
-        Availability: {
+        createdAt: true,
+        createdBy: true,
+        updatedAt: true,
+        updatedBy: true,
+        availability: {
           select: availabilitySelect,
         },
-        ListingImages: {
+        listingImages: {
           select: imageListingSelect,
         },
-        Bookings: true,
-        Reviews: true,
+        bookings: true,
+        reviews: true,
       },
     });
   }
@@ -112,70 +112,70 @@ export class ListingRepository {
         address: true,
         city: true,
         country: true,
-        property_type: true,
+        propertytype: true,
         area: true,
         capacity: true,
         status: true,
-        created_at: true,
-        created_by: true,
-        updated_at: true,
-        updated_by: true,
-        Availability: {
+        createdAt: true,
+        createdBy: true,
+        updatedAt: true,
+        updatedBy: true,
+        availability: {
           select: availabilitySelect,
         },
-        ListingImages: {
+        listingImages: {
           select: imageListingSelect,
         },
-        Bookings: true,
-        Reviews: true,
+        bookings: true,
+        reviews: true,
       },
     });
   }
 
   async create(data: {
     title: string;
-    user_id: number;
+    userId: number;
     description: string;
     price: number;
     address: string;
     city: string;
     country: string;
-    property_type: property_type;
+    propertytype: propertytype;
     area: number;
     capacity: number;
-    status: listing_status;
-    created_by: number;
+    status: listingstatus;
+    createdBy: number;
     images: Array<{
       url: string;
       description?: string;
       order?: number;
     }>;
     availabilities?: Array<{
-      start_date: Date;
-      end_date: Date;
+      startDate: Date;
+      endDate: Date;
     }>;
   }) {
     return prisma.listings.create({
       data: {
         title: data.title,
-        user_id: data.user_id,
+        userId: data.userId,
         description: data.description,
         price: data.price,
         address: data.address,
         city: data.city,
         country: data.country,
-        property_type: data.property_type,
+        propertytype: data.propertytype,
         area: data.area,
         capacity: data.capacity,
         status: data.status,
-        created_by: data.created_by,
-        Availability: {
+        createdBy: data.createdBy,
+        availability: {
           create: data.availabilities?.map((availability) => ({
-            start_date: availability.start_date,
-            end_date: availability.end_date,
+            startDate: availability.startDate,
+            endDate: availability.endDate,
           })),
         },
-        ListingImages: {
+        listingImages: {
           create: data.images.map((image) => ({
             url: image.url,
             description: image.description,
@@ -191,18 +191,18 @@ export class ListingRepository {
         address: true,
         city: true,
         country: true,
-        property_type: true,
+        propertytype: true,
         area: true,
         capacity: true,
         status: true,
-        created_at: true,
-        created_by: true,
-        updated_at: true,
-        updated_by: true,
-        Availability: {
+        createdAt: true,
+        createdBy: true,
+        updatedAt: true,
+        updatedBy: true,
+        availability: {
           select: availabilitySelect,
         },
-        ListingImages: {
+        listingImages: {
           select: imageListingSelect,
         },
       },
@@ -217,7 +217,7 @@ export class ListingRepository {
       if (data.images) {
         console.log(`Deleting existing images for listing ID: ${id}`);
         await prisma.listingImages.deleteMany({
-          where: { listing_id: id },
+          where: { listingId: id },
         });
       }
 
@@ -225,7 +225,7 @@ export class ListingRepository {
       if (data.availabilities) {
         console.log(`Deleting existing availability for listing ID: ${id}`);
         await prisma.availability.deleteMany({
-          where: { listing_id: id },
+          where: { listingId: id },
         });
       }
 
@@ -239,15 +239,15 @@ export class ListingRepository {
           address: data.address,
           city: data.city,
           country: data.country,
-          property_type: data.property_type,
+          propertytype: data.propertytype,
           area: data.area,
           capacity: data.capacity,
           status: data.status,
-          updated_by: data.updated_by,
+          updatedBy: data.updatedBy,
           // Gestion des images
           ...(data.images &&
             data.images.length > 0 && {
-              ListingImages: {
+              listingImages: {
                 create: data.images.map((image) => ({
                   url: image.url,
                   description: image.description || '',
@@ -258,19 +258,19 @@ export class ListingRepository {
           // Gestion des disponibilités
           ...(data.availabilities &&
             data.availabilities.length > 0 && {
-              Availability: {
+              availability: {
                 create: data.availabilities.map((availability) => ({
-                  start_date: availability.start_date,
-                  end_date: availability.end_date,
+                  startDate: availability.startDate,
+                  endDate: availability.endDate,
                 })),
               },
             }),
         },
         select: {
-          Availability: {
+          availability: {
             select: availabilitySelect,
           },
-          ListingImages: {
+          listingImages: {
             select: imageListingSelect,
           },
         },
@@ -283,10 +283,10 @@ export class ListingRepository {
 
   async delete(id: number) {
     await prisma.listingImages.deleteMany({
-      where: { listing_id: id },
+      where: { listingId: id },
     });
     await prisma.availability.deleteMany({
-      where: { listing_id: id },
+      where: { listingId: id },
     });
     return prisma.listings.delete({
       where: { id },
@@ -309,22 +309,22 @@ export class ListingRepository {
         address: true,
         city: true,
         country: true,
-        property_type: true,
+        propertytype: true,
         area: true,
         capacity: true,
         status: true,
-        created_at: true,
-        created_by: true,
-        updated_at: true,
-        updated_by: true,
-        Availability: {
+        createdAt: true,
+        createdBy: true,
+        updatedAt: true,
+        updatedBy: true,
+        availability: {
           select: availabilitySelect,
         },
-        ListingImages: {
+        listingImages: {
           select: imageListingSelect,
         },
-        Bookings: true,
-        Reviews: true,
+        bookings: true,
+        reviews: true,
       },
     });
   }
@@ -351,22 +351,22 @@ export class ListingRepository {
         address: true,
         city: true,
         country: true,
-        property_type: true,
+        propertytype: true,
         area: true,
         capacity: true,
         status: true,
-        created_at: true,
-        created_by: true,
-        updated_at: true,
-        updated_by: true,
-        Availability: {
+        createdAt: true,
+        createdBy: true,
+        updatedAt: true,
+        updatedBy: true,
+        availability: {
           select: availabilitySelect,
         },
-        ListingImages: {
+        listingImages: {
           select: imageListingSelect,
         },
-        Bookings: true,
-        Reviews: true,
+        bookings: true,
+        reviews: true,
       },
       orderBy: {
         [orderBy]: order,
@@ -376,31 +376,31 @@ export class ListingRepository {
     });
   }
 
-  async addImage(listing_id: number, image: any, created_by: number) {
+  async addImage(listingId: number, image: any, createdBy: number) {
     return prisma.listingImages.create({
       data: {
-        listing_id,
+        listingId,
         url: image.url,
-        created_at: new Date(),
-        created_by: created_by,
+        createdAt: new Date(),
+        createdBy: createdBy,
       },
     });
   }
 
-  async deleteImage(listing_id: number, imageId: number) {
+  async deleteImage(listingId: number, imageId: number) {
     return prisma.listingImages.deleteMany({
       where: {
         id: imageId,
-        listing_id,
+        listingId,
       },
     });
   }
 
-  async getPathImage(listing_id: number, imageId: number) {
+  async getPathImage(listingId: number, imageId: number) {
     return prisma.listingImages.findUnique({
       where: {
         id: imageId,
-        listing_id,
+        listingId,
       },
     });
   }
@@ -440,10 +440,10 @@ async searchWithFilters(
           ...(startDate && endDate
             ? [
                 {
-                  Availability: {
+                  availability: {
                     some: {
-                      start_date: { lte: new Date(startDate) },
-                      end_date: { gte: new Date(endDate) },
+                      startDate: { lte: new Date(startDate) },
+                      endDate: { gte: new Date(endDate) },
                     },
                   },
                 },
@@ -459,22 +459,22 @@ async searchWithFilters(
         address: true,
         city: true,
         country: true,
-        property_type: true,
+        propertytype: true,
         area: true,
         capacity: true,
         status: true,
-        created_at: true,
-        created_by: true,
-        updated_at: true,
-        updated_by: true,
-        Availability: {
+        createdAt: true,
+        createdBy: true,
+        updatedAt: true,
+        updatedBy: true,
+        availability: {
           select: availabilitySelect,
         },
-        ListingImages: {
+        listingImages: {
           select: imageListingSelect,
         },
-        Bookings: true,
-        Reviews: true,
+        bookings: true,
+        reviews: true,
       },
       orderBy: {
         [orderBy]: order,
@@ -495,10 +495,10 @@ async searchWithFilters(
           ...(startDate && endDate
             ? [
                 {
-                  Availability: {
+                  availability: {
                     some: {
-                      start_date: { lte: new Date(startDate) },
-                      end_date: { gte: new Date(endDate) },
+                      startDate: { lte: new Date(startDate) },
+                      endDate: { gte: new Date(endDate) },
                     },
                   },
                 },

@@ -6,7 +6,7 @@ ALTER TABLE "Users"
 -- Validation de la cohérence des dates de réservation (date de début avant la date de fin)
 ALTER TABLE "Bookings" 
   ADD CONSTRAINT date_coherence 
-  CHECK (start_date < end_date);
+  CHECK ("startDate" < "endDate");
 
 -- Assurer l'unicité de l'email dans la table Users
 ALTER TABLE "Users" 
@@ -16,7 +16,7 @@ ALTER TABLE "Users"
 -- Assurer l'unicité du titre de l'annonce pour éviter les doublons
 ALTER TABLE "Listings" 
   ADD CONSTRAINT unique_title 
-  UNIQUE ("title", "user_id");
+  UNIQUE ("title", "userId");
 
 -- Rendre le nom et l'email de l'utilisateur obligatoires
 ALTER TABLE "Users"
@@ -45,19 +45,19 @@ ALTER TABLE "Reviews"
 -- Assurer que la date de fin de disponibilité est après la date de début
 ALTER TABLE "Availability" 
   ADD CONSTRAINT available_start_after_available_end
-  CHECK (start_date < end_date);
+  CHECK ("startDate" < "endDate");
 
 -- Lorsqu'une annonce est supprimée, supprimer les réservations et commentaires associés
 ALTER TABLE "Bookings" 
   ADD CONSTRAINT fk_listing_id
-  FOREIGN KEY ("listing_id")
+  FOREIGN KEY ("listingId")
   REFERENCES "Listings" ("id")
   ON DELETE CASCADE
   ON UPDATE CASCADE;
 
 ALTER TABLE "Reviews" 
   ADD CONSTRAINT fk_listing_id_reviews
-  FOREIGN KEY ("listing_id")
+  FOREIGN KEY ("listingId")
   REFERENCES "Listings" ("id")
   ON DELETE CASCADE
   ON UPDATE CASCADE;
@@ -65,21 +65,21 @@ ALTER TABLE "Reviews"
 -- Empêcher la suppression d'un utilisateur s'il a des réservations
 ALTER TABLE "Bookings" 
   ADD CONSTRAINT fk_user_id_restrict
-  FOREIGN KEY ("user_id")
+  FOREIGN KEY ("userId")
   REFERENCES "Users" ("id")
   ON DELETE RESTRICT;
 
 -- Assurer que l'utilisateur référencé existe avant de créer une réservation ou un commentaire
 ALTER TABLE "Bookings" 
   ADD CONSTRAINT fk_user_id_bookings
-  FOREIGN KEY ("user_id")
+  FOREIGN KEY ("userId")
   REFERENCES "Users" ("id")
   ON DELETE NO ACTION
   ON UPDATE CASCADE;
 
 ALTER TABLE "Reviews" 
   ADD CONSTRAINT fk_user_id_reviews
-  FOREIGN KEY ("user_id")
+  FOREIGN KEY ("userId")
   REFERENCES "Users" ("id")
   ON DELETE NO ACTION
   ON UPDATE CASCADE;
@@ -87,14 +87,14 @@ ALTER TABLE "Reviews"
 -- Assurer que les rôles référencés existent avant d'assigner un rôle à un utilisateur
 ALTER TABLE "UserRole" 
   ADD CONSTRAINT fk_user_id_userrole
-  FOREIGN KEY ("user_id")
+  FOREIGN KEY ("userId")
   REFERENCES "Users" ("id")
   ON DELETE CASCADE
   ON UPDATE CASCADE;
 
 ALTER TABLE "UserRole" 
   ADD CONSTRAINT fk_role_id_userrole
-  FOREIGN KEY ("role_id")
+  FOREIGN KEY ("roleId")
   REFERENCES "Roles" ("id")
   ON DELETE CASCADE
   ON UPDATE CASCADE;
@@ -102,7 +102,7 @@ ALTER TABLE "UserRole"
 -- Assurer que les images référencées existent avant de les associer à une annonce
 ALTER TABLE "ListingImages" 
   ADD CONSTRAINT fk_listing_id_images
-  FOREIGN KEY ("listing_id")
+  FOREIGN KEY ("listingId")
   REFERENCES "Listings" ("id")
   ON DELETE CASCADE
   ON UPDATE CASCADE;
@@ -111,7 +111,7 @@ ALTER TABLE "ListingImages"
 -- Note: La table "Biens" n'existe pas dans le schéma actuel. Si "Biens" est remplacé par "Listings" ou une autre table, ajustez en conséquence.
 -- ALTER TABLE "Listings" 
 --   ADD CONSTRAINT fk_bien_existe 
---   FOREIGN KEY ("bien_id")
+--   FOREIGN KEY ("bienId")
 --   REFERENCES "Biens" ("id")
 --   ON DELETE RESTRICT;
 
@@ -119,4 +119,4 @@ ALTER TABLE "ListingImages"
 -- Vous pouvez décommenter et ajuster cette contrainte si nécessaire.
 -- ALTER TABLE "Listings" 
 --   ADD CONSTRAINT available_from_future 
---   CHECK (available_from >= CURRENT_DATE);
+--   CHECK (availableFrom >= CURRENT_DATE);

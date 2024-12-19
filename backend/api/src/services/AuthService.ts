@@ -5,14 +5,14 @@ import { v4 as uuidv4 } from 'uuid';
 
 const prisma = new PrismaClient();
 
-const ACCESS_TOKEN_SECRET =
+const accessTokenSecret =
   process.env.JWT_SECRET || 'Ckb3rhyfQwcp7dS0BLTkjrIQozDbfWmrGYmS1ULvGcs';
-const ACCESS_TOKEN_EXPIRATION = process.env.JWT_EXPIRATION || '7D';
+const accessTokenExpiration = process.env.JWT_EXPIRATION || '7D';
 
-const REFRESH_TOKEN_SECRET = process.env.REFRESH_TOKEN_SECRET as string;
-const REFRESH_TOKEN_EXPIRATION = process.env.REFRESH_TOKEN_EXPIRATION || '7d';
+const refreshTokenSecret = process.env.REFRESH_TOKEN_SECRET as string;
+const refreshTokenExpiration = process.env.REFRESH_TOKEN_EXPIRATION || '7d';
 
-const MAX_REFRESH_TOKENS = 5; // Connexions simultanées autorisées
+const maxRefreshTokens = 5; // Connexions simultanées autorisées
 
 export class AuthService {
   async register(name: string, email: string, password: string) {
@@ -89,7 +89,7 @@ export class AuthService {
       where: { userId: user.id },
     });
 
-    if (existingTokens >= MAX_REFRESH_TOKENS) {
+    if (existingTokens >= maxRefreshTokens) {
       // Trouver le plus ancien refresh token
       const oldestToken = await prisma.refreshToken.findFirst({
         where: { userId: user.id },
@@ -125,8 +125,8 @@ export class AuthService {
   verifyToken(token: string, isRefreshToken: boolean = false): any {
     try {
       const secret = isRefreshToken
-        ? REFRESH_TOKEN_SECRET
-        : ACCESS_TOKEN_SECRET;
+        ? refreshTokenSecret
+        : accessTokenSecret;
       const decoded = jwt.verify(token, secret);
       return {
         valid: true,
@@ -140,16 +140,16 @@ export class AuthService {
   // Générer un Access Token
   private generateAccessToken(userId: number): string {
     const payload = { id: userId, jti: uuidv4() };
-    return jwt.sign(payload, ACCESS_TOKEN_SECRET, {
-      expiresIn: ACCESS_TOKEN_EXPIRATION,
+    return jwt.sign(payload, accessTokenSecret, {
+      expiresIn: accessTokenExpiration,
     });
   }
 
   // Générer un Refresh Token
   private generateRefreshToken(userId: number): string {
     const payload = { id: userId, jti: uuidv4() };
-    return jwt.sign(payload, REFRESH_TOKEN_SECRET, {
-      expiresIn: REFRESH_TOKEN_EXPIRATION,
+    return jwt.sign(payload, refreshTokenSecret, {
+      expiresIn: refreshTokenExpiration,
     });
   }
 
