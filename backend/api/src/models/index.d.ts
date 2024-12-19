@@ -1605,14 +1605,14 @@ export namespace Prisma {
    */
 
   export type ListingsCountOutputType = {
-    availability: number
+    availabilities: number
     bookings: number
     images: number
     reviews: number
   }
 
   export type ListingsCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    availability?: boolean | ListingsCountOutputTypeCountAvailabilityArgs
+    availabilities?: boolean | ListingsCountOutputTypeCountAvailabilitiesArgs
     bookings?: boolean | ListingsCountOutputTypeCountBookingsArgs
     images?: boolean | ListingsCountOutputTypeCountImagesArgs
     reviews?: boolean | ListingsCountOutputTypeCountReviewsArgs
@@ -1632,7 +1632,7 @@ export namespace Prisma {
   /**
    * ListingsCountOutputType without action
    */
-  export type ListingsCountOutputTypeCountAvailabilityArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ListingsCountOutputTypeCountAvailabilitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: AvailabilityWhereInput
   }
 
@@ -6441,7 +6441,7 @@ export namespace Prisma {
     propertytype?: boolean
     area?: boolean
     capacity?: boolean
-    availability?: boolean | Listings$availabilityArgs<ExtArgs>
+    availabilities?: boolean | Listings$availabilitiesArgs<ExtArgs>
     bookings?: boolean | Listings$bookingsArgs<ExtArgs>
     images?: boolean | Listings$imagesArgs<ExtArgs>
     createdByUser?: boolean | Listings$createdByUserArgs<ExtArgs>
@@ -6491,7 +6491,7 @@ export namespace Prisma {
   }
 
   export type ListingsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    availability?: boolean | Listings$availabilityArgs<ExtArgs>
+    availabilities?: boolean | Listings$availabilitiesArgs<ExtArgs>
     bookings?: boolean | Listings$bookingsArgs<ExtArgs>
     images?: boolean | Listings$imagesArgs<ExtArgs>
     createdByUser?: boolean | Listings$createdByUserArgs<ExtArgs>
@@ -6507,7 +6507,7 @@ export namespace Prisma {
   export type $ListingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Listings"
     objects: {
-      availability: Prisma.$AvailabilityPayload<ExtArgs>[]
+      availabilities: Prisma.$AvailabilityPayload<ExtArgs>[]
       bookings: Prisma.$BookingsPayload<ExtArgs>[]
       images: Prisma.$ListingImagesPayload<ExtArgs>[]
       createdByUser: Prisma.$UsersPayload<ExtArgs> | null
@@ -6895,7 +6895,7 @@ export namespace Prisma {
    */
   export interface Prisma__ListingsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    availability<T extends Listings$availabilityArgs<ExtArgs> = {}>(args?: Subset<T, Listings$availabilityArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvailabilityPayload<ExtArgs>, T, "findMany"> | Null>
+    availabilities<T extends Listings$availabilitiesArgs<ExtArgs> = {}>(args?: Subset<T, Listings$availabilitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvailabilityPayload<ExtArgs>, T, "findMany"> | Null>
     bookings<T extends Listings$bookingsArgs<ExtArgs> = {}>(args?: Subset<T, Listings$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingsPayload<ExtArgs>, T, "findMany"> | Null>
     images<T extends Listings$imagesArgs<ExtArgs> = {}>(args?: Subset<T, Listings$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ListingImagesPayload<ExtArgs>, T, "findMany"> | Null>
     createdByUser<T extends Listings$createdByUserArgs<ExtArgs> = {}>(args?: Subset<T, Listings$createdByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
@@ -7264,9 +7264,9 @@ export namespace Prisma {
   }
 
   /**
-   * Listings.availability
+   * Listings.availabilities
    */
-  export type Listings$availabilityArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Listings$availabilitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Availability
      */
@@ -12621,7 +12621,7 @@ export namespace Prisma {
     propertytype?: EnumpropertytypeNullableFilter<"Listings"> | $Enums.propertytype | null
     area?: DecimalNullableFilter<"Listings"> | Decimal | DecimalJsLike | number | string | null
     capacity?: IntNullableFilter<"Listings"> | number | null
-    availability?: AvailabilityListRelationFilter
+    availabilities?: AvailabilityListRelationFilter
     bookings?: BookingsListRelationFilter
     images?: ListingImagesListRelationFilter
     createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
@@ -12646,7 +12646,7 @@ export namespace Prisma {
     propertytype?: SortOrderInput | SortOrder
     area?: SortOrderInput | SortOrder
     capacity?: SortOrderInput | SortOrder
-    availability?: AvailabilityOrderByRelationAggregateInput
+    availabilities?: AvailabilityOrderByRelationAggregateInput
     bookings?: BookingsOrderByRelationAggregateInput
     images?: ListingImagesOrderByRelationAggregateInput
     createdByUser?: UsersOrderByWithRelationInput
@@ -12675,7 +12675,7 @@ export namespace Prisma {
     propertytype?: EnumpropertytypeNullableFilter<"Listings"> | $Enums.propertytype | null
     area?: DecimalNullableFilter<"Listings"> | Decimal | DecimalJsLike | number | string | null
     capacity?: IntNullableFilter<"Listings"> | number | null
-    availability?: AvailabilityListRelationFilter
+    availabilities?: AvailabilityListRelationFilter
     bookings?: BookingsListRelationFilter
     images?: ListingImagesListRelationFilter
     createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
@@ -13142,7 +13142,7 @@ export namespace Prisma {
     createdBy?: number | null
     updatedAt?: Date | string | null
     updatedBy?: number | null
-    listing: ListingsCreateNestedOneWithoutAvailabilityInput
+    listing: ListingsCreateNestedOneWithoutAvailabilitiesInput
   }
 
   export type AvailabilityUncheckedCreateInput = {
@@ -13163,7 +13163,7 @@ export namespace Prisma {
     createdBy?: NullableIntFieldUpdateOperationsInput | number | null
     updatedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updatedBy?: NullableIntFieldUpdateOperationsInput | number | null
-    listing?: ListingsUpdateOneRequiredWithoutAvailabilityNestedInput
+    listing?: ListingsUpdateOneRequiredWithoutAvailabilitiesNestedInput
   }
 
   export type AvailabilityUncheckedUpdateInput = {
@@ -13391,7 +13391,7 @@ export namespace Prisma {
     propertytype?: $Enums.propertytype | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    availability?: AvailabilityCreateNestedManyWithoutListingInput
+    availabilities?: AvailabilityCreateNestedManyWithoutListingInput
     bookings?: BookingsCreateNestedManyWithoutListingInput
     images?: ListingImagesCreateNestedManyWithoutListingInput
     createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
@@ -13416,7 +13416,7 @@ export namespace Prisma {
     propertytype?: $Enums.propertytype | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
+    availabilities?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
     bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
     images?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
@@ -13436,7 +13436,7 @@ export namespace Prisma {
     propertytype?: NullableEnumpropertytypeFieldUpdateOperationsInput | $Enums.propertytype | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    availability?: AvailabilityUpdateManyWithoutListingNestedInput
+    availabilities?: AvailabilityUpdateManyWithoutListingNestedInput
     bookings?: BookingsUpdateManyWithoutListingNestedInput
     images?: ListingImagesUpdateManyWithoutListingNestedInput
     createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
@@ -13461,7 +13461,7 @@ export namespace Prisma {
     propertytype?: NullableEnumpropertytypeFieldUpdateOperationsInput | $Enums.propertytype | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
+    availabilities?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
     bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
     images?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
@@ -14803,9 +14803,9 @@ export namespace Prisma {
     deleteMany?: UserRoleScalarWhereInput | UserRoleScalarWhereInput[]
   }
 
-  export type ListingsCreateNestedOneWithoutAvailabilityInput = {
-    create?: XOR<ListingsCreateWithoutAvailabilityInput, ListingsUncheckedCreateWithoutAvailabilityInput>
-    connectOrCreate?: ListingsCreateOrConnectWithoutAvailabilityInput
+  export type ListingsCreateNestedOneWithoutAvailabilitiesInput = {
+    create?: XOR<ListingsCreateWithoutAvailabilitiesInput, ListingsUncheckedCreateWithoutAvailabilitiesInput>
+    connectOrCreate?: ListingsCreateOrConnectWithoutAvailabilitiesInput
     connect?: ListingsWhereUniqueInput
   }
 
@@ -14813,12 +14813,12 @@ export namespace Prisma {
     set?: Date | string
   }
 
-  export type ListingsUpdateOneRequiredWithoutAvailabilityNestedInput = {
-    create?: XOR<ListingsCreateWithoutAvailabilityInput, ListingsUncheckedCreateWithoutAvailabilityInput>
-    connectOrCreate?: ListingsCreateOrConnectWithoutAvailabilityInput
-    upsert?: ListingsUpsertWithoutAvailabilityInput
+  export type ListingsUpdateOneRequiredWithoutAvailabilitiesNestedInput = {
+    create?: XOR<ListingsCreateWithoutAvailabilitiesInput, ListingsUncheckedCreateWithoutAvailabilitiesInput>
+    connectOrCreate?: ListingsCreateOrConnectWithoutAvailabilitiesInput
+    upsert?: ListingsUpsertWithoutAvailabilitiesInput
     connect?: ListingsWhereUniqueInput
-    update?: XOR<XOR<ListingsUpdateToOneWithWhereWithoutAvailabilityInput, ListingsUpdateWithoutAvailabilityInput>, ListingsUncheckedUpdateWithoutAvailabilityInput>
+    update?: XOR<XOR<ListingsUpdateToOneWithWhereWithoutAvailabilitiesInput, ListingsUpdateWithoutAvailabilitiesInput>, ListingsUncheckedUpdateWithoutAvailabilitiesInput>
   }
 
   export type UsersCreateNestedOneWithoutCreatedBookingsInput = {
@@ -16698,7 +16698,7 @@ export namespace Prisma {
     updatedBy?: IntNullableFilter<"UserRole"> | number | null
   }
 
-  export type ListingsCreateWithoutAvailabilityInput = {
+  export type ListingsCreateWithoutAvailabilitiesInput = {
     userId: number
     title: string
     description?: string | null
@@ -16719,7 +16719,7 @@ export namespace Prisma {
     reviews?: ReviewsCreateNestedManyWithoutListingInput
   }
 
-  export type ListingsUncheckedCreateWithoutAvailabilityInput = {
+  export type ListingsUncheckedCreateWithoutAvailabilitiesInput = {
     id?: number
     userId: number
     title: string
@@ -16741,23 +16741,23 @@ export namespace Prisma {
     reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
-  export type ListingsCreateOrConnectWithoutAvailabilityInput = {
+  export type ListingsCreateOrConnectWithoutAvailabilitiesInput = {
     where: ListingsWhereUniqueInput
-    create: XOR<ListingsCreateWithoutAvailabilityInput, ListingsUncheckedCreateWithoutAvailabilityInput>
+    create: XOR<ListingsCreateWithoutAvailabilitiesInput, ListingsUncheckedCreateWithoutAvailabilitiesInput>
   }
 
-  export type ListingsUpsertWithoutAvailabilityInput = {
-    update: XOR<ListingsUpdateWithoutAvailabilityInput, ListingsUncheckedUpdateWithoutAvailabilityInput>
-    create: XOR<ListingsCreateWithoutAvailabilityInput, ListingsUncheckedCreateWithoutAvailabilityInput>
+  export type ListingsUpsertWithoutAvailabilitiesInput = {
+    update: XOR<ListingsUpdateWithoutAvailabilitiesInput, ListingsUncheckedUpdateWithoutAvailabilitiesInput>
+    create: XOR<ListingsCreateWithoutAvailabilitiesInput, ListingsUncheckedCreateWithoutAvailabilitiesInput>
     where?: ListingsWhereInput
   }
 
-  export type ListingsUpdateToOneWithWhereWithoutAvailabilityInput = {
+  export type ListingsUpdateToOneWithWhereWithoutAvailabilitiesInput = {
     where?: ListingsWhereInput
-    data: XOR<ListingsUpdateWithoutAvailabilityInput, ListingsUncheckedUpdateWithoutAvailabilityInput>
+    data: XOR<ListingsUpdateWithoutAvailabilitiesInput, ListingsUncheckedUpdateWithoutAvailabilitiesInput>
   }
 
-  export type ListingsUpdateWithoutAvailabilityInput = {
+  export type ListingsUpdateWithoutAvailabilitiesInput = {
     userId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
@@ -16778,7 +16778,7 @@ export namespace Prisma {
     reviews?: ReviewsUpdateManyWithoutListingNestedInput
   }
 
-  export type ListingsUncheckedUpdateWithoutAvailabilityInput = {
+  export type ListingsUncheckedUpdateWithoutAvailabilitiesInput = {
     id?: IntFieldUpdateOperationsInput | number
     userId?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
@@ -16876,7 +16876,7 @@ export namespace Prisma {
     propertytype?: $Enums.propertytype | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    availability?: AvailabilityCreateNestedManyWithoutListingInput
+    availabilities?: AvailabilityCreateNestedManyWithoutListingInput
     images?: ListingImagesCreateNestedManyWithoutListingInput
     createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
@@ -16900,7 +16900,7 @@ export namespace Prisma {
     propertytype?: $Enums.propertytype | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
+    availabilities?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
     images?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
@@ -17127,7 +17127,7 @@ export namespace Prisma {
     propertytype?: NullableEnumpropertytypeFieldUpdateOperationsInput | $Enums.propertytype | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    availability?: AvailabilityUpdateManyWithoutListingNestedInput
+    availabilities?: AvailabilityUpdateManyWithoutListingNestedInput
     images?: ListingImagesUpdateManyWithoutListingNestedInput
     createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
     updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
@@ -17151,7 +17151,7 @@ export namespace Prisma {
     propertytype?: NullableEnumpropertytypeFieldUpdateOperationsInput | $Enums.propertytype | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
+    availabilities?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
     images?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
@@ -17368,7 +17368,7 @@ export namespace Prisma {
     propertytype?: $Enums.propertytype | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    availability?: AvailabilityCreateNestedManyWithoutListingInput
+    availabilities?: AvailabilityCreateNestedManyWithoutListingInput
     bookings?: BookingsCreateNestedManyWithoutListingInput
     createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
@@ -17392,7 +17392,7 @@ export namespace Prisma {
     propertytype?: $Enums.propertytype | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
+    availabilities?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
     bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
@@ -17557,7 +17557,7 @@ export namespace Prisma {
     propertytype?: NullableEnumpropertytypeFieldUpdateOperationsInput | $Enums.propertytype | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    availability?: AvailabilityUpdateManyWithoutListingNestedInput
+    availabilities?: AvailabilityUpdateManyWithoutListingNestedInput
     bookings?: BookingsUpdateManyWithoutListingNestedInput
     createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
     updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
@@ -17581,7 +17581,7 @@ export namespace Prisma {
     propertytype?: NullableEnumpropertytypeFieldUpdateOperationsInput | $Enums.propertytype | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
+    availabilities?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
     bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
@@ -18241,7 +18241,7 @@ export namespace Prisma {
     propertytype?: $Enums.propertytype | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    availability?: AvailabilityCreateNestedManyWithoutListingInput
+    availabilities?: AvailabilityCreateNestedManyWithoutListingInput
     bookings?: BookingsCreateNestedManyWithoutListingInput
     images?: ListingImagesCreateNestedManyWithoutListingInput
     createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
@@ -18265,7 +18265,7 @@ export namespace Prisma {
     propertytype?: $Enums.propertytype | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
+    availabilities?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
     bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
     images?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
   }
@@ -18492,7 +18492,7 @@ export namespace Prisma {
     propertytype?: NullableEnumpropertytypeFieldUpdateOperationsInput | $Enums.propertytype | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    availability?: AvailabilityUpdateManyWithoutListingNestedInput
+    availabilities?: AvailabilityUpdateManyWithoutListingNestedInput
     bookings?: BookingsUpdateManyWithoutListingNestedInput
     images?: ListingImagesUpdateManyWithoutListingNestedInput
     createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
@@ -18516,7 +18516,7 @@ export namespace Prisma {
     propertytype?: NullableEnumpropertytypeFieldUpdateOperationsInput | $Enums.propertytype | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
+    availabilities?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
     bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
     images?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
   }
@@ -19278,7 +19278,7 @@ export namespace Prisma {
     propertytype?: $Enums.propertytype | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    availability?: AvailabilityCreateNestedManyWithoutListingInput
+    availabilities?: AvailabilityCreateNestedManyWithoutListingInput
     bookings?: BookingsCreateNestedManyWithoutListingInput
     images?: ListingImagesCreateNestedManyWithoutListingInput
     updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
@@ -19301,7 +19301,7 @@ export namespace Prisma {
     propertytype?: $Enums.propertytype | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
+    availabilities?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
     bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
     images?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
@@ -19331,7 +19331,7 @@ export namespace Prisma {
     propertytype?: $Enums.propertytype | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    availability?: AvailabilityCreateNestedManyWithoutListingInput
+    availabilities?: AvailabilityCreateNestedManyWithoutListingInput
     bookings?: BookingsCreateNestedManyWithoutListingInput
     images?: ListingImagesCreateNestedManyWithoutListingInput
     createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
@@ -19354,7 +19354,7 @@ export namespace Prisma {
     propertytype?: $Enums.propertytype | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
+    availabilities?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
     bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
     images?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
     reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
@@ -21085,7 +21085,7 @@ export namespace Prisma {
     propertytype?: NullableEnumpropertytypeFieldUpdateOperationsInput | $Enums.propertytype | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    availability?: AvailabilityUpdateManyWithoutListingNestedInput
+    availabilities?: AvailabilityUpdateManyWithoutListingNestedInput
     bookings?: BookingsUpdateManyWithoutListingNestedInput
     images?: ListingImagesUpdateManyWithoutListingNestedInput
     updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
@@ -21108,7 +21108,7 @@ export namespace Prisma {
     propertytype?: NullableEnumpropertytypeFieldUpdateOperationsInput | $Enums.propertytype | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
+    availabilities?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
     bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
     images?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
@@ -21146,7 +21146,7 @@ export namespace Prisma {
     propertytype?: NullableEnumpropertytypeFieldUpdateOperationsInput | $Enums.propertytype | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    availability?: AvailabilityUpdateManyWithoutListingNestedInput
+    availabilities?: AvailabilityUpdateManyWithoutListingNestedInput
     bookings?: BookingsUpdateManyWithoutListingNestedInput
     images?: ListingImagesUpdateManyWithoutListingNestedInput
     createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
@@ -21169,7 +21169,7 @@ export namespace Prisma {
     propertytype?: NullableEnumpropertytypeFieldUpdateOperationsInput | $Enums.propertytype | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
+    availabilities?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
     bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
     images?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
     reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput

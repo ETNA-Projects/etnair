@@ -67,28 +67,28 @@ model ListingImages {
 }
 
 model Listings {
-  id            Int             @id @default(autoincrement())
-  userId        Int             @map("userId")
-  title         String          @db.VarChar(200)
-  description   String?
-  price         Decimal         @db.Decimal(10, 2)
-  status        listingstatus?
-  createdAt     DateTime?       @default(now()) @db.Timestamp(6)
-  createdBy     Int?
-  updatedAt     DateTime?       @db.Timestamp(6)
-  updatedBy     Int?
-  address       String?         @db.VarChar(255)
-  city          String?         @db.VarChar(100)
-  country       String?         @db.VarChar(100)
-  propertytype  propertytype?
-  area          Decimal?        @db.Decimal(10, 2)
-  capacity      Int?
-  availability  Availability[]
-  bookings      Bookings[]
-  images        ListingImages[]
-  createdByUser Users?          @relation("ListingsCreatedByToUsers", fields: [createdBy], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  updatedByUser Users?          @relation("ListingsUpdatedByToUsers", fields: [updatedBy], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  reviews       Reviews[]
+  id             Int             @id @default(autoincrement())
+  userId         Int             @map("userId")
+  title          String          @db.VarChar(200)
+  description    String?
+  price          Decimal         @db.Decimal(10, 2)
+  status         listingstatus?
+  createdAt      DateTime?       @default(now()) @db.Timestamp(6)
+  createdBy      Int?
+  updatedAt      DateTime?       @db.Timestamp(6)
+  updatedBy      Int?
+  address        String?         @db.VarChar(255)
+  city           String?         @db.VarChar(100)
+  country        String?         @db.VarChar(100)
+  propertytype   propertytype?
+  area           Decimal?        @db.Decimal(10, 2)
+  capacity       Int?
+  availabilities Availability[]
+  bookings       Bookings[]
+  images         ListingImages[]
+  createdByUser  Users?          @relation("ListingsCreatedByToUsers", fields: [createdBy], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  updatedByUser  Users?          @relation("ListingsUpdatedByToUsers", fields: [updatedBy], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  reviews        Reviews[]
 
   @@unique([title, userId], map: "unique_title")
 }

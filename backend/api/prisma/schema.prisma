@@ -83,7 +83,7 @@ model Listings {
   propertytype  propertytype?
   area          Decimal?        @db.Decimal(10, 2)
   capacity      Int?
-  availability  Availability[]
+  availabilities  Availability[]
   bookings      Bookings[]
   images ListingImages[]
   createdByUser Users?          @relation("ListingsCreatedByToUsers", fields: [createdBy], references: [id], onDelete: NoAction, onUpdate: NoAction)
