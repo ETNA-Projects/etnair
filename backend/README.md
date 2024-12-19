@@ -1,6 +1,8 @@
 # ETNAir-API
 
-docker-compose down -v
+chmod 777 api/wait-for-it.sh
+
+docker-compose down (-v)
 docker-compose up --build
 
 connexion pgAdmin 8080
@@ -31,6 +33,9 @@ kubectl get pods -l app=express-api
 kubectl rollout restart deployment express-api
 
 kubectl logs -l app=express-api
+
+MIGRATION BD
+npx prisma migrate dev --name add_refresh_token
 
 Guide de Déploiement : API Express + PostgreSQL sur Kubernetes avec Nginx
 Prérequis

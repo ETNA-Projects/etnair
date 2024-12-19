@@ -39,6 +39,38 @@ interface ListingUpdateData {
 }
 
 export class ListingRepository {
+  async getByUserId(userId: number) {
+    return prisma.listings.findMany({
+      where: {
+        user_id: userId,
+      },
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        price: true,
+        address: true,
+        city: true,
+        country: true,
+        property_type: true,
+        area: true,
+        capacity: true,
+        status: true,
+        created_at: true,
+        created_by: true,
+        updated_at: true,
+        updated_by: true,
+        Availability: {
+          select: availabilitySelect,
+        },
+        ListingImages: {
+          select: imageListingSelect,
+        },
+        Bookings: true,
+        Reviews: true,
+      },
+    });
+  }
   async getAll() {
     return prisma.listings.findMany({
       select: {

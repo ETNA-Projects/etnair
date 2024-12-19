@@ -23,26 +23,22 @@ const Search = ({ onSearch, searchParams }: SearchProps) => {
     }, [searchParams]);
 
     const handleSearch = async () => {
-        if (!location && !startDate && !endDate) {
-            return;
-        }
-
         if (startDate && endDate && startDate > endDate) {
             console.error("La date de départ doit être après la date d'arrivée.");
             return;
         }
-
+    
         try {
             const results = await ListingService.searchListings(
                 location || '',
                 startDate ? startDate.toISOString() : '',
                 endDate ? endDate.toISOString() : ''
             );
-            onSearch(results, { location, startDate, endDate });
+                onSearch(results, { location, startDate, endDate });
         } catch (error) {
             console.error('Erreur lors de la recherche :', error);
         }
-    };
+    }; 
 
     return (
         <div className={styles['search-container']}>

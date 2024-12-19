@@ -6,7 +6,7 @@ export class BookingRepository {
     async getAll() {
         const reservations = await prisma.bookings.findMany({
             include: {
-                listings: {
+                listing: {
                     include: {
                         ListingImages: true,
                     }
@@ -21,8 +21,8 @@ export class BookingRepository {
         const reservation = await prisma.bookings.findUnique({
             where: { id },
             include: {
-                listings: true,
-                Users_Bookings_user_idToUsers:true,
+                listing: true,
+                user:true,
             },
         });
         return JSON.stringify(reservation);
@@ -78,7 +78,7 @@ export class BookingRepository {
         const bookings = await prisma.bookings.findMany({
             where: { user_id },
             include: {
-                listings:{
+                listing:{
                     include: {
                         ListingImages: true,
                     }
@@ -107,8 +107,8 @@ export class BookingRepository {
             skip: (page - 1) * limit,
             take: limit,
             include: {
-                listings: true,
-                Users_Bookings_user_idToUsers: true,
+                listing: true,
+                user: true,
             },
         });
         return JSON.stringify(reservations);
@@ -133,11 +133,10 @@ export class BookingRepository {
             skip: (page - 1) * limit,
             take: limit,
             include: {
-                listings: true,
-                Users_Bookings_user_idToUsers: true
+                listing: true,
+                user: true
             }
         });
-        console.log(reservations);
         return JSON.stringify(reservations);
     }
 }

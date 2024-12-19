@@ -1,72 +1,88 @@
-import { PrismaClient } from '../models/index';
+import { PrismaClient, Users } from '../models/index';
 
 const prisma = new PrismaClient();
 
 export class UsersRepository {
-  
-  async getFiltered({ page, limit, sort, order, filters }: { page: number; limit: number; sort: string; order: string; filters: any; }) {
+  async getFiltered({
+    page,
+    limit,
+    sort,
+    order,
+    filters,
+  }: {
+    page: number;
+    limit: number;
+    sort: string;
+    order: string;
+    filters: any;
+  }) {
     const skip = (page - 1) * limit;
     const orderBy = { [sort]: order };
 
-    
-
     const users = await prisma.users.findMany({
       where: {
-      OR: [
-        {
-        name: {
-          contains: filters.query || '',
-          mode: 'insensitive'
-        }
-        },
-        {
-        email: {
-          contains: filters.query || '',
-          mode: 'insensitive'
-        }
-        }
-      ]
+        OR: [
+          {
+            name: {
+              contains: filters.query || '',
+              mode: 'insensitive',
+            },
+          },
+          {
+            email: {
+              contains: filters.query || '',
+              mode: 'insensitive',
+            },
+          },
+        ],
       },
       skip,
       take: limit,
       orderBy,
       include: {
-      UserRole_UserRole_user_idToUsers: {
-        select: {
-        Roles: {
+        userRoles: {
           select: {
-          name: true
-          }
-        }
-        }
+            role: {
+              select: {
+                name: true,
+              },
+            },
+          },
+        },
+        createdListings: {
+          select: {
+            id: true,
+            title: true,
+            description: true,
+            address: true,
+            city: true,
+            country: true,
+            property_type: true,
+            area: true,
+            capacity: true,
+            created_at: true,
+          },
+        },
+        userBookings: true,
+        userReviews: {
+          select: {
+            id: true,
+            content: true,
+            created_at: true,
+            listing_id: true,
+          },
+        },
       },
-      Listings_Listings_created_byToUsers: {
-        select: {
-        id: true,
-        title: true,
-        description: true,
-        address: true,
-        city: true,
-        country: true,
-        property_type: true,
-        area: true,
-        capacity: true,
-        created_at: true
-        }
-      },
-      Bookings_Bookings_user_idToUsers: true,
-      Reviews_Reviews_user_idToUsers: {
-        select: {
-        id: true,
-        content: true,
-        created_at: true,
-        listing_id: true
-        }
-      }
-      }
     });
 
-    const totalUsers = await prisma.users.count({ where: { OR: [{ name: { contains: filters.query, mode: 'insensitive' } }, { email: { contains: filters.query, mode: 'insensitive' } }] } });
+    const totalUsers = await prisma.users.count({
+      where: {
+        OR: [
+          { name: { contains: filters.query, mode: 'insensitive' } },
+          { email: { contains: filters.query, mode: 'insensitive' } },
+        ],
+      },
+    });
 
     return {
       data: users,
@@ -77,20 +93,20 @@ export class UsersRepository {
       },
     };
   }
-  
-  async getAllUsers() {
+
+  async getAllUsers(): Promise<any> {
     const users = await prisma.users.findMany({
       include: {
-        UserRole_UserRole_user_idToUsers: {
+        userRoles: {
           select: {
-            Roles: {
+            role: {
               select: {
                 name: true,
               },
             },
           },
         },
-        Listings_Listings_created_byToUsers: {
+        createdListings: {
           select: {
             id: true,
             title: true,
@@ -104,34 +120,34 @@ export class UsersRepository {
             created_at: true,
           },
         },
-        Bookings_Bookings_user_idToUsers: true,
-        Reviews_Reviews_user_idToUsers: {
+        userBookings: true,
+        userReviews: {
           select: {
             id: true,
             content: true,
             created_at: true,
-            listing_id: true
-          }
-        }
+            listing_id: true,
+          },
+        },
       },
     });
-    return JSON.stringify(users);
+    return users;
   }
 
   async getUserById(id: number) {
-    const user_id = await prisma.users.findUnique({
+    const user = await prisma.users.findUnique({
       where: { id },
       include: {
-        UserRole_UserRole_user_idToUsers: {
+        userRoles: {
           select: {
-            Roles: {
+            role: {
               select: {
                 name: true,
               },
             },
           },
         },
-        Listings_Listings_created_byToUsers: {
+        createdListings: {
           select: {
             id: true,
             title: true,
@@ -145,24 +161,33 @@ export class UsersRepository {
             created_at: true,
           },
         },
-        Bookings_Bookings_user_idToUsers: true,
-        Reviews_Reviews_user_idToUsers: {
+        userBookings: true,
+        userReviews: {
           select: {
             id: true,
             content: true,
             created_at: true,
-            listing_id: true
-          }
-        }
+            listing_id: true,
+          },
+        },
       },
     });
-    return JSON.stringify(user_id);
+    return user;
   }
 
-  async updateUser(id: number, data: any) {
+  async updateUser(
+    id: number,
+    data: {
+      name?: string;
+      email?: string;
+    }
+  ) {
     const updatedUser = await prisma.users.update({
       where: { id },
-      data,
+      data: {
+        name: data.name,
+        email: data.email,
+      },
     });
     return JSON.stringify(updatedUser);
   }
@@ -175,17 +200,17 @@ export class UsersRepository {
   }
 
   async updateProfilePicture(id: number, imagePath: string) {
-
-  
+    console.log('imagePath', imagePath);
+    console.log('id', id);
     const updatedUser = await prisma.users.update({
       where: { id },
-      data: { 
-      profile_picture: imagePath,
-      updated_by: id,
-      updated_at: new Date()
+      data: {
+        profile_picture: imagePath,
+        updated_by: id,
+        updated_at: new Date(),
       },
     });
-    return JSON.stringify(updatedUser);
+    return updatedUser;
   }
 
   async deleteProfilePicture(id: number) {

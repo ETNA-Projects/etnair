@@ -2,7 +2,7 @@
 
 import React, { useReducer, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import styles from "./ListingPage.module.css";
+import styles from "./PublicListings.module.css";
 import ListingService from "@/services/listing.service";
 import { listingsReducer, initialState } from "@/reducer/listings.reducer";
 import Search from "@/components/Search/Search";
@@ -15,7 +15,11 @@ const ListingPage = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
     const [totalResults, setTotalResults] = useState(0);
-    const [searchParams, setSearchParams] = useState({
+    const [searchParams, setSearchParams] = useState<{
+        location: string;
+        startDate: Date | null;
+        endDate: Date | null;
+    }>({
         location: '',
         startDate: null,
         endDate: null

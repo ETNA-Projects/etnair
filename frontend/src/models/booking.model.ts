@@ -1,6 +1,7 @@
+import { IBooking } from "@/interfaces/booking.interface";
 import { BookingStatus } from "@/types/enums";
 
-export class Booking {
+export class Booking implements IBooking {
     constructor(
         public id: number,
         public startDate: Date,

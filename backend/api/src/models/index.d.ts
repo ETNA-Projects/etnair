@@ -53,6 +53,11 @@ export type UserRole = $Result.DefaultSelection<Prisma.$UserRolePayload>
  * 
  */
 export type Users = $Result.DefaultSelection<Prisma.$UsersPayload>
+/**
+ * Model RefreshToken
+ * 
+ */
+export type RefreshToken = $Result.DefaultSelection<Prisma.$RefreshTokenPayload>
 
 /**
  * Enums
@@ -300,6 +305,16 @@ export class PrismaClient<
     * ```
     */
   get users(): Prisma.UsersDelegate<ExtArgs>;
+
+  /**
+   * `prisma.refreshToken`: Exposes CRUD operations for the **RefreshToken** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more RefreshTokens
+    * const refreshTokens = await prisma.refreshToken.findMany()
+    * ```
+    */
+  get refreshToken(): Prisma.RefreshTokenDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -747,7 +762,8 @@ export namespace Prisma {
     Listings: 'Listings',
     Reviews: 'Reviews',
     UserRole: 'UserRole',
-    Users: 'Users'
+    Users: 'Users',
+    RefreshToken: 'RefreshToken'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -763,7 +779,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "roles" | "availability" | "bookings" | "listingImages" | "listings" | "reviews" | "userRole" | "users"
+      modelProps: "roles" | "availability" | "bookings" | "listingImages" | "listings" | "reviews" | "userRole" | "users" | "refreshToken"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1327,6 +1343,76 @@ export namespace Prisma {
           }
         }
       }
+      RefreshToken: {
+        payload: Prisma.$RefreshTokenPayload<ExtArgs>
+        fields: Prisma.RefreshTokenFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.RefreshTokenFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefreshTokenPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.RefreshTokenFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefreshTokenPayload>
+          }
+          findFirst: {
+            args: Prisma.RefreshTokenFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefreshTokenPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.RefreshTokenFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefreshTokenPayload>
+          }
+          findMany: {
+            args: Prisma.RefreshTokenFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefreshTokenPayload>[]
+          }
+          create: {
+            args: Prisma.RefreshTokenCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefreshTokenPayload>
+          }
+          createMany: {
+            args: Prisma.RefreshTokenCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.RefreshTokenCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefreshTokenPayload>[]
+          }
+          delete: {
+            args: Prisma.RefreshTokenDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefreshTokenPayload>
+          }
+          update: {
+            args: Prisma.RefreshTokenUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefreshTokenPayload>
+          }
+          deleteMany: {
+            args: Prisma.RefreshTokenDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.RefreshTokenUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.RefreshTokenUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$RefreshTokenPayload>
+          }
+          aggregate: {
+            args: Prisma.RefreshTokenAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateRefreshToken>
+          }
+          groupBy: {
+            args: Prisma.RefreshTokenGroupByArgs<ExtArgs>
+            result: $Utils.Optional<RefreshTokenGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.RefreshTokenCountArgs<ExtArgs>
+            result: $Utils.Optional<RefreshTokenCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1488,11 +1574,11 @@ export namespace Prisma {
    */
 
   export type RolesCountOutputType = {
-    UserRole: number
+    userRoles: number
   }
 
   export type RolesCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    UserRole?: boolean | RolesCountOutputTypeCountUserRoleArgs
+    userRoles?: boolean | RolesCountOutputTypeCountUserRolesArgs
   }
 
   // Custom InputTypes
@@ -1509,7 +1595,7 @@ export namespace Prisma {
   /**
    * RolesCountOutputType without action
    */
-  export type RolesCountOutputTypeCountUserRoleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type RolesCountOutputTypeCountUserRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: UserRoleWhereInput
   }
 
@@ -1577,43 +1663,45 @@ export namespace Prisma {
    */
 
   export type UsersCountOutputType = {
-    Bookings_Bookings_created_byToUsers: number
-    Bookings_Bookings_updated_byToUsers: number
-    Bookings_Bookings_user_idToUsers: number
-    ListingImages_ListingImages_created_byToUsers: number
-    ListingImages_ListingImages_updated_byToUsers: number
-    Listings_Listings_created_byToUsers: number
-    Listings_Listings_updated_byToUsers: number
-    Reviews_Reviews_created_byToUsers: number
-    Reviews_Reviews_updated_byToUsers: number
-    Reviews_Reviews_user_idToUsers: number
-    Roles_Roles_created_byToUsers: number
-    Roles_Roles_updated_byToUsers: number
-    UserRole_UserRole_created_byToUsers: number
-    UserRole_UserRole_updated_byToUsers: number
-    UserRole_UserRole_user_idToUsers: number
-    other_Users_Users_created_byToUsers: number
-    other_Users_Users_updated_byToUsers: number
+    createdBookings: number
+    updatedBookings: number
+    userBookings: number
+    createdListingImages: number
+    updatedListingImages: number
+    createdListings: number
+    updatedListings: number
+    createdReviews: number
+    updatedReviews: number
+    userReviews: number
+    createdRoles: number
+    updatedRoles: number
+    createdUserRoles: number
+    updatedUserRoles: number
+    userRoles: number
+    createdUsers: number
+    updatedUsers: number
+    RefreshToken: number
   }
 
   export type UsersCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Bookings_Bookings_created_byToUsers?: boolean | UsersCountOutputTypeCountBookings_Bookings_created_byToUsersArgs
-    Bookings_Bookings_updated_byToUsers?: boolean | UsersCountOutputTypeCountBookings_Bookings_updated_byToUsersArgs
-    Bookings_Bookings_user_idToUsers?: boolean | UsersCountOutputTypeCountBookings_Bookings_user_idToUsersArgs
-    ListingImages_ListingImages_created_byToUsers?: boolean | UsersCountOutputTypeCountListingImages_ListingImages_created_byToUsersArgs
-    ListingImages_ListingImages_updated_byToUsers?: boolean | UsersCountOutputTypeCountListingImages_ListingImages_updated_byToUsersArgs
-    Listings_Listings_created_byToUsers?: boolean | UsersCountOutputTypeCountListings_Listings_created_byToUsersArgs
-    Listings_Listings_updated_byToUsers?: boolean | UsersCountOutputTypeCountListings_Listings_updated_byToUsersArgs
-    Reviews_Reviews_created_byToUsers?: boolean | UsersCountOutputTypeCountReviews_Reviews_created_byToUsersArgs
-    Reviews_Reviews_updated_byToUsers?: boolean | UsersCountOutputTypeCountReviews_Reviews_updated_byToUsersArgs
-    Reviews_Reviews_user_idToUsers?: boolean | UsersCountOutputTypeCountReviews_Reviews_user_idToUsersArgs
-    Roles_Roles_created_byToUsers?: boolean | UsersCountOutputTypeCountRoles_Roles_created_byToUsersArgs
-    Roles_Roles_updated_byToUsers?: boolean | UsersCountOutputTypeCountRoles_Roles_updated_byToUsersArgs
-    UserRole_UserRole_created_byToUsers?: boolean | UsersCountOutputTypeCountUserRole_UserRole_created_byToUsersArgs
-    UserRole_UserRole_updated_byToUsers?: boolean | UsersCountOutputTypeCountUserRole_UserRole_updated_byToUsersArgs
-    UserRole_UserRole_user_idToUsers?: boolean | UsersCountOutputTypeCountUserRole_UserRole_user_idToUsersArgs
-    other_Users_Users_created_byToUsers?: boolean | UsersCountOutputTypeCountOther_Users_Users_created_byToUsersArgs
-    other_Users_Users_updated_byToUsers?: boolean | UsersCountOutputTypeCountOther_Users_Users_updated_byToUsersArgs
+    createdBookings?: boolean | UsersCountOutputTypeCountCreatedBookingsArgs
+    updatedBookings?: boolean | UsersCountOutputTypeCountUpdatedBookingsArgs
+    userBookings?: boolean | UsersCountOutputTypeCountUserBookingsArgs
+    createdListingImages?: boolean | UsersCountOutputTypeCountCreatedListingImagesArgs
+    updatedListingImages?: boolean | UsersCountOutputTypeCountUpdatedListingImagesArgs
+    createdListings?: boolean | UsersCountOutputTypeCountCreatedListingsArgs
+    updatedListings?: boolean | UsersCountOutputTypeCountUpdatedListingsArgs
+    createdReviews?: boolean | UsersCountOutputTypeCountCreatedReviewsArgs
+    updatedReviews?: boolean | UsersCountOutputTypeCountUpdatedReviewsArgs
+    userReviews?: boolean | UsersCountOutputTypeCountUserReviewsArgs
+    createdRoles?: boolean | UsersCountOutputTypeCountCreatedRolesArgs
+    updatedRoles?: boolean | UsersCountOutputTypeCountUpdatedRolesArgs
+    createdUserRoles?: boolean | UsersCountOutputTypeCountCreatedUserRolesArgs
+    updatedUserRoles?: boolean | UsersCountOutputTypeCountUpdatedUserRolesArgs
+    userRoles?: boolean | UsersCountOutputTypeCountUserRolesArgs
+    createdUsers?: boolean | UsersCountOutputTypeCountCreatedUsersArgs
+    updatedUsers?: boolean | UsersCountOutputTypeCountUpdatedUsersArgs
+    RefreshToken?: boolean | UsersCountOutputTypeCountRefreshTokenArgs
   }
 
   // Custom InputTypes
@@ -1630,120 +1718,127 @@ export namespace Prisma {
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountBookings_Bookings_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountCreatedBookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BookingsWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountBookings_Bookings_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountUpdatedBookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BookingsWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountBookings_Bookings_user_idToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountUserBookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: BookingsWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountListingImages_ListingImages_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountCreatedListingImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ListingImagesWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountListingImages_ListingImages_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountUpdatedListingImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ListingImagesWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountListings_Listings_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountCreatedListingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ListingsWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountListings_Listings_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountUpdatedListingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ListingsWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountReviews_Reviews_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountCreatedReviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ReviewsWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountReviews_Reviews_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountUpdatedReviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ReviewsWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountReviews_Reviews_user_idToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountUserReviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ReviewsWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountRoles_Roles_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountCreatedRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RolesWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountRoles_Roles_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountUpdatedRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: RolesWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountUserRole_UserRole_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountCreatedUserRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: UserRoleWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountUserRole_UserRole_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountUpdatedUserRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: UserRoleWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountUserRole_UserRole_user_idToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountUserRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: UserRoleWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountOther_Users_Users_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountCreatedUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: UsersWhereInput
   }
 
   /**
    * UsersCountOutputType without action
    */
-  export type UsersCountOutputTypeCountOther_Users_Users_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UsersCountOutputTypeCountUpdatedUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: UsersWhereInput
+  }
+
+  /**
+   * UsersCountOutputType without action
+   */
+  export type UsersCountOutputTypeCountRefreshTokenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RefreshTokenWhereInput
   }
 
 
@@ -1965,9 +2060,9 @@ export namespace Prisma {
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Users_Roles_created_byToUsers?: boolean | Roles$Users_Roles_created_byToUsersArgs<ExtArgs>
-    Users_Roles_updated_byToUsers?: boolean | Roles$Users_Roles_updated_byToUsersArgs<ExtArgs>
-    UserRole?: boolean | Roles$UserRoleArgs<ExtArgs>
+    createdByUser?: boolean | Roles$createdByUserArgs<ExtArgs>
+    updatedByUser?: boolean | Roles$updatedByUserArgs<ExtArgs>
+    userRoles?: boolean | Roles$userRolesArgs<ExtArgs>
     _count?: boolean | RolesCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["roles"]>
 
@@ -1978,8 +2073,8 @@ export namespace Prisma {
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Users_Roles_created_byToUsers?: boolean | Roles$Users_Roles_created_byToUsersArgs<ExtArgs>
-    Users_Roles_updated_byToUsers?: boolean | Roles$Users_Roles_updated_byToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Roles$createdByUserArgs<ExtArgs>
+    updatedByUser?: boolean | Roles$updatedByUserArgs<ExtArgs>
   }, ExtArgs["result"]["roles"]>
 
   export type RolesSelectScalar = {
@@ -1992,22 +2087,22 @@ export namespace Prisma {
   }
 
   export type RolesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Users_Roles_created_byToUsers?: boolean | Roles$Users_Roles_created_byToUsersArgs<ExtArgs>
-    Users_Roles_updated_byToUsers?: boolean | Roles$Users_Roles_updated_byToUsersArgs<ExtArgs>
-    UserRole?: boolean | Roles$UserRoleArgs<ExtArgs>
+    createdByUser?: boolean | Roles$createdByUserArgs<ExtArgs>
+    updatedByUser?: boolean | Roles$updatedByUserArgs<ExtArgs>
+    userRoles?: boolean | Roles$userRolesArgs<ExtArgs>
     _count?: boolean | RolesCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type RolesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Users_Roles_created_byToUsers?: boolean | Roles$Users_Roles_created_byToUsersArgs<ExtArgs>
-    Users_Roles_updated_byToUsers?: boolean | Roles$Users_Roles_updated_byToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Roles$createdByUserArgs<ExtArgs>
+    updatedByUser?: boolean | Roles$updatedByUserArgs<ExtArgs>
   }
 
   export type $RolesPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Roles"
     objects: {
-      Users_Roles_created_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
-      Users_Roles_updated_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
-      UserRole: Prisma.$UserRolePayload<ExtArgs>[]
+      createdByUser: Prisma.$UsersPayload<ExtArgs> | null
+      updatedByUser: Prisma.$UsersPayload<ExtArgs> | null
+      userRoles: Prisma.$UserRolePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -2380,9 +2475,9 @@ export namespace Prisma {
    */
   export interface Prisma__RolesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    Users_Roles_created_byToUsers<T extends Roles$Users_Roles_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Roles$Users_Roles_created_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    Users_Roles_updated_byToUsers<T extends Roles$Users_Roles_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Roles$Users_Roles_updated_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    UserRole<T extends Roles$UserRoleArgs<ExtArgs> = {}>(args?: Subset<T, Roles$UserRoleArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany"> | Null>
+    createdByUser<T extends Roles$createdByUserArgs<ExtArgs> = {}>(args?: Subset<T, Roles$createdByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    updatedByUser<T extends Roles$updatedByUserArgs<ExtArgs> = {}>(args?: Subset<T, Roles$updatedByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    userRoles<T extends Roles$userRolesArgs<ExtArgs> = {}>(args?: Subset<T, Roles$userRolesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2736,9 +2831,9 @@ export namespace Prisma {
   }
 
   /**
-   * Roles.Users_Roles_created_byToUsers
+   * Roles.createdByUser
    */
-  export type Roles$Users_Roles_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Roles$createdByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -2751,9 +2846,9 @@ export namespace Prisma {
   }
 
   /**
-   * Roles.Users_Roles_updated_byToUsers
+   * Roles.updatedByUser
    */
-  export type Roles$Users_Roles_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Roles$updatedByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -2766,9 +2861,9 @@ export namespace Prisma {
   }
 
   /**
-   * Roles.UserRole
+   * Roles.userRoles
    */
-  export type Roles$UserRoleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Roles$userRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the UserRole
      */
@@ -3034,7 +3129,7 @@ export namespace Prisma {
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Listings?: boolean | ListingsDefaultArgs<ExtArgs>
+    listing?: boolean | ListingsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["availability"]>
 
   export type AvailabilitySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -3046,7 +3141,7 @@ export namespace Prisma {
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Listings?: boolean | ListingsDefaultArgs<ExtArgs>
+    listing?: boolean | ListingsDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["availability"]>
 
   export type AvailabilitySelectScalar = {
@@ -3061,16 +3156,16 @@ export namespace Prisma {
   }
 
   export type AvailabilityInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Listings?: boolean | ListingsDefaultArgs<ExtArgs>
+    listing?: boolean | ListingsDefaultArgs<ExtArgs>
   }
   export type AvailabilityIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Listings?: boolean | ListingsDefaultArgs<ExtArgs>
+    listing?: boolean | ListingsDefaultArgs<ExtArgs>
   }
 
   export type $AvailabilityPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Availability"
     objects: {
-      Listings: Prisma.$ListingsPayload<ExtArgs>
+      listing: Prisma.$ListingsPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -3445,7 +3540,7 @@ export namespace Prisma {
    */
   export interface Prisma__AvailabilityClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    Listings<T extends ListingsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ListingsDefaultArgs<ExtArgs>>): Prisma__ListingsClient<$Result.GetResult<Prisma.$ListingsPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    listing<T extends ListingsDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ListingsDefaultArgs<ExtArgs>>): Prisma__ListingsClient<$Result.GetResult<Prisma.$ListingsPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4077,10 +4172,10 @@ export namespace Prisma {
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Users_Bookings_created_byToUsers?: boolean | Bookings$Users_Bookings_created_byToUsersArgs<ExtArgs>
-    listings?: boolean | Bookings$listingsArgs<ExtArgs>
-    Users_Bookings_updated_byToUsers?: boolean | Bookings$Users_Bookings_updated_byToUsersArgs<ExtArgs>
-    Users_Bookings_user_idToUsers?: boolean | Bookings$Users_Bookings_user_idToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Bookings$createdByUserArgs<ExtArgs>
+    listing?: boolean | Bookings$listingArgs<ExtArgs>
+    updatedByUser?: boolean | Bookings$updatedByUserArgs<ExtArgs>
+    user?: boolean | Bookings$userArgs<ExtArgs>
   }, ExtArgs["result"]["bookings"]>
 
   export type BookingsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -4095,10 +4190,10 @@ export namespace Prisma {
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Users_Bookings_created_byToUsers?: boolean | Bookings$Users_Bookings_created_byToUsersArgs<ExtArgs>
-    listings?: boolean | Bookings$listingsArgs<ExtArgs>
-    Users_Bookings_updated_byToUsers?: boolean | Bookings$Users_Bookings_updated_byToUsersArgs<ExtArgs>
-    Users_Bookings_user_idToUsers?: boolean | Bookings$Users_Bookings_user_idToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Bookings$createdByUserArgs<ExtArgs>
+    listing?: boolean | Bookings$listingArgs<ExtArgs>
+    updatedByUser?: boolean | Bookings$updatedByUserArgs<ExtArgs>
+    user?: boolean | Bookings$userArgs<ExtArgs>
   }, ExtArgs["result"]["bookings"]>
 
   export type BookingsSelectScalar = {
@@ -4116,25 +4211,25 @@ export namespace Prisma {
   }
 
   export type BookingsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Users_Bookings_created_byToUsers?: boolean | Bookings$Users_Bookings_created_byToUsersArgs<ExtArgs>
-    listings?: boolean | Bookings$listingsArgs<ExtArgs>
-    Users_Bookings_updated_byToUsers?: boolean | Bookings$Users_Bookings_updated_byToUsersArgs<ExtArgs>
-    Users_Bookings_user_idToUsers?: boolean | Bookings$Users_Bookings_user_idToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Bookings$createdByUserArgs<ExtArgs>
+    listing?: boolean | Bookings$listingArgs<ExtArgs>
+    updatedByUser?: boolean | Bookings$updatedByUserArgs<ExtArgs>
+    user?: boolean | Bookings$userArgs<ExtArgs>
   }
   export type BookingsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Users_Bookings_created_byToUsers?: boolean | Bookings$Users_Bookings_created_byToUsersArgs<ExtArgs>
-    listings?: boolean | Bookings$listingsArgs<ExtArgs>
-    Users_Bookings_updated_byToUsers?: boolean | Bookings$Users_Bookings_updated_byToUsersArgs<ExtArgs>
-    Users_Bookings_user_idToUsers?: boolean | Bookings$Users_Bookings_user_idToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Bookings$createdByUserArgs<ExtArgs>
+    listing?: boolean | Bookings$listingArgs<ExtArgs>
+    updatedByUser?: boolean | Bookings$updatedByUserArgs<ExtArgs>
+    user?: boolean | Bookings$userArgs<ExtArgs>
   }
 
   export type $BookingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Bookings"
     objects: {
-      Users_Bookings_created_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
-      listings: Prisma.$ListingsPayload<ExtArgs> | null
-      Users_Bookings_updated_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
-      Users_Bookings_user_idToUsers: Prisma.$UsersPayload<ExtArgs> | null
+      createdByUser: Prisma.$UsersPayload<ExtArgs> | null
+      listing: Prisma.$ListingsPayload<ExtArgs> | null
+      updatedByUser: Prisma.$UsersPayload<ExtArgs> | null
+      user: Prisma.$UsersPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -4512,10 +4607,10 @@ export namespace Prisma {
    */
   export interface Prisma__BookingsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    Users_Bookings_created_byToUsers<T extends Bookings$Users_Bookings_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Bookings$Users_Bookings_created_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    listings<T extends Bookings$listingsArgs<ExtArgs> = {}>(args?: Subset<T, Bookings$listingsArgs<ExtArgs>>): Prisma__ListingsClient<$Result.GetResult<Prisma.$ListingsPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    Users_Bookings_updated_byToUsers<T extends Bookings$Users_Bookings_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Bookings$Users_Bookings_updated_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    Users_Bookings_user_idToUsers<T extends Bookings$Users_Bookings_user_idToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Bookings$Users_Bookings_user_idToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    createdByUser<T extends Bookings$createdByUserArgs<ExtArgs> = {}>(args?: Subset<T, Bookings$createdByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    listing<T extends Bookings$listingArgs<ExtArgs> = {}>(args?: Subset<T, Bookings$listingArgs<ExtArgs>>): Prisma__ListingsClient<$Result.GetResult<Prisma.$ListingsPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    updatedByUser<T extends Bookings$updatedByUserArgs<ExtArgs> = {}>(args?: Subset<T, Bookings$updatedByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    user<T extends Bookings$userArgs<ExtArgs> = {}>(args?: Subset<T, Bookings$userArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4874,9 +4969,9 @@ export namespace Prisma {
   }
 
   /**
-   * Bookings.Users_Bookings_created_byToUsers
+   * Bookings.createdByUser
    */
-  export type Bookings$Users_Bookings_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Bookings$createdByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -4889,9 +4984,9 @@ export namespace Prisma {
   }
 
   /**
-   * Bookings.listings
+   * Bookings.listing
    */
-  export type Bookings$listingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Bookings$listingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Listings
      */
@@ -4904,9 +4999,9 @@ export namespace Prisma {
   }
 
   /**
-   * Bookings.Users_Bookings_updated_byToUsers
+   * Bookings.updatedByUser
    */
-  export type Bookings$Users_Bookings_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Bookings$updatedByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -4919,9 +5014,9 @@ export namespace Prisma {
   }
 
   /**
-   * Bookings.Users_Bookings_user_idToUsers
+   * Bookings.user
    */
-  export type Bookings$Users_Bookings_user_idToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Bookings$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -4982,7 +5077,6 @@ export namespace Prisma {
     url: string | null
     description: string | null
     order: number | null
-    added_at: Date | null
     created_at: Date | null
     created_by: number | null
     updated_at: Date | null
@@ -4995,7 +5089,6 @@ export namespace Prisma {
     url: string | null
     description: string | null
     order: number | null
-    added_at: Date | null
     created_at: Date | null
     created_by: number | null
     updated_at: Date | null
@@ -5008,7 +5101,6 @@ export namespace Prisma {
     url: number
     description: number
     order: number
-    added_at: number
     created_at: number
     created_by: number
     updated_at: number
@@ -5039,7 +5131,6 @@ export namespace Prisma {
     url?: true
     description?: true
     order?: true
-    added_at?: true
     created_at?: true
     created_by?: true
     updated_at?: true
@@ -5052,7 +5143,6 @@ export namespace Prisma {
     url?: true
     description?: true
     order?: true
-    added_at?: true
     created_at?: true
     created_by?: true
     updated_at?: true
@@ -5065,7 +5155,6 @@ export namespace Prisma {
     url?: true
     description?: true
     order?: true
-    added_at?: true
     created_at?: true
     created_by?: true
     updated_at?: true
@@ -5165,7 +5254,6 @@ export namespace Prisma {
     url: string | null
     description: string | null
     order: number | null
-    added_at: Date | null
     created_at: Date | null
     created_by: number | null
     updated_at: Date | null
@@ -5197,14 +5285,13 @@ export namespace Prisma {
     url?: boolean
     description?: boolean
     order?: boolean
-    added_at?: boolean
     created_at?: boolean
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Users_ListingImages_created_byToUsers?: boolean | ListingImages$Users_ListingImages_created_byToUsersArgs<ExtArgs>
-    Listings?: boolean | ListingImages$ListingsArgs<ExtArgs>
-    Users_ListingImages_updated_byToUsers?: boolean | ListingImages$Users_ListingImages_updated_byToUsersArgs<ExtArgs>
+    createdByUser?: boolean | ListingImages$createdByUserArgs<ExtArgs>
+    listing?: boolean | ListingImages$listingArgs<ExtArgs>
+    updatedByUser?: boolean | ListingImages$updatedByUserArgs<ExtArgs>
   }, ExtArgs["result"]["listingImages"]>
 
   export type ListingImagesSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -5213,14 +5300,13 @@ export namespace Prisma {
     url?: boolean
     description?: boolean
     order?: boolean
-    added_at?: boolean
     created_at?: boolean
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Users_ListingImages_created_byToUsers?: boolean | ListingImages$Users_ListingImages_created_byToUsersArgs<ExtArgs>
-    Listings?: boolean | ListingImages$ListingsArgs<ExtArgs>
-    Users_ListingImages_updated_byToUsers?: boolean | ListingImages$Users_ListingImages_updated_byToUsersArgs<ExtArgs>
+    createdByUser?: boolean | ListingImages$createdByUserArgs<ExtArgs>
+    listing?: boolean | ListingImages$listingArgs<ExtArgs>
+    updatedByUser?: boolean | ListingImages$updatedByUserArgs<ExtArgs>
   }, ExtArgs["result"]["listingImages"]>
 
   export type ListingImagesSelectScalar = {
@@ -5229,7 +5315,6 @@ export namespace Prisma {
     url?: boolean
     description?: boolean
     order?: boolean
-    added_at?: boolean
     created_at?: boolean
     created_by?: boolean
     updated_at?: boolean
@@ -5237,22 +5322,22 @@ export namespace Prisma {
   }
 
   export type ListingImagesInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Users_ListingImages_created_byToUsers?: boolean | ListingImages$Users_ListingImages_created_byToUsersArgs<ExtArgs>
-    Listings?: boolean | ListingImages$ListingsArgs<ExtArgs>
-    Users_ListingImages_updated_byToUsers?: boolean | ListingImages$Users_ListingImages_updated_byToUsersArgs<ExtArgs>
+    createdByUser?: boolean | ListingImages$createdByUserArgs<ExtArgs>
+    listing?: boolean | ListingImages$listingArgs<ExtArgs>
+    updatedByUser?: boolean | ListingImages$updatedByUserArgs<ExtArgs>
   }
   export type ListingImagesIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Users_ListingImages_created_byToUsers?: boolean | ListingImages$Users_ListingImages_created_byToUsersArgs<ExtArgs>
-    Listings?: boolean | ListingImages$ListingsArgs<ExtArgs>
-    Users_ListingImages_updated_byToUsers?: boolean | ListingImages$Users_ListingImages_updated_byToUsersArgs<ExtArgs>
+    createdByUser?: boolean | ListingImages$createdByUserArgs<ExtArgs>
+    listing?: boolean | ListingImages$listingArgs<ExtArgs>
+    updatedByUser?: boolean | ListingImages$updatedByUserArgs<ExtArgs>
   }
 
   export type $ListingImagesPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "ListingImages"
     objects: {
-      Users_ListingImages_created_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
-      Listings: Prisma.$ListingsPayload<ExtArgs> | null
-      Users_ListingImages_updated_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
+      createdByUser: Prisma.$UsersPayload<ExtArgs> | null
+      listing: Prisma.$ListingsPayload<ExtArgs> | null
+      updatedByUser: Prisma.$UsersPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -5260,7 +5345,6 @@ export namespace Prisma {
       url: string | null
       description: string | null
       order: number | null
-      added_at: Date | null
       created_at: Date | null
       created_by: number | null
       updated_at: Date | null
@@ -5629,9 +5713,9 @@ export namespace Prisma {
    */
   export interface Prisma__ListingImagesClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    Users_ListingImages_created_byToUsers<T extends ListingImages$Users_ListingImages_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, ListingImages$Users_ListingImages_created_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    Listings<T extends ListingImages$ListingsArgs<ExtArgs> = {}>(args?: Subset<T, ListingImages$ListingsArgs<ExtArgs>>): Prisma__ListingsClient<$Result.GetResult<Prisma.$ListingsPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    Users_ListingImages_updated_byToUsers<T extends ListingImages$Users_ListingImages_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, ListingImages$Users_ListingImages_updated_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    createdByUser<T extends ListingImages$createdByUserArgs<ExtArgs> = {}>(args?: Subset<T, ListingImages$createdByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    listing<T extends ListingImages$listingArgs<ExtArgs> = {}>(args?: Subset<T, ListingImages$listingArgs<ExtArgs>>): Prisma__ListingsClient<$Result.GetResult<Prisma.$ListingsPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    updatedByUser<T extends ListingImages$updatedByUserArgs<ExtArgs> = {}>(args?: Subset<T, ListingImages$updatedByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -5666,7 +5750,6 @@ export namespace Prisma {
     readonly url: FieldRef<"ListingImages", 'String'>
     readonly description: FieldRef<"ListingImages", 'String'>
     readonly order: FieldRef<"ListingImages", 'Int'>
-    readonly added_at: FieldRef<"ListingImages", 'DateTime'>
     readonly created_at: FieldRef<"ListingImages", 'DateTime'>
     readonly created_by: FieldRef<"ListingImages", 'Int'>
     readonly updated_at: FieldRef<"ListingImages", 'DateTime'>
@@ -5989,9 +6072,9 @@ export namespace Prisma {
   }
 
   /**
-   * ListingImages.Users_ListingImages_created_byToUsers
+   * ListingImages.createdByUser
    */
-  export type ListingImages$Users_ListingImages_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ListingImages$createdByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -6004,9 +6087,9 @@ export namespace Prisma {
   }
 
   /**
-   * ListingImages.Listings
+   * ListingImages.listing
    */
-  export type ListingImages$ListingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ListingImages$listingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Listings
      */
@@ -6019,9 +6102,9 @@ export namespace Prisma {
   }
 
   /**
-   * ListingImages.Users_ListingImages_updated_byToUsers
+   * ListingImages.updatedByUser
    */
-  export type ListingImages$Users_ListingImages_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type ListingImages$updatedByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -6086,8 +6169,6 @@ export namespace Prisma {
     title: string | null
     description: string | null
     price: Decimal | null
-    available_from: Date | null
-    available_until: Date | null
     status: $Enums.listing_status | null
     created_at: Date | null
     created_by: number | null
@@ -6107,8 +6188,6 @@ export namespace Prisma {
     title: string | null
     description: string | null
     price: Decimal | null
-    available_from: Date | null
-    available_until: Date | null
     status: $Enums.listing_status | null
     created_at: Date | null
     created_by: number | null
@@ -6128,8 +6207,6 @@ export namespace Prisma {
     title: number
     description: number
     price: number
-    available_from: number
-    available_until: number
     status: number
     created_at: number
     created_by: number
@@ -6171,8 +6248,6 @@ export namespace Prisma {
     title?: true
     description?: true
     price?: true
-    available_from?: true
-    available_until?: true
     status?: true
     created_at?: true
     created_by?: true
@@ -6192,8 +6267,6 @@ export namespace Prisma {
     title?: true
     description?: true
     price?: true
-    available_from?: true
-    available_until?: true
     status?: true
     created_at?: true
     created_by?: true
@@ -6213,8 +6286,6 @@ export namespace Prisma {
     title?: true
     description?: true
     price?: true
-    available_from?: true
-    available_until?: true
     status?: true
     created_at?: true
     created_by?: true
@@ -6317,12 +6388,10 @@ export namespace Prisma {
 
   export type ListingsGroupByOutputType = {
     id: number
-    user_id: number | null
-    title: string | null
+    user_id: number
+    title: string
     description: string | null
     price: Decimal
-    available_from: Date | null
-    available_until: Date | null
     status: $Enums.listing_status | null
     created_at: Date | null
     created_by: number | null
@@ -6361,8 +6430,6 @@ export namespace Prisma {
     title?: boolean
     description?: boolean
     price?: boolean
-    available_from?: boolean
-    available_until?: boolean
     status?: boolean
     created_at?: boolean
     created_by?: boolean
@@ -6377,8 +6444,8 @@ export namespace Prisma {
     Availability?: boolean | Listings$AvailabilityArgs<ExtArgs>
     Bookings?: boolean | Listings$BookingsArgs<ExtArgs>
     ListingImages?: boolean | Listings$ListingImagesArgs<ExtArgs>
-    Users_Listings_created_byToUsers?: boolean | Listings$Users_Listings_created_byToUsersArgs<ExtArgs>
-    Users_Listings_updated_byToUsers?: boolean | Listings$Users_Listings_updated_byToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Listings$createdByUserArgs<ExtArgs>
+    updatedByUser?: boolean | Listings$updatedByUserArgs<ExtArgs>
     Reviews?: boolean | Listings$ReviewsArgs<ExtArgs>
     _count?: boolean | ListingsCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["listings"]>
@@ -6389,8 +6456,6 @@ export namespace Prisma {
     title?: boolean
     description?: boolean
     price?: boolean
-    available_from?: boolean
-    available_until?: boolean
     status?: boolean
     created_at?: boolean
     created_by?: boolean
@@ -6402,8 +6467,8 @@ export namespace Prisma {
     property_type?: boolean
     area?: boolean
     capacity?: boolean
-    Users_Listings_created_byToUsers?: boolean | Listings$Users_Listings_created_byToUsersArgs<ExtArgs>
-    Users_Listings_updated_byToUsers?: boolean | Listings$Users_Listings_updated_byToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Listings$createdByUserArgs<ExtArgs>
+    updatedByUser?: boolean | Listings$updatedByUserArgs<ExtArgs>
   }, ExtArgs["result"]["listings"]>
 
   export type ListingsSelectScalar = {
@@ -6412,8 +6477,6 @@ export namespace Prisma {
     title?: boolean
     description?: boolean
     price?: boolean
-    available_from?: boolean
-    available_until?: boolean
     status?: boolean
     created_at?: boolean
     created_by?: boolean
@@ -6431,14 +6494,14 @@ export namespace Prisma {
     Availability?: boolean | Listings$AvailabilityArgs<ExtArgs>
     Bookings?: boolean | Listings$BookingsArgs<ExtArgs>
     ListingImages?: boolean | Listings$ListingImagesArgs<ExtArgs>
-    Users_Listings_created_byToUsers?: boolean | Listings$Users_Listings_created_byToUsersArgs<ExtArgs>
-    Users_Listings_updated_byToUsers?: boolean | Listings$Users_Listings_updated_byToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Listings$createdByUserArgs<ExtArgs>
+    updatedByUser?: boolean | Listings$updatedByUserArgs<ExtArgs>
     Reviews?: boolean | Listings$ReviewsArgs<ExtArgs>
     _count?: boolean | ListingsCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ListingsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Users_Listings_created_byToUsers?: boolean | Listings$Users_Listings_created_byToUsersArgs<ExtArgs>
-    Users_Listings_updated_byToUsers?: boolean | Listings$Users_Listings_updated_byToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Listings$createdByUserArgs<ExtArgs>
+    updatedByUser?: boolean | Listings$updatedByUserArgs<ExtArgs>
   }
 
   export type $ListingsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6447,18 +6510,16 @@ export namespace Prisma {
       Availability: Prisma.$AvailabilityPayload<ExtArgs>[]
       Bookings: Prisma.$BookingsPayload<ExtArgs>[]
       ListingImages: Prisma.$ListingImagesPayload<ExtArgs>[]
-      Users_Listings_created_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
-      Users_Listings_updated_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
+      createdByUser: Prisma.$UsersPayload<ExtArgs> | null
+      updatedByUser: Prisma.$UsersPayload<ExtArgs> | null
       Reviews: Prisma.$ReviewsPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
-      user_id: number | null
-      title: string | null
+      user_id: number
+      title: string
       description: string | null
       price: Prisma.Decimal
-      available_from: Date | null
-      available_until: Date | null
       status: $Enums.listing_status | null
       created_at: Date | null
       created_by: number | null
@@ -6837,8 +6898,8 @@ export namespace Prisma {
     Availability<T extends Listings$AvailabilityArgs<ExtArgs> = {}>(args?: Subset<T, Listings$AvailabilityArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AvailabilityPayload<ExtArgs>, T, "findMany"> | Null>
     Bookings<T extends Listings$BookingsArgs<ExtArgs> = {}>(args?: Subset<T, Listings$BookingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingsPayload<ExtArgs>, T, "findMany"> | Null>
     ListingImages<T extends Listings$ListingImagesArgs<ExtArgs> = {}>(args?: Subset<T, Listings$ListingImagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ListingImagesPayload<ExtArgs>, T, "findMany"> | Null>
-    Users_Listings_created_byToUsers<T extends Listings$Users_Listings_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Listings$Users_Listings_created_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    Users_Listings_updated_byToUsers<T extends Listings$Users_Listings_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Listings$Users_Listings_updated_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    createdByUser<T extends Listings$createdByUserArgs<ExtArgs> = {}>(args?: Subset<T, Listings$createdByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    updatedByUser<T extends Listings$updatedByUserArgs<ExtArgs> = {}>(args?: Subset<T, Listings$updatedByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     Reviews<T extends Listings$ReviewsArgs<ExtArgs> = {}>(args?: Subset<T, Listings$ReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewsPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -6874,8 +6935,6 @@ export namespace Prisma {
     readonly title: FieldRef<"Listings", 'String'>
     readonly description: FieldRef<"Listings", 'String'>
     readonly price: FieldRef<"Listings", 'Decimal'>
-    readonly available_from: FieldRef<"Listings", 'DateTime'>
-    readonly available_until: FieldRef<"Listings", 'DateTime'>
     readonly status: FieldRef<"Listings", 'listing_status'>
     readonly created_at: FieldRef<"Listings", 'DateTime'>
     readonly created_by: FieldRef<"Listings", 'Int'>
@@ -7265,9 +7324,9 @@ export namespace Prisma {
   }
 
   /**
-   * Listings.Users_Listings_created_byToUsers
+   * Listings.createdByUser
    */
-  export type Listings$Users_Listings_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Listings$createdByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -7280,9 +7339,9 @@ export namespace Prisma {
   }
 
   /**
-   * Listings.Users_Listings_updated_byToUsers
+   * Listings.updatedByUser
    */
-  export type Listings$Users_Listings_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Listings$updatedByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -7579,10 +7638,10 @@ export namespace Prisma {
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Users_Reviews_created_byToUsers?: boolean | Reviews$Users_Reviews_created_byToUsersArgs<ExtArgs>
-    Listings?: boolean | Reviews$ListingsArgs<ExtArgs>
-    Users_Reviews_updated_byToUsers?: boolean | Reviews$Users_Reviews_updated_byToUsersArgs<ExtArgs>
-    Users_Reviews_user_idToUsers?: boolean | Reviews$Users_Reviews_user_idToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Reviews$createdByUserArgs<ExtArgs>
+    listing?: boolean | Reviews$listingArgs<ExtArgs>
+    updatedByUser?: boolean | Reviews$updatedByUserArgs<ExtArgs>
+    user?: boolean | Reviews$userArgs<ExtArgs>
   }, ExtArgs["result"]["reviews"]>
 
   export type ReviewsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -7595,10 +7654,10 @@ export namespace Prisma {
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Users_Reviews_created_byToUsers?: boolean | Reviews$Users_Reviews_created_byToUsersArgs<ExtArgs>
-    Listings?: boolean | Reviews$ListingsArgs<ExtArgs>
-    Users_Reviews_updated_byToUsers?: boolean | Reviews$Users_Reviews_updated_byToUsersArgs<ExtArgs>
-    Users_Reviews_user_idToUsers?: boolean | Reviews$Users_Reviews_user_idToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Reviews$createdByUserArgs<ExtArgs>
+    listing?: boolean | Reviews$listingArgs<ExtArgs>
+    updatedByUser?: boolean | Reviews$updatedByUserArgs<ExtArgs>
+    user?: boolean | Reviews$userArgs<ExtArgs>
   }, ExtArgs["result"]["reviews"]>
 
   export type ReviewsSelectScalar = {
@@ -7614,25 +7673,25 @@ export namespace Prisma {
   }
 
   export type ReviewsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Users_Reviews_created_byToUsers?: boolean | Reviews$Users_Reviews_created_byToUsersArgs<ExtArgs>
-    Listings?: boolean | Reviews$ListingsArgs<ExtArgs>
-    Users_Reviews_updated_byToUsers?: boolean | Reviews$Users_Reviews_updated_byToUsersArgs<ExtArgs>
-    Users_Reviews_user_idToUsers?: boolean | Reviews$Users_Reviews_user_idToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Reviews$createdByUserArgs<ExtArgs>
+    listing?: boolean | Reviews$listingArgs<ExtArgs>
+    updatedByUser?: boolean | Reviews$updatedByUserArgs<ExtArgs>
+    user?: boolean | Reviews$userArgs<ExtArgs>
   }
   export type ReviewsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Users_Reviews_created_byToUsers?: boolean | Reviews$Users_Reviews_created_byToUsersArgs<ExtArgs>
-    Listings?: boolean | Reviews$ListingsArgs<ExtArgs>
-    Users_Reviews_updated_byToUsers?: boolean | Reviews$Users_Reviews_updated_byToUsersArgs<ExtArgs>
-    Users_Reviews_user_idToUsers?: boolean | Reviews$Users_Reviews_user_idToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Reviews$createdByUserArgs<ExtArgs>
+    listing?: boolean | Reviews$listingArgs<ExtArgs>
+    updatedByUser?: boolean | Reviews$updatedByUserArgs<ExtArgs>
+    user?: boolean | Reviews$userArgs<ExtArgs>
   }
 
   export type $ReviewsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Reviews"
     objects: {
-      Users_Reviews_created_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
-      Listings: Prisma.$ListingsPayload<ExtArgs> | null
-      Users_Reviews_updated_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
-      Users_Reviews_user_idToUsers: Prisma.$UsersPayload<ExtArgs> | null
+      createdByUser: Prisma.$UsersPayload<ExtArgs> | null
+      listing: Prisma.$ListingsPayload<ExtArgs> | null
+      updatedByUser: Prisma.$UsersPayload<ExtArgs> | null
+      user: Prisma.$UsersPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -8008,10 +8067,10 @@ export namespace Prisma {
    */
   export interface Prisma__ReviewsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    Users_Reviews_created_byToUsers<T extends Reviews$Users_Reviews_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Reviews$Users_Reviews_created_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    Listings<T extends Reviews$ListingsArgs<ExtArgs> = {}>(args?: Subset<T, Reviews$ListingsArgs<ExtArgs>>): Prisma__ListingsClient<$Result.GetResult<Prisma.$ListingsPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    Users_Reviews_updated_byToUsers<T extends Reviews$Users_Reviews_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Reviews$Users_Reviews_updated_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    Users_Reviews_user_idToUsers<T extends Reviews$Users_Reviews_user_idToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Reviews$Users_Reviews_user_idToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    createdByUser<T extends Reviews$createdByUserArgs<ExtArgs> = {}>(args?: Subset<T, Reviews$createdByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    listing<T extends Reviews$listingArgs<ExtArgs> = {}>(args?: Subset<T, Reviews$listingArgs<ExtArgs>>): Prisma__ListingsClient<$Result.GetResult<Prisma.$ListingsPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    updatedByUser<T extends Reviews$updatedByUserArgs<ExtArgs> = {}>(args?: Subset<T, Reviews$updatedByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    user<T extends Reviews$userArgs<ExtArgs> = {}>(args?: Subset<T, Reviews$userArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8368,9 +8427,9 @@ export namespace Prisma {
   }
 
   /**
-   * Reviews.Users_Reviews_created_byToUsers
+   * Reviews.createdByUser
    */
-  export type Reviews$Users_Reviews_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Reviews$createdByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -8383,9 +8442,9 @@ export namespace Prisma {
   }
 
   /**
-   * Reviews.Listings
+   * Reviews.listing
    */
-  export type Reviews$ListingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Reviews$listingArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Listings
      */
@@ -8398,9 +8457,9 @@ export namespace Prisma {
   }
 
   /**
-   * Reviews.Users_Reviews_updated_byToUsers
+   * Reviews.updatedByUser
    */
-  export type Reviews$Users_Reviews_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Reviews$updatedByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -8413,9 +8472,9 @@ export namespace Prisma {
   }
 
   /**
-   * Reviews.Users_Reviews_user_idToUsers
+   * Reviews.user
    */
-  export type Reviews$Users_Reviews_user_idToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Reviews$userArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -8660,10 +8719,10 @@ export namespace Prisma {
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Users_UserRole_created_byToUsers?: boolean | UserRole$Users_UserRole_created_byToUsersArgs<ExtArgs>
-    Roles?: boolean | RolesDefaultArgs<ExtArgs>
-    Users_UserRole_updated_byToUsers?: boolean | UserRole$Users_UserRole_updated_byToUsersArgs<ExtArgs>
-    Users_UserRole_user_idToUsers?: boolean | UsersDefaultArgs<ExtArgs>
+    createdByUser?: boolean | UserRole$createdByUserArgs<ExtArgs>
+    role?: boolean | RolesDefaultArgs<ExtArgs>
+    updatedByUser?: boolean | UserRole$updatedByUserArgs<ExtArgs>
+    user?: boolean | UsersDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userRole"]>
 
   export type UserRoleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -8673,10 +8732,10 @@ export namespace Prisma {
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Users_UserRole_created_byToUsers?: boolean | UserRole$Users_UserRole_created_byToUsersArgs<ExtArgs>
-    Roles?: boolean | RolesDefaultArgs<ExtArgs>
-    Users_UserRole_updated_byToUsers?: boolean | UserRole$Users_UserRole_updated_byToUsersArgs<ExtArgs>
-    Users_UserRole_user_idToUsers?: boolean | UsersDefaultArgs<ExtArgs>
+    createdByUser?: boolean | UserRole$createdByUserArgs<ExtArgs>
+    role?: boolean | RolesDefaultArgs<ExtArgs>
+    updatedByUser?: boolean | UserRole$updatedByUserArgs<ExtArgs>
+    user?: boolean | UsersDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["userRole"]>
 
   export type UserRoleSelectScalar = {
@@ -8689,25 +8748,25 @@ export namespace Prisma {
   }
 
   export type UserRoleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Users_UserRole_created_byToUsers?: boolean | UserRole$Users_UserRole_created_byToUsersArgs<ExtArgs>
-    Roles?: boolean | RolesDefaultArgs<ExtArgs>
-    Users_UserRole_updated_byToUsers?: boolean | UserRole$Users_UserRole_updated_byToUsersArgs<ExtArgs>
-    Users_UserRole_user_idToUsers?: boolean | UsersDefaultArgs<ExtArgs>
+    createdByUser?: boolean | UserRole$createdByUserArgs<ExtArgs>
+    role?: boolean | RolesDefaultArgs<ExtArgs>
+    updatedByUser?: boolean | UserRole$updatedByUserArgs<ExtArgs>
+    user?: boolean | UsersDefaultArgs<ExtArgs>
   }
   export type UserRoleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Users_UserRole_created_byToUsers?: boolean | UserRole$Users_UserRole_created_byToUsersArgs<ExtArgs>
-    Roles?: boolean | RolesDefaultArgs<ExtArgs>
-    Users_UserRole_updated_byToUsers?: boolean | UserRole$Users_UserRole_updated_byToUsersArgs<ExtArgs>
-    Users_UserRole_user_idToUsers?: boolean | UsersDefaultArgs<ExtArgs>
+    createdByUser?: boolean | UserRole$createdByUserArgs<ExtArgs>
+    role?: boolean | RolesDefaultArgs<ExtArgs>
+    updatedByUser?: boolean | UserRole$updatedByUserArgs<ExtArgs>
+    user?: boolean | UsersDefaultArgs<ExtArgs>
   }
 
   export type $UserRolePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "UserRole"
     objects: {
-      Users_UserRole_created_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
-      Roles: Prisma.$RolesPayload<ExtArgs>
-      Users_UserRole_updated_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
-      Users_UserRole_user_idToUsers: Prisma.$UsersPayload<ExtArgs>
+      createdByUser: Prisma.$UsersPayload<ExtArgs> | null
+      role: Prisma.$RolesPayload<ExtArgs>
+      updatedByUser: Prisma.$UsersPayload<ExtArgs> | null
+      user: Prisma.$UsersPayload<ExtArgs>
     }
     scalars: $Extensions.GetPayloadResult<{
       user_id: number
@@ -9080,10 +9139,10 @@ export namespace Prisma {
    */
   export interface Prisma__UserRoleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    Users_UserRole_created_byToUsers<T extends UserRole$Users_UserRole_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, UserRole$Users_UserRole_created_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    Roles<T extends RolesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RolesDefaultArgs<ExtArgs>>): Prisma__RolesClient<$Result.GetResult<Prisma.$RolesPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
-    Users_UserRole_updated_byToUsers<T extends UserRole$Users_UserRole_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, UserRole$Users_UserRole_updated_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    Users_UserRole_user_idToUsers<T extends UsersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsersDefaultArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    createdByUser<T extends UserRole$createdByUserArgs<ExtArgs> = {}>(args?: Subset<T, UserRole$createdByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    role<T extends RolesDefaultArgs<ExtArgs> = {}>(args?: Subset<T, RolesDefaultArgs<ExtArgs>>): Prisma__RolesClient<$Result.GetResult<Prisma.$RolesPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    updatedByUser<T extends UserRole$updatedByUserArgs<ExtArgs> = {}>(args?: Subset<T, UserRole$updatedByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    user<T extends UsersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsersDefaultArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9437,9 +9496,9 @@ export namespace Prisma {
   }
 
   /**
-   * UserRole.Users_UserRole_created_byToUsers
+   * UserRole.createdByUser
    */
-  export type UserRole$Users_UserRole_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserRole$createdByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -9452,9 +9511,9 @@ export namespace Prisma {
   }
 
   /**
-   * UserRole.Users_UserRole_updated_byToUsers
+   * UserRole.updatedByUser
    */
-  export type UserRole$Users_UserRole_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type UserRole$updatedByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -9682,7 +9741,7 @@ export namespace Prisma {
     id: number
     name: string
     email: string
-    password: string | null
+    password: string
     profile_picture: string | null
     created_at: Date | null
     created_by: number | null
@@ -9719,25 +9778,26 @@ export namespace Prisma {
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Bookings_Bookings_created_byToUsers?: boolean | Users$Bookings_Bookings_created_byToUsersArgs<ExtArgs>
-    Bookings_Bookings_updated_byToUsers?: boolean | Users$Bookings_Bookings_updated_byToUsersArgs<ExtArgs>
-    Bookings_Bookings_user_idToUsers?: boolean | Users$Bookings_Bookings_user_idToUsersArgs<ExtArgs>
-    ListingImages_ListingImages_created_byToUsers?: boolean | Users$ListingImages_ListingImages_created_byToUsersArgs<ExtArgs>
-    ListingImages_ListingImages_updated_byToUsers?: boolean | Users$ListingImages_ListingImages_updated_byToUsersArgs<ExtArgs>
-    Listings_Listings_created_byToUsers?: boolean | Users$Listings_Listings_created_byToUsersArgs<ExtArgs>
-    Listings_Listings_updated_byToUsers?: boolean | Users$Listings_Listings_updated_byToUsersArgs<ExtArgs>
-    Reviews_Reviews_created_byToUsers?: boolean | Users$Reviews_Reviews_created_byToUsersArgs<ExtArgs>
-    Reviews_Reviews_updated_byToUsers?: boolean | Users$Reviews_Reviews_updated_byToUsersArgs<ExtArgs>
-    Reviews_Reviews_user_idToUsers?: boolean | Users$Reviews_Reviews_user_idToUsersArgs<ExtArgs>
-    Roles_Roles_created_byToUsers?: boolean | Users$Roles_Roles_created_byToUsersArgs<ExtArgs>
-    Roles_Roles_updated_byToUsers?: boolean | Users$Roles_Roles_updated_byToUsersArgs<ExtArgs>
-    UserRole_UserRole_created_byToUsers?: boolean | Users$UserRole_UserRole_created_byToUsersArgs<ExtArgs>
-    UserRole_UserRole_updated_byToUsers?: boolean | Users$UserRole_UserRole_updated_byToUsersArgs<ExtArgs>
-    UserRole_UserRole_user_idToUsers?: boolean | Users$UserRole_UserRole_user_idToUsersArgs<ExtArgs>
-    Users_Users_created_byToUsers?: boolean | Users$Users_Users_created_byToUsersArgs<ExtArgs>
-    other_Users_Users_created_byToUsers?: boolean | Users$other_Users_Users_created_byToUsersArgs<ExtArgs>
-    Users_Users_updated_byToUsers?: boolean | Users$Users_Users_updated_byToUsersArgs<ExtArgs>
-    other_Users_Users_updated_byToUsers?: boolean | Users$other_Users_Users_updated_byToUsersArgs<ExtArgs>
+    createdBookings?: boolean | Users$createdBookingsArgs<ExtArgs>
+    updatedBookings?: boolean | Users$updatedBookingsArgs<ExtArgs>
+    userBookings?: boolean | Users$userBookingsArgs<ExtArgs>
+    createdListingImages?: boolean | Users$createdListingImagesArgs<ExtArgs>
+    updatedListingImages?: boolean | Users$updatedListingImagesArgs<ExtArgs>
+    createdListings?: boolean | Users$createdListingsArgs<ExtArgs>
+    updatedListings?: boolean | Users$updatedListingsArgs<ExtArgs>
+    createdReviews?: boolean | Users$createdReviewsArgs<ExtArgs>
+    updatedReviews?: boolean | Users$updatedReviewsArgs<ExtArgs>
+    userReviews?: boolean | Users$userReviewsArgs<ExtArgs>
+    createdRoles?: boolean | Users$createdRolesArgs<ExtArgs>
+    updatedRoles?: boolean | Users$updatedRolesArgs<ExtArgs>
+    createdUserRoles?: boolean | Users$createdUserRolesArgs<ExtArgs>
+    updatedUserRoles?: boolean | Users$updatedUserRolesArgs<ExtArgs>
+    userRoles?: boolean | Users$userRolesArgs<ExtArgs>
+    createdByUser?: boolean | Users$createdByUserArgs<ExtArgs>
+    createdUsers?: boolean | Users$createdUsersArgs<ExtArgs>
+    updatedByUser?: boolean | Users$updatedByUserArgs<ExtArgs>
+    updatedUsers?: boolean | Users$updatedUsersArgs<ExtArgs>
+    RefreshToken?: boolean | Users$RefreshTokenArgs<ExtArgs>
     _count?: boolean | UsersCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["users"]>
 
@@ -9751,8 +9811,8 @@ export namespace Prisma {
     created_by?: boolean
     updated_at?: boolean
     updated_by?: boolean
-    Users_Users_created_byToUsers?: boolean | Users$Users_Users_created_byToUsersArgs<ExtArgs>
-    Users_Users_updated_byToUsers?: boolean | Users$Users_Users_updated_byToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Users$createdByUserArgs<ExtArgs>
+    updatedByUser?: boolean | Users$updatedByUserArgs<ExtArgs>
   }, ExtArgs["result"]["users"]>
 
   export type UsersSelectScalar = {
@@ -9768,60 +9828,62 @@ export namespace Prisma {
   }
 
   export type UsersInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Bookings_Bookings_created_byToUsers?: boolean | Users$Bookings_Bookings_created_byToUsersArgs<ExtArgs>
-    Bookings_Bookings_updated_byToUsers?: boolean | Users$Bookings_Bookings_updated_byToUsersArgs<ExtArgs>
-    Bookings_Bookings_user_idToUsers?: boolean | Users$Bookings_Bookings_user_idToUsersArgs<ExtArgs>
-    ListingImages_ListingImages_created_byToUsers?: boolean | Users$ListingImages_ListingImages_created_byToUsersArgs<ExtArgs>
-    ListingImages_ListingImages_updated_byToUsers?: boolean | Users$ListingImages_ListingImages_updated_byToUsersArgs<ExtArgs>
-    Listings_Listings_created_byToUsers?: boolean | Users$Listings_Listings_created_byToUsersArgs<ExtArgs>
-    Listings_Listings_updated_byToUsers?: boolean | Users$Listings_Listings_updated_byToUsersArgs<ExtArgs>
-    Reviews_Reviews_created_byToUsers?: boolean | Users$Reviews_Reviews_created_byToUsersArgs<ExtArgs>
-    Reviews_Reviews_updated_byToUsers?: boolean | Users$Reviews_Reviews_updated_byToUsersArgs<ExtArgs>
-    Reviews_Reviews_user_idToUsers?: boolean | Users$Reviews_Reviews_user_idToUsersArgs<ExtArgs>
-    Roles_Roles_created_byToUsers?: boolean | Users$Roles_Roles_created_byToUsersArgs<ExtArgs>
-    Roles_Roles_updated_byToUsers?: boolean | Users$Roles_Roles_updated_byToUsersArgs<ExtArgs>
-    UserRole_UserRole_created_byToUsers?: boolean | Users$UserRole_UserRole_created_byToUsersArgs<ExtArgs>
-    UserRole_UserRole_updated_byToUsers?: boolean | Users$UserRole_UserRole_updated_byToUsersArgs<ExtArgs>
-    UserRole_UserRole_user_idToUsers?: boolean | Users$UserRole_UserRole_user_idToUsersArgs<ExtArgs>
-    Users_Users_created_byToUsers?: boolean | Users$Users_Users_created_byToUsersArgs<ExtArgs>
-    other_Users_Users_created_byToUsers?: boolean | Users$other_Users_Users_created_byToUsersArgs<ExtArgs>
-    Users_Users_updated_byToUsers?: boolean | Users$Users_Users_updated_byToUsersArgs<ExtArgs>
-    other_Users_Users_updated_byToUsers?: boolean | Users$other_Users_Users_updated_byToUsersArgs<ExtArgs>
+    createdBookings?: boolean | Users$createdBookingsArgs<ExtArgs>
+    updatedBookings?: boolean | Users$updatedBookingsArgs<ExtArgs>
+    userBookings?: boolean | Users$userBookingsArgs<ExtArgs>
+    createdListingImages?: boolean | Users$createdListingImagesArgs<ExtArgs>
+    updatedListingImages?: boolean | Users$updatedListingImagesArgs<ExtArgs>
+    createdListings?: boolean | Users$createdListingsArgs<ExtArgs>
+    updatedListings?: boolean | Users$updatedListingsArgs<ExtArgs>
+    createdReviews?: boolean | Users$createdReviewsArgs<ExtArgs>
+    updatedReviews?: boolean | Users$updatedReviewsArgs<ExtArgs>
+    userReviews?: boolean | Users$userReviewsArgs<ExtArgs>
+    createdRoles?: boolean | Users$createdRolesArgs<ExtArgs>
+    updatedRoles?: boolean | Users$updatedRolesArgs<ExtArgs>
+    createdUserRoles?: boolean | Users$createdUserRolesArgs<ExtArgs>
+    updatedUserRoles?: boolean | Users$updatedUserRolesArgs<ExtArgs>
+    userRoles?: boolean | Users$userRolesArgs<ExtArgs>
+    createdByUser?: boolean | Users$createdByUserArgs<ExtArgs>
+    createdUsers?: boolean | Users$createdUsersArgs<ExtArgs>
+    updatedByUser?: boolean | Users$updatedByUserArgs<ExtArgs>
+    updatedUsers?: boolean | Users$updatedUsersArgs<ExtArgs>
+    RefreshToken?: boolean | Users$RefreshTokenArgs<ExtArgs>
     _count?: boolean | UsersCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UsersIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
-    Users_Users_created_byToUsers?: boolean | Users$Users_Users_created_byToUsersArgs<ExtArgs>
-    Users_Users_updated_byToUsers?: boolean | Users$Users_Users_updated_byToUsersArgs<ExtArgs>
+    createdByUser?: boolean | Users$createdByUserArgs<ExtArgs>
+    updatedByUser?: boolean | Users$updatedByUserArgs<ExtArgs>
   }
 
   export type $UsersPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Users"
     objects: {
-      Bookings_Bookings_created_byToUsers: Prisma.$BookingsPayload<ExtArgs>[]
-      Bookings_Bookings_updated_byToUsers: Prisma.$BookingsPayload<ExtArgs>[]
-      Bookings_Bookings_user_idToUsers: Prisma.$BookingsPayload<ExtArgs>[]
-      ListingImages_ListingImages_created_byToUsers: Prisma.$ListingImagesPayload<ExtArgs>[]
-      ListingImages_ListingImages_updated_byToUsers: Prisma.$ListingImagesPayload<ExtArgs>[]
-      Listings_Listings_created_byToUsers: Prisma.$ListingsPayload<ExtArgs>[]
-      Listings_Listings_updated_byToUsers: Prisma.$ListingsPayload<ExtArgs>[]
-      Reviews_Reviews_created_byToUsers: Prisma.$ReviewsPayload<ExtArgs>[]
-      Reviews_Reviews_updated_byToUsers: Prisma.$ReviewsPayload<ExtArgs>[]
-      Reviews_Reviews_user_idToUsers: Prisma.$ReviewsPayload<ExtArgs>[]
-      Roles_Roles_created_byToUsers: Prisma.$RolesPayload<ExtArgs>[]
-      Roles_Roles_updated_byToUsers: Prisma.$RolesPayload<ExtArgs>[]
-      UserRole_UserRole_created_byToUsers: Prisma.$UserRolePayload<ExtArgs>[]
-      UserRole_UserRole_updated_byToUsers: Prisma.$UserRolePayload<ExtArgs>[]
-      UserRole_UserRole_user_idToUsers: Prisma.$UserRolePayload<ExtArgs>[]
-      Users_Users_created_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
-      other_Users_Users_created_byToUsers: Prisma.$UsersPayload<ExtArgs>[]
-      Users_Users_updated_byToUsers: Prisma.$UsersPayload<ExtArgs> | null
-      other_Users_Users_updated_byToUsers: Prisma.$UsersPayload<ExtArgs>[]
+      createdBookings: Prisma.$BookingsPayload<ExtArgs>[]
+      updatedBookings: Prisma.$BookingsPayload<ExtArgs>[]
+      userBookings: Prisma.$BookingsPayload<ExtArgs>[]
+      createdListingImages: Prisma.$ListingImagesPayload<ExtArgs>[]
+      updatedListingImages: Prisma.$ListingImagesPayload<ExtArgs>[]
+      createdListings: Prisma.$ListingsPayload<ExtArgs>[]
+      updatedListings: Prisma.$ListingsPayload<ExtArgs>[]
+      createdReviews: Prisma.$ReviewsPayload<ExtArgs>[]
+      updatedReviews: Prisma.$ReviewsPayload<ExtArgs>[]
+      userReviews: Prisma.$ReviewsPayload<ExtArgs>[]
+      createdRoles: Prisma.$RolesPayload<ExtArgs>[]
+      updatedRoles: Prisma.$RolesPayload<ExtArgs>[]
+      createdUserRoles: Prisma.$UserRolePayload<ExtArgs>[]
+      updatedUserRoles: Prisma.$UserRolePayload<ExtArgs>[]
+      userRoles: Prisma.$UserRolePayload<ExtArgs>[]
+      createdByUser: Prisma.$UsersPayload<ExtArgs> | null
+      createdUsers: Prisma.$UsersPayload<ExtArgs>[]
+      updatedByUser: Prisma.$UsersPayload<ExtArgs> | null
+      updatedUsers: Prisma.$UsersPayload<ExtArgs>[]
+      RefreshToken: Prisma.$RefreshTokenPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
       name: string
       email: string
-      password: string | null
+      password: string
       profile_picture: string | null
       created_at: Date | null
       created_by: number | null
@@ -10191,25 +10253,26 @@ export namespace Prisma {
    */
   export interface Prisma__UsersClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
-    Bookings_Bookings_created_byToUsers<T extends Users$Bookings_Bookings_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$Bookings_Bookings_created_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingsPayload<ExtArgs>, T, "findMany"> | Null>
-    Bookings_Bookings_updated_byToUsers<T extends Users$Bookings_Bookings_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$Bookings_Bookings_updated_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingsPayload<ExtArgs>, T, "findMany"> | Null>
-    Bookings_Bookings_user_idToUsers<T extends Users$Bookings_Bookings_user_idToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$Bookings_Bookings_user_idToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingsPayload<ExtArgs>, T, "findMany"> | Null>
-    ListingImages_ListingImages_created_byToUsers<T extends Users$ListingImages_ListingImages_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$ListingImages_ListingImages_created_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ListingImagesPayload<ExtArgs>, T, "findMany"> | Null>
-    ListingImages_ListingImages_updated_byToUsers<T extends Users$ListingImages_ListingImages_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$ListingImages_ListingImages_updated_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ListingImagesPayload<ExtArgs>, T, "findMany"> | Null>
-    Listings_Listings_created_byToUsers<T extends Users$Listings_Listings_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$Listings_Listings_created_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ListingsPayload<ExtArgs>, T, "findMany"> | Null>
-    Listings_Listings_updated_byToUsers<T extends Users$Listings_Listings_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$Listings_Listings_updated_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ListingsPayload<ExtArgs>, T, "findMany"> | Null>
-    Reviews_Reviews_created_byToUsers<T extends Users$Reviews_Reviews_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$Reviews_Reviews_created_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewsPayload<ExtArgs>, T, "findMany"> | Null>
-    Reviews_Reviews_updated_byToUsers<T extends Users$Reviews_Reviews_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$Reviews_Reviews_updated_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewsPayload<ExtArgs>, T, "findMany"> | Null>
-    Reviews_Reviews_user_idToUsers<T extends Users$Reviews_Reviews_user_idToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$Reviews_Reviews_user_idToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewsPayload<ExtArgs>, T, "findMany"> | Null>
-    Roles_Roles_created_byToUsers<T extends Users$Roles_Roles_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$Roles_Roles_created_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolesPayload<ExtArgs>, T, "findMany"> | Null>
-    Roles_Roles_updated_byToUsers<T extends Users$Roles_Roles_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$Roles_Roles_updated_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolesPayload<ExtArgs>, T, "findMany"> | Null>
-    UserRole_UserRole_created_byToUsers<T extends Users$UserRole_UserRole_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$UserRole_UserRole_created_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany"> | Null>
-    UserRole_UserRole_updated_byToUsers<T extends Users$UserRole_UserRole_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$UserRole_UserRole_updated_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany"> | Null>
-    UserRole_UserRole_user_idToUsers<T extends Users$UserRole_UserRole_user_idToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$UserRole_UserRole_user_idToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany"> | Null>
-    Users_Users_created_byToUsers<T extends Users$Users_Users_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$Users_Users_created_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    other_Users_Users_created_byToUsers<T extends Users$other_Users_Users_created_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$other_Users_Users_created_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findMany"> | Null>
-    Users_Users_updated_byToUsers<T extends Users$Users_Users_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$Users_Users_updated_byToUsersArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
-    other_Users_Users_updated_byToUsers<T extends Users$other_Users_Users_updated_byToUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$other_Users_Users_updated_byToUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findMany"> | Null>
+    createdBookings<T extends Users$createdBookingsArgs<ExtArgs> = {}>(args?: Subset<T, Users$createdBookingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingsPayload<ExtArgs>, T, "findMany"> | Null>
+    updatedBookings<T extends Users$updatedBookingsArgs<ExtArgs> = {}>(args?: Subset<T, Users$updatedBookingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingsPayload<ExtArgs>, T, "findMany"> | Null>
+    userBookings<T extends Users$userBookingsArgs<ExtArgs> = {}>(args?: Subset<T, Users$userBookingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BookingsPayload<ExtArgs>, T, "findMany"> | Null>
+    createdListingImages<T extends Users$createdListingImagesArgs<ExtArgs> = {}>(args?: Subset<T, Users$createdListingImagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ListingImagesPayload<ExtArgs>, T, "findMany"> | Null>
+    updatedListingImages<T extends Users$updatedListingImagesArgs<ExtArgs> = {}>(args?: Subset<T, Users$updatedListingImagesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ListingImagesPayload<ExtArgs>, T, "findMany"> | Null>
+    createdListings<T extends Users$createdListingsArgs<ExtArgs> = {}>(args?: Subset<T, Users$createdListingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ListingsPayload<ExtArgs>, T, "findMany"> | Null>
+    updatedListings<T extends Users$updatedListingsArgs<ExtArgs> = {}>(args?: Subset<T, Users$updatedListingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ListingsPayload<ExtArgs>, T, "findMany"> | Null>
+    createdReviews<T extends Users$createdReviewsArgs<ExtArgs> = {}>(args?: Subset<T, Users$createdReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewsPayload<ExtArgs>, T, "findMany"> | Null>
+    updatedReviews<T extends Users$updatedReviewsArgs<ExtArgs> = {}>(args?: Subset<T, Users$updatedReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewsPayload<ExtArgs>, T, "findMany"> | Null>
+    userReviews<T extends Users$userReviewsArgs<ExtArgs> = {}>(args?: Subset<T, Users$userReviewsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReviewsPayload<ExtArgs>, T, "findMany"> | Null>
+    createdRoles<T extends Users$createdRolesArgs<ExtArgs> = {}>(args?: Subset<T, Users$createdRolesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolesPayload<ExtArgs>, T, "findMany"> | Null>
+    updatedRoles<T extends Users$updatedRolesArgs<ExtArgs> = {}>(args?: Subset<T, Users$updatedRolesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RolesPayload<ExtArgs>, T, "findMany"> | Null>
+    createdUserRoles<T extends Users$createdUserRolesArgs<ExtArgs> = {}>(args?: Subset<T, Users$createdUserRolesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany"> | Null>
+    updatedUserRoles<T extends Users$updatedUserRolesArgs<ExtArgs> = {}>(args?: Subset<T, Users$updatedUserRolesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany"> | Null>
+    userRoles<T extends Users$userRolesArgs<ExtArgs> = {}>(args?: Subset<T, Users$userRolesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany"> | Null>
+    createdByUser<T extends Users$createdByUserArgs<ExtArgs> = {}>(args?: Subset<T, Users$createdByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    createdUsers<T extends Users$createdUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$createdUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findMany"> | Null>
+    updatedByUser<T extends Users$updatedByUserArgs<ExtArgs> = {}>(args?: Subset<T, Users$updatedByUserArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    updatedUsers<T extends Users$updatedUsersArgs<ExtArgs> = {}>(args?: Subset<T, Users$updatedUsersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findMany"> | Null>
+    RefreshToken<T extends Users$RefreshTokenArgs<ExtArgs> = {}>(args?: Subset<T, Users$RefreshTokenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10566,9 +10629,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.Bookings_Bookings_created_byToUsers
+   * Users.createdBookings
    */
-  export type Users$Bookings_Bookings_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$createdBookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Bookings
      */
@@ -10586,9 +10649,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.Bookings_Bookings_updated_byToUsers
+   * Users.updatedBookings
    */
-  export type Users$Bookings_Bookings_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$updatedBookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Bookings
      */
@@ -10606,9 +10669,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.Bookings_Bookings_user_idToUsers
+   * Users.userBookings
    */
-  export type Users$Bookings_Bookings_user_idToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$userBookingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Bookings
      */
@@ -10626,9 +10689,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.ListingImages_ListingImages_created_byToUsers
+   * Users.createdListingImages
    */
-  export type Users$ListingImages_ListingImages_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$createdListingImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the ListingImages
      */
@@ -10646,9 +10709,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.ListingImages_ListingImages_updated_byToUsers
+   * Users.updatedListingImages
    */
-  export type Users$ListingImages_ListingImages_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$updatedListingImagesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the ListingImages
      */
@@ -10666,9 +10729,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.Listings_Listings_created_byToUsers
+   * Users.createdListings
    */
-  export type Users$Listings_Listings_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$createdListingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Listings
      */
@@ -10686,9 +10749,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.Listings_Listings_updated_byToUsers
+   * Users.updatedListings
    */
-  export type Users$Listings_Listings_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$updatedListingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Listings
      */
@@ -10706,9 +10769,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.Reviews_Reviews_created_byToUsers
+   * Users.createdReviews
    */
-  export type Users$Reviews_Reviews_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$createdReviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Reviews
      */
@@ -10726,9 +10789,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.Reviews_Reviews_updated_byToUsers
+   * Users.updatedReviews
    */
-  export type Users$Reviews_Reviews_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$updatedReviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Reviews
      */
@@ -10746,9 +10809,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.Reviews_Reviews_user_idToUsers
+   * Users.userReviews
    */
-  export type Users$Reviews_Reviews_user_idToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$userReviewsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Reviews
      */
@@ -10766,9 +10829,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.Roles_Roles_created_byToUsers
+   * Users.createdRoles
    */
-  export type Users$Roles_Roles_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$createdRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Roles
      */
@@ -10786,9 +10849,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.Roles_Roles_updated_byToUsers
+   * Users.updatedRoles
    */
-  export type Users$Roles_Roles_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$updatedRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Roles
      */
@@ -10806,9 +10869,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.UserRole_UserRole_created_byToUsers
+   * Users.createdUserRoles
    */
-  export type Users$UserRole_UserRole_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$createdUserRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the UserRole
      */
@@ -10826,9 +10889,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.UserRole_UserRole_updated_byToUsers
+   * Users.updatedUserRoles
    */
-  export type Users$UserRole_UserRole_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$updatedUserRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the UserRole
      */
@@ -10846,9 +10909,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.UserRole_UserRole_user_idToUsers
+   * Users.userRoles
    */
-  export type Users$UserRole_UserRole_user_idToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$userRolesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the UserRole
      */
@@ -10866,9 +10929,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.Users_Users_created_byToUsers
+   * Users.createdByUser
    */
-  export type Users$Users_Users_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$createdByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -10881,9 +10944,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.other_Users_Users_created_byToUsers
+   * Users.createdUsers
    */
-  export type Users$other_Users_Users_created_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$createdUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -10901,9 +10964,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.Users_Users_updated_byToUsers
+   * Users.updatedByUser
    */
-  export type Users$Users_Users_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$updatedByUserArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -10916,9 +10979,9 @@ export namespace Prisma {
   }
 
   /**
-   * Users.other_Users_Users_updated_byToUsers
+   * Users.updatedUsers
    */
-  export type Users$other_Users_Users_updated_byToUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+  export type Users$updatedUsersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     /**
      * Select specific fields to fetch from the Users
      */
@@ -10933,6 +10996,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: UsersScalarFieldEnum | UsersScalarFieldEnum[]
+  }
+
+  /**
+   * Users.RefreshToken
+   */
+  export type Users$RefreshTokenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenInclude<ExtArgs> | null
+    where?: RefreshTokenWhereInput
+    orderBy?: RefreshTokenOrderByWithRelationInput | RefreshTokenOrderByWithRelationInput[]
+    cursor?: RefreshTokenWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: RefreshTokenScalarFieldEnum | RefreshTokenScalarFieldEnum[]
   }
 
   /**
@@ -10947,6 +11030,965 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: UsersInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model RefreshToken
+   */
+
+  export type AggregateRefreshToken = {
+    _count: RefreshTokenCountAggregateOutputType | null
+    _avg: RefreshTokenAvgAggregateOutputType | null
+    _sum: RefreshTokenSumAggregateOutputType | null
+    _min: RefreshTokenMinAggregateOutputType | null
+    _max: RefreshTokenMaxAggregateOutputType | null
+  }
+
+  export type RefreshTokenAvgAggregateOutputType = {
+    id: number | null
+    userId: number | null
+  }
+
+  export type RefreshTokenSumAggregateOutputType = {
+    id: number | null
+    userId: number | null
+  }
+
+  export type RefreshTokenMinAggregateOutputType = {
+    id: number | null
+    token: string | null
+    userId: number | null
+    createdAt: Date | null
+  }
+
+  export type RefreshTokenMaxAggregateOutputType = {
+    id: number | null
+    token: string | null
+    userId: number | null
+    createdAt: Date | null
+  }
+
+  export type RefreshTokenCountAggregateOutputType = {
+    id: number
+    token: number
+    userId: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type RefreshTokenAvgAggregateInputType = {
+    id?: true
+    userId?: true
+  }
+
+  export type RefreshTokenSumAggregateInputType = {
+    id?: true
+    userId?: true
+  }
+
+  export type RefreshTokenMinAggregateInputType = {
+    id?: true
+    token?: true
+    userId?: true
+    createdAt?: true
+  }
+
+  export type RefreshTokenMaxAggregateInputType = {
+    id?: true
+    token?: true
+    userId?: true
+    createdAt?: true
+  }
+
+  export type RefreshTokenCountAggregateInputType = {
+    id?: true
+    token?: true
+    userId?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type RefreshTokenAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RefreshToken to aggregate.
+     */
+    where?: RefreshTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RefreshTokens to fetch.
+     */
+    orderBy?: RefreshTokenOrderByWithRelationInput | RefreshTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: RefreshTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RefreshTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RefreshTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned RefreshTokens
+    **/
+    _count?: true | RefreshTokenCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: RefreshTokenAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: RefreshTokenSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: RefreshTokenMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: RefreshTokenMaxAggregateInputType
+  }
+
+  export type GetRefreshTokenAggregateType<T extends RefreshTokenAggregateArgs> = {
+        [P in keyof T & keyof AggregateRefreshToken]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateRefreshToken[P]>
+      : GetScalarType<T[P], AggregateRefreshToken[P]>
+  }
+
+
+
+
+  export type RefreshTokenGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: RefreshTokenWhereInput
+    orderBy?: RefreshTokenOrderByWithAggregationInput | RefreshTokenOrderByWithAggregationInput[]
+    by: RefreshTokenScalarFieldEnum[] | RefreshTokenScalarFieldEnum
+    having?: RefreshTokenScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: RefreshTokenCountAggregateInputType | true
+    _avg?: RefreshTokenAvgAggregateInputType
+    _sum?: RefreshTokenSumAggregateInputType
+    _min?: RefreshTokenMinAggregateInputType
+    _max?: RefreshTokenMaxAggregateInputType
+  }
+
+  export type RefreshTokenGroupByOutputType = {
+    id: number
+    token: string
+    userId: number
+    createdAt: Date
+    _count: RefreshTokenCountAggregateOutputType | null
+    _avg: RefreshTokenAvgAggregateOutputType | null
+    _sum: RefreshTokenSumAggregateOutputType | null
+    _min: RefreshTokenMinAggregateOutputType | null
+    _max: RefreshTokenMaxAggregateOutputType | null
+  }
+
+  type GetRefreshTokenGroupByPayload<T extends RefreshTokenGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<RefreshTokenGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof RefreshTokenGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], RefreshTokenGroupByOutputType[P]>
+            : GetScalarType<T[P], RefreshTokenGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type RefreshTokenSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    token?: boolean
+    userId?: boolean
+    createdAt?: boolean
+    user?: boolean | UsersDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["refreshToken"]>
+
+  export type RefreshTokenSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    token?: boolean
+    userId?: boolean
+    createdAt?: boolean
+    user?: boolean | UsersDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["refreshToken"]>
+
+  export type RefreshTokenSelectScalar = {
+    id?: boolean
+    token?: boolean
+    userId?: boolean
+    createdAt?: boolean
+  }
+
+  export type RefreshTokenInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UsersDefaultArgs<ExtArgs>
+  }
+  export type RefreshTokenIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UsersDefaultArgs<ExtArgs>
+  }
+
+  export type $RefreshTokenPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "RefreshToken"
+    objects: {
+      user: Prisma.$UsersPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      token: string
+      userId: number
+      createdAt: Date
+    }, ExtArgs["result"]["refreshToken"]>
+    composites: {}
+  }
+
+  type RefreshTokenGetPayload<S extends boolean | null | undefined | RefreshTokenDefaultArgs> = $Result.GetResult<Prisma.$RefreshTokenPayload, S>
+
+  type RefreshTokenCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<RefreshTokenFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: RefreshTokenCountAggregateInputType | true
+    }
+
+  export interface RefreshTokenDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['RefreshToken'], meta: { name: 'RefreshToken' } }
+    /**
+     * Find zero or one RefreshToken that matches the filter.
+     * @param {RefreshTokenFindUniqueArgs} args - Arguments to find a RefreshToken
+     * @example
+     * // Get one RefreshToken
+     * const refreshToken = await prisma.refreshToken.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends RefreshTokenFindUniqueArgs>(args: SelectSubset<T, RefreshTokenFindUniqueArgs<ExtArgs>>): Prisma__RefreshTokenClient<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one RefreshToken that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {RefreshTokenFindUniqueOrThrowArgs} args - Arguments to find a RefreshToken
+     * @example
+     * // Get one RefreshToken
+     * const refreshToken = await prisma.refreshToken.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends RefreshTokenFindUniqueOrThrowArgs>(args: SelectSubset<T, RefreshTokenFindUniqueOrThrowArgs<ExtArgs>>): Prisma__RefreshTokenClient<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first RefreshToken that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefreshTokenFindFirstArgs} args - Arguments to find a RefreshToken
+     * @example
+     * // Get one RefreshToken
+     * const refreshToken = await prisma.refreshToken.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends RefreshTokenFindFirstArgs>(args?: SelectSubset<T, RefreshTokenFindFirstArgs<ExtArgs>>): Prisma__RefreshTokenClient<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first RefreshToken that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefreshTokenFindFirstOrThrowArgs} args - Arguments to find a RefreshToken
+     * @example
+     * // Get one RefreshToken
+     * const refreshToken = await prisma.refreshToken.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends RefreshTokenFindFirstOrThrowArgs>(args?: SelectSubset<T, RefreshTokenFindFirstOrThrowArgs<ExtArgs>>): Prisma__RefreshTokenClient<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more RefreshTokens that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefreshTokenFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all RefreshTokens
+     * const refreshTokens = await prisma.refreshToken.findMany()
+     * 
+     * // Get first 10 RefreshTokens
+     * const refreshTokens = await prisma.refreshToken.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const refreshTokenWithIdOnly = await prisma.refreshToken.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends RefreshTokenFindManyArgs>(args?: SelectSubset<T, RefreshTokenFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a RefreshToken.
+     * @param {RefreshTokenCreateArgs} args - Arguments to create a RefreshToken.
+     * @example
+     * // Create one RefreshToken
+     * const RefreshToken = await prisma.refreshToken.create({
+     *   data: {
+     *     // ... data to create a RefreshToken
+     *   }
+     * })
+     * 
+     */
+    create<T extends RefreshTokenCreateArgs>(args: SelectSubset<T, RefreshTokenCreateArgs<ExtArgs>>): Prisma__RefreshTokenClient<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many RefreshTokens.
+     * @param {RefreshTokenCreateManyArgs} args - Arguments to create many RefreshTokens.
+     * @example
+     * // Create many RefreshTokens
+     * const refreshToken = await prisma.refreshToken.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends RefreshTokenCreateManyArgs>(args?: SelectSubset<T, RefreshTokenCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many RefreshTokens and returns the data saved in the database.
+     * @param {RefreshTokenCreateManyAndReturnArgs} args - Arguments to create many RefreshTokens.
+     * @example
+     * // Create many RefreshTokens
+     * const refreshToken = await prisma.refreshToken.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many RefreshTokens and only return the `id`
+     * const refreshTokenWithIdOnly = await prisma.refreshToken.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends RefreshTokenCreateManyAndReturnArgs>(args?: SelectSubset<T, RefreshTokenCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a RefreshToken.
+     * @param {RefreshTokenDeleteArgs} args - Arguments to delete one RefreshToken.
+     * @example
+     * // Delete one RefreshToken
+     * const RefreshToken = await prisma.refreshToken.delete({
+     *   where: {
+     *     // ... filter to delete one RefreshToken
+     *   }
+     * })
+     * 
+     */
+    delete<T extends RefreshTokenDeleteArgs>(args: SelectSubset<T, RefreshTokenDeleteArgs<ExtArgs>>): Prisma__RefreshTokenClient<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one RefreshToken.
+     * @param {RefreshTokenUpdateArgs} args - Arguments to update one RefreshToken.
+     * @example
+     * // Update one RefreshToken
+     * const refreshToken = await prisma.refreshToken.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends RefreshTokenUpdateArgs>(args: SelectSubset<T, RefreshTokenUpdateArgs<ExtArgs>>): Prisma__RefreshTokenClient<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more RefreshTokens.
+     * @param {RefreshTokenDeleteManyArgs} args - Arguments to filter RefreshTokens to delete.
+     * @example
+     * // Delete a few RefreshTokens
+     * const { count } = await prisma.refreshToken.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends RefreshTokenDeleteManyArgs>(args?: SelectSubset<T, RefreshTokenDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more RefreshTokens.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefreshTokenUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many RefreshTokens
+     * const refreshToken = await prisma.refreshToken.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends RefreshTokenUpdateManyArgs>(args: SelectSubset<T, RefreshTokenUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one RefreshToken.
+     * @param {RefreshTokenUpsertArgs} args - Arguments to update or create a RefreshToken.
+     * @example
+     * // Update or create a RefreshToken
+     * const refreshToken = await prisma.refreshToken.upsert({
+     *   create: {
+     *     // ... data to create a RefreshToken
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the RefreshToken we want to update
+     *   }
+     * })
+     */
+    upsert<T extends RefreshTokenUpsertArgs>(args: SelectSubset<T, RefreshTokenUpsertArgs<ExtArgs>>): Prisma__RefreshTokenClient<$Result.GetResult<Prisma.$RefreshTokenPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of RefreshTokens.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefreshTokenCountArgs} args - Arguments to filter RefreshTokens to count.
+     * @example
+     * // Count the number of RefreshTokens
+     * const count = await prisma.refreshToken.count({
+     *   where: {
+     *     // ... the filter for the RefreshTokens we want to count
+     *   }
+     * })
+    **/
+    count<T extends RefreshTokenCountArgs>(
+      args?: Subset<T, RefreshTokenCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], RefreshTokenCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a RefreshToken.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefreshTokenAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends RefreshTokenAggregateArgs>(args: Subset<T, RefreshTokenAggregateArgs>): Prisma.PrismaPromise<GetRefreshTokenAggregateType<T>>
+
+    /**
+     * Group by RefreshToken.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {RefreshTokenGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends RefreshTokenGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: RefreshTokenGroupByArgs['orderBy'] }
+        : { orderBy?: RefreshTokenGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, RefreshTokenGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetRefreshTokenGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the RefreshToken model
+   */
+  readonly fields: RefreshTokenFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for RefreshToken.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__RefreshTokenClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UsersDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UsersDefaultArgs<ExtArgs>>): Prisma__UsersClient<$Result.GetResult<Prisma.$UsersPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the RefreshToken model
+   */ 
+  interface RefreshTokenFieldRefs {
+    readonly id: FieldRef<"RefreshToken", 'Int'>
+    readonly token: FieldRef<"RefreshToken", 'String'>
+    readonly userId: FieldRef<"RefreshToken", 'Int'>
+    readonly createdAt: FieldRef<"RefreshToken", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * RefreshToken findUnique
+   */
+  export type RefreshTokenFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which RefreshToken to fetch.
+     */
+    where: RefreshTokenWhereUniqueInput
+  }
+
+  /**
+   * RefreshToken findUniqueOrThrow
+   */
+  export type RefreshTokenFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which RefreshToken to fetch.
+     */
+    where: RefreshTokenWhereUniqueInput
+  }
+
+  /**
+   * RefreshToken findFirst
+   */
+  export type RefreshTokenFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which RefreshToken to fetch.
+     */
+    where?: RefreshTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RefreshTokens to fetch.
+     */
+    orderBy?: RefreshTokenOrderByWithRelationInput | RefreshTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RefreshTokens.
+     */
+    cursor?: RefreshTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RefreshTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RefreshTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RefreshTokens.
+     */
+    distinct?: RefreshTokenScalarFieldEnum | RefreshTokenScalarFieldEnum[]
+  }
+
+  /**
+   * RefreshToken findFirstOrThrow
+   */
+  export type RefreshTokenFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which RefreshToken to fetch.
+     */
+    where?: RefreshTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RefreshTokens to fetch.
+     */
+    orderBy?: RefreshTokenOrderByWithRelationInput | RefreshTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for RefreshTokens.
+     */
+    cursor?: RefreshTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RefreshTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RefreshTokens.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of RefreshTokens.
+     */
+    distinct?: RefreshTokenScalarFieldEnum | RefreshTokenScalarFieldEnum[]
+  }
+
+  /**
+   * RefreshToken findMany
+   */
+  export type RefreshTokenFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenInclude<ExtArgs> | null
+    /**
+     * Filter, which RefreshTokens to fetch.
+     */
+    where?: RefreshTokenWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of RefreshTokens to fetch.
+     */
+    orderBy?: RefreshTokenOrderByWithRelationInput | RefreshTokenOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing RefreshTokens.
+     */
+    cursor?: RefreshTokenWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` RefreshTokens from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` RefreshTokens.
+     */
+    skip?: number
+    distinct?: RefreshTokenScalarFieldEnum | RefreshTokenScalarFieldEnum[]
+  }
+
+  /**
+   * RefreshToken create
+   */
+  export type RefreshTokenCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenInclude<ExtArgs> | null
+    /**
+     * The data needed to create a RefreshToken.
+     */
+    data: XOR<RefreshTokenCreateInput, RefreshTokenUncheckedCreateInput>
+  }
+
+  /**
+   * RefreshToken createMany
+   */
+  export type RefreshTokenCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many RefreshTokens.
+     */
+    data: RefreshTokenCreateManyInput | RefreshTokenCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * RefreshToken createManyAndReturn
+   */
+  export type RefreshTokenCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many RefreshTokens.
+     */
+    data: RefreshTokenCreateManyInput | RefreshTokenCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * RefreshToken update
+   */
+  export type RefreshTokenUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenInclude<ExtArgs> | null
+    /**
+     * The data needed to update a RefreshToken.
+     */
+    data: XOR<RefreshTokenUpdateInput, RefreshTokenUncheckedUpdateInput>
+    /**
+     * Choose, which RefreshToken to update.
+     */
+    where: RefreshTokenWhereUniqueInput
+  }
+
+  /**
+   * RefreshToken updateMany
+   */
+  export type RefreshTokenUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update RefreshTokens.
+     */
+    data: XOR<RefreshTokenUpdateManyMutationInput, RefreshTokenUncheckedUpdateManyInput>
+    /**
+     * Filter which RefreshTokens to update
+     */
+    where?: RefreshTokenWhereInput
+  }
+
+  /**
+   * RefreshToken upsert
+   */
+  export type RefreshTokenUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenInclude<ExtArgs> | null
+    /**
+     * The filter to search for the RefreshToken to update in case it exists.
+     */
+    where: RefreshTokenWhereUniqueInput
+    /**
+     * In case the RefreshToken found by the `where` argument doesn't exist, create a new RefreshToken with this data.
+     */
+    create: XOR<RefreshTokenCreateInput, RefreshTokenUncheckedCreateInput>
+    /**
+     * In case the RefreshToken was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<RefreshTokenUpdateInput, RefreshTokenUncheckedUpdateInput>
+  }
+
+  /**
+   * RefreshToken delete
+   */
+  export type RefreshTokenDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenInclude<ExtArgs> | null
+    /**
+     * Filter which RefreshToken to delete.
+     */
+    where: RefreshTokenWhereUniqueInput
+  }
+
+  /**
+   * RefreshToken deleteMany
+   */
+  export type RefreshTokenDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which RefreshTokens to delete
+     */
+    where?: RefreshTokenWhereInput
+  }
+
+  /**
+   * RefreshToken without action
+   */
+  export type RefreshTokenDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the RefreshToken
+     */
+    select?: RefreshTokenSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: RefreshTokenInclude<ExtArgs> | null
   }
 
 
@@ -11013,7 +12055,6 @@ export namespace Prisma {
     url: 'url',
     description: 'description',
     order: 'order',
-    added_at: 'added_at',
     created_at: 'created_at',
     created_by: 'created_by',
     updated_at: 'updated_at',
@@ -11029,8 +12070,6 @@ export namespace Prisma {
     title: 'title',
     description: 'description',
     price: 'price',
-    available_from: 'available_from',
-    available_until: 'available_until',
     status: 'status',
     created_at: 'created_at',
     created_by: 'created_by',
@@ -11087,6 +12126,16 @@ export namespace Prisma {
   };
 
   export type UsersScalarFieldEnum = (typeof UsersScalarFieldEnum)[keyof typeof UsersScalarFieldEnum]
+
+
+  export const RefreshTokenScalarFieldEnum: {
+    id: 'id',
+    token: 'token',
+    userId: 'userId',
+    createdAt: 'createdAt'
+  };
+
+  export type RefreshTokenScalarFieldEnum = (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -11243,9 +12292,9 @@ export namespace Prisma {
     created_by?: IntNullableFilter<"Roles"> | number | null
     updated_at?: DateTimeNullableFilter<"Roles"> | Date | string | null
     updated_by?: IntNullableFilter<"Roles"> | number | null
-    Users_Roles_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Users_Roles_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    UserRole?: UserRoleListRelationFilter
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    userRoles?: UserRoleListRelationFilter
   }
 
   export type RolesOrderByWithRelationInput = {
@@ -11255,9 +12304,9 @@ export namespace Prisma {
     created_by?: SortOrderInput | SortOrder
     updated_at?: SortOrderInput | SortOrder
     updated_by?: SortOrderInput | SortOrder
-    Users_Roles_created_byToUsers?: UsersOrderByWithRelationInput
-    Users_Roles_updated_byToUsers?: UsersOrderByWithRelationInput
-    UserRole?: UserRoleOrderByRelationAggregateInput
+    createdByUser?: UsersOrderByWithRelationInput
+    updatedByUser?: UsersOrderByWithRelationInput
+    userRoles?: UserRoleOrderByRelationAggregateInput
   }
 
   export type RolesWhereUniqueInput = Prisma.AtLeast<{
@@ -11270,9 +12319,9 @@ export namespace Prisma {
     created_by?: IntNullableFilter<"Roles"> | number | null
     updated_at?: DateTimeNullableFilter<"Roles"> | Date | string | null
     updated_by?: IntNullableFilter<"Roles"> | number | null
-    Users_Roles_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Users_Roles_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    UserRole?: UserRoleListRelationFilter
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    userRoles?: UserRoleListRelationFilter
   }, "id" | "name">
 
   export type RolesOrderByWithAggregationInput = {
@@ -11313,7 +12362,7 @@ export namespace Prisma {
     created_by?: IntNullableFilter<"Availability"> | number | null
     updated_at?: DateTimeNullableFilter<"Availability"> | Date | string | null
     updated_by?: IntNullableFilter<"Availability"> | number | null
-    Listings?: XOR<ListingsScalarRelationFilter, ListingsWhereInput>
+    listing?: XOR<ListingsScalarRelationFilter, ListingsWhereInput>
   }
 
   export type AvailabilityOrderByWithRelationInput = {
@@ -11325,7 +12374,7 @@ export namespace Prisma {
     created_by?: SortOrderInput | SortOrder
     updated_at?: SortOrderInput | SortOrder
     updated_by?: SortOrderInput | SortOrder
-    Listings?: ListingsOrderByWithRelationInput
+    listing?: ListingsOrderByWithRelationInput
   }
 
   export type AvailabilityWhereUniqueInput = Prisma.AtLeast<{
@@ -11340,7 +12389,7 @@ export namespace Prisma {
     created_by?: IntNullableFilter<"Availability"> | number | null
     updated_at?: DateTimeNullableFilter<"Availability"> | Date | string | null
     updated_by?: IntNullableFilter<"Availability"> | number | null
-    Listings?: XOR<ListingsScalarRelationFilter, ListingsWhereInput>
+    listing?: XOR<ListingsScalarRelationFilter, ListingsWhereInput>
   }, "id">
 
   export type AvailabilityOrderByWithAggregationInput = {
@@ -11388,10 +12437,10 @@ export namespace Prisma {
     created_by?: IntNullableFilter<"Bookings"> | number | null
     updated_at?: DateTimeNullableFilter<"Bookings"> | Date | string | null
     updated_by?: IntNullableFilter<"Bookings"> | number | null
-    Users_Bookings_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    listings?: XOR<ListingsNullableScalarRelationFilter, ListingsWhereInput> | null
-    Users_Bookings_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Users_Bookings_user_idToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    listing?: XOR<ListingsNullableScalarRelationFilter, ListingsWhereInput> | null
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    user?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
   }
 
   export type BookingsOrderByWithRelationInput = {
@@ -11406,10 +12455,10 @@ export namespace Prisma {
     created_by?: SortOrderInput | SortOrder
     updated_at?: SortOrderInput | SortOrder
     updated_by?: SortOrderInput | SortOrder
-    Users_Bookings_created_byToUsers?: UsersOrderByWithRelationInput
-    listings?: ListingsOrderByWithRelationInput
-    Users_Bookings_updated_byToUsers?: UsersOrderByWithRelationInput
-    Users_Bookings_user_idToUsers?: UsersOrderByWithRelationInput
+    createdByUser?: UsersOrderByWithRelationInput
+    listing?: ListingsOrderByWithRelationInput
+    updatedByUser?: UsersOrderByWithRelationInput
+    user?: UsersOrderByWithRelationInput
   }
 
   export type BookingsWhereUniqueInput = Prisma.AtLeast<{
@@ -11427,10 +12476,10 @@ export namespace Prisma {
     created_by?: IntNullableFilter<"Bookings"> | number | null
     updated_at?: DateTimeNullableFilter<"Bookings"> | Date | string | null
     updated_by?: IntNullableFilter<"Bookings"> | number | null
-    Users_Bookings_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    listings?: XOR<ListingsNullableScalarRelationFilter, ListingsWhereInput> | null
-    Users_Bookings_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Users_Bookings_user_idToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    listing?: XOR<ListingsNullableScalarRelationFilter, ListingsWhereInput> | null
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    user?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
   }, "id">
 
   export type BookingsOrderByWithAggregationInput = {
@@ -11478,14 +12527,13 @@ export namespace Prisma {
     url?: StringNullableFilter<"ListingImages"> | string | null
     description?: StringNullableFilter<"ListingImages"> | string | null
     order?: IntNullableFilter<"ListingImages"> | number | null
-    added_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     created_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     created_by?: IntNullableFilter<"ListingImages"> | number | null
     updated_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     updated_by?: IntNullableFilter<"ListingImages"> | number | null
-    Users_ListingImages_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Listings?: XOR<ListingsNullableScalarRelationFilter, ListingsWhereInput> | null
-    Users_ListingImages_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    listing?: XOR<ListingsNullableScalarRelationFilter, ListingsWhereInput> | null
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
   }
 
   export type ListingImagesOrderByWithRelationInput = {
@@ -11494,14 +12542,13 @@ export namespace Prisma {
     url?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     order?: SortOrderInput | SortOrder
-    added_at?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
     updated_at?: SortOrderInput | SortOrder
     updated_by?: SortOrderInput | SortOrder
-    Users_ListingImages_created_byToUsers?: UsersOrderByWithRelationInput
-    Listings?: ListingsOrderByWithRelationInput
-    Users_ListingImages_updated_byToUsers?: UsersOrderByWithRelationInput
+    createdByUser?: UsersOrderByWithRelationInput
+    listing?: ListingsOrderByWithRelationInput
+    updatedByUser?: UsersOrderByWithRelationInput
   }
 
   export type ListingImagesWhereUniqueInput = Prisma.AtLeast<{
@@ -11513,14 +12560,13 @@ export namespace Prisma {
     url?: StringNullableFilter<"ListingImages"> | string | null
     description?: StringNullableFilter<"ListingImages"> | string | null
     order?: IntNullableFilter<"ListingImages"> | number | null
-    added_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     created_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     created_by?: IntNullableFilter<"ListingImages"> | number | null
     updated_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     updated_by?: IntNullableFilter<"ListingImages"> | number | null
-    Users_ListingImages_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Listings?: XOR<ListingsNullableScalarRelationFilter, ListingsWhereInput> | null
-    Users_ListingImages_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    listing?: XOR<ListingsNullableScalarRelationFilter, ListingsWhereInput> | null
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
   }, "id">
 
   export type ListingImagesOrderByWithAggregationInput = {
@@ -11529,7 +12575,6 @@ export namespace Prisma {
     url?: SortOrderInput | SortOrder
     description?: SortOrderInput | SortOrder
     order?: SortOrderInput | SortOrder
-    added_at?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
     updated_at?: SortOrderInput | SortOrder
@@ -11550,7 +12595,6 @@ export namespace Prisma {
     url?: StringNullableWithAggregatesFilter<"ListingImages"> | string | null
     description?: StringNullableWithAggregatesFilter<"ListingImages"> | string | null
     order?: IntNullableWithAggregatesFilter<"ListingImages"> | number | null
-    added_at?: DateTimeNullableWithAggregatesFilter<"ListingImages"> | Date | string | null
     created_at?: DateTimeNullableWithAggregatesFilter<"ListingImages"> | Date | string | null
     created_by?: IntNullableWithAggregatesFilter<"ListingImages"> | number | null
     updated_at?: DateTimeNullableWithAggregatesFilter<"ListingImages"> | Date | string | null
@@ -11562,12 +12606,10 @@ export namespace Prisma {
     OR?: ListingsWhereInput[]
     NOT?: ListingsWhereInput | ListingsWhereInput[]
     id?: IntFilter<"Listings"> | number
-    user_id?: IntNullableFilter<"Listings"> | number | null
-    title?: StringNullableFilter<"Listings"> | string | null
+    user_id?: IntFilter<"Listings"> | number
+    title?: StringFilter<"Listings"> | string
     description?: StringNullableFilter<"Listings"> | string | null
     price?: DecimalFilter<"Listings"> | Decimal | DecimalJsLike | number | string
-    available_from?: DateTimeNullableFilter<"Listings"> | Date | string | null
-    available_until?: DateTimeNullableFilter<"Listings"> | Date | string | null
     status?: Enumlisting_statusNullableFilter<"Listings"> | $Enums.listing_status | null
     created_at?: DateTimeNullableFilter<"Listings"> | Date | string | null
     created_by?: IntNullableFilter<"Listings"> | number | null
@@ -11582,19 +12624,17 @@ export namespace Prisma {
     Availability?: AvailabilityListRelationFilter
     Bookings?: BookingsListRelationFilter
     ListingImages?: ListingImagesListRelationFilter
-    Users_Listings_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Users_Listings_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     Reviews?: ReviewsListRelationFilter
   }
 
   export type ListingsOrderByWithRelationInput = {
     id?: SortOrder
-    user_id?: SortOrderInput | SortOrder
-    title?: SortOrderInput | SortOrder
+    user_id?: SortOrder
+    title?: SortOrder
     description?: SortOrderInput | SortOrder
     price?: SortOrder
-    available_from?: SortOrderInput | SortOrder
-    available_until?: SortOrderInput | SortOrder
     status?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
@@ -11609,8 +12649,8 @@ export namespace Prisma {
     Availability?: AvailabilityOrderByRelationAggregateInput
     Bookings?: BookingsOrderByRelationAggregateInput
     ListingImages?: ListingImagesOrderByRelationAggregateInput
-    Users_Listings_created_byToUsers?: UsersOrderByWithRelationInput
-    Users_Listings_updated_byToUsers?: UsersOrderByWithRelationInput
+    createdByUser?: UsersOrderByWithRelationInput
+    updatedByUser?: UsersOrderByWithRelationInput
     Reviews?: ReviewsOrderByRelationAggregateInput
   }
 
@@ -11620,12 +12660,10 @@ export namespace Prisma {
     AND?: ListingsWhereInput | ListingsWhereInput[]
     OR?: ListingsWhereInput[]
     NOT?: ListingsWhereInput | ListingsWhereInput[]
-    user_id?: IntNullableFilter<"Listings"> | number | null
-    title?: StringNullableFilter<"Listings"> | string | null
+    user_id?: IntFilter<"Listings"> | number
+    title?: StringFilter<"Listings"> | string
     description?: StringNullableFilter<"Listings"> | string | null
     price?: DecimalFilter<"Listings"> | Decimal | DecimalJsLike | number | string
-    available_from?: DateTimeNullableFilter<"Listings"> | Date | string | null
-    available_until?: DateTimeNullableFilter<"Listings"> | Date | string | null
     status?: Enumlisting_statusNullableFilter<"Listings"> | $Enums.listing_status | null
     created_at?: DateTimeNullableFilter<"Listings"> | Date | string | null
     created_by?: IntNullableFilter<"Listings"> | number | null
@@ -11640,19 +12678,17 @@ export namespace Prisma {
     Availability?: AvailabilityListRelationFilter
     Bookings?: BookingsListRelationFilter
     ListingImages?: ListingImagesListRelationFilter
-    Users_Listings_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Users_Listings_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
     Reviews?: ReviewsListRelationFilter
   }, "id" | "title_user_id">
 
   export type ListingsOrderByWithAggregationInput = {
     id?: SortOrder
-    user_id?: SortOrderInput | SortOrder
-    title?: SortOrderInput | SortOrder
+    user_id?: SortOrder
+    title?: SortOrder
     description?: SortOrderInput | SortOrder
     price?: SortOrder
-    available_from?: SortOrderInput | SortOrder
-    available_until?: SortOrderInput | SortOrder
     status?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
@@ -11676,12 +12712,10 @@ export namespace Prisma {
     OR?: ListingsScalarWhereWithAggregatesInput[]
     NOT?: ListingsScalarWhereWithAggregatesInput | ListingsScalarWhereWithAggregatesInput[]
     id?: IntWithAggregatesFilter<"Listings"> | number
-    user_id?: IntNullableWithAggregatesFilter<"Listings"> | number | null
-    title?: StringNullableWithAggregatesFilter<"Listings"> | string | null
+    user_id?: IntWithAggregatesFilter<"Listings"> | number
+    title?: StringWithAggregatesFilter<"Listings"> | string
     description?: StringNullableWithAggregatesFilter<"Listings"> | string | null
     price?: DecimalWithAggregatesFilter<"Listings"> | Decimal | DecimalJsLike | number | string
-    available_from?: DateTimeNullableWithAggregatesFilter<"Listings"> | Date | string | null
-    available_until?: DateTimeNullableWithAggregatesFilter<"Listings"> | Date | string | null
     status?: Enumlisting_statusNullableWithAggregatesFilter<"Listings"> | $Enums.listing_status | null
     created_at?: DateTimeNullableWithAggregatesFilter<"Listings"> | Date | string | null
     created_by?: IntNullableWithAggregatesFilter<"Listings"> | number | null
@@ -11708,10 +12742,10 @@ export namespace Prisma {
     created_by?: IntNullableFilter<"Reviews"> | number | null
     updated_at?: DateTimeNullableFilter<"Reviews"> | Date | string | null
     updated_by?: IntNullableFilter<"Reviews"> | number | null
-    Users_Reviews_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Listings?: XOR<ListingsNullableScalarRelationFilter, ListingsWhereInput> | null
-    Users_Reviews_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Users_Reviews_user_idToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    listing?: XOR<ListingsNullableScalarRelationFilter, ListingsWhereInput> | null
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    user?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
   }
 
   export type ReviewsOrderByWithRelationInput = {
@@ -11724,10 +12758,10 @@ export namespace Prisma {
     created_by?: SortOrderInput | SortOrder
     updated_at?: SortOrderInput | SortOrder
     updated_by?: SortOrderInput | SortOrder
-    Users_Reviews_created_byToUsers?: UsersOrderByWithRelationInput
-    Listings?: ListingsOrderByWithRelationInput
-    Users_Reviews_updated_byToUsers?: UsersOrderByWithRelationInput
-    Users_Reviews_user_idToUsers?: UsersOrderByWithRelationInput
+    createdByUser?: UsersOrderByWithRelationInput
+    listing?: ListingsOrderByWithRelationInput
+    updatedByUser?: UsersOrderByWithRelationInput
+    user?: UsersOrderByWithRelationInput
   }
 
   export type ReviewsWhereUniqueInput = Prisma.AtLeast<{
@@ -11743,10 +12777,10 @@ export namespace Prisma {
     created_by?: IntNullableFilter<"Reviews"> | number | null
     updated_at?: DateTimeNullableFilter<"Reviews"> | Date | string | null
     updated_by?: IntNullableFilter<"Reviews"> | number | null
-    Users_Reviews_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Listings?: XOR<ListingsNullableScalarRelationFilter, ListingsWhereInput> | null
-    Users_Reviews_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Users_Reviews_user_idToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    listing?: XOR<ListingsNullableScalarRelationFilter, ListingsWhereInput> | null
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    user?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
   }, "id">
 
   export type ReviewsOrderByWithAggregationInput = {
@@ -11791,10 +12825,10 @@ export namespace Prisma {
     created_by?: IntNullableFilter<"UserRole"> | number | null
     updated_at?: DateTimeNullableFilter<"UserRole"> | Date | string | null
     updated_by?: IntNullableFilter<"UserRole"> | number | null
-    Users_UserRole_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Roles?: XOR<RolesScalarRelationFilter, RolesWhereInput>
-    Users_UserRole_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Users_UserRole_user_idToUsers?: XOR<UsersScalarRelationFilter, UsersWhereInput>
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    role?: XOR<RolesScalarRelationFilter, RolesWhereInput>
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    user?: XOR<UsersScalarRelationFilter, UsersWhereInput>
   }
 
   export type UserRoleOrderByWithRelationInput = {
@@ -11804,10 +12838,10 @@ export namespace Prisma {
     created_by?: SortOrderInput | SortOrder
     updated_at?: SortOrderInput | SortOrder
     updated_by?: SortOrderInput | SortOrder
-    Users_UserRole_created_byToUsers?: UsersOrderByWithRelationInput
-    Roles?: RolesOrderByWithRelationInput
-    Users_UserRole_updated_byToUsers?: UsersOrderByWithRelationInput
-    Users_UserRole_user_idToUsers?: UsersOrderByWithRelationInput
+    createdByUser?: UsersOrderByWithRelationInput
+    role?: RolesOrderByWithRelationInput
+    updatedByUser?: UsersOrderByWithRelationInput
+    user?: UsersOrderByWithRelationInput
   }
 
   export type UserRoleWhereUniqueInput = Prisma.AtLeast<{
@@ -11821,10 +12855,10 @@ export namespace Prisma {
     created_by?: IntNullableFilter<"UserRole"> | number | null
     updated_at?: DateTimeNullableFilter<"UserRole"> | Date | string | null
     updated_by?: IntNullableFilter<"UserRole"> | number | null
-    Users_UserRole_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Roles?: XOR<RolesScalarRelationFilter, RolesWhereInput>
-    Users_UserRole_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    Users_UserRole_user_idToUsers?: XOR<UsersScalarRelationFilter, UsersWhereInput>
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    role?: XOR<RolesScalarRelationFilter, RolesWhereInput>
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    user?: XOR<UsersScalarRelationFilter, UsersWhereInput>
   }, "user_id_role_id">
 
   export type UserRoleOrderByWithAggregationInput = {
@@ -11860,62 +12894,64 @@ export namespace Prisma {
     id?: IntFilter<"Users"> | number
     name?: StringFilter<"Users"> | string
     email?: StringFilter<"Users"> | string
-    password?: StringNullableFilter<"Users"> | string | null
+    password?: StringFilter<"Users"> | string
     profile_picture?: StringNullableFilter<"Users"> | string | null
     created_at?: DateTimeNullableFilter<"Users"> | Date | string | null
     created_by?: IntNullableFilter<"Users"> | number | null
     updated_at?: DateTimeNullableFilter<"Users"> | Date | string | null
     updated_by?: IntNullableFilter<"Users"> | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsListRelationFilter
-    Bookings_Bookings_updated_byToUsers?: BookingsListRelationFilter
-    Bookings_Bookings_user_idToUsers?: BookingsListRelationFilter
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesListRelationFilter
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesListRelationFilter
-    Listings_Listings_created_byToUsers?: ListingsListRelationFilter
-    Listings_Listings_updated_byToUsers?: ListingsListRelationFilter
-    Reviews_Reviews_created_byToUsers?: ReviewsListRelationFilter
-    Reviews_Reviews_updated_byToUsers?: ReviewsListRelationFilter
-    Reviews_Reviews_user_idToUsers?: ReviewsListRelationFilter
-    Roles_Roles_created_byToUsers?: RolesListRelationFilter
-    Roles_Roles_updated_byToUsers?: RolesListRelationFilter
-    UserRole_UserRole_created_byToUsers?: UserRoleListRelationFilter
-    UserRole_UserRole_updated_byToUsers?: UserRoleListRelationFilter
-    UserRole_UserRole_user_idToUsers?: UserRoleListRelationFilter
-    Users_Users_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    other_Users_Users_created_byToUsers?: UsersListRelationFilter
-    Users_Users_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    other_Users_Users_updated_byToUsers?: UsersListRelationFilter
+    createdBookings?: BookingsListRelationFilter
+    updatedBookings?: BookingsListRelationFilter
+    userBookings?: BookingsListRelationFilter
+    createdListingImages?: ListingImagesListRelationFilter
+    updatedListingImages?: ListingImagesListRelationFilter
+    createdListings?: ListingsListRelationFilter
+    updatedListings?: ListingsListRelationFilter
+    createdReviews?: ReviewsListRelationFilter
+    updatedReviews?: ReviewsListRelationFilter
+    userReviews?: ReviewsListRelationFilter
+    createdRoles?: RolesListRelationFilter
+    updatedRoles?: RolesListRelationFilter
+    createdUserRoles?: UserRoleListRelationFilter
+    updatedUserRoles?: UserRoleListRelationFilter
+    userRoles?: UserRoleListRelationFilter
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    createdUsers?: UsersListRelationFilter
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    updatedUsers?: UsersListRelationFilter
+    RefreshToken?: RefreshTokenListRelationFilter
   }
 
   export type UsersOrderByWithRelationInput = {
     id?: SortOrder
     name?: SortOrder
     email?: SortOrder
-    password?: SortOrderInput | SortOrder
+    password?: SortOrder
     profile_picture?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
     updated_at?: SortOrderInput | SortOrder
     updated_by?: SortOrderInput | SortOrder
-    Bookings_Bookings_created_byToUsers?: BookingsOrderByRelationAggregateInput
-    Bookings_Bookings_updated_byToUsers?: BookingsOrderByRelationAggregateInput
-    Bookings_Bookings_user_idToUsers?: BookingsOrderByRelationAggregateInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesOrderByRelationAggregateInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesOrderByRelationAggregateInput
-    Listings_Listings_created_byToUsers?: ListingsOrderByRelationAggregateInput
-    Listings_Listings_updated_byToUsers?: ListingsOrderByRelationAggregateInput
-    Reviews_Reviews_created_byToUsers?: ReviewsOrderByRelationAggregateInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsOrderByRelationAggregateInput
-    Reviews_Reviews_user_idToUsers?: ReviewsOrderByRelationAggregateInput
-    Roles_Roles_created_byToUsers?: RolesOrderByRelationAggregateInput
-    Roles_Roles_updated_byToUsers?: RolesOrderByRelationAggregateInput
-    UserRole_UserRole_created_byToUsers?: UserRoleOrderByRelationAggregateInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleOrderByRelationAggregateInput
-    UserRole_UserRole_user_idToUsers?: UserRoleOrderByRelationAggregateInput
-    Users_Users_created_byToUsers?: UsersOrderByWithRelationInput
-    other_Users_Users_created_byToUsers?: UsersOrderByRelationAggregateInput
-    Users_Users_updated_byToUsers?: UsersOrderByWithRelationInput
-    other_Users_Users_updated_byToUsers?: UsersOrderByRelationAggregateInput
+    createdBookings?: BookingsOrderByRelationAggregateInput
+    updatedBookings?: BookingsOrderByRelationAggregateInput
+    userBookings?: BookingsOrderByRelationAggregateInput
+    createdListingImages?: ListingImagesOrderByRelationAggregateInput
+    updatedListingImages?: ListingImagesOrderByRelationAggregateInput
+    createdListings?: ListingsOrderByRelationAggregateInput
+    updatedListings?: ListingsOrderByRelationAggregateInput
+    createdReviews?: ReviewsOrderByRelationAggregateInput
+    updatedReviews?: ReviewsOrderByRelationAggregateInput
+    userReviews?: ReviewsOrderByRelationAggregateInput
+    createdRoles?: RolesOrderByRelationAggregateInput
+    updatedRoles?: RolesOrderByRelationAggregateInput
+    createdUserRoles?: UserRoleOrderByRelationAggregateInput
+    updatedUserRoles?: UserRoleOrderByRelationAggregateInput
+    userRoles?: UserRoleOrderByRelationAggregateInput
+    createdByUser?: UsersOrderByWithRelationInput
+    createdUsers?: UsersOrderByRelationAggregateInput
+    updatedByUser?: UsersOrderByWithRelationInput
+    updatedUsers?: UsersOrderByRelationAggregateInput
+    RefreshToken?: RefreshTokenOrderByRelationAggregateInput
   }
 
   export type UsersWhereUniqueInput = Prisma.AtLeast<{
@@ -11925,38 +12961,39 @@ export namespace Prisma {
     OR?: UsersWhereInput[]
     NOT?: UsersWhereInput | UsersWhereInput[]
     name?: StringFilter<"Users"> | string
-    password?: StringNullableFilter<"Users"> | string | null
+    password?: StringFilter<"Users"> | string
     profile_picture?: StringNullableFilter<"Users"> | string | null
     created_at?: DateTimeNullableFilter<"Users"> | Date | string | null
     created_by?: IntNullableFilter<"Users"> | number | null
     updated_at?: DateTimeNullableFilter<"Users"> | Date | string | null
     updated_by?: IntNullableFilter<"Users"> | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsListRelationFilter
-    Bookings_Bookings_updated_byToUsers?: BookingsListRelationFilter
-    Bookings_Bookings_user_idToUsers?: BookingsListRelationFilter
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesListRelationFilter
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesListRelationFilter
-    Listings_Listings_created_byToUsers?: ListingsListRelationFilter
-    Listings_Listings_updated_byToUsers?: ListingsListRelationFilter
-    Reviews_Reviews_created_byToUsers?: ReviewsListRelationFilter
-    Reviews_Reviews_updated_byToUsers?: ReviewsListRelationFilter
-    Reviews_Reviews_user_idToUsers?: ReviewsListRelationFilter
-    Roles_Roles_created_byToUsers?: RolesListRelationFilter
-    Roles_Roles_updated_byToUsers?: RolesListRelationFilter
-    UserRole_UserRole_created_byToUsers?: UserRoleListRelationFilter
-    UserRole_UserRole_updated_byToUsers?: UserRoleListRelationFilter
-    UserRole_UserRole_user_idToUsers?: UserRoleListRelationFilter
-    Users_Users_created_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    other_Users_Users_created_byToUsers?: UsersListRelationFilter
-    Users_Users_updated_byToUsers?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
-    other_Users_Users_updated_byToUsers?: UsersListRelationFilter
+    createdBookings?: BookingsListRelationFilter
+    updatedBookings?: BookingsListRelationFilter
+    userBookings?: BookingsListRelationFilter
+    createdListingImages?: ListingImagesListRelationFilter
+    updatedListingImages?: ListingImagesListRelationFilter
+    createdListings?: ListingsListRelationFilter
+    updatedListings?: ListingsListRelationFilter
+    createdReviews?: ReviewsListRelationFilter
+    updatedReviews?: ReviewsListRelationFilter
+    userReviews?: ReviewsListRelationFilter
+    createdRoles?: RolesListRelationFilter
+    updatedRoles?: RolesListRelationFilter
+    createdUserRoles?: UserRoleListRelationFilter
+    updatedUserRoles?: UserRoleListRelationFilter
+    userRoles?: UserRoleListRelationFilter
+    createdByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    createdUsers?: UsersListRelationFilter
+    updatedByUser?: XOR<UsersNullableScalarRelationFilter, UsersWhereInput> | null
+    updatedUsers?: UsersListRelationFilter
+    RefreshToken?: RefreshTokenListRelationFilter
   }, "id" | "email">
 
   export type UsersOrderByWithAggregationInput = {
     id?: SortOrder
     name?: SortOrder
     email?: SortOrder
-    password?: SortOrderInput | SortOrder
+    password?: SortOrder
     profile_picture?: SortOrderInput | SortOrder
     created_at?: SortOrderInput | SortOrder
     created_by?: SortOrderInput | SortOrder
@@ -11976,7 +13013,7 @@ export namespace Prisma {
     id?: IntWithAggregatesFilter<"Users"> | number
     name?: StringWithAggregatesFilter<"Users"> | string
     email?: StringWithAggregatesFilter<"Users"> | string
-    password?: StringNullableWithAggregatesFilter<"Users"> | string | null
+    password?: StringWithAggregatesFilter<"Users"> | string
     profile_picture?: StringNullableWithAggregatesFilter<"Users"> | string | null
     created_at?: DateTimeNullableWithAggregatesFilter<"Users"> | Date | string | null
     created_by?: IntNullableWithAggregatesFilter<"Users"> | number | null
@@ -11984,13 +13021,65 @@ export namespace Prisma {
     updated_by?: IntNullableWithAggregatesFilter<"Users"> | number | null
   }
 
+  export type RefreshTokenWhereInput = {
+    AND?: RefreshTokenWhereInput | RefreshTokenWhereInput[]
+    OR?: RefreshTokenWhereInput[]
+    NOT?: RefreshTokenWhereInput | RefreshTokenWhereInput[]
+    id?: IntFilter<"RefreshToken"> | number
+    token?: StringFilter<"RefreshToken"> | string
+    userId?: IntFilter<"RefreshToken"> | number
+    createdAt?: DateTimeFilter<"RefreshToken"> | Date | string
+    user?: XOR<UsersScalarRelationFilter, UsersWhereInput>
+  }
+
+  export type RefreshTokenOrderByWithRelationInput = {
+    id?: SortOrder
+    token?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+    user?: UsersOrderByWithRelationInput
+  }
+
+  export type RefreshTokenWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    token?: string
+    AND?: RefreshTokenWhereInput | RefreshTokenWhereInput[]
+    OR?: RefreshTokenWhereInput[]
+    NOT?: RefreshTokenWhereInput | RefreshTokenWhereInput[]
+    userId?: IntFilter<"RefreshToken"> | number
+    createdAt?: DateTimeFilter<"RefreshToken"> | Date | string
+    user?: XOR<UsersScalarRelationFilter, UsersWhereInput>
+  }, "id" | "token">
+
+  export type RefreshTokenOrderByWithAggregationInput = {
+    id?: SortOrder
+    token?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+    _count?: RefreshTokenCountOrderByAggregateInput
+    _avg?: RefreshTokenAvgOrderByAggregateInput
+    _max?: RefreshTokenMaxOrderByAggregateInput
+    _min?: RefreshTokenMinOrderByAggregateInput
+    _sum?: RefreshTokenSumOrderByAggregateInput
+  }
+
+  export type RefreshTokenScalarWhereWithAggregatesInput = {
+    AND?: RefreshTokenScalarWhereWithAggregatesInput | RefreshTokenScalarWhereWithAggregatesInput[]
+    OR?: RefreshTokenScalarWhereWithAggregatesInput[]
+    NOT?: RefreshTokenScalarWhereWithAggregatesInput | RefreshTokenScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"RefreshToken"> | number
+    token?: StringWithAggregatesFilter<"RefreshToken"> | string
+    userId?: IntWithAggregatesFilter<"RefreshToken"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"RefreshToken"> | Date | string
+  }
+
   export type RolesCreateInput = {
     name?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_Roles_created_byToUsers?: UsersCreateNestedOneWithoutRoles_Roles_created_byToUsersInput
-    Users_Roles_updated_byToUsers?: UsersCreateNestedOneWithoutRoles_Roles_updated_byToUsersInput
-    UserRole?: UserRoleCreateNestedManyWithoutRolesInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedRolesInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedRolesInput
+    userRoles?: UserRoleCreateNestedManyWithoutRoleInput
   }
 
   export type RolesUncheckedCreateInput = {
@@ -12000,16 +13089,16 @@ export namespace Prisma {
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    UserRole?: UserRoleUncheckedCreateNestedManyWithoutRolesInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutRoleInput
   }
 
   export type RolesUpdateInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_Roles_created_byToUsers?: UsersUpdateOneWithoutRoles_Roles_created_byToUsersNestedInput
-    Users_Roles_updated_byToUsers?: UsersUpdateOneWithoutRoles_Roles_updated_byToUsersNestedInput
-    UserRole?: UserRoleUpdateManyWithoutRolesNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedRolesNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedRolesNestedInput
+    userRoles?: UserRoleUpdateManyWithoutRoleNestedInput
   }
 
   export type RolesUncheckedUpdateInput = {
@@ -12019,7 +13108,7 @@ export namespace Prisma {
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    UserRole?: UserRoleUncheckedUpdateManyWithoutRolesNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutRoleNestedInput
   }
 
   export type RolesCreateManyInput = {
@@ -12053,7 +13142,7 @@ export namespace Prisma {
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Listings: ListingsCreateNestedOneWithoutAvailabilityInput
+    listing: ListingsCreateNestedOneWithoutAvailabilityInput
   }
 
   export type AvailabilityUncheckedCreateInput = {
@@ -12074,7 +13163,7 @@ export namespace Prisma {
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Listings?: ListingsUpdateOneRequiredWithoutAvailabilityNestedInput
+    listing?: ListingsUpdateOneRequiredWithoutAvailabilityNestedInput
   }
 
   export type AvailabilityUncheckedUpdateInput = {
@@ -12126,10 +13215,10 @@ export namespace Prisma {
     booking_date?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_Bookings_created_byToUsers?: UsersCreateNestedOneWithoutBookings_Bookings_created_byToUsersInput
-    listings?: ListingsCreateNestedOneWithoutBookingsInput
-    Users_Bookings_updated_byToUsers?: UsersCreateNestedOneWithoutBookings_Bookings_updated_byToUsersInput
-    Users_Bookings_user_idToUsers?: UsersCreateNestedOneWithoutBookings_Bookings_user_idToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedBookingsInput
+    listing?: ListingsCreateNestedOneWithoutBookingsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedBookingsInput
+    user?: UsersCreateNestedOneWithoutUserBookingsInput
   }
 
   export type BookingsUncheckedCreateInput = {
@@ -12153,10 +13242,10 @@ export namespace Prisma {
     booking_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_Bookings_created_byToUsers?: UsersUpdateOneWithoutBookings_Bookings_created_byToUsersNestedInput
-    listings?: ListingsUpdateOneWithoutBookingsNestedInput
-    Users_Bookings_updated_byToUsers?: UsersUpdateOneWithoutBookings_Bookings_updated_byToUsersNestedInput
-    Users_Bookings_user_idToUsers?: UsersUpdateOneWithoutBookings_Bookings_user_idToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedBookingsNestedInput
+    listing?: ListingsUpdateOneWithoutBookingsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedBookingsNestedInput
+    user?: UsersUpdateOneWithoutUserBookingsNestedInput
   }
 
   export type BookingsUncheckedUpdateInput = {
@@ -12214,12 +13303,11 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_ListingImages_created_byToUsers?: UsersCreateNestedOneWithoutListingImages_ListingImages_created_byToUsersInput
-    Listings?: ListingsCreateNestedOneWithoutListingImagesInput
-    Users_ListingImages_updated_byToUsers?: UsersCreateNestedOneWithoutListingImages_ListingImages_updated_byToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedListingImagesInput
+    listing?: ListingsCreateNestedOneWithoutListingImagesInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingImagesInput
   }
 
   export type ListingImagesUncheckedCreateInput = {
@@ -12228,7 +13316,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
@@ -12239,12 +13326,11 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_ListingImages_created_byToUsers?: UsersUpdateOneWithoutListingImages_ListingImages_created_byToUsersNestedInput
-    Listings?: ListingsUpdateOneWithoutListingImagesNestedInput
-    Users_ListingImages_updated_byToUsers?: UsersUpdateOneWithoutListingImages_ListingImages_updated_byToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedListingImagesNestedInput
+    listing?: ListingsUpdateOneWithoutListingImagesNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedListingImagesNestedInput
   }
 
   export type ListingImagesUncheckedUpdateInput = {
@@ -12253,7 +13339,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12266,7 +13351,6 @@ export namespace Prisma {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
@@ -12277,7 +13361,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
@@ -12288,7 +13371,6 @@ export namespace Prisma {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12296,12 +13378,10 @@ export namespace Prisma {
   }
 
   export type ListingsCreateInput = {
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -12311,22 +13391,20 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Availability?: AvailabilityCreateNestedManyWithoutListingsInput
-    Bookings?: BookingsCreateNestedManyWithoutListingsInput
-    ListingImages?: ListingImagesCreateNestedManyWithoutListingsInput
-    Users_Listings_created_byToUsers?: UsersCreateNestedOneWithoutListings_Listings_created_byToUsersInput
-    Users_Listings_updated_byToUsers?: UsersCreateNestedOneWithoutListings_Listings_updated_byToUsersInput
-    Reviews?: ReviewsCreateNestedManyWithoutListingsInput
+    Availability?: AvailabilityCreateNestedManyWithoutListingInput
+    Bookings?: BookingsCreateNestedManyWithoutListingInput
+    ListingImages?: ListingImagesCreateNestedManyWithoutListingInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
+    Reviews?: ReviewsCreateNestedManyWithoutListingInput
   }
 
   export type ListingsUncheckedCreateInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -12338,19 +13416,17 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Availability?: AvailabilityUncheckedCreateNestedManyWithoutListingsInput
-    Bookings?: BookingsUncheckedCreateNestedManyWithoutListingsInput
-    ListingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingsInput
-    Reviews?: ReviewsUncheckedCreateNestedManyWithoutListingsInput
+    Availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
+    Bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
+    ListingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
+    Reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
   export type ListingsUpdateInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12360,22 +13436,20 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Availability?: AvailabilityUpdateManyWithoutListingsNestedInput
-    Bookings?: BookingsUpdateManyWithoutListingsNestedInput
-    ListingImages?: ListingImagesUpdateManyWithoutListingsNestedInput
-    Users_Listings_created_byToUsers?: UsersUpdateOneWithoutListings_Listings_created_byToUsersNestedInput
-    Users_Listings_updated_byToUsers?: UsersUpdateOneWithoutListings_Listings_updated_byToUsersNestedInput
-    Reviews?: ReviewsUpdateManyWithoutListingsNestedInput
+    Availability?: AvailabilityUpdateManyWithoutListingNestedInput
+    Bookings?: BookingsUpdateManyWithoutListingNestedInput
+    ListingImages?: ListingImagesUpdateManyWithoutListingNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
+    Reviews?: ReviewsUpdateManyWithoutListingNestedInput
   }
 
   export type ListingsUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -12387,20 +13461,18 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Availability?: AvailabilityUncheckedUpdateManyWithoutListingsNestedInput
-    Bookings?: BookingsUncheckedUpdateManyWithoutListingsNestedInput
-    ListingImages?: ListingImagesUncheckedUpdateManyWithoutListingsNestedInput
-    Reviews?: ReviewsUncheckedUpdateManyWithoutListingsNestedInput
+    Availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
+    Bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
+    ListingImages?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
+    Reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
 
   export type ListingsCreateManyInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -12415,12 +13487,10 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateManyMutationInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12434,12 +13504,10 @@ export namespace Prisma {
 
   export type ListingsUncheckedUpdateManyInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -12458,10 +13526,10 @@ export namespace Prisma {
     rating?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_Reviews_created_byToUsers?: UsersCreateNestedOneWithoutReviews_Reviews_created_byToUsersInput
-    Listings?: ListingsCreateNestedOneWithoutReviewsInput
-    Users_Reviews_updated_byToUsers?: UsersCreateNestedOneWithoutReviews_Reviews_updated_byToUsersInput
-    Users_Reviews_user_idToUsers?: UsersCreateNestedOneWithoutReviews_Reviews_user_idToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedReviewsInput
+    listing?: ListingsCreateNestedOneWithoutReviewsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedReviewsInput
+    user?: UsersCreateNestedOneWithoutUserReviewsInput
   }
 
   export type ReviewsUncheckedCreateInput = {
@@ -12481,10 +13549,10 @@ export namespace Prisma {
     rating?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_Reviews_created_byToUsers?: UsersUpdateOneWithoutReviews_Reviews_created_byToUsersNestedInput
-    Listings?: ListingsUpdateOneWithoutReviewsNestedInput
-    Users_Reviews_updated_byToUsers?: UsersUpdateOneWithoutReviews_Reviews_updated_byToUsersNestedInput
-    Users_Reviews_user_idToUsers?: UsersUpdateOneWithoutReviews_Reviews_user_idToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedReviewsNestedInput
+    listing?: ListingsUpdateOneWithoutReviewsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedReviewsNestedInput
+    user?: UsersUpdateOneWithoutUserReviewsNestedInput
   }
 
   export type ReviewsUncheckedUpdateInput = {
@@ -12533,10 +13601,10 @@ export namespace Prisma {
   export type UserRoleCreateInput = {
     date_creation?: Date | string | null
     updated_at?: Date | string | null
-    Users_UserRole_created_byToUsers?: UsersCreateNestedOneWithoutUserRole_UserRole_created_byToUsersInput
-    Roles: RolesCreateNestedOneWithoutUserRoleInput
-    Users_UserRole_updated_byToUsers?: UsersCreateNestedOneWithoutUserRole_UserRole_updated_byToUsersInput
-    Users_UserRole_user_idToUsers: UsersCreateNestedOneWithoutUserRole_UserRole_user_idToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUserRolesInput
+    role: RolesCreateNestedOneWithoutUserRolesInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUserRolesInput
+    user: UsersCreateNestedOneWithoutUserRolesInput
   }
 
   export type UserRoleUncheckedCreateInput = {
@@ -12551,10 +13619,10 @@ export namespace Prisma {
   export type UserRoleUpdateInput = {
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_UserRole_created_byToUsers?: UsersUpdateOneWithoutUserRole_UserRole_created_byToUsersNestedInput
-    Roles?: RolesUpdateOneRequiredWithoutUserRoleNestedInput
-    Users_UserRole_updated_byToUsers?: UsersUpdateOneWithoutUserRole_UserRole_updated_byToUsersNestedInput
-    Users_UserRole_user_idToUsers?: UsersUpdateOneRequiredWithoutUserRole_UserRole_user_idToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUserRolesNestedInput
+    role?: RolesUpdateOneRequiredWithoutUserRolesNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUserRolesNestedInput
+    user?: UsersUpdateOneRequiredWithoutUserRolesNestedInput
   }
 
   export type UserRoleUncheckedUpdateInput = {
@@ -12592,122 +13660,126 @@ export namespace Prisma {
   export type UsersCreateInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
   export type UsersUncheckedCreateInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UsersUpdateInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
   export type UsersUncheckedUpdateInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UsersCreateManyInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -12718,7 +13790,7 @@ export namespace Prisma {
   export type UsersUpdateManyMutationInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -12728,12 +13800,57 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type RefreshTokenCreateInput = {
+    token: string
+    createdAt?: Date | string
+    user: UsersCreateNestedOneWithoutRefreshTokenInput
+  }
+
+  export type RefreshTokenUncheckedCreateInput = {
+    id?: number
+    token: string
+    userId: number
+    createdAt?: Date | string
+  }
+
+  export type RefreshTokenUpdateInput = {
+    token?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UsersUpdateOneRequiredWithoutRefreshTokenNestedInput
+  }
+
+  export type RefreshTokenUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RefreshTokenCreateManyInput = {
+    id?: number
+    token: string
+    userId: number
+    createdAt?: Date | string
+  }
+
+  export type RefreshTokenUpdateManyMutationInput = {
+    token?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RefreshTokenUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token?: StringFieldUpdateOperationsInput | string
+    userId?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type IntFilter<$PrismaModel = never> = {
@@ -13070,7 +14187,6 @@ export namespace Prisma {
     url?: SortOrder
     description?: SortOrder
     order?: SortOrder
-    added_at?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
     updated_at?: SortOrder
@@ -13091,7 +14207,6 @@ export namespace Prisma {
     url?: SortOrder
     description?: SortOrder
     order?: SortOrder
-    added_at?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
     updated_at?: SortOrder
@@ -13104,7 +14219,6 @@ export namespace Prisma {
     url?: SortOrder
     description?: SortOrder
     order?: SortOrder
-    added_at?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
     updated_at?: SortOrder
@@ -13117,6 +14231,21 @@ export namespace Prisma {
     order?: SortOrder
     created_by?: SortOrder
     updated_by?: SortOrder
+  }
+
+  export type StringFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringFilter<$PrismaModel> | string
   }
 
   export type DecimalFilter<$PrismaModel = never> = {
@@ -13206,8 +14335,6 @@ export namespace Prisma {
     title?: SortOrder
     description?: SortOrder
     price?: SortOrder
-    available_from?: SortOrder
-    available_until?: SortOrder
     status?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
@@ -13237,8 +14364,6 @@ export namespace Prisma {
     title?: SortOrder
     description?: SortOrder
     price?: SortOrder
-    available_from?: SortOrder
-    available_until?: SortOrder
     status?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
@@ -13258,8 +14383,6 @@ export namespace Prisma {
     title?: SortOrder
     description?: SortOrder
     price?: SortOrder
-    available_from?: SortOrder
-    available_until?: SortOrder
     status?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
@@ -13281,6 +14404,24 @@ export namespace Prisma {
     updated_by?: SortOrder
     area?: SortOrder
     capacity?: SortOrder
+  }
+
+  export type StringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
   }
 
   export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
@@ -13445,21 +14586,6 @@ export namespace Prisma {
     updated_by?: SortOrder
   }
 
-  export type StringFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringFilter<$PrismaModel> | string
-  }
-
   export type ListingsListRelationFilter = {
     every?: ListingsWhereInput
     some?: ListingsWhereInput
@@ -13478,6 +14604,12 @@ export namespace Prisma {
     none?: UsersWhereInput
   }
 
+  export type RefreshTokenListRelationFilter = {
+    every?: RefreshTokenWhereInput
+    some?: RefreshTokenWhereInput
+    none?: RefreshTokenWhereInput
+  }
+
   export type ListingsOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -13487,6 +14619,10 @@ export namespace Prisma {
   }
 
   export type UsersOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type RefreshTokenOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -13538,47 +14674,60 @@ export namespace Prisma {
     updated_by?: SortOrder
   }
 
-  export type StringWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    mode?: QueryMode
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
+  export type RefreshTokenCountOrderByAggregateInput = {
+    id?: SortOrder
+    token?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
   }
 
-  export type UsersCreateNestedOneWithoutRoles_Roles_created_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutRoles_Roles_created_byToUsersInput, UsersUncheckedCreateWithoutRoles_Roles_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutRoles_Roles_created_byToUsersInput
+  export type RefreshTokenAvgOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type RefreshTokenMaxOrderByAggregateInput = {
+    id?: SortOrder
+    token?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RefreshTokenMinOrderByAggregateInput = {
+    id?: SortOrder
+    token?: SortOrder
+    userId?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type RefreshTokenSumOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+  }
+
+  export type UsersCreateNestedOneWithoutCreatedRolesInput = {
+    create?: XOR<UsersCreateWithoutCreatedRolesInput, UsersUncheckedCreateWithoutCreatedRolesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedRolesInput
     connect?: UsersWhereUniqueInput
   }
 
-  export type UsersCreateNestedOneWithoutRoles_Roles_updated_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutRoles_Roles_updated_byToUsersInput, UsersUncheckedCreateWithoutRoles_Roles_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutRoles_Roles_updated_byToUsersInput
+  export type UsersCreateNestedOneWithoutUpdatedRolesInput = {
+    create?: XOR<UsersCreateWithoutUpdatedRolesInput, UsersUncheckedCreateWithoutUpdatedRolesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedRolesInput
     connect?: UsersWhereUniqueInput
   }
 
-  export type UserRoleCreateNestedManyWithoutRolesInput = {
-    create?: XOR<UserRoleCreateWithoutRolesInput, UserRoleUncheckedCreateWithoutRolesInput> | UserRoleCreateWithoutRolesInput[] | UserRoleUncheckedCreateWithoutRolesInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutRolesInput | UserRoleCreateOrConnectWithoutRolesInput[]
-    createMany?: UserRoleCreateManyRolesInputEnvelope
+  export type UserRoleCreateNestedManyWithoutRoleInput = {
+    create?: XOR<UserRoleCreateWithoutRoleInput, UserRoleUncheckedCreateWithoutRoleInput> | UserRoleCreateWithoutRoleInput[] | UserRoleUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutRoleInput | UserRoleCreateOrConnectWithoutRoleInput[]
+    createMany?: UserRoleCreateManyRoleInputEnvelope
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
   }
 
-  export type UserRoleUncheckedCreateNestedManyWithoutRolesInput = {
-    create?: XOR<UserRoleCreateWithoutRolesInput, UserRoleUncheckedCreateWithoutRolesInput> | UserRoleCreateWithoutRolesInput[] | UserRoleUncheckedCreateWithoutRolesInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutRolesInput | UserRoleCreateOrConnectWithoutRolesInput[]
-    createMany?: UserRoleCreateManyRolesInputEnvelope
+  export type UserRoleUncheckedCreateNestedManyWithoutRoleInput = {
+    create?: XOR<UserRoleCreateWithoutRoleInput, UserRoleUncheckedCreateWithoutRoleInput> | UserRoleCreateWithoutRoleInput[] | UserRoleUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutRoleInput | UserRoleCreateOrConnectWithoutRoleInput[]
+    createMany?: UserRoleCreateManyRoleInputEnvelope
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
   }
 
@@ -13590,37 +14739,37 @@ export namespace Prisma {
     set?: Date | string | null
   }
 
-  export type UsersUpdateOneWithoutRoles_Roles_created_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutRoles_Roles_created_byToUsersInput, UsersUncheckedCreateWithoutRoles_Roles_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutRoles_Roles_created_byToUsersInput
-    upsert?: UsersUpsertWithoutRoles_Roles_created_byToUsersInput
+  export type UsersUpdateOneWithoutCreatedRolesNestedInput = {
+    create?: XOR<UsersCreateWithoutCreatedRolesInput, UsersUncheckedCreateWithoutCreatedRolesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedRolesInput
+    upsert?: UsersUpsertWithoutCreatedRolesInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutRoles_Roles_created_byToUsersInput, UsersUpdateWithoutRoles_Roles_created_byToUsersInput>, UsersUncheckedUpdateWithoutRoles_Roles_created_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutCreatedRolesInput, UsersUpdateWithoutCreatedRolesInput>, UsersUncheckedUpdateWithoutCreatedRolesInput>
   }
 
-  export type UsersUpdateOneWithoutRoles_Roles_updated_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutRoles_Roles_updated_byToUsersInput, UsersUncheckedCreateWithoutRoles_Roles_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutRoles_Roles_updated_byToUsersInput
-    upsert?: UsersUpsertWithoutRoles_Roles_updated_byToUsersInput
+  export type UsersUpdateOneWithoutUpdatedRolesNestedInput = {
+    create?: XOR<UsersCreateWithoutUpdatedRolesInput, UsersUncheckedCreateWithoutUpdatedRolesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedRolesInput
+    upsert?: UsersUpsertWithoutUpdatedRolesInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutRoles_Roles_updated_byToUsersInput, UsersUpdateWithoutRoles_Roles_updated_byToUsersInput>, UsersUncheckedUpdateWithoutRoles_Roles_updated_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUpdatedRolesInput, UsersUpdateWithoutUpdatedRolesInput>, UsersUncheckedUpdateWithoutUpdatedRolesInput>
   }
 
-  export type UserRoleUpdateManyWithoutRolesNestedInput = {
-    create?: XOR<UserRoleCreateWithoutRolesInput, UserRoleUncheckedCreateWithoutRolesInput> | UserRoleCreateWithoutRolesInput[] | UserRoleUncheckedCreateWithoutRolesInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutRolesInput | UserRoleCreateOrConnectWithoutRolesInput[]
-    upsert?: UserRoleUpsertWithWhereUniqueWithoutRolesInput | UserRoleUpsertWithWhereUniqueWithoutRolesInput[]
-    createMany?: UserRoleCreateManyRolesInputEnvelope
+  export type UserRoleUpdateManyWithoutRoleNestedInput = {
+    create?: XOR<UserRoleCreateWithoutRoleInput, UserRoleUncheckedCreateWithoutRoleInput> | UserRoleCreateWithoutRoleInput[] | UserRoleUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutRoleInput | UserRoleCreateOrConnectWithoutRoleInput[]
+    upsert?: UserRoleUpsertWithWhereUniqueWithoutRoleInput | UserRoleUpsertWithWhereUniqueWithoutRoleInput[]
+    createMany?: UserRoleCreateManyRoleInputEnvelope
     set?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     disconnect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     delete?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
-    update?: UserRoleUpdateWithWhereUniqueWithoutRolesInput | UserRoleUpdateWithWhereUniqueWithoutRolesInput[]
-    updateMany?: UserRoleUpdateManyWithWhereWithoutRolesInput | UserRoleUpdateManyWithWhereWithoutRolesInput[]
+    update?: UserRoleUpdateWithWhereUniqueWithoutRoleInput | UserRoleUpdateWithWhereUniqueWithoutRoleInput[]
+    updateMany?: UserRoleUpdateManyWithWhereWithoutRoleInput | UserRoleUpdateManyWithWhereWithoutRoleInput[]
     deleteMany?: UserRoleScalarWhereInput | UserRoleScalarWhereInput[]
   }
 
@@ -13640,17 +14789,17 @@ export namespace Prisma {
     divide?: number
   }
 
-  export type UserRoleUncheckedUpdateManyWithoutRolesNestedInput = {
-    create?: XOR<UserRoleCreateWithoutRolesInput, UserRoleUncheckedCreateWithoutRolesInput> | UserRoleCreateWithoutRolesInput[] | UserRoleUncheckedCreateWithoutRolesInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutRolesInput | UserRoleCreateOrConnectWithoutRolesInput[]
-    upsert?: UserRoleUpsertWithWhereUniqueWithoutRolesInput | UserRoleUpsertWithWhereUniqueWithoutRolesInput[]
-    createMany?: UserRoleCreateManyRolesInputEnvelope
+  export type UserRoleUncheckedUpdateManyWithoutRoleNestedInput = {
+    create?: XOR<UserRoleCreateWithoutRoleInput, UserRoleUncheckedCreateWithoutRoleInput> | UserRoleCreateWithoutRoleInput[] | UserRoleUncheckedCreateWithoutRoleInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutRoleInput | UserRoleCreateOrConnectWithoutRoleInput[]
+    upsert?: UserRoleUpsertWithWhereUniqueWithoutRoleInput | UserRoleUpsertWithWhereUniqueWithoutRoleInput[]
+    createMany?: UserRoleCreateManyRoleInputEnvelope
     set?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     disconnect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     delete?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
-    update?: UserRoleUpdateWithWhereUniqueWithoutRolesInput | UserRoleUpdateWithWhereUniqueWithoutRolesInput[]
-    updateMany?: UserRoleUpdateManyWithWhereWithoutRolesInput | UserRoleUpdateManyWithWhereWithoutRolesInput[]
+    update?: UserRoleUpdateWithWhereUniqueWithoutRoleInput | UserRoleUpdateWithWhereUniqueWithoutRoleInput[]
+    updateMany?: UserRoleUpdateManyWithWhereWithoutRoleInput | UserRoleUpdateManyWithWhereWithoutRoleInput[]
     deleteMany?: UserRoleScalarWhereInput | UserRoleScalarWhereInput[]
   }
 
@@ -13672,9 +14821,9 @@ export namespace Prisma {
     update?: XOR<XOR<ListingsUpdateToOneWithWhereWithoutAvailabilityInput, ListingsUpdateWithoutAvailabilityInput>, ListingsUncheckedUpdateWithoutAvailabilityInput>
   }
 
-  export type UsersCreateNestedOneWithoutBookings_Bookings_created_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutBookings_Bookings_created_byToUsersInput, UsersUncheckedCreateWithoutBookings_Bookings_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutBookings_Bookings_created_byToUsersInput
+  export type UsersCreateNestedOneWithoutCreatedBookingsInput = {
+    create?: XOR<UsersCreateWithoutCreatedBookingsInput, UsersUncheckedCreateWithoutCreatedBookingsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedBookingsInput
     connect?: UsersWhereUniqueInput
   }
 
@@ -13684,15 +14833,15 @@ export namespace Prisma {
     connect?: ListingsWhereUniqueInput
   }
 
-  export type UsersCreateNestedOneWithoutBookings_Bookings_updated_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutBookings_Bookings_updated_byToUsersInput, UsersUncheckedCreateWithoutBookings_Bookings_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutBookings_Bookings_updated_byToUsersInput
+  export type UsersCreateNestedOneWithoutUpdatedBookingsInput = {
+    create?: XOR<UsersCreateWithoutUpdatedBookingsInput, UsersUncheckedCreateWithoutUpdatedBookingsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedBookingsInput
     connect?: UsersWhereUniqueInput
   }
 
-  export type UsersCreateNestedOneWithoutBookings_Bookings_user_idToUsersInput = {
-    create?: XOR<UsersCreateWithoutBookings_Bookings_user_idToUsersInput, UsersUncheckedCreateWithoutBookings_Bookings_user_idToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutBookings_Bookings_user_idToUsersInput
+  export type UsersCreateNestedOneWithoutUserBookingsInput = {
+    create?: XOR<UsersCreateWithoutUserBookingsInput, UsersUncheckedCreateWithoutUserBookingsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUserBookingsInput
     connect?: UsersWhereUniqueInput
   }
 
@@ -13700,14 +14849,14 @@ export namespace Prisma {
     set?: $Enums.booking_status | null
   }
 
-  export type UsersUpdateOneWithoutBookings_Bookings_created_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutBookings_Bookings_created_byToUsersInput, UsersUncheckedCreateWithoutBookings_Bookings_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutBookings_Bookings_created_byToUsersInput
-    upsert?: UsersUpsertWithoutBookings_Bookings_created_byToUsersInput
+  export type UsersUpdateOneWithoutCreatedBookingsNestedInput = {
+    create?: XOR<UsersCreateWithoutCreatedBookingsInput, UsersUncheckedCreateWithoutCreatedBookingsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedBookingsInput
+    upsert?: UsersUpsertWithoutCreatedBookingsInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutBookings_Bookings_created_byToUsersInput, UsersUpdateWithoutBookings_Bookings_created_byToUsersInput>, UsersUncheckedUpdateWithoutBookings_Bookings_created_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutCreatedBookingsInput, UsersUpdateWithoutCreatedBookingsInput>, UsersUncheckedUpdateWithoutCreatedBookingsInput>
   }
 
   export type ListingsUpdateOneWithoutBookingsNestedInput = {
@@ -13720,29 +14869,29 @@ export namespace Prisma {
     update?: XOR<XOR<ListingsUpdateToOneWithWhereWithoutBookingsInput, ListingsUpdateWithoutBookingsInput>, ListingsUncheckedUpdateWithoutBookingsInput>
   }
 
-  export type UsersUpdateOneWithoutBookings_Bookings_updated_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutBookings_Bookings_updated_byToUsersInput, UsersUncheckedCreateWithoutBookings_Bookings_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutBookings_Bookings_updated_byToUsersInput
-    upsert?: UsersUpsertWithoutBookings_Bookings_updated_byToUsersInput
+  export type UsersUpdateOneWithoutUpdatedBookingsNestedInput = {
+    create?: XOR<UsersCreateWithoutUpdatedBookingsInput, UsersUncheckedCreateWithoutUpdatedBookingsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedBookingsInput
+    upsert?: UsersUpsertWithoutUpdatedBookingsInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutBookings_Bookings_updated_byToUsersInput, UsersUpdateWithoutBookings_Bookings_updated_byToUsersInput>, UsersUncheckedUpdateWithoutBookings_Bookings_updated_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUpdatedBookingsInput, UsersUpdateWithoutUpdatedBookingsInput>, UsersUncheckedUpdateWithoutUpdatedBookingsInput>
   }
 
-  export type UsersUpdateOneWithoutBookings_Bookings_user_idToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutBookings_Bookings_user_idToUsersInput, UsersUncheckedCreateWithoutBookings_Bookings_user_idToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutBookings_Bookings_user_idToUsersInput
-    upsert?: UsersUpsertWithoutBookings_Bookings_user_idToUsersInput
+  export type UsersUpdateOneWithoutUserBookingsNestedInput = {
+    create?: XOR<UsersCreateWithoutUserBookingsInput, UsersUncheckedCreateWithoutUserBookingsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUserBookingsInput
+    upsert?: UsersUpsertWithoutUserBookingsInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutBookings_Bookings_user_idToUsersInput, UsersUpdateWithoutBookings_Bookings_user_idToUsersInput>, UsersUncheckedUpdateWithoutBookings_Bookings_user_idToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUserBookingsInput, UsersUpdateWithoutUserBookingsInput>, UsersUncheckedUpdateWithoutUserBookingsInput>
   }
 
-  export type UsersCreateNestedOneWithoutListingImages_ListingImages_created_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutListingImages_ListingImages_created_byToUsersInput, UsersUncheckedCreateWithoutListingImages_ListingImages_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutListingImages_ListingImages_created_byToUsersInput
+  export type UsersCreateNestedOneWithoutCreatedListingImagesInput = {
+    create?: XOR<UsersCreateWithoutCreatedListingImagesInput, UsersUncheckedCreateWithoutCreatedListingImagesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedListingImagesInput
     connect?: UsersWhereUniqueInput
   }
 
@@ -13752,20 +14901,20 @@ export namespace Prisma {
     connect?: ListingsWhereUniqueInput
   }
 
-  export type UsersCreateNestedOneWithoutListingImages_ListingImages_updated_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutListingImages_ListingImages_updated_byToUsersInput, UsersUncheckedCreateWithoutListingImages_ListingImages_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutListingImages_ListingImages_updated_byToUsersInput
+  export type UsersCreateNestedOneWithoutUpdatedListingImagesInput = {
+    create?: XOR<UsersCreateWithoutUpdatedListingImagesInput, UsersUncheckedCreateWithoutUpdatedListingImagesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedListingImagesInput
     connect?: UsersWhereUniqueInput
   }
 
-  export type UsersUpdateOneWithoutListingImages_ListingImages_created_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutListingImages_ListingImages_created_byToUsersInput, UsersUncheckedCreateWithoutListingImages_ListingImages_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutListingImages_ListingImages_created_byToUsersInput
-    upsert?: UsersUpsertWithoutListingImages_ListingImages_created_byToUsersInput
+  export type UsersUpdateOneWithoutCreatedListingImagesNestedInput = {
+    create?: XOR<UsersCreateWithoutCreatedListingImagesInput, UsersUncheckedCreateWithoutCreatedListingImagesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedListingImagesInput
+    upsert?: UsersUpsertWithoutCreatedListingImagesInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutListingImages_ListingImages_created_byToUsersInput, UsersUpdateWithoutListingImages_ListingImages_created_byToUsersInput>, UsersUncheckedUpdateWithoutListingImages_ListingImages_created_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutCreatedListingImagesInput, UsersUpdateWithoutCreatedListingImagesInput>, UsersUncheckedUpdateWithoutCreatedListingImagesInput>
   }
 
   export type ListingsUpdateOneWithoutListingImagesNestedInput = {
@@ -13778,82 +14927,86 @@ export namespace Prisma {
     update?: XOR<XOR<ListingsUpdateToOneWithWhereWithoutListingImagesInput, ListingsUpdateWithoutListingImagesInput>, ListingsUncheckedUpdateWithoutListingImagesInput>
   }
 
-  export type UsersUpdateOneWithoutListingImages_ListingImages_updated_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutListingImages_ListingImages_updated_byToUsersInput, UsersUncheckedCreateWithoutListingImages_ListingImages_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutListingImages_ListingImages_updated_byToUsersInput
-    upsert?: UsersUpsertWithoutListingImages_ListingImages_updated_byToUsersInput
+  export type UsersUpdateOneWithoutUpdatedListingImagesNestedInput = {
+    create?: XOR<UsersCreateWithoutUpdatedListingImagesInput, UsersUncheckedCreateWithoutUpdatedListingImagesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedListingImagesInput
+    upsert?: UsersUpsertWithoutUpdatedListingImagesInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutListingImages_ListingImages_updated_byToUsersInput, UsersUpdateWithoutListingImages_ListingImages_updated_byToUsersInput>, UsersUncheckedUpdateWithoutListingImages_ListingImages_updated_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUpdatedListingImagesInput, UsersUpdateWithoutUpdatedListingImagesInput>, UsersUncheckedUpdateWithoutUpdatedListingImagesInput>
   }
 
-  export type AvailabilityCreateNestedManyWithoutListingsInput = {
-    create?: XOR<AvailabilityCreateWithoutListingsInput, AvailabilityUncheckedCreateWithoutListingsInput> | AvailabilityCreateWithoutListingsInput[] | AvailabilityUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: AvailabilityCreateOrConnectWithoutListingsInput | AvailabilityCreateOrConnectWithoutListingsInput[]
-    createMany?: AvailabilityCreateManyListingsInputEnvelope
+  export type AvailabilityCreateNestedManyWithoutListingInput = {
+    create?: XOR<AvailabilityCreateWithoutListingInput, AvailabilityUncheckedCreateWithoutListingInput> | AvailabilityCreateWithoutListingInput[] | AvailabilityUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: AvailabilityCreateOrConnectWithoutListingInput | AvailabilityCreateOrConnectWithoutListingInput[]
+    createMany?: AvailabilityCreateManyListingInputEnvelope
     connect?: AvailabilityWhereUniqueInput | AvailabilityWhereUniqueInput[]
   }
 
-  export type BookingsCreateNestedManyWithoutListingsInput = {
-    create?: XOR<BookingsCreateWithoutListingsInput, BookingsUncheckedCreateWithoutListingsInput> | BookingsCreateWithoutListingsInput[] | BookingsUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutListingsInput | BookingsCreateOrConnectWithoutListingsInput[]
-    createMany?: BookingsCreateManyListingsInputEnvelope
+  export type BookingsCreateNestedManyWithoutListingInput = {
+    create?: XOR<BookingsCreateWithoutListingInput, BookingsUncheckedCreateWithoutListingInput> | BookingsCreateWithoutListingInput[] | BookingsUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutListingInput | BookingsCreateOrConnectWithoutListingInput[]
+    createMany?: BookingsCreateManyListingInputEnvelope
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
   }
 
-  export type ListingImagesCreateNestedManyWithoutListingsInput = {
-    create?: XOR<ListingImagesCreateWithoutListingsInput, ListingImagesUncheckedCreateWithoutListingsInput> | ListingImagesCreateWithoutListingsInput[] | ListingImagesUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: ListingImagesCreateOrConnectWithoutListingsInput | ListingImagesCreateOrConnectWithoutListingsInput[]
-    createMany?: ListingImagesCreateManyListingsInputEnvelope
+  export type ListingImagesCreateNestedManyWithoutListingInput = {
+    create?: XOR<ListingImagesCreateWithoutListingInput, ListingImagesUncheckedCreateWithoutListingInput> | ListingImagesCreateWithoutListingInput[] | ListingImagesUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: ListingImagesCreateOrConnectWithoutListingInput | ListingImagesCreateOrConnectWithoutListingInput[]
+    createMany?: ListingImagesCreateManyListingInputEnvelope
     connect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
   }
 
-  export type UsersCreateNestedOneWithoutListings_Listings_created_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutListings_Listings_created_byToUsersInput, UsersUncheckedCreateWithoutListings_Listings_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutListings_Listings_created_byToUsersInput
+  export type UsersCreateNestedOneWithoutCreatedListingsInput = {
+    create?: XOR<UsersCreateWithoutCreatedListingsInput, UsersUncheckedCreateWithoutCreatedListingsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedListingsInput
     connect?: UsersWhereUniqueInput
   }
 
-  export type UsersCreateNestedOneWithoutListings_Listings_updated_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutListings_Listings_updated_byToUsersInput, UsersUncheckedCreateWithoutListings_Listings_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutListings_Listings_updated_byToUsersInput
+  export type UsersCreateNestedOneWithoutUpdatedListingsInput = {
+    create?: XOR<UsersCreateWithoutUpdatedListingsInput, UsersUncheckedCreateWithoutUpdatedListingsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedListingsInput
     connect?: UsersWhereUniqueInput
   }
 
-  export type ReviewsCreateNestedManyWithoutListingsInput = {
-    create?: XOR<ReviewsCreateWithoutListingsInput, ReviewsUncheckedCreateWithoutListingsInput> | ReviewsCreateWithoutListingsInput[] | ReviewsUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutListingsInput | ReviewsCreateOrConnectWithoutListingsInput[]
-    createMany?: ReviewsCreateManyListingsInputEnvelope
+  export type ReviewsCreateNestedManyWithoutListingInput = {
+    create?: XOR<ReviewsCreateWithoutListingInput, ReviewsUncheckedCreateWithoutListingInput> | ReviewsCreateWithoutListingInput[] | ReviewsUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutListingInput | ReviewsCreateOrConnectWithoutListingInput[]
+    createMany?: ReviewsCreateManyListingInputEnvelope
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
   }
 
-  export type AvailabilityUncheckedCreateNestedManyWithoutListingsInput = {
-    create?: XOR<AvailabilityCreateWithoutListingsInput, AvailabilityUncheckedCreateWithoutListingsInput> | AvailabilityCreateWithoutListingsInput[] | AvailabilityUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: AvailabilityCreateOrConnectWithoutListingsInput | AvailabilityCreateOrConnectWithoutListingsInput[]
-    createMany?: AvailabilityCreateManyListingsInputEnvelope
+  export type AvailabilityUncheckedCreateNestedManyWithoutListingInput = {
+    create?: XOR<AvailabilityCreateWithoutListingInput, AvailabilityUncheckedCreateWithoutListingInput> | AvailabilityCreateWithoutListingInput[] | AvailabilityUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: AvailabilityCreateOrConnectWithoutListingInput | AvailabilityCreateOrConnectWithoutListingInput[]
+    createMany?: AvailabilityCreateManyListingInputEnvelope
     connect?: AvailabilityWhereUniqueInput | AvailabilityWhereUniqueInput[]
   }
 
-  export type BookingsUncheckedCreateNestedManyWithoutListingsInput = {
-    create?: XOR<BookingsCreateWithoutListingsInput, BookingsUncheckedCreateWithoutListingsInput> | BookingsCreateWithoutListingsInput[] | BookingsUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutListingsInput | BookingsCreateOrConnectWithoutListingsInput[]
-    createMany?: BookingsCreateManyListingsInputEnvelope
+  export type BookingsUncheckedCreateNestedManyWithoutListingInput = {
+    create?: XOR<BookingsCreateWithoutListingInput, BookingsUncheckedCreateWithoutListingInput> | BookingsCreateWithoutListingInput[] | BookingsUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutListingInput | BookingsCreateOrConnectWithoutListingInput[]
+    createMany?: BookingsCreateManyListingInputEnvelope
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
   }
 
-  export type ListingImagesUncheckedCreateNestedManyWithoutListingsInput = {
-    create?: XOR<ListingImagesCreateWithoutListingsInput, ListingImagesUncheckedCreateWithoutListingsInput> | ListingImagesCreateWithoutListingsInput[] | ListingImagesUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: ListingImagesCreateOrConnectWithoutListingsInput | ListingImagesCreateOrConnectWithoutListingsInput[]
-    createMany?: ListingImagesCreateManyListingsInputEnvelope
+  export type ListingImagesUncheckedCreateNestedManyWithoutListingInput = {
+    create?: XOR<ListingImagesCreateWithoutListingInput, ListingImagesUncheckedCreateWithoutListingInput> | ListingImagesCreateWithoutListingInput[] | ListingImagesUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: ListingImagesCreateOrConnectWithoutListingInput | ListingImagesCreateOrConnectWithoutListingInput[]
+    createMany?: ListingImagesCreateManyListingInputEnvelope
     connect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
   }
 
-  export type ReviewsUncheckedCreateNestedManyWithoutListingsInput = {
-    create?: XOR<ReviewsCreateWithoutListingsInput, ReviewsUncheckedCreateWithoutListingsInput> | ReviewsCreateWithoutListingsInput[] | ReviewsUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutListingsInput | ReviewsCreateOrConnectWithoutListingsInput[]
-    createMany?: ReviewsCreateManyListingsInputEnvelope
+  export type ReviewsUncheckedCreateNestedManyWithoutListingInput = {
+    create?: XOR<ReviewsCreateWithoutListingInput, ReviewsUncheckedCreateWithoutListingInput> | ReviewsCreateWithoutListingInput[] | ReviewsUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutListingInput | ReviewsCreateOrConnectWithoutListingInput[]
+    createMany?: ReviewsCreateManyListingInputEnvelope
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
+  }
+
+  export type StringFieldUpdateOperationsInput = {
+    set?: string
   }
 
   export type DecimalFieldUpdateOperationsInput = {
@@ -13880,141 +15033,141 @@ export namespace Prisma {
     divide?: Decimal | DecimalJsLike | number | string
   }
 
-  export type AvailabilityUpdateManyWithoutListingsNestedInput = {
-    create?: XOR<AvailabilityCreateWithoutListingsInput, AvailabilityUncheckedCreateWithoutListingsInput> | AvailabilityCreateWithoutListingsInput[] | AvailabilityUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: AvailabilityCreateOrConnectWithoutListingsInput | AvailabilityCreateOrConnectWithoutListingsInput[]
-    upsert?: AvailabilityUpsertWithWhereUniqueWithoutListingsInput | AvailabilityUpsertWithWhereUniqueWithoutListingsInput[]
-    createMany?: AvailabilityCreateManyListingsInputEnvelope
+  export type AvailabilityUpdateManyWithoutListingNestedInput = {
+    create?: XOR<AvailabilityCreateWithoutListingInput, AvailabilityUncheckedCreateWithoutListingInput> | AvailabilityCreateWithoutListingInput[] | AvailabilityUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: AvailabilityCreateOrConnectWithoutListingInput | AvailabilityCreateOrConnectWithoutListingInput[]
+    upsert?: AvailabilityUpsertWithWhereUniqueWithoutListingInput | AvailabilityUpsertWithWhereUniqueWithoutListingInput[]
+    createMany?: AvailabilityCreateManyListingInputEnvelope
     set?: AvailabilityWhereUniqueInput | AvailabilityWhereUniqueInput[]
     disconnect?: AvailabilityWhereUniqueInput | AvailabilityWhereUniqueInput[]
     delete?: AvailabilityWhereUniqueInput | AvailabilityWhereUniqueInput[]
     connect?: AvailabilityWhereUniqueInput | AvailabilityWhereUniqueInput[]
-    update?: AvailabilityUpdateWithWhereUniqueWithoutListingsInput | AvailabilityUpdateWithWhereUniqueWithoutListingsInput[]
-    updateMany?: AvailabilityUpdateManyWithWhereWithoutListingsInput | AvailabilityUpdateManyWithWhereWithoutListingsInput[]
+    update?: AvailabilityUpdateWithWhereUniqueWithoutListingInput | AvailabilityUpdateWithWhereUniqueWithoutListingInput[]
+    updateMany?: AvailabilityUpdateManyWithWhereWithoutListingInput | AvailabilityUpdateManyWithWhereWithoutListingInput[]
     deleteMany?: AvailabilityScalarWhereInput | AvailabilityScalarWhereInput[]
   }
 
-  export type BookingsUpdateManyWithoutListingsNestedInput = {
-    create?: XOR<BookingsCreateWithoutListingsInput, BookingsUncheckedCreateWithoutListingsInput> | BookingsCreateWithoutListingsInput[] | BookingsUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutListingsInput | BookingsCreateOrConnectWithoutListingsInput[]
-    upsert?: BookingsUpsertWithWhereUniqueWithoutListingsInput | BookingsUpsertWithWhereUniqueWithoutListingsInput[]
-    createMany?: BookingsCreateManyListingsInputEnvelope
+  export type BookingsUpdateManyWithoutListingNestedInput = {
+    create?: XOR<BookingsCreateWithoutListingInput, BookingsUncheckedCreateWithoutListingInput> | BookingsCreateWithoutListingInput[] | BookingsUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutListingInput | BookingsCreateOrConnectWithoutListingInput[]
+    upsert?: BookingsUpsertWithWhereUniqueWithoutListingInput | BookingsUpsertWithWhereUniqueWithoutListingInput[]
+    createMany?: BookingsCreateManyListingInputEnvelope
     set?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     disconnect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     delete?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
-    update?: BookingsUpdateWithWhereUniqueWithoutListingsInput | BookingsUpdateWithWhereUniqueWithoutListingsInput[]
-    updateMany?: BookingsUpdateManyWithWhereWithoutListingsInput | BookingsUpdateManyWithWhereWithoutListingsInput[]
+    update?: BookingsUpdateWithWhereUniqueWithoutListingInput | BookingsUpdateWithWhereUniqueWithoutListingInput[]
+    updateMany?: BookingsUpdateManyWithWhereWithoutListingInput | BookingsUpdateManyWithWhereWithoutListingInput[]
     deleteMany?: BookingsScalarWhereInput | BookingsScalarWhereInput[]
   }
 
-  export type ListingImagesUpdateManyWithoutListingsNestedInput = {
-    create?: XOR<ListingImagesCreateWithoutListingsInput, ListingImagesUncheckedCreateWithoutListingsInput> | ListingImagesCreateWithoutListingsInput[] | ListingImagesUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: ListingImagesCreateOrConnectWithoutListingsInput | ListingImagesCreateOrConnectWithoutListingsInput[]
-    upsert?: ListingImagesUpsertWithWhereUniqueWithoutListingsInput | ListingImagesUpsertWithWhereUniqueWithoutListingsInput[]
-    createMany?: ListingImagesCreateManyListingsInputEnvelope
+  export type ListingImagesUpdateManyWithoutListingNestedInput = {
+    create?: XOR<ListingImagesCreateWithoutListingInput, ListingImagesUncheckedCreateWithoutListingInput> | ListingImagesCreateWithoutListingInput[] | ListingImagesUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: ListingImagesCreateOrConnectWithoutListingInput | ListingImagesCreateOrConnectWithoutListingInput[]
+    upsert?: ListingImagesUpsertWithWhereUniqueWithoutListingInput | ListingImagesUpsertWithWhereUniqueWithoutListingInput[]
+    createMany?: ListingImagesCreateManyListingInputEnvelope
     set?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     disconnect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     delete?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     connect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
-    update?: ListingImagesUpdateWithWhereUniqueWithoutListingsInput | ListingImagesUpdateWithWhereUniqueWithoutListingsInput[]
-    updateMany?: ListingImagesUpdateManyWithWhereWithoutListingsInput | ListingImagesUpdateManyWithWhereWithoutListingsInput[]
+    update?: ListingImagesUpdateWithWhereUniqueWithoutListingInput | ListingImagesUpdateWithWhereUniqueWithoutListingInput[]
+    updateMany?: ListingImagesUpdateManyWithWhereWithoutListingInput | ListingImagesUpdateManyWithWhereWithoutListingInput[]
     deleteMany?: ListingImagesScalarWhereInput | ListingImagesScalarWhereInput[]
   }
 
-  export type UsersUpdateOneWithoutListings_Listings_created_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutListings_Listings_created_byToUsersInput, UsersUncheckedCreateWithoutListings_Listings_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutListings_Listings_created_byToUsersInput
-    upsert?: UsersUpsertWithoutListings_Listings_created_byToUsersInput
+  export type UsersUpdateOneWithoutCreatedListingsNestedInput = {
+    create?: XOR<UsersCreateWithoutCreatedListingsInput, UsersUncheckedCreateWithoutCreatedListingsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedListingsInput
+    upsert?: UsersUpsertWithoutCreatedListingsInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutListings_Listings_created_byToUsersInput, UsersUpdateWithoutListings_Listings_created_byToUsersInput>, UsersUncheckedUpdateWithoutListings_Listings_created_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutCreatedListingsInput, UsersUpdateWithoutCreatedListingsInput>, UsersUncheckedUpdateWithoutCreatedListingsInput>
   }
 
-  export type UsersUpdateOneWithoutListings_Listings_updated_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutListings_Listings_updated_byToUsersInput, UsersUncheckedCreateWithoutListings_Listings_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutListings_Listings_updated_byToUsersInput
-    upsert?: UsersUpsertWithoutListings_Listings_updated_byToUsersInput
+  export type UsersUpdateOneWithoutUpdatedListingsNestedInput = {
+    create?: XOR<UsersCreateWithoutUpdatedListingsInput, UsersUncheckedCreateWithoutUpdatedListingsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedListingsInput
+    upsert?: UsersUpsertWithoutUpdatedListingsInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutListings_Listings_updated_byToUsersInput, UsersUpdateWithoutListings_Listings_updated_byToUsersInput>, UsersUncheckedUpdateWithoutListings_Listings_updated_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUpdatedListingsInput, UsersUpdateWithoutUpdatedListingsInput>, UsersUncheckedUpdateWithoutUpdatedListingsInput>
   }
 
-  export type ReviewsUpdateManyWithoutListingsNestedInput = {
-    create?: XOR<ReviewsCreateWithoutListingsInput, ReviewsUncheckedCreateWithoutListingsInput> | ReviewsCreateWithoutListingsInput[] | ReviewsUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutListingsInput | ReviewsCreateOrConnectWithoutListingsInput[]
-    upsert?: ReviewsUpsertWithWhereUniqueWithoutListingsInput | ReviewsUpsertWithWhereUniqueWithoutListingsInput[]
-    createMany?: ReviewsCreateManyListingsInputEnvelope
+  export type ReviewsUpdateManyWithoutListingNestedInput = {
+    create?: XOR<ReviewsCreateWithoutListingInput, ReviewsUncheckedCreateWithoutListingInput> | ReviewsCreateWithoutListingInput[] | ReviewsUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutListingInput | ReviewsCreateOrConnectWithoutListingInput[]
+    upsert?: ReviewsUpsertWithWhereUniqueWithoutListingInput | ReviewsUpsertWithWhereUniqueWithoutListingInput[]
+    createMany?: ReviewsCreateManyListingInputEnvelope
     set?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     disconnect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     delete?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
-    update?: ReviewsUpdateWithWhereUniqueWithoutListingsInput | ReviewsUpdateWithWhereUniqueWithoutListingsInput[]
-    updateMany?: ReviewsUpdateManyWithWhereWithoutListingsInput | ReviewsUpdateManyWithWhereWithoutListingsInput[]
+    update?: ReviewsUpdateWithWhereUniqueWithoutListingInput | ReviewsUpdateWithWhereUniqueWithoutListingInput[]
+    updateMany?: ReviewsUpdateManyWithWhereWithoutListingInput | ReviewsUpdateManyWithWhereWithoutListingInput[]
     deleteMany?: ReviewsScalarWhereInput | ReviewsScalarWhereInput[]
   }
 
-  export type AvailabilityUncheckedUpdateManyWithoutListingsNestedInput = {
-    create?: XOR<AvailabilityCreateWithoutListingsInput, AvailabilityUncheckedCreateWithoutListingsInput> | AvailabilityCreateWithoutListingsInput[] | AvailabilityUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: AvailabilityCreateOrConnectWithoutListingsInput | AvailabilityCreateOrConnectWithoutListingsInput[]
-    upsert?: AvailabilityUpsertWithWhereUniqueWithoutListingsInput | AvailabilityUpsertWithWhereUniqueWithoutListingsInput[]
-    createMany?: AvailabilityCreateManyListingsInputEnvelope
+  export type AvailabilityUncheckedUpdateManyWithoutListingNestedInput = {
+    create?: XOR<AvailabilityCreateWithoutListingInput, AvailabilityUncheckedCreateWithoutListingInput> | AvailabilityCreateWithoutListingInput[] | AvailabilityUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: AvailabilityCreateOrConnectWithoutListingInput | AvailabilityCreateOrConnectWithoutListingInput[]
+    upsert?: AvailabilityUpsertWithWhereUniqueWithoutListingInput | AvailabilityUpsertWithWhereUniqueWithoutListingInput[]
+    createMany?: AvailabilityCreateManyListingInputEnvelope
     set?: AvailabilityWhereUniqueInput | AvailabilityWhereUniqueInput[]
     disconnect?: AvailabilityWhereUniqueInput | AvailabilityWhereUniqueInput[]
     delete?: AvailabilityWhereUniqueInput | AvailabilityWhereUniqueInput[]
     connect?: AvailabilityWhereUniqueInput | AvailabilityWhereUniqueInput[]
-    update?: AvailabilityUpdateWithWhereUniqueWithoutListingsInput | AvailabilityUpdateWithWhereUniqueWithoutListingsInput[]
-    updateMany?: AvailabilityUpdateManyWithWhereWithoutListingsInput | AvailabilityUpdateManyWithWhereWithoutListingsInput[]
+    update?: AvailabilityUpdateWithWhereUniqueWithoutListingInput | AvailabilityUpdateWithWhereUniqueWithoutListingInput[]
+    updateMany?: AvailabilityUpdateManyWithWhereWithoutListingInput | AvailabilityUpdateManyWithWhereWithoutListingInput[]
     deleteMany?: AvailabilityScalarWhereInput | AvailabilityScalarWhereInput[]
   }
 
-  export type BookingsUncheckedUpdateManyWithoutListingsNestedInput = {
-    create?: XOR<BookingsCreateWithoutListingsInput, BookingsUncheckedCreateWithoutListingsInput> | BookingsCreateWithoutListingsInput[] | BookingsUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutListingsInput | BookingsCreateOrConnectWithoutListingsInput[]
-    upsert?: BookingsUpsertWithWhereUniqueWithoutListingsInput | BookingsUpsertWithWhereUniqueWithoutListingsInput[]
-    createMany?: BookingsCreateManyListingsInputEnvelope
+  export type BookingsUncheckedUpdateManyWithoutListingNestedInput = {
+    create?: XOR<BookingsCreateWithoutListingInput, BookingsUncheckedCreateWithoutListingInput> | BookingsCreateWithoutListingInput[] | BookingsUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutListingInput | BookingsCreateOrConnectWithoutListingInput[]
+    upsert?: BookingsUpsertWithWhereUniqueWithoutListingInput | BookingsUpsertWithWhereUniqueWithoutListingInput[]
+    createMany?: BookingsCreateManyListingInputEnvelope
     set?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     disconnect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     delete?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
-    update?: BookingsUpdateWithWhereUniqueWithoutListingsInput | BookingsUpdateWithWhereUniqueWithoutListingsInput[]
-    updateMany?: BookingsUpdateManyWithWhereWithoutListingsInput | BookingsUpdateManyWithWhereWithoutListingsInput[]
+    update?: BookingsUpdateWithWhereUniqueWithoutListingInput | BookingsUpdateWithWhereUniqueWithoutListingInput[]
+    updateMany?: BookingsUpdateManyWithWhereWithoutListingInput | BookingsUpdateManyWithWhereWithoutListingInput[]
     deleteMany?: BookingsScalarWhereInput | BookingsScalarWhereInput[]
   }
 
-  export type ListingImagesUncheckedUpdateManyWithoutListingsNestedInput = {
-    create?: XOR<ListingImagesCreateWithoutListingsInput, ListingImagesUncheckedCreateWithoutListingsInput> | ListingImagesCreateWithoutListingsInput[] | ListingImagesUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: ListingImagesCreateOrConnectWithoutListingsInput | ListingImagesCreateOrConnectWithoutListingsInput[]
-    upsert?: ListingImagesUpsertWithWhereUniqueWithoutListingsInput | ListingImagesUpsertWithWhereUniqueWithoutListingsInput[]
-    createMany?: ListingImagesCreateManyListingsInputEnvelope
+  export type ListingImagesUncheckedUpdateManyWithoutListingNestedInput = {
+    create?: XOR<ListingImagesCreateWithoutListingInput, ListingImagesUncheckedCreateWithoutListingInput> | ListingImagesCreateWithoutListingInput[] | ListingImagesUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: ListingImagesCreateOrConnectWithoutListingInput | ListingImagesCreateOrConnectWithoutListingInput[]
+    upsert?: ListingImagesUpsertWithWhereUniqueWithoutListingInput | ListingImagesUpsertWithWhereUniqueWithoutListingInput[]
+    createMany?: ListingImagesCreateManyListingInputEnvelope
     set?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     disconnect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     delete?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     connect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
-    update?: ListingImagesUpdateWithWhereUniqueWithoutListingsInput | ListingImagesUpdateWithWhereUniqueWithoutListingsInput[]
-    updateMany?: ListingImagesUpdateManyWithWhereWithoutListingsInput | ListingImagesUpdateManyWithWhereWithoutListingsInput[]
+    update?: ListingImagesUpdateWithWhereUniqueWithoutListingInput | ListingImagesUpdateWithWhereUniqueWithoutListingInput[]
+    updateMany?: ListingImagesUpdateManyWithWhereWithoutListingInput | ListingImagesUpdateManyWithWhereWithoutListingInput[]
     deleteMany?: ListingImagesScalarWhereInput | ListingImagesScalarWhereInput[]
   }
 
-  export type ReviewsUncheckedUpdateManyWithoutListingsNestedInput = {
-    create?: XOR<ReviewsCreateWithoutListingsInput, ReviewsUncheckedCreateWithoutListingsInput> | ReviewsCreateWithoutListingsInput[] | ReviewsUncheckedCreateWithoutListingsInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutListingsInput | ReviewsCreateOrConnectWithoutListingsInput[]
-    upsert?: ReviewsUpsertWithWhereUniqueWithoutListingsInput | ReviewsUpsertWithWhereUniqueWithoutListingsInput[]
-    createMany?: ReviewsCreateManyListingsInputEnvelope
+  export type ReviewsUncheckedUpdateManyWithoutListingNestedInput = {
+    create?: XOR<ReviewsCreateWithoutListingInput, ReviewsUncheckedCreateWithoutListingInput> | ReviewsCreateWithoutListingInput[] | ReviewsUncheckedCreateWithoutListingInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutListingInput | ReviewsCreateOrConnectWithoutListingInput[]
+    upsert?: ReviewsUpsertWithWhereUniqueWithoutListingInput | ReviewsUpsertWithWhereUniqueWithoutListingInput[]
+    createMany?: ReviewsCreateManyListingInputEnvelope
     set?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     disconnect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     delete?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
-    update?: ReviewsUpdateWithWhereUniqueWithoutListingsInput | ReviewsUpdateWithWhereUniqueWithoutListingsInput[]
-    updateMany?: ReviewsUpdateManyWithWhereWithoutListingsInput | ReviewsUpdateManyWithWhereWithoutListingsInput[]
+    update?: ReviewsUpdateWithWhereUniqueWithoutListingInput | ReviewsUpdateWithWhereUniqueWithoutListingInput[]
+    updateMany?: ReviewsUpdateManyWithWhereWithoutListingInput | ReviewsUpdateManyWithWhereWithoutListingInput[]
     deleteMany?: ReviewsScalarWhereInput | ReviewsScalarWhereInput[]
   }
 
-  export type UsersCreateNestedOneWithoutReviews_Reviews_created_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutReviews_Reviews_created_byToUsersInput, UsersUncheckedCreateWithoutReviews_Reviews_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutReviews_Reviews_created_byToUsersInput
+  export type UsersCreateNestedOneWithoutCreatedReviewsInput = {
+    create?: XOR<UsersCreateWithoutCreatedReviewsInput, UsersUncheckedCreateWithoutCreatedReviewsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedReviewsInput
     connect?: UsersWhereUniqueInput
   }
 
@@ -14024,26 +15177,26 @@ export namespace Prisma {
     connect?: ListingsWhereUniqueInput
   }
 
-  export type UsersCreateNestedOneWithoutReviews_Reviews_updated_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutReviews_Reviews_updated_byToUsersInput, UsersUncheckedCreateWithoutReviews_Reviews_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutReviews_Reviews_updated_byToUsersInput
+  export type UsersCreateNestedOneWithoutUpdatedReviewsInput = {
+    create?: XOR<UsersCreateWithoutUpdatedReviewsInput, UsersUncheckedCreateWithoutUpdatedReviewsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedReviewsInput
     connect?: UsersWhereUniqueInput
   }
 
-  export type UsersCreateNestedOneWithoutReviews_Reviews_user_idToUsersInput = {
-    create?: XOR<UsersCreateWithoutReviews_Reviews_user_idToUsersInput, UsersUncheckedCreateWithoutReviews_Reviews_user_idToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutReviews_Reviews_user_idToUsersInput
+  export type UsersCreateNestedOneWithoutUserReviewsInput = {
+    create?: XOR<UsersCreateWithoutUserReviewsInput, UsersUncheckedCreateWithoutUserReviewsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUserReviewsInput
     connect?: UsersWhereUniqueInput
   }
 
-  export type UsersUpdateOneWithoutReviews_Reviews_created_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutReviews_Reviews_created_byToUsersInput, UsersUncheckedCreateWithoutReviews_Reviews_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutReviews_Reviews_created_byToUsersInput
-    upsert?: UsersUpsertWithoutReviews_Reviews_created_byToUsersInput
+  export type UsersUpdateOneWithoutCreatedReviewsNestedInput = {
+    create?: XOR<UsersCreateWithoutCreatedReviewsInput, UsersUncheckedCreateWithoutCreatedReviewsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedReviewsInput
+    upsert?: UsersUpsertWithoutCreatedReviewsInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutReviews_Reviews_created_byToUsersInput, UsersUpdateWithoutReviews_Reviews_created_byToUsersInput>, UsersUncheckedUpdateWithoutReviews_Reviews_created_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutCreatedReviewsInput, UsersUpdateWithoutCreatedReviewsInput>, UsersUncheckedUpdateWithoutCreatedReviewsInput>
   }
 
   export type ListingsUpdateOneWithoutReviewsNestedInput = {
@@ -14056,834 +15209,886 @@ export namespace Prisma {
     update?: XOR<XOR<ListingsUpdateToOneWithWhereWithoutReviewsInput, ListingsUpdateWithoutReviewsInput>, ListingsUncheckedUpdateWithoutReviewsInput>
   }
 
-  export type UsersUpdateOneWithoutReviews_Reviews_updated_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutReviews_Reviews_updated_byToUsersInput, UsersUncheckedCreateWithoutReviews_Reviews_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutReviews_Reviews_updated_byToUsersInput
-    upsert?: UsersUpsertWithoutReviews_Reviews_updated_byToUsersInput
+  export type UsersUpdateOneWithoutUpdatedReviewsNestedInput = {
+    create?: XOR<UsersCreateWithoutUpdatedReviewsInput, UsersUncheckedCreateWithoutUpdatedReviewsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedReviewsInput
+    upsert?: UsersUpsertWithoutUpdatedReviewsInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutReviews_Reviews_updated_byToUsersInput, UsersUpdateWithoutReviews_Reviews_updated_byToUsersInput>, UsersUncheckedUpdateWithoutReviews_Reviews_updated_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUpdatedReviewsInput, UsersUpdateWithoutUpdatedReviewsInput>, UsersUncheckedUpdateWithoutUpdatedReviewsInput>
   }
 
-  export type UsersUpdateOneWithoutReviews_Reviews_user_idToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutReviews_Reviews_user_idToUsersInput, UsersUncheckedCreateWithoutReviews_Reviews_user_idToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutReviews_Reviews_user_idToUsersInput
-    upsert?: UsersUpsertWithoutReviews_Reviews_user_idToUsersInput
+  export type UsersUpdateOneWithoutUserReviewsNestedInput = {
+    create?: XOR<UsersCreateWithoutUserReviewsInput, UsersUncheckedCreateWithoutUserReviewsInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUserReviewsInput
+    upsert?: UsersUpsertWithoutUserReviewsInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutReviews_Reviews_user_idToUsersInput, UsersUpdateWithoutReviews_Reviews_user_idToUsersInput>, UsersUncheckedUpdateWithoutReviews_Reviews_user_idToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUserReviewsInput, UsersUpdateWithoutUserReviewsInput>, UsersUncheckedUpdateWithoutUserReviewsInput>
   }
 
-  export type UsersCreateNestedOneWithoutUserRole_UserRole_created_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutUserRole_UserRole_created_byToUsersInput, UsersUncheckedCreateWithoutUserRole_UserRole_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutUserRole_UserRole_created_byToUsersInput
+  export type UsersCreateNestedOneWithoutCreatedUserRolesInput = {
+    create?: XOR<UsersCreateWithoutCreatedUserRolesInput, UsersUncheckedCreateWithoutCreatedUserRolesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedUserRolesInput
     connect?: UsersWhereUniqueInput
   }
 
-  export type RolesCreateNestedOneWithoutUserRoleInput = {
-    create?: XOR<RolesCreateWithoutUserRoleInput, RolesUncheckedCreateWithoutUserRoleInput>
-    connectOrCreate?: RolesCreateOrConnectWithoutUserRoleInput
+  export type RolesCreateNestedOneWithoutUserRolesInput = {
+    create?: XOR<RolesCreateWithoutUserRolesInput, RolesUncheckedCreateWithoutUserRolesInput>
+    connectOrCreate?: RolesCreateOrConnectWithoutUserRolesInput
     connect?: RolesWhereUniqueInput
   }
 
-  export type UsersCreateNestedOneWithoutUserRole_UserRole_updated_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutUserRole_UserRole_updated_byToUsersInput, UsersUncheckedCreateWithoutUserRole_UserRole_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutUserRole_UserRole_updated_byToUsersInput
+  export type UsersCreateNestedOneWithoutUpdatedUserRolesInput = {
+    create?: XOR<UsersCreateWithoutUpdatedUserRolesInput, UsersUncheckedCreateWithoutUpdatedUserRolesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedUserRolesInput
     connect?: UsersWhereUniqueInput
   }
 
-  export type UsersCreateNestedOneWithoutUserRole_UserRole_user_idToUsersInput = {
-    create?: XOR<UsersCreateWithoutUserRole_UserRole_user_idToUsersInput, UsersUncheckedCreateWithoutUserRole_UserRole_user_idToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutUserRole_UserRole_user_idToUsersInput
+  export type UsersCreateNestedOneWithoutUserRolesInput = {
+    create?: XOR<UsersCreateWithoutUserRolesInput, UsersUncheckedCreateWithoutUserRolesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUserRolesInput
     connect?: UsersWhereUniqueInput
   }
 
-  export type UsersUpdateOneWithoutUserRole_UserRole_created_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutUserRole_UserRole_created_byToUsersInput, UsersUncheckedCreateWithoutUserRole_UserRole_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutUserRole_UserRole_created_byToUsersInput
-    upsert?: UsersUpsertWithoutUserRole_UserRole_created_byToUsersInput
+  export type UsersUpdateOneWithoutCreatedUserRolesNestedInput = {
+    create?: XOR<UsersCreateWithoutCreatedUserRolesInput, UsersUncheckedCreateWithoutCreatedUserRolesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedUserRolesInput
+    upsert?: UsersUpsertWithoutCreatedUserRolesInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUserRole_UserRole_created_byToUsersInput, UsersUpdateWithoutUserRole_UserRole_created_byToUsersInput>, UsersUncheckedUpdateWithoutUserRole_UserRole_created_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutCreatedUserRolesInput, UsersUpdateWithoutCreatedUserRolesInput>, UsersUncheckedUpdateWithoutCreatedUserRolesInput>
   }
 
-  export type RolesUpdateOneRequiredWithoutUserRoleNestedInput = {
-    create?: XOR<RolesCreateWithoutUserRoleInput, RolesUncheckedCreateWithoutUserRoleInput>
-    connectOrCreate?: RolesCreateOrConnectWithoutUserRoleInput
-    upsert?: RolesUpsertWithoutUserRoleInput
+  export type RolesUpdateOneRequiredWithoutUserRolesNestedInput = {
+    create?: XOR<RolesCreateWithoutUserRolesInput, RolesUncheckedCreateWithoutUserRolesInput>
+    connectOrCreate?: RolesCreateOrConnectWithoutUserRolesInput
+    upsert?: RolesUpsertWithoutUserRolesInput
     connect?: RolesWhereUniqueInput
-    update?: XOR<XOR<RolesUpdateToOneWithWhereWithoutUserRoleInput, RolesUpdateWithoutUserRoleInput>, RolesUncheckedUpdateWithoutUserRoleInput>
+    update?: XOR<XOR<RolesUpdateToOneWithWhereWithoutUserRolesInput, RolesUpdateWithoutUserRolesInput>, RolesUncheckedUpdateWithoutUserRolesInput>
   }
 
-  export type UsersUpdateOneWithoutUserRole_UserRole_updated_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutUserRole_UserRole_updated_byToUsersInput, UsersUncheckedCreateWithoutUserRole_UserRole_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutUserRole_UserRole_updated_byToUsersInput
-    upsert?: UsersUpsertWithoutUserRole_UserRole_updated_byToUsersInput
+  export type UsersUpdateOneWithoutUpdatedUserRolesNestedInput = {
+    create?: XOR<UsersCreateWithoutUpdatedUserRolesInput, UsersUncheckedCreateWithoutUpdatedUserRolesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedUserRolesInput
+    upsert?: UsersUpsertWithoutUpdatedUserRolesInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUserRole_UserRole_updated_byToUsersInput, UsersUpdateWithoutUserRole_UserRole_updated_byToUsersInput>, UsersUncheckedUpdateWithoutUserRole_UserRole_updated_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUpdatedUserRolesInput, UsersUpdateWithoutUpdatedUserRolesInput>, UsersUncheckedUpdateWithoutUpdatedUserRolesInput>
   }
 
-  export type UsersUpdateOneRequiredWithoutUserRole_UserRole_user_idToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutUserRole_UserRole_user_idToUsersInput, UsersUncheckedCreateWithoutUserRole_UserRole_user_idToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutUserRole_UserRole_user_idToUsersInput
-    upsert?: UsersUpsertWithoutUserRole_UserRole_user_idToUsersInput
+  export type UsersUpdateOneRequiredWithoutUserRolesNestedInput = {
+    create?: XOR<UsersCreateWithoutUserRolesInput, UsersUncheckedCreateWithoutUserRolesInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUserRolesInput
+    upsert?: UsersUpsertWithoutUserRolesInput
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUserRole_UserRole_user_idToUsersInput, UsersUpdateWithoutUserRole_UserRole_user_idToUsersInput>, UsersUncheckedUpdateWithoutUserRole_UserRole_user_idToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUserRolesInput, UsersUpdateWithoutUserRolesInput>, UsersUncheckedUpdateWithoutUserRolesInput>
   }
 
-  export type BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput = {
-    create?: XOR<BookingsCreateWithoutUsers_Bookings_created_byToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_created_byToUsersInput> | BookingsCreateWithoutUsers_Bookings_created_byToUsersInput[] | BookingsUncheckedCreateWithoutUsers_Bookings_created_byToUsersInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutUsers_Bookings_created_byToUsersInput | BookingsCreateOrConnectWithoutUsers_Bookings_created_byToUsersInput[]
-    createMany?: BookingsCreateManyUsers_Bookings_created_byToUsersInputEnvelope
+  export type BookingsCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<BookingsCreateWithoutCreatedByUserInput, BookingsUncheckedCreateWithoutCreatedByUserInput> | BookingsCreateWithoutCreatedByUserInput[] | BookingsUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutCreatedByUserInput | BookingsCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: BookingsCreateManyCreatedByUserInputEnvelope
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
   }
 
-  export type BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput = {
-    create?: XOR<BookingsCreateWithoutUsers_Bookings_updated_byToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_updated_byToUsersInput> | BookingsCreateWithoutUsers_Bookings_updated_byToUsersInput[] | BookingsUncheckedCreateWithoutUsers_Bookings_updated_byToUsersInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutUsers_Bookings_updated_byToUsersInput | BookingsCreateOrConnectWithoutUsers_Bookings_updated_byToUsersInput[]
-    createMany?: BookingsCreateManyUsers_Bookings_updated_byToUsersInputEnvelope
+  export type BookingsCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<BookingsCreateWithoutUpdatedByUserInput, BookingsUncheckedCreateWithoutUpdatedByUserInput> | BookingsCreateWithoutUpdatedByUserInput[] | BookingsUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutUpdatedByUserInput | BookingsCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: BookingsCreateManyUpdatedByUserInputEnvelope
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
   }
 
-  export type BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput = {
-    create?: XOR<BookingsCreateWithoutUsers_Bookings_user_idToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_user_idToUsersInput> | BookingsCreateWithoutUsers_Bookings_user_idToUsersInput[] | BookingsUncheckedCreateWithoutUsers_Bookings_user_idToUsersInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutUsers_Bookings_user_idToUsersInput | BookingsCreateOrConnectWithoutUsers_Bookings_user_idToUsersInput[]
-    createMany?: BookingsCreateManyUsers_Bookings_user_idToUsersInputEnvelope
+  export type BookingsCreateNestedManyWithoutUserInput = {
+    create?: XOR<BookingsCreateWithoutUserInput, BookingsUncheckedCreateWithoutUserInput> | BookingsCreateWithoutUserInput[] | BookingsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutUserInput | BookingsCreateOrConnectWithoutUserInput[]
+    createMany?: BookingsCreateManyUserInputEnvelope
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
   }
 
-  export type ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput = {
-    create?: XOR<ListingImagesCreateWithoutUsers_ListingImages_created_byToUsersInput, ListingImagesUncheckedCreateWithoutUsers_ListingImages_created_byToUsersInput> | ListingImagesCreateWithoutUsers_ListingImages_created_byToUsersInput[] | ListingImagesUncheckedCreateWithoutUsers_ListingImages_created_byToUsersInput[]
-    connectOrCreate?: ListingImagesCreateOrConnectWithoutUsers_ListingImages_created_byToUsersInput | ListingImagesCreateOrConnectWithoutUsers_ListingImages_created_byToUsersInput[]
-    createMany?: ListingImagesCreateManyUsers_ListingImages_created_byToUsersInputEnvelope
+  export type ListingImagesCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<ListingImagesCreateWithoutCreatedByUserInput, ListingImagesUncheckedCreateWithoutCreatedByUserInput> | ListingImagesCreateWithoutCreatedByUserInput[] | ListingImagesUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: ListingImagesCreateOrConnectWithoutCreatedByUserInput | ListingImagesCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: ListingImagesCreateManyCreatedByUserInputEnvelope
     connect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
   }
 
-  export type ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput = {
-    create?: XOR<ListingImagesCreateWithoutUsers_ListingImages_updated_byToUsersInput, ListingImagesUncheckedCreateWithoutUsers_ListingImages_updated_byToUsersInput> | ListingImagesCreateWithoutUsers_ListingImages_updated_byToUsersInput[] | ListingImagesUncheckedCreateWithoutUsers_ListingImages_updated_byToUsersInput[]
-    connectOrCreate?: ListingImagesCreateOrConnectWithoutUsers_ListingImages_updated_byToUsersInput | ListingImagesCreateOrConnectWithoutUsers_ListingImages_updated_byToUsersInput[]
-    createMany?: ListingImagesCreateManyUsers_ListingImages_updated_byToUsersInputEnvelope
+  export type ListingImagesCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<ListingImagesCreateWithoutUpdatedByUserInput, ListingImagesUncheckedCreateWithoutUpdatedByUserInput> | ListingImagesCreateWithoutUpdatedByUserInput[] | ListingImagesUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: ListingImagesCreateOrConnectWithoutUpdatedByUserInput | ListingImagesCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: ListingImagesCreateManyUpdatedByUserInputEnvelope
     connect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
   }
 
-  export type ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput = {
-    create?: XOR<ListingsCreateWithoutUsers_Listings_created_byToUsersInput, ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput> | ListingsCreateWithoutUsers_Listings_created_byToUsersInput[] | ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput[]
-    connectOrCreate?: ListingsCreateOrConnectWithoutUsers_Listings_created_byToUsersInput | ListingsCreateOrConnectWithoutUsers_Listings_created_byToUsersInput[]
-    createMany?: ListingsCreateManyUsers_Listings_created_byToUsersInputEnvelope
+  export type ListingsCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<ListingsCreateWithoutCreatedByUserInput, ListingsUncheckedCreateWithoutCreatedByUserInput> | ListingsCreateWithoutCreatedByUserInput[] | ListingsUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: ListingsCreateOrConnectWithoutCreatedByUserInput | ListingsCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: ListingsCreateManyCreatedByUserInputEnvelope
     connect?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
   }
 
-  export type ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput = {
-    create?: XOR<ListingsCreateWithoutUsers_Listings_updated_byToUsersInput, ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput> | ListingsCreateWithoutUsers_Listings_updated_byToUsersInput[] | ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput[]
-    connectOrCreate?: ListingsCreateOrConnectWithoutUsers_Listings_updated_byToUsersInput | ListingsCreateOrConnectWithoutUsers_Listings_updated_byToUsersInput[]
-    createMany?: ListingsCreateManyUsers_Listings_updated_byToUsersInputEnvelope
+  export type ListingsCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<ListingsCreateWithoutUpdatedByUserInput, ListingsUncheckedCreateWithoutUpdatedByUserInput> | ListingsCreateWithoutUpdatedByUserInput[] | ListingsUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: ListingsCreateOrConnectWithoutUpdatedByUserInput | ListingsCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: ListingsCreateManyUpdatedByUserInputEnvelope
     connect?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
   }
 
-  export type ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput = {
-    create?: XOR<ReviewsCreateWithoutUsers_Reviews_created_byToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_created_byToUsersInput> | ReviewsCreateWithoutUsers_Reviews_created_byToUsersInput[] | ReviewsUncheckedCreateWithoutUsers_Reviews_created_byToUsersInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutUsers_Reviews_created_byToUsersInput | ReviewsCreateOrConnectWithoutUsers_Reviews_created_byToUsersInput[]
-    createMany?: ReviewsCreateManyUsers_Reviews_created_byToUsersInputEnvelope
+  export type ReviewsCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<ReviewsCreateWithoutCreatedByUserInput, ReviewsUncheckedCreateWithoutCreatedByUserInput> | ReviewsCreateWithoutCreatedByUserInput[] | ReviewsUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutCreatedByUserInput | ReviewsCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: ReviewsCreateManyCreatedByUserInputEnvelope
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
   }
 
-  export type ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput = {
-    create?: XOR<ReviewsCreateWithoutUsers_Reviews_updated_byToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_updated_byToUsersInput> | ReviewsCreateWithoutUsers_Reviews_updated_byToUsersInput[] | ReviewsUncheckedCreateWithoutUsers_Reviews_updated_byToUsersInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutUsers_Reviews_updated_byToUsersInput | ReviewsCreateOrConnectWithoutUsers_Reviews_updated_byToUsersInput[]
-    createMany?: ReviewsCreateManyUsers_Reviews_updated_byToUsersInputEnvelope
+  export type ReviewsCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<ReviewsCreateWithoutUpdatedByUserInput, ReviewsUncheckedCreateWithoutUpdatedByUserInput> | ReviewsCreateWithoutUpdatedByUserInput[] | ReviewsUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutUpdatedByUserInput | ReviewsCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: ReviewsCreateManyUpdatedByUserInputEnvelope
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
   }
 
-  export type ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput = {
-    create?: XOR<ReviewsCreateWithoutUsers_Reviews_user_idToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_user_idToUsersInput> | ReviewsCreateWithoutUsers_Reviews_user_idToUsersInput[] | ReviewsUncheckedCreateWithoutUsers_Reviews_user_idToUsersInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutUsers_Reviews_user_idToUsersInput | ReviewsCreateOrConnectWithoutUsers_Reviews_user_idToUsersInput[]
-    createMany?: ReviewsCreateManyUsers_Reviews_user_idToUsersInputEnvelope
+  export type ReviewsCreateNestedManyWithoutUserInput = {
+    create?: XOR<ReviewsCreateWithoutUserInput, ReviewsUncheckedCreateWithoutUserInput> | ReviewsCreateWithoutUserInput[] | ReviewsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutUserInput | ReviewsCreateOrConnectWithoutUserInput[]
+    createMany?: ReviewsCreateManyUserInputEnvelope
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
   }
 
-  export type RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput = {
-    create?: XOR<RolesCreateWithoutUsers_Roles_created_byToUsersInput, RolesUncheckedCreateWithoutUsers_Roles_created_byToUsersInput> | RolesCreateWithoutUsers_Roles_created_byToUsersInput[] | RolesUncheckedCreateWithoutUsers_Roles_created_byToUsersInput[]
-    connectOrCreate?: RolesCreateOrConnectWithoutUsers_Roles_created_byToUsersInput | RolesCreateOrConnectWithoutUsers_Roles_created_byToUsersInput[]
-    createMany?: RolesCreateManyUsers_Roles_created_byToUsersInputEnvelope
+  export type RolesCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<RolesCreateWithoutCreatedByUserInput, RolesUncheckedCreateWithoutCreatedByUserInput> | RolesCreateWithoutCreatedByUserInput[] | RolesUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: RolesCreateOrConnectWithoutCreatedByUserInput | RolesCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: RolesCreateManyCreatedByUserInputEnvelope
     connect?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
   }
 
-  export type RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput = {
-    create?: XOR<RolesCreateWithoutUsers_Roles_updated_byToUsersInput, RolesUncheckedCreateWithoutUsers_Roles_updated_byToUsersInput> | RolesCreateWithoutUsers_Roles_updated_byToUsersInput[] | RolesUncheckedCreateWithoutUsers_Roles_updated_byToUsersInput[]
-    connectOrCreate?: RolesCreateOrConnectWithoutUsers_Roles_updated_byToUsersInput | RolesCreateOrConnectWithoutUsers_Roles_updated_byToUsersInput[]
-    createMany?: RolesCreateManyUsers_Roles_updated_byToUsersInputEnvelope
+  export type RolesCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<RolesCreateWithoutUpdatedByUserInput, RolesUncheckedCreateWithoutUpdatedByUserInput> | RolesCreateWithoutUpdatedByUserInput[] | RolesUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: RolesCreateOrConnectWithoutUpdatedByUserInput | RolesCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: RolesCreateManyUpdatedByUserInputEnvelope
     connect?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
   }
 
-  export type UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput = {
-    create?: XOR<UserRoleCreateWithoutUsers_UserRole_created_byToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_created_byToUsersInput> | UserRoleCreateWithoutUsers_UserRole_created_byToUsersInput[] | UserRoleUncheckedCreateWithoutUsers_UserRole_created_byToUsersInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutUsers_UserRole_created_byToUsersInput | UserRoleCreateOrConnectWithoutUsers_UserRole_created_byToUsersInput[]
-    createMany?: UserRoleCreateManyUsers_UserRole_created_byToUsersInputEnvelope
+  export type UserRoleCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<UserRoleCreateWithoutCreatedByUserInput, UserRoleUncheckedCreateWithoutCreatedByUserInput> | UserRoleCreateWithoutCreatedByUserInput[] | UserRoleUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutCreatedByUserInput | UserRoleCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: UserRoleCreateManyCreatedByUserInputEnvelope
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
   }
 
-  export type UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput = {
-    create?: XOR<UserRoleCreateWithoutUsers_UserRole_updated_byToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_updated_byToUsersInput> | UserRoleCreateWithoutUsers_UserRole_updated_byToUsersInput[] | UserRoleUncheckedCreateWithoutUsers_UserRole_updated_byToUsersInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutUsers_UserRole_updated_byToUsersInput | UserRoleCreateOrConnectWithoutUsers_UserRole_updated_byToUsersInput[]
-    createMany?: UserRoleCreateManyUsers_UserRole_updated_byToUsersInputEnvelope
+  export type UserRoleCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<UserRoleCreateWithoutUpdatedByUserInput, UserRoleUncheckedCreateWithoutUpdatedByUserInput> | UserRoleCreateWithoutUpdatedByUserInput[] | UserRoleUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutUpdatedByUserInput | UserRoleCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: UserRoleCreateManyUpdatedByUserInputEnvelope
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
   }
 
-  export type UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput = {
-    create?: XOR<UserRoleCreateWithoutUsers_UserRole_user_idToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_user_idToUsersInput> | UserRoleCreateWithoutUsers_UserRole_user_idToUsersInput[] | UserRoleUncheckedCreateWithoutUsers_UserRole_user_idToUsersInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutUsers_UserRole_user_idToUsersInput | UserRoleCreateOrConnectWithoutUsers_UserRole_user_idToUsersInput[]
-    createMany?: UserRoleCreateManyUsers_UserRole_user_idToUsersInputEnvelope
+  export type UserRoleCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserRoleCreateWithoutUserInput, UserRoleUncheckedCreateWithoutUserInput> | UserRoleCreateWithoutUserInput[] | UserRoleUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutUserInput | UserRoleCreateOrConnectWithoutUserInput[]
+    createMany?: UserRoleCreateManyUserInputEnvelope
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
   }
 
-  export type UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutOther_Users_Users_created_byToUsersInput, UsersUncheckedCreateWithoutOther_Users_Users_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutOther_Users_Users_created_byToUsersInput
-    connect?: UsersWhereUniqueInput
-  }
-
-  export type UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutUsers_Users_created_byToUsersInput, UsersUncheckedCreateWithoutUsers_Users_created_byToUsersInput> | UsersCreateWithoutUsers_Users_created_byToUsersInput[] | UsersUncheckedCreateWithoutUsers_Users_created_byToUsersInput[]
-    connectOrCreate?: UsersCreateOrConnectWithoutUsers_Users_created_byToUsersInput | UsersCreateOrConnectWithoutUsers_Users_created_byToUsersInput[]
-    createMany?: UsersCreateManyUsers_Users_created_byToUsersInputEnvelope
-    connect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
-  }
-
-  export type UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutOther_Users_Users_updated_byToUsersInput, UsersUncheckedCreateWithoutOther_Users_Users_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutOther_Users_Users_updated_byToUsersInput
+  export type UsersCreateNestedOneWithoutCreatedUsersInput = {
+    create?: XOR<UsersCreateWithoutCreatedUsersInput, UsersUncheckedCreateWithoutCreatedUsersInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedUsersInput
     connect?: UsersWhereUniqueInput
   }
 
-  export type UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutUsers_Users_updated_byToUsersInput, UsersUncheckedCreateWithoutUsers_Users_updated_byToUsersInput> | UsersCreateWithoutUsers_Users_updated_byToUsersInput[] | UsersUncheckedCreateWithoutUsers_Users_updated_byToUsersInput[]
-    connectOrCreate?: UsersCreateOrConnectWithoutUsers_Users_updated_byToUsersInput | UsersCreateOrConnectWithoutUsers_Users_updated_byToUsersInput[]
-    createMany?: UsersCreateManyUsers_Users_updated_byToUsersInputEnvelope
+  export type UsersCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<UsersCreateWithoutCreatedByUserInput, UsersUncheckedCreateWithoutCreatedByUserInput> | UsersCreateWithoutCreatedByUserInput[] | UsersUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedByUserInput | UsersCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: UsersCreateManyCreatedByUserInputEnvelope
     connect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
   }
 
-  export type BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput = {
-    create?: XOR<BookingsCreateWithoutUsers_Bookings_created_byToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_created_byToUsersInput> | BookingsCreateWithoutUsers_Bookings_created_byToUsersInput[] | BookingsUncheckedCreateWithoutUsers_Bookings_created_byToUsersInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutUsers_Bookings_created_byToUsersInput | BookingsCreateOrConnectWithoutUsers_Bookings_created_byToUsersInput[]
-    createMany?: BookingsCreateManyUsers_Bookings_created_byToUsersInputEnvelope
+  export type UsersCreateNestedOneWithoutUpdatedUsersInput = {
+    create?: XOR<UsersCreateWithoutUpdatedUsersInput, UsersUncheckedCreateWithoutUpdatedUsersInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedUsersInput
+    connect?: UsersWhereUniqueInput
+  }
+
+  export type UsersCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<UsersCreateWithoutUpdatedByUserInput, UsersUncheckedCreateWithoutUpdatedByUserInput> | UsersCreateWithoutUpdatedByUserInput[] | UsersUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedByUserInput | UsersCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: UsersCreateManyUpdatedByUserInputEnvelope
+    connect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
+  }
+
+  export type RefreshTokenCreateNestedManyWithoutUserInput = {
+    create?: XOR<RefreshTokenCreateWithoutUserInput, RefreshTokenUncheckedCreateWithoutUserInput> | RefreshTokenCreateWithoutUserInput[] | RefreshTokenUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: RefreshTokenCreateOrConnectWithoutUserInput | RefreshTokenCreateOrConnectWithoutUserInput[]
+    createMany?: RefreshTokenCreateManyUserInputEnvelope
+    connect?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
+  }
+
+  export type BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<BookingsCreateWithoutCreatedByUserInput, BookingsUncheckedCreateWithoutCreatedByUserInput> | BookingsCreateWithoutCreatedByUserInput[] | BookingsUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutCreatedByUserInput | BookingsCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: BookingsCreateManyCreatedByUserInputEnvelope
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
   }
 
-  export type BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput = {
-    create?: XOR<BookingsCreateWithoutUsers_Bookings_updated_byToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_updated_byToUsersInput> | BookingsCreateWithoutUsers_Bookings_updated_byToUsersInput[] | BookingsUncheckedCreateWithoutUsers_Bookings_updated_byToUsersInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutUsers_Bookings_updated_byToUsersInput | BookingsCreateOrConnectWithoutUsers_Bookings_updated_byToUsersInput[]
-    createMany?: BookingsCreateManyUsers_Bookings_updated_byToUsersInputEnvelope
+  export type BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<BookingsCreateWithoutUpdatedByUserInput, BookingsUncheckedCreateWithoutUpdatedByUserInput> | BookingsCreateWithoutUpdatedByUserInput[] | BookingsUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutUpdatedByUserInput | BookingsCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: BookingsCreateManyUpdatedByUserInputEnvelope
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
   }
 
-  export type BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput = {
-    create?: XOR<BookingsCreateWithoutUsers_Bookings_user_idToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_user_idToUsersInput> | BookingsCreateWithoutUsers_Bookings_user_idToUsersInput[] | BookingsUncheckedCreateWithoutUsers_Bookings_user_idToUsersInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutUsers_Bookings_user_idToUsersInput | BookingsCreateOrConnectWithoutUsers_Bookings_user_idToUsersInput[]
-    createMany?: BookingsCreateManyUsers_Bookings_user_idToUsersInputEnvelope
+  export type BookingsUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<BookingsCreateWithoutUserInput, BookingsUncheckedCreateWithoutUserInput> | BookingsCreateWithoutUserInput[] | BookingsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutUserInput | BookingsCreateOrConnectWithoutUserInput[]
+    createMany?: BookingsCreateManyUserInputEnvelope
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
   }
 
-  export type ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput = {
-    create?: XOR<ListingImagesCreateWithoutUsers_ListingImages_created_byToUsersInput, ListingImagesUncheckedCreateWithoutUsers_ListingImages_created_byToUsersInput> | ListingImagesCreateWithoutUsers_ListingImages_created_byToUsersInput[] | ListingImagesUncheckedCreateWithoutUsers_ListingImages_created_byToUsersInput[]
-    connectOrCreate?: ListingImagesCreateOrConnectWithoutUsers_ListingImages_created_byToUsersInput | ListingImagesCreateOrConnectWithoutUsers_ListingImages_created_byToUsersInput[]
-    createMany?: ListingImagesCreateManyUsers_ListingImages_created_byToUsersInputEnvelope
+  export type ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<ListingImagesCreateWithoutCreatedByUserInput, ListingImagesUncheckedCreateWithoutCreatedByUserInput> | ListingImagesCreateWithoutCreatedByUserInput[] | ListingImagesUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: ListingImagesCreateOrConnectWithoutCreatedByUserInput | ListingImagesCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: ListingImagesCreateManyCreatedByUserInputEnvelope
     connect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
   }
 
-  export type ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput = {
-    create?: XOR<ListingImagesCreateWithoutUsers_ListingImages_updated_byToUsersInput, ListingImagesUncheckedCreateWithoutUsers_ListingImages_updated_byToUsersInput> | ListingImagesCreateWithoutUsers_ListingImages_updated_byToUsersInput[] | ListingImagesUncheckedCreateWithoutUsers_ListingImages_updated_byToUsersInput[]
-    connectOrCreate?: ListingImagesCreateOrConnectWithoutUsers_ListingImages_updated_byToUsersInput | ListingImagesCreateOrConnectWithoutUsers_ListingImages_updated_byToUsersInput[]
-    createMany?: ListingImagesCreateManyUsers_ListingImages_updated_byToUsersInputEnvelope
+  export type ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<ListingImagesCreateWithoutUpdatedByUserInput, ListingImagesUncheckedCreateWithoutUpdatedByUserInput> | ListingImagesCreateWithoutUpdatedByUserInput[] | ListingImagesUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: ListingImagesCreateOrConnectWithoutUpdatedByUserInput | ListingImagesCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: ListingImagesCreateManyUpdatedByUserInputEnvelope
     connect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
   }
 
-  export type ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput = {
-    create?: XOR<ListingsCreateWithoutUsers_Listings_created_byToUsersInput, ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput> | ListingsCreateWithoutUsers_Listings_created_byToUsersInput[] | ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput[]
-    connectOrCreate?: ListingsCreateOrConnectWithoutUsers_Listings_created_byToUsersInput | ListingsCreateOrConnectWithoutUsers_Listings_created_byToUsersInput[]
-    createMany?: ListingsCreateManyUsers_Listings_created_byToUsersInputEnvelope
+  export type ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<ListingsCreateWithoutCreatedByUserInput, ListingsUncheckedCreateWithoutCreatedByUserInput> | ListingsCreateWithoutCreatedByUserInput[] | ListingsUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: ListingsCreateOrConnectWithoutCreatedByUserInput | ListingsCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: ListingsCreateManyCreatedByUserInputEnvelope
     connect?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
   }
 
-  export type ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput = {
-    create?: XOR<ListingsCreateWithoutUsers_Listings_updated_byToUsersInput, ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput> | ListingsCreateWithoutUsers_Listings_updated_byToUsersInput[] | ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput[]
-    connectOrCreate?: ListingsCreateOrConnectWithoutUsers_Listings_updated_byToUsersInput | ListingsCreateOrConnectWithoutUsers_Listings_updated_byToUsersInput[]
-    createMany?: ListingsCreateManyUsers_Listings_updated_byToUsersInputEnvelope
+  export type ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<ListingsCreateWithoutUpdatedByUserInput, ListingsUncheckedCreateWithoutUpdatedByUserInput> | ListingsCreateWithoutUpdatedByUserInput[] | ListingsUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: ListingsCreateOrConnectWithoutUpdatedByUserInput | ListingsCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: ListingsCreateManyUpdatedByUserInputEnvelope
     connect?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
   }
 
-  export type ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput = {
-    create?: XOR<ReviewsCreateWithoutUsers_Reviews_created_byToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_created_byToUsersInput> | ReviewsCreateWithoutUsers_Reviews_created_byToUsersInput[] | ReviewsUncheckedCreateWithoutUsers_Reviews_created_byToUsersInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutUsers_Reviews_created_byToUsersInput | ReviewsCreateOrConnectWithoutUsers_Reviews_created_byToUsersInput[]
-    createMany?: ReviewsCreateManyUsers_Reviews_created_byToUsersInputEnvelope
+  export type ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<ReviewsCreateWithoutCreatedByUserInput, ReviewsUncheckedCreateWithoutCreatedByUserInput> | ReviewsCreateWithoutCreatedByUserInput[] | ReviewsUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutCreatedByUserInput | ReviewsCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: ReviewsCreateManyCreatedByUserInputEnvelope
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
   }
 
-  export type ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput = {
-    create?: XOR<ReviewsCreateWithoutUsers_Reviews_updated_byToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_updated_byToUsersInput> | ReviewsCreateWithoutUsers_Reviews_updated_byToUsersInput[] | ReviewsUncheckedCreateWithoutUsers_Reviews_updated_byToUsersInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutUsers_Reviews_updated_byToUsersInput | ReviewsCreateOrConnectWithoutUsers_Reviews_updated_byToUsersInput[]
-    createMany?: ReviewsCreateManyUsers_Reviews_updated_byToUsersInputEnvelope
+  export type ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<ReviewsCreateWithoutUpdatedByUserInput, ReviewsUncheckedCreateWithoutUpdatedByUserInput> | ReviewsCreateWithoutUpdatedByUserInput[] | ReviewsUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutUpdatedByUserInput | ReviewsCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: ReviewsCreateManyUpdatedByUserInputEnvelope
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
   }
 
-  export type ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput = {
-    create?: XOR<ReviewsCreateWithoutUsers_Reviews_user_idToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_user_idToUsersInput> | ReviewsCreateWithoutUsers_Reviews_user_idToUsersInput[] | ReviewsUncheckedCreateWithoutUsers_Reviews_user_idToUsersInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutUsers_Reviews_user_idToUsersInput | ReviewsCreateOrConnectWithoutUsers_Reviews_user_idToUsersInput[]
-    createMany?: ReviewsCreateManyUsers_Reviews_user_idToUsersInputEnvelope
+  export type ReviewsUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<ReviewsCreateWithoutUserInput, ReviewsUncheckedCreateWithoutUserInput> | ReviewsCreateWithoutUserInput[] | ReviewsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutUserInput | ReviewsCreateOrConnectWithoutUserInput[]
+    createMany?: ReviewsCreateManyUserInputEnvelope
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
   }
 
-  export type RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput = {
-    create?: XOR<RolesCreateWithoutUsers_Roles_created_byToUsersInput, RolesUncheckedCreateWithoutUsers_Roles_created_byToUsersInput> | RolesCreateWithoutUsers_Roles_created_byToUsersInput[] | RolesUncheckedCreateWithoutUsers_Roles_created_byToUsersInput[]
-    connectOrCreate?: RolesCreateOrConnectWithoutUsers_Roles_created_byToUsersInput | RolesCreateOrConnectWithoutUsers_Roles_created_byToUsersInput[]
-    createMany?: RolesCreateManyUsers_Roles_created_byToUsersInputEnvelope
+  export type RolesUncheckedCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<RolesCreateWithoutCreatedByUserInput, RolesUncheckedCreateWithoutCreatedByUserInput> | RolesCreateWithoutCreatedByUserInput[] | RolesUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: RolesCreateOrConnectWithoutCreatedByUserInput | RolesCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: RolesCreateManyCreatedByUserInputEnvelope
     connect?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
   }
 
-  export type RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput = {
-    create?: XOR<RolesCreateWithoutUsers_Roles_updated_byToUsersInput, RolesUncheckedCreateWithoutUsers_Roles_updated_byToUsersInput> | RolesCreateWithoutUsers_Roles_updated_byToUsersInput[] | RolesUncheckedCreateWithoutUsers_Roles_updated_byToUsersInput[]
-    connectOrCreate?: RolesCreateOrConnectWithoutUsers_Roles_updated_byToUsersInput | RolesCreateOrConnectWithoutUsers_Roles_updated_byToUsersInput[]
-    createMany?: RolesCreateManyUsers_Roles_updated_byToUsersInputEnvelope
+  export type RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<RolesCreateWithoutUpdatedByUserInput, RolesUncheckedCreateWithoutUpdatedByUserInput> | RolesCreateWithoutUpdatedByUserInput[] | RolesUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: RolesCreateOrConnectWithoutUpdatedByUserInput | RolesCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: RolesCreateManyUpdatedByUserInputEnvelope
     connect?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
   }
 
-  export type UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput = {
-    create?: XOR<UserRoleCreateWithoutUsers_UserRole_created_byToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_created_byToUsersInput> | UserRoleCreateWithoutUsers_UserRole_created_byToUsersInput[] | UserRoleUncheckedCreateWithoutUsers_UserRole_created_byToUsersInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutUsers_UserRole_created_byToUsersInput | UserRoleCreateOrConnectWithoutUsers_UserRole_created_byToUsersInput[]
-    createMany?: UserRoleCreateManyUsers_UserRole_created_byToUsersInputEnvelope
+  export type UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<UserRoleCreateWithoutCreatedByUserInput, UserRoleUncheckedCreateWithoutCreatedByUserInput> | UserRoleCreateWithoutCreatedByUserInput[] | UserRoleUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutCreatedByUserInput | UserRoleCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: UserRoleCreateManyCreatedByUserInputEnvelope
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
   }
 
-  export type UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput = {
-    create?: XOR<UserRoleCreateWithoutUsers_UserRole_updated_byToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_updated_byToUsersInput> | UserRoleCreateWithoutUsers_UserRole_updated_byToUsersInput[] | UserRoleUncheckedCreateWithoutUsers_UserRole_updated_byToUsersInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutUsers_UserRole_updated_byToUsersInput | UserRoleCreateOrConnectWithoutUsers_UserRole_updated_byToUsersInput[]
-    createMany?: UserRoleCreateManyUsers_UserRole_updated_byToUsersInputEnvelope
+  export type UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<UserRoleCreateWithoutUpdatedByUserInput, UserRoleUncheckedCreateWithoutUpdatedByUserInput> | UserRoleCreateWithoutUpdatedByUserInput[] | UserRoleUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutUpdatedByUserInput | UserRoleCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: UserRoleCreateManyUpdatedByUserInputEnvelope
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
   }
 
-  export type UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput = {
-    create?: XOR<UserRoleCreateWithoutUsers_UserRole_user_idToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_user_idToUsersInput> | UserRoleCreateWithoutUsers_UserRole_user_idToUsersInput[] | UserRoleUncheckedCreateWithoutUsers_UserRole_user_idToUsersInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutUsers_UserRole_user_idToUsersInput | UserRoleCreateOrConnectWithoutUsers_UserRole_user_idToUsersInput[]
-    createMany?: UserRoleCreateManyUsers_UserRole_user_idToUsersInputEnvelope
+  export type UserRoleUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<UserRoleCreateWithoutUserInput, UserRoleUncheckedCreateWithoutUserInput> | UserRoleCreateWithoutUserInput[] | UserRoleUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutUserInput | UserRoleCreateOrConnectWithoutUserInput[]
+    createMany?: UserRoleCreateManyUserInputEnvelope
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
   }
 
-  export type UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutUsers_Users_created_byToUsersInput, UsersUncheckedCreateWithoutUsers_Users_created_byToUsersInput> | UsersCreateWithoutUsers_Users_created_byToUsersInput[] | UsersUncheckedCreateWithoutUsers_Users_created_byToUsersInput[]
-    connectOrCreate?: UsersCreateOrConnectWithoutUsers_Users_created_byToUsersInput | UsersCreateOrConnectWithoutUsers_Users_created_byToUsersInput[]
-    createMany?: UsersCreateManyUsers_Users_created_byToUsersInputEnvelope
+  export type UsersUncheckedCreateNestedManyWithoutCreatedByUserInput = {
+    create?: XOR<UsersCreateWithoutCreatedByUserInput, UsersUncheckedCreateWithoutCreatedByUserInput> | UsersCreateWithoutCreatedByUserInput[] | UsersUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedByUserInput | UsersCreateOrConnectWithoutCreatedByUserInput[]
+    createMany?: UsersCreateManyCreatedByUserInputEnvelope
     connect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
   }
 
-  export type UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput = {
-    create?: XOR<UsersCreateWithoutUsers_Users_updated_byToUsersInput, UsersUncheckedCreateWithoutUsers_Users_updated_byToUsersInput> | UsersCreateWithoutUsers_Users_updated_byToUsersInput[] | UsersUncheckedCreateWithoutUsers_Users_updated_byToUsersInput[]
-    connectOrCreate?: UsersCreateOrConnectWithoutUsers_Users_updated_byToUsersInput | UsersCreateOrConnectWithoutUsers_Users_updated_byToUsersInput[]
-    createMany?: UsersCreateManyUsers_Users_updated_byToUsersInputEnvelope
+  export type UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput = {
+    create?: XOR<UsersCreateWithoutUpdatedByUserInput, UsersUncheckedCreateWithoutUpdatedByUserInput> | UsersCreateWithoutUpdatedByUserInput[] | UsersUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedByUserInput | UsersCreateOrConnectWithoutUpdatedByUserInput[]
+    createMany?: UsersCreateManyUpdatedByUserInputEnvelope
     connect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
   }
 
-  export type StringFieldUpdateOperationsInput = {
-    set?: string
+  export type RefreshTokenUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<RefreshTokenCreateWithoutUserInput, RefreshTokenUncheckedCreateWithoutUserInput> | RefreshTokenCreateWithoutUserInput[] | RefreshTokenUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: RefreshTokenCreateOrConnectWithoutUserInput | RefreshTokenCreateOrConnectWithoutUserInput[]
+    createMany?: RefreshTokenCreateManyUserInputEnvelope
+    connect?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
   }
 
-  export type BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput = {
-    create?: XOR<BookingsCreateWithoutUsers_Bookings_created_byToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_created_byToUsersInput> | BookingsCreateWithoutUsers_Bookings_created_byToUsersInput[] | BookingsUncheckedCreateWithoutUsers_Bookings_created_byToUsersInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutUsers_Bookings_created_byToUsersInput | BookingsCreateOrConnectWithoutUsers_Bookings_created_byToUsersInput[]
-    upsert?: BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_created_byToUsersInput | BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_created_byToUsersInput[]
-    createMany?: BookingsCreateManyUsers_Bookings_created_byToUsersInputEnvelope
+  export type BookingsUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<BookingsCreateWithoutCreatedByUserInput, BookingsUncheckedCreateWithoutCreatedByUserInput> | BookingsCreateWithoutCreatedByUserInput[] | BookingsUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutCreatedByUserInput | BookingsCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: BookingsUpsertWithWhereUniqueWithoutCreatedByUserInput | BookingsUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: BookingsCreateManyCreatedByUserInputEnvelope
     set?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     disconnect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     delete?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
-    update?: BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_created_byToUsersInput | BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_created_byToUsersInput[]
-    updateMany?: BookingsUpdateManyWithWhereWithoutUsers_Bookings_created_byToUsersInput | BookingsUpdateManyWithWhereWithoutUsers_Bookings_created_byToUsersInput[]
+    update?: BookingsUpdateWithWhereUniqueWithoutCreatedByUserInput | BookingsUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: BookingsUpdateManyWithWhereWithoutCreatedByUserInput | BookingsUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: BookingsScalarWhereInput | BookingsScalarWhereInput[]
   }
 
-  export type BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput = {
-    create?: XOR<BookingsCreateWithoutUsers_Bookings_updated_byToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_updated_byToUsersInput> | BookingsCreateWithoutUsers_Bookings_updated_byToUsersInput[] | BookingsUncheckedCreateWithoutUsers_Bookings_updated_byToUsersInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutUsers_Bookings_updated_byToUsersInput | BookingsCreateOrConnectWithoutUsers_Bookings_updated_byToUsersInput[]
-    upsert?: BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_updated_byToUsersInput | BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_updated_byToUsersInput[]
-    createMany?: BookingsCreateManyUsers_Bookings_updated_byToUsersInputEnvelope
+  export type BookingsUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<BookingsCreateWithoutUpdatedByUserInput, BookingsUncheckedCreateWithoutUpdatedByUserInput> | BookingsCreateWithoutUpdatedByUserInput[] | BookingsUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutUpdatedByUserInput | BookingsCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: BookingsUpsertWithWhereUniqueWithoutUpdatedByUserInput | BookingsUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: BookingsCreateManyUpdatedByUserInputEnvelope
     set?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     disconnect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     delete?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
-    update?: BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_updated_byToUsersInput | BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_updated_byToUsersInput[]
-    updateMany?: BookingsUpdateManyWithWhereWithoutUsers_Bookings_updated_byToUsersInput | BookingsUpdateManyWithWhereWithoutUsers_Bookings_updated_byToUsersInput[]
+    update?: BookingsUpdateWithWhereUniqueWithoutUpdatedByUserInput | BookingsUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: BookingsUpdateManyWithWhereWithoutUpdatedByUserInput | BookingsUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: BookingsScalarWhereInput | BookingsScalarWhereInput[]
   }
 
-  export type BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput = {
-    create?: XOR<BookingsCreateWithoutUsers_Bookings_user_idToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_user_idToUsersInput> | BookingsCreateWithoutUsers_Bookings_user_idToUsersInput[] | BookingsUncheckedCreateWithoutUsers_Bookings_user_idToUsersInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutUsers_Bookings_user_idToUsersInput | BookingsCreateOrConnectWithoutUsers_Bookings_user_idToUsersInput[]
-    upsert?: BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_user_idToUsersInput | BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_user_idToUsersInput[]
-    createMany?: BookingsCreateManyUsers_Bookings_user_idToUsersInputEnvelope
+  export type BookingsUpdateManyWithoutUserNestedInput = {
+    create?: XOR<BookingsCreateWithoutUserInput, BookingsUncheckedCreateWithoutUserInput> | BookingsCreateWithoutUserInput[] | BookingsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutUserInput | BookingsCreateOrConnectWithoutUserInput[]
+    upsert?: BookingsUpsertWithWhereUniqueWithoutUserInput | BookingsUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: BookingsCreateManyUserInputEnvelope
     set?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     disconnect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     delete?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
-    update?: BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_user_idToUsersInput | BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_user_idToUsersInput[]
-    updateMany?: BookingsUpdateManyWithWhereWithoutUsers_Bookings_user_idToUsersInput | BookingsUpdateManyWithWhereWithoutUsers_Bookings_user_idToUsersInput[]
+    update?: BookingsUpdateWithWhereUniqueWithoutUserInput | BookingsUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: BookingsUpdateManyWithWhereWithoutUserInput | BookingsUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: BookingsScalarWhereInput | BookingsScalarWhereInput[]
   }
 
-  export type ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput = {
-    create?: XOR<ListingImagesCreateWithoutUsers_ListingImages_created_byToUsersInput, ListingImagesUncheckedCreateWithoutUsers_ListingImages_created_byToUsersInput> | ListingImagesCreateWithoutUsers_ListingImages_created_byToUsersInput[] | ListingImagesUncheckedCreateWithoutUsers_ListingImages_created_byToUsersInput[]
-    connectOrCreate?: ListingImagesCreateOrConnectWithoutUsers_ListingImages_created_byToUsersInput | ListingImagesCreateOrConnectWithoutUsers_ListingImages_created_byToUsersInput[]
-    upsert?: ListingImagesUpsertWithWhereUniqueWithoutUsers_ListingImages_created_byToUsersInput | ListingImagesUpsertWithWhereUniqueWithoutUsers_ListingImages_created_byToUsersInput[]
-    createMany?: ListingImagesCreateManyUsers_ListingImages_created_byToUsersInputEnvelope
+  export type ListingImagesUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<ListingImagesCreateWithoutCreatedByUserInput, ListingImagesUncheckedCreateWithoutCreatedByUserInput> | ListingImagesCreateWithoutCreatedByUserInput[] | ListingImagesUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: ListingImagesCreateOrConnectWithoutCreatedByUserInput | ListingImagesCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: ListingImagesUpsertWithWhereUniqueWithoutCreatedByUserInput | ListingImagesUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: ListingImagesCreateManyCreatedByUserInputEnvelope
     set?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     disconnect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     delete?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     connect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
-    update?: ListingImagesUpdateWithWhereUniqueWithoutUsers_ListingImages_created_byToUsersInput | ListingImagesUpdateWithWhereUniqueWithoutUsers_ListingImages_created_byToUsersInput[]
-    updateMany?: ListingImagesUpdateManyWithWhereWithoutUsers_ListingImages_created_byToUsersInput | ListingImagesUpdateManyWithWhereWithoutUsers_ListingImages_created_byToUsersInput[]
+    update?: ListingImagesUpdateWithWhereUniqueWithoutCreatedByUserInput | ListingImagesUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: ListingImagesUpdateManyWithWhereWithoutCreatedByUserInput | ListingImagesUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: ListingImagesScalarWhereInput | ListingImagesScalarWhereInput[]
   }
 
-  export type ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput = {
-    create?: XOR<ListingImagesCreateWithoutUsers_ListingImages_updated_byToUsersInput, ListingImagesUncheckedCreateWithoutUsers_ListingImages_updated_byToUsersInput> | ListingImagesCreateWithoutUsers_ListingImages_updated_byToUsersInput[] | ListingImagesUncheckedCreateWithoutUsers_ListingImages_updated_byToUsersInput[]
-    connectOrCreate?: ListingImagesCreateOrConnectWithoutUsers_ListingImages_updated_byToUsersInput | ListingImagesCreateOrConnectWithoutUsers_ListingImages_updated_byToUsersInput[]
-    upsert?: ListingImagesUpsertWithWhereUniqueWithoutUsers_ListingImages_updated_byToUsersInput | ListingImagesUpsertWithWhereUniqueWithoutUsers_ListingImages_updated_byToUsersInput[]
-    createMany?: ListingImagesCreateManyUsers_ListingImages_updated_byToUsersInputEnvelope
+  export type ListingImagesUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<ListingImagesCreateWithoutUpdatedByUserInput, ListingImagesUncheckedCreateWithoutUpdatedByUserInput> | ListingImagesCreateWithoutUpdatedByUserInput[] | ListingImagesUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: ListingImagesCreateOrConnectWithoutUpdatedByUserInput | ListingImagesCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: ListingImagesUpsertWithWhereUniqueWithoutUpdatedByUserInput | ListingImagesUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: ListingImagesCreateManyUpdatedByUserInputEnvelope
     set?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     disconnect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     delete?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     connect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
-    update?: ListingImagesUpdateWithWhereUniqueWithoutUsers_ListingImages_updated_byToUsersInput | ListingImagesUpdateWithWhereUniqueWithoutUsers_ListingImages_updated_byToUsersInput[]
-    updateMany?: ListingImagesUpdateManyWithWhereWithoutUsers_ListingImages_updated_byToUsersInput | ListingImagesUpdateManyWithWhereWithoutUsers_ListingImages_updated_byToUsersInput[]
+    update?: ListingImagesUpdateWithWhereUniqueWithoutUpdatedByUserInput | ListingImagesUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: ListingImagesUpdateManyWithWhereWithoutUpdatedByUserInput | ListingImagesUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: ListingImagesScalarWhereInput | ListingImagesScalarWhereInput[]
   }
 
-  export type ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput = {
-    create?: XOR<ListingsCreateWithoutUsers_Listings_created_byToUsersInput, ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput> | ListingsCreateWithoutUsers_Listings_created_byToUsersInput[] | ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput[]
-    connectOrCreate?: ListingsCreateOrConnectWithoutUsers_Listings_created_byToUsersInput | ListingsCreateOrConnectWithoutUsers_Listings_created_byToUsersInput[]
-    upsert?: ListingsUpsertWithWhereUniqueWithoutUsers_Listings_created_byToUsersInput | ListingsUpsertWithWhereUniqueWithoutUsers_Listings_created_byToUsersInput[]
-    createMany?: ListingsCreateManyUsers_Listings_created_byToUsersInputEnvelope
+  export type ListingsUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<ListingsCreateWithoutCreatedByUserInput, ListingsUncheckedCreateWithoutCreatedByUserInput> | ListingsCreateWithoutCreatedByUserInput[] | ListingsUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: ListingsCreateOrConnectWithoutCreatedByUserInput | ListingsCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: ListingsUpsertWithWhereUniqueWithoutCreatedByUserInput | ListingsUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: ListingsCreateManyCreatedByUserInputEnvelope
     set?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
     disconnect?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
     delete?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
     connect?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
-    update?: ListingsUpdateWithWhereUniqueWithoutUsers_Listings_created_byToUsersInput | ListingsUpdateWithWhereUniqueWithoutUsers_Listings_created_byToUsersInput[]
-    updateMany?: ListingsUpdateManyWithWhereWithoutUsers_Listings_created_byToUsersInput | ListingsUpdateManyWithWhereWithoutUsers_Listings_created_byToUsersInput[]
+    update?: ListingsUpdateWithWhereUniqueWithoutCreatedByUserInput | ListingsUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: ListingsUpdateManyWithWhereWithoutCreatedByUserInput | ListingsUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: ListingsScalarWhereInput | ListingsScalarWhereInput[]
   }
 
-  export type ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput = {
-    create?: XOR<ListingsCreateWithoutUsers_Listings_updated_byToUsersInput, ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput> | ListingsCreateWithoutUsers_Listings_updated_byToUsersInput[] | ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput[]
-    connectOrCreate?: ListingsCreateOrConnectWithoutUsers_Listings_updated_byToUsersInput | ListingsCreateOrConnectWithoutUsers_Listings_updated_byToUsersInput[]
-    upsert?: ListingsUpsertWithWhereUniqueWithoutUsers_Listings_updated_byToUsersInput | ListingsUpsertWithWhereUniqueWithoutUsers_Listings_updated_byToUsersInput[]
-    createMany?: ListingsCreateManyUsers_Listings_updated_byToUsersInputEnvelope
+  export type ListingsUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<ListingsCreateWithoutUpdatedByUserInput, ListingsUncheckedCreateWithoutUpdatedByUserInput> | ListingsCreateWithoutUpdatedByUserInput[] | ListingsUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: ListingsCreateOrConnectWithoutUpdatedByUserInput | ListingsCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: ListingsUpsertWithWhereUniqueWithoutUpdatedByUserInput | ListingsUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: ListingsCreateManyUpdatedByUserInputEnvelope
     set?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
     disconnect?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
     delete?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
     connect?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
-    update?: ListingsUpdateWithWhereUniqueWithoutUsers_Listings_updated_byToUsersInput | ListingsUpdateWithWhereUniqueWithoutUsers_Listings_updated_byToUsersInput[]
-    updateMany?: ListingsUpdateManyWithWhereWithoutUsers_Listings_updated_byToUsersInput | ListingsUpdateManyWithWhereWithoutUsers_Listings_updated_byToUsersInput[]
+    update?: ListingsUpdateWithWhereUniqueWithoutUpdatedByUserInput | ListingsUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: ListingsUpdateManyWithWhereWithoutUpdatedByUserInput | ListingsUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: ListingsScalarWhereInput | ListingsScalarWhereInput[]
   }
 
-  export type ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput = {
-    create?: XOR<ReviewsCreateWithoutUsers_Reviews_created_byToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_created_byToUsersInput> | ReviewsCreateWithoutUsers_Reviews_created_byToUsersInput[] | ReviewsUncheckedCreateWithoutUsers_Reviews_created_byToUsersInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutUsers_Reviews_created_byToUsersInput | ReviewsCreateOrConnectWithoutUsers_Reviews_created_byToUsersInput[]
-    upsert?: ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_created_byToUsersInput | ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_created_byToUsersInput[]
-    createMany?: ReviewsCreateManyUsers_Reviews_created_byToUsersInputEnvelope
+  export type ReviewsUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<ReviewsCreateWithoutCreatedByUserInput, ReviewsUncheckedCreateWithoutCreatedByUserInput> | ReviewsCreateWithoutCreatedByUserInput[] | ReviewsUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutCreatedByUserInput | ReviewsCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: ReviewsUpsertWithWhereUniqueWithoutCreatedByUserInput | ReviewsUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: ReviewsCreateManyCreatedByUserInputEnvelope
     set?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     disconnect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     delete?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
-    update?: ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_created_byToUsersInput | ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_created_byToUsersInput[]
-    updateMany?: ReviewsUpdateManyWithWhereWithoutUsers_Reviews_created_byToUsersInput | ReviewsUpdateManyWithWhereWithoutUsers_Reviews_created_byToUsersInput[]
+    update?: ReviewsUpdateWithWhereUniqueWithoutCreatedByUserInput | ReviewsUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: ReviewsUpdateManyWithWhereWithoutCreatedByUserInput | ReviewsUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: ReviewsScalarWhereInput | ReviewsScalarWhereInput[]
   }
 
-  export type ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput = {
-    create?: XOR<ReviewsCreateWithoutUsers_Reviews_updated_byToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_updated_byToUsersInput> | ReviewsCreateWithoutUsers_Reviews_updated_byToUsersInput[] | ReviewsUncheckedCreateWithoutUsers_Reviews_updated_byToUsersInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutUsers_Reviews_updated_byToUsersInput | ReviewsCreateOrConnectWithoutUsers_Reviews_updated_byToUsersInput[]
-    upsert?: ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_updated_byToUsersInput | ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_updated_byToUsersInput[]
-    createMany?: ReviewsCreateManyUsers_Reviews_updated_byToUsersInputEnvelope
+  export type ReviewsUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<ReviewsCreateWithoutUpdatedByUserInput, ReviewsUncheckedCreateWithoutUpdatedByUserInput> | ReviewsCreateWithoutUpdatedByUserInput[] | ReviewsUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutUpdatedByUserInput | ReviewsCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: ReviewsUpsertWithWhereUniqueWithoutUpdatedByUserInput | ReviewsUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: ReviewsCreateManyUpdatedByUserInputEnvelope
     set?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     disconnect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     delete?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
-    update?: ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_updated_byToUsersInput | ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_updated_byToUsersInput[]
-    updateMany?: ReviewsUpdateManyWithWhereWithoutUsers_Reviews_updated_byToUsersInput | ReviewsUpdateManyWithWhereWithoutUsers_Reviews_updated_byToUsersInput[]
+    update?: ReviewsUpdateWithWhereUniqueWithoutUpdatedByUserInput | ReviewsUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: ReviewsUpdateManyWithWhereWithoutUpdatedByUserInput | ReviewsUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: ReviewsScalarWhereInput | ReviewsScalarWhereInput[]
   }
 
-  export type ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput = {
-    create?: XOR<ReviewsCreateWithoutUsers_Reviews_user_idToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_user_idToUsersInput> | ReviewsCreateWithoutUsers_Reviews_user_idToUsersInput[] | ReviewsUncheckedCreateWithoutUsers_Reviews_user_idToUsersInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutUsers_Reviews_user_idToUsersInput | ReviewsCreateOrConnectWithoutUsers_Reviews_user_idToUsersInput[]
-    upsert?: ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_user_idToUsersInput | ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_user_idToUsersInput[]
-    createMany?: ReviewsCreateManyUsers_Reviews_user_idToUsersInputEnvelope
+  export type ReviewsUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ReviewsCreateWithoutUserInput, ReviewsUncheckedCreateWithoutUserInput> | ReviewsCreateWithoutUserInput[] | ReviewsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutUserInput | ReviewsCreateOrConnectWithoutUserInput[]
+    upsert?: ReviewsUpsertWithWhereUniqueWithoutUserInput | ReviewsUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ReviewsCreateManyUserInputEnvelope
     set?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     disconnect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     delete?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
-    update?: ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_user_idToUsersInput | ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_user_idToUsersInput[]
-    updateMany?: ReviewsUpdateManyWithWhereWithoutUsers_Reviews_user_idToUsersInput | ReviewsUpdateManyWithWhereWithoutUsers_Reviews_user_idToUsersInput[]
+    update?: ReviewsUpdateWithWhereUniqueWithoutUserInput | ReviewsUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ReviewsUpdateManyWithWhereWithoutUserInput | ReviewsUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: ReviewsScalarWhereInput | ReviewsScalarWhereInput[]
   }
 
-  export type RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput = {
-    create?: XOR<RolesCreateWithoutUsers_Roles_created_byToUsersInput, RolesUncheckedCreateWithoutUsers_Roles_created_byToUsersInput> | RolesCreateWithoutUsers_Roles_created_byToUsersInput[] | RolesUncheckedCreateWithoutUsers_Roles_created_byToUsersInput[]
-    connectOrCreate?: RolesCreateOrConnectWithoutUsers_Roles_created_byToUsersInput | RolesCreateOrConnectWithoutUsers_Roles_created_byToUsersInput[]
-    upsert?: RolesUpsertWithWhereUniqueWithoutUsers_Roles_created_byToUsersInput | RolesUpsertWithWhereUniqueWithoutUsers_Roles_created_byToUsersInput[]
-    createMany?: RolesCreateManyUsers_Roles_created_byToUsersInputEnvelope
+  export type RolesUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<RolesCreateWithoutCreatedByUserInput, RolesUncheckedCreateWithoutCreatedByUserInput> | RolesCreateWithoutCreatedByUserInput[] | RolesUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: RolesCreateOrConnectWithoutCreatedByUserInput | RolesCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: RolesUpsertWithWhereUniqueWithoutCreatedByUserInput | RolesUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: RolesCreateManyCreatedByUserInputEnvelope
     set?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
     disconnect?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
     delete?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
     connect?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
-    update?: RolesUpdateWithWhereUniqueWithoutUsers_Roles_created_byToUsersInput | RolesUpdateWithWhereUniqueWithoutUsers_Roles_created_byToUsersInput[]
-    updateMany?: RolesUpdateManyWithWhereWithoutUsers_Roles_created_byToUsersInput | RolesUpdateManyWithWhereWithoutUsers_Roles_created_byToUsersInput[]
+    update?: RolesUpdateWithWhereUniqueWithoutCreatedByUserInput | RolesUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: RolesUpdateManyWithWhereWithoutCreatedByUserInput | RolesUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: RolesScalarWhereInput | RolesScalarWhereInput[]
   }
 
-  export type RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput = {
-    create?: XOR<RolesCreateWithoutUsers_Roles_updated_byToUsersInput, RolesUncheckedCreateWithoutUsers_Roles_updated_byToUsersInput> | RolesCreateWithoutUsers_Roles_updated_byToUsersInput[] | RolesUncheckedCreateWithoutUsers_Roles_updated_byToUsersInput[]
-    connectOrCreate?: RolesCreateOrConnectWithoutUsers_Roles_updated_byToUsersInput | RolesCreateOrConnectWithoutUsers_Roles_updated_byToUsersInput[]
-    upsert?: RolesUpsertWithWhereUniqueWithoutUsers_Roles_updated_byToUsersInput | RolesUpsertWithWhereUniqueWithoutUsers_Roles_updated_byToUsersInput[]
-    createMany?: RolesCreateManyUsers_Roles_updated_byToUsersInputEnvelope
+  export type RolesUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<RolesCreateWithoutUpdatedByUserInput, RolesUncheckedCreateWithoutUpdatedByUserInput> | RolesCreateWithoutUpdatedByUserInput[] | RolesUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: RolesCreateOrConnectWithoutUpdatedByUserInput | RolesCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: RolesUpsertWithWhereUniqueWithoutUpdatedByUserInput | RolesUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: RolesCreateManyUpdatedByUserInputEnvelope
     set?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
     disconnect?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
     delete?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
     connect?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
-    update?: RolesUpdateWithWhereUniqueWithoutUsers_Roles_updated_byToUsersInput | RolesUpdateWithWhereUniqueWithoutUsers_Roles_updated_byToUsersInput[]
-    updateMany?: RolesUpdateManyWithWhereWithoutUsers_Roles_updated_byToUsersInput | RolesUpdateManyWithWhereWithoutUsers_Roles_updated_byToUsersInput[]
+    update?: RolesUpdateWithWhereUniqueWithoutUpdatedByUserInput | RolesUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: RolesUpdateManyWithWhereWithoutUpdatedByUserInput | RolesUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: RolesScalarWhereInput | RolesScalarWhereInput[]
   }
 
-  export type UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput = {
-    create?: XOR<UserRoleCreateWithoutUsers_UserRole_created_byToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_created_byToUsersInput> | UserRoleCreateWithoutUsers_UserRole_created_byToUsersInput[] | UserRoleUncheckedCreateWithoutUsers_UserRole_created_byToUsersInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutUsers_UserRole_created_byToUsersInput | UserRoleCreateOrConnectWithoutUsers_UserRole_created_byToUsersInput[]
-    upsert?: UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_created_byToUsersInput | UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_created_byToUsersInput[]
-    createMany?: UserRoleCreateManyUsers_UserRole_created_byToUsersInputEnvelope
+  export type UserRoleUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<UserRoleCreateWithoutCreatedByUserInput, UserRoleUncheckedCreateWithoutCreatedByUserInput> | UserRoleCreateWithoutCreatedByUserInput[] | UserRoleUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutCreatedByUserInput | UserRoleCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: UserRoleUpsertWithWhereUniqueWithoutCreatedByUserInput | UserRoleUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: UserRoleCreateManyCreatedByUserInputEnvelope
     set?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     disconnect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     delete?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
-    update?: UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_created_byToUsersInput | UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_created_byToUsersInput[]
-    updateMany?: UserRoleUpdateManyWithWhereWithoutUsers_UserRole_created_byToUsersInput | UserRoleUpdateManyWithWhereWithoutUsers_UserRole_created_byToUsersInput[]
+    update?: UserRoleUpdateWithWhereUniqueWithoutCreatedByUserInput | UserRoleUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: UserRoleUpdateManyWithWhereWithoutCreatedByUserInput | UserRoleUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: UserRoleScalarWhereInput | UserRoleScalarWhereInput[]
   }
 
-  export type UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput = {
-    create?: XOR<UserRoleCreateWithoutUsers_UserRole_updated_byToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_updated_byToUsersInput> | UserRoleCreateWithoutUsers_UserRole_updated_byToUsersInput[] | UserRoleUncheckedCreateWithoutUsers_UserRole_updated_byToUsersInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutUsers_UserRole_updated_byToUsersInput | UserRoleCreateOrConnectWithoutUsers_UserRole_updated_byToUsersInput[]
-    upsert?: UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_updated_byToUsersInput | UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_updated_byToUsersInput[]
-    createMany?: UserRoleCreateManyUsers_UserRole_updated_byToUsersInputEnvelope
+  export type UserRoleUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<UserRoleCreateWithoutUpdatedByUserInput, UserRoleUncheckedCreateWithoutUpdatedByUserInput> | UserRoleCreateWithoutUpdatedByUserInput[] | UserRoleUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutUpdatedByUserInput | UserRoleCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: UserRoleUpsertWithWhereUniqueWithoutUpdatedByUserInput | UserRoleUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: UserRoleCreateManyUpdatedByUserInputEnvelope
     set?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     disconnect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     delete?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
-    update?: UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_updated_byToUsersInput | UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_updated_byToUsersInput[]
-    updateMany?: UserRoleUpdateManyWithWhereWithoutUsers_UserRole_updated_byToUsersInput | UserRoleUpdateManyWithWhereWithoutUsers_UserRole_updated_byToUsersInput[]
+    update?: UserRoleUpdateWithWhereUniqueWithoutUpdatedByUserInput | UserRoleUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: UserRoleUpdateManyWithWhereWithoutUpdatedByUserInput | UserRoleUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: UserRoleScalarWhereInput | UserRoleScalarWhereInput[]
   }
 
-  export type UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput = {
-    create?: XOR<UserRoleCreateWithoutUsers_UserRole_user_idToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_user_idToUsersInput> | UserRoleCreateWithoutUsers_UserRole_user_idToUsersInput[] | UserRoleUncheckedCreateWithoutUsers_UserRole_user_idToUsersInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutUsers_UserRole_user_idToUsersInput | UserRoleCreateOrConnectWithoutUsers_UserRole_user_idToUsersInput[]
-    upsert?: UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_user_idToUsersInput | UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_user_idToUsersInput[]
-    createMany?: UserRoleCreateManyUsers_UserRole_user_idToUsersInputEnvelope
+  export type UserRoleUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserRoleCreateWithoutUserInput, UserRoleUncheckedCreateWithoutUserInput> | UserRoleCreateWithoutUserInput[] | UserRoleUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutUserInput | UserRoleCreateOrConnectWithoutUserInput[]
+    upsert?: UserRoleUpsertWithWhereUniqueWithoutUserInput | UserRoleUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserRoleCreateManyUserInputEnvelope
     set?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     disconnect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     delete?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
-    update?: UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_user_idToUsersInput | UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_user_idToUsersInput[]
-    updateMany?: UserRoleUpdateManyWithWhereWithoutUsers_UserRole_user_idToUsersInput | UserRoleUpdateManyWithWhereWithoutUsers_UserRole_user_idToUsersInput[]
+    update?: UserRoleUpdateWithWhereUniqueWithoutUserInput | UserRoleUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserRoleUpdateManyWithWhereWithoutUserInput | UserRoleUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: UserRoleScalarWhereInput | UserRoleScalarWhereInput[]
   }
 
-  export type UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutOther_Users_Users_created_byToUsersInput, UsersUncheckedCreateWithoutOther_Users_Users_created_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutOther_Users_Users_created_byToUsersInput
-    upsert?: UsersUpsertWithoutOther_Users_Users_created_byToUsersInput
+  export type UsersUpdateOneWithoutCreatedUsersNestedInput = {
+    create?: XOR<UsersCreateWithoutCreatedUsersInput, UsersUncheckedCreateWithoutCreatedUsersInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedUsersInput
+    upsert?: UsersUpsertWithoutCreatedUsersInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutOther_Users_Users_created_byToUsersInput, UsersUpdateWithoutOther_Users_Users_created_byToUsersInput>, UsersUncheckedUpdateWithoutOther_Users_Users_created_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutCreatedUsersInput, UsersUpdateWithoutCreatedUsersInput>, UsersUncheckedUpdateWithoutCreatedUsersInput>
   }
 
-  export type UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutUsers_Users_created_byToUsersInput, UsersUncheckedCreateWithoutUsers_Users_created_byToUsersInput> | UsersCreateWithoutUsers_Users_created_byToUsersInput[] | UsersUncheckedCreateWithoutUsers_Users_created_byToUsersInput[]
-    connectOrCreate?: UsersCreateOrConnectWithoutUsers_Users_created_byToUsersInput | UsersCreateOrConnectWithoutUsers_Users_created_byToUsersInput[]
-    upsert?: UsersUpsertWithWhereUniqueWithoutUsers_Users_created_byToUsersInput | UsersUpsertWithWhereUniqueWithoutUsers_Users_created_byToUsersInput[]
-    createMany?: UsersCreateManyUsers_Users_created_byToUsersInputEnvelope
+  export type UsersUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<UsersCreateWithoutCreatedByUserInput, UsersUncheckedCreateWithoutCreatedByUserInput> | UsersCreateWithoutCreatedByUserInput[] | UsersUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedByUserInput | UsersCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: UsersUpsertWithWhereUniqueWithoutCreatedByUserInput | UsersUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: UsersCreateManyCreatedByUserInputEnvelope
     set?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
     disconnect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
     delete?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
     connect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
-    update?: UsersUpdateWithWhereUniqueWithoutUsers_Users_created_byToUsersInput | UsersUpdateWithWhereUniqueWithoutUsers_Users_created_byToUsersInput[]
-    updateMany?: UsersUpdateManyWithWhereWithoutUsers_Users_created_byToUsersInput | UsersUpdateManyWithWhereWithoutUsers_Users_created_byToUsersInput[]
+    update?: UsersUpdateWithWhereUniqueWithoutCreatedByUserInput | UsersUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: UsersUpdateManyWithWhereWithoutCreatedByUserInput | UsersUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: UsersScalarWhereInput | UsersScalarWhereInput[]
   }
 
-  export type UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutOther_Users_Users_updated_byToUsersInput, UsersUncheckedCreateWithoutOther_Users_Users_updated_byToUsersInput>
-    connectOrCreate?: UsersCreateOrConnectWithoutOther_Users_Users_updated_byToUsersInput
-    upsert?: UsersUpsertWithoutOther_Users_Users_updated_byToUsersInput
+  export type UsersUpdateOneWithoutUpdatedUsersNestedInput = {
+    create?: XOR<UsersCreateWithoutUpdatedUsersInput, UsersUncheckedCreateWithoutUpdatedUsersInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedUsersInput
+    upsert?: UsersUpsertWithoutUpdatedUsersInput
     disconnect?: UsersWhereInput | boolean
     delete?: UsersWhereInput | boolean
     connect?: UsersWhereUniqueInput
-    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutOther_Users_Users_updated_byToUsersInput, UsersUpdateWithoutOther_Users_Users_updated_byToUsersInput>, UsersUncheckedUpdateWithoutOther_Users_Users_updated_byToUsersInput>
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutUpdatedUsersInput, UsersUpdateWithoutUpdatedUsersInput>, UsersUncheckedUpdateWithoutUpdatedUsersInput>
   }
 
-  export type UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutUsers_Users_updated_byToUsersInput, UsersUncheckedCreateWithoutUsers_Users_updated_byToUsersInput> | UsersCreateWithoutUsers_Users_updated_byToUsersInput[] | UsersUncheckedCreateWithoutUsers_Users_updated_byToUsersInput[]
-    connectOrCreate?: UsersCreateOrConnectWithoutUsers_Users_updated_byToUsersInput | UsersCreateOrConnectWithoutUsers_Users_updated_byToUsersInput[]
-    upsert?: UsersUpsertWithWhereUniqueWithoutUsers_Users_updated_byToUsersInput | UsersUpsertWithWhereUniqueWithoutUsers_Users_updated_byToUsersInput[]
-    createMany?: UsersCreateManyUsers_Users_updated_byToUsersInputEnvelope
+  export type UsersUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<UsersCreateWithoutUpdatedByUserInput, UsersUncheckedCreateWithoutUpdatedByUserInput> | UsersCreateWithoutUpdatedByUserInput[] | UsersUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedByUserInput | UsersCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: UsersUpsertWithWhereUniqueWithoutUpdatedByUserInput | UsersUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: UsersCreateManyUpdatedByUserInputEnvelope
     set?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
     disconnect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
     delete?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
     connect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
-    update?: UsersUpdateWithWhereUniqueWithoutUsers_Users_updated_byToUsersInput | UsersUpdateWithWhereUniqueWithoutUsers_Users_updated_byToUsersInput[]
-    updateMany?: UsersUpdateManyWithWhereWithoutUsers_Users_updated_byToUsersInput | UsersUpdateManyWithWhereWithoutUsers_Users_updated_byToUsersInput[]
+    update?: UsersUpdateWithWhereUniqueWithoutUpdatedByUserInput | UsersUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: UsersUpdateManyWithWhereWithoutUpdatedByUserInput | UsersUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: UsersScalarWhereInput | UsersScalarWhereInput[]
   }
 
-  export type BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput = {
-    create?: XOR<BookingsCreateWithoutUsers_Bookings_created_byToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_created_byToUsersInput> | BookingsCreateWithoutUsers_Bookings_created_byToUsersInput[] | BookingsUncheckedCreateWithoutUsers_Bookings_created_byToUsersInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutUsers_Bookings_created_byToUsersInput | BookingsCreateOrConnectWithoutUsers_Bookings_created_byToUsersInput[]
-    upsert?: BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_created_byToUsersInput | BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_created_byToUsersInput[]
-    createMany?: BookingsCreateManyUsers_Bookings_created_byToUsersInputEnvelope
+  export type RefreshTokenUpdateManyWithoutUserNestedInput = {
+    create?: XOR<RefreshTokenCreateWithoutUserInput, RefreshTokenUncheckedCreateWithoutUserInput> | RefreshTokenCreateWithoutUserInput[] | RefreshTokenUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: RefreshTokenCreateOrConnectWithoutUserInput | RefreshTokenCreateOrConnectWithoutUserInput[]
+    upsert?: RefreshTokenUpsertWithWhereUniqueWithoutUserInput | RefreshTokenUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: RefreshTokenCreateManyUserInputEnvelope
+    set?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
+    disconnect?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
+    delete?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
+    connect?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
+    update?: RefreshTokenUpdateWithWhereUniqueWithoutUserInput | RefreshTokenUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: RefreshTokenUpdateManyWithWhereWithoutUserInput | RefreshTokenUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: RefreshTokenScalarWhereInput | RefreshTokenScalarWhereInput[]
+  }
+
+  export type BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<BookingsCreateWithoutCreatedByUserInput, BookingsUncheckedCreateWithoutCreatedByUserInput> | BookingsCreateWithoutCreatedByUserInput[] | BookingsUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutCreatedByUserInput | BookingsCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: BookingsUpsertWithWhereUniqueWithoutCreatedByUserInput | BookingsUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: BookingsCreateManyCreatedByUserInputEnvelope
     set?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     disconnect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     delete?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
-    update?: BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_created_byToUsersInput | BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_created_byToUsersInput[]
-    updateMany?: BookingsUpdateManyWithWhereWithoutUsers_Bookings_created_byToUsersInput | BookingsUpdateManyWithWhereWithoutUsers_Bookings_created_byToUsersInput[]
+    update?: BookingsUpdateWithWhereUniqueWithoutCreatedByUserInput | BookingsUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: BookingsUpdateManyWithWhereWithoutCreatedByUserInput | BookingsUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: BookingsScalarWhereInput | BookingsScalarWhereInput[]
   }
 
-  export type BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput = {
-    create?: XOR<BookingsCreateWithoutUsers_Bookings_updated_byToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_updated_byToUsersInput> | BookingsCreateWithoutUsers_Bookings_updated_byToUsersInput[] | BookingsUncheckedCreateWithoutUsers_Bookings_updated_byToUsersInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutUsers_Bookings_updated_byToUsersInput | BookingsCreateOrConnectWithoutUsers_Bookings_updated_byToUsersInput[]
-    upsert?: BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_updated_byToUsersInput | BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_updated_byToUsersInput[]
-    createMany?: BookingsCreateManyUsers_Bookings_updated_byToUsersInputEnvelope
+  export type BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<BookingsCreateWithoutUpdatedByUserInput, BookingsUncheckedCreateWithoutUpdatedByUserInput> | BookingsCreateWithoutUpdatedByUserInput[] | BookingsUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutUpdatedByUserInput | BookingsCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: BookingsUpsertWithWhereUniqueWithoutUpdatedByUserInput | BookingsUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: BookingsCreateManyUpdatedByUserInputEnvelope
     set?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     disconnect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     delete?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
-    update?: BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_updated_byToUsersInput | BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_updated_byToUsersInput[]
-    updateMany?: BookingsUpdateManyWithWhereWithoutUsers_Bookings_updated_byToUsersInput | BookingsUpdateManyWithWhereWithoutUsers_Bookings_updated_byToUsersInput[]
+    update?: BookingsUpdateWithWhereUniqueWithoutUpdatedByUserInput | BookingsUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: BookingsUpdateManyWithWhereWithoutUpdatedByUserInput | BookingsUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: BookingsScalarWhereInput | BookingsScalarWhereInput[]
   }
 
-  export type BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput = {
-    create?: XOR<BookingsCreateWithoutUsers_Bookings_user_idToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_user_idToUsersInput> | BookingsCreateWithoutUsers_Bookings_user_idToUsersInput[] | BookingsUncheckedCreateWithoutUsers_Bookings_user_idToUsersInput[]
-    connectOrCreate?: BookingsCreateOrConnectWithoutUsers_Bookings_user_idToUsersInput | BookingsCreateOrConnectWithoutUsers_Bookings_user_idToUsersInput[]
-    upsert?: BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_user_idToUsersInput | BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_user_idToUsersInput[]
-    createMany?: BookingsCreateManyUsers_Bookings_user_idToUsersInputEnvelope
+  export type BookingsUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<BookingsCreateWithoutUserInput, BookingsUncheckedCreateWithoutUserInput> | BookingsCreateWithoutUserInput[] | BookingsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: BookingsCreateOrConnectWithoutUserInput | BookingsCreateOrConnectWithoutUserInput[]
+    upsert?: BookingsUpsertWithWhereUniqueWithoutUserInput | BookingsUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: BookingsCreateManyUserInputEnvelope
     set?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     disconnect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     delete?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
     connect?: BookingsWhereUniqueInput | BookingsWhereUniqueInput[]
-    update?: BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_user_idToUsersInput | BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_user_idToUsersInput[]
-    updateMany?: BookingsUpdateManyWithWhereWithoutUsers_Bookings_user_idToUsersInput | BookingsUpdateManyWithWhereWithoutUsers_Bookings_user_idToUsersInput[]
+    update?: BookingsUpdateWithWhereUniqueWithoutUserInput | BookingsUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: BookingsUpdateManyWithWhereWithoutUserInput | BookingsUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: BookingsScalarWhereInput | BookingsScalarWhereInput[]
   }
 
-  export type ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput = {
-    create?: XOR<ListingImagesCreateWithoutUsers_ListingImages_created_byToUsersInput, ListingImagesUncheckedCreateWithoutUsers_ListingImages_created_byToUsersInput> | ListingImagesCreateWithoutUsers_ListingImages_created_byToUsersInput[] | ListingImagesUncheckedCreateWithoutUsers_ListingImages_created_byToUsersInput[]
-    connectOrCreate?: ListingImagesCreateOrConnectWithoutUsers_ListingImages_created_byToUsersInput | ListingImagesCreateOrConnectWithoutUsers_ListingImages_created_byToUsersInput[]
-    upsert?: ListingImagesUpsertWithWhereUniqueWithoutUsers_ListingImages_created_byToUsersInput | ListingImagesUpsertWithWhereUniqueWithoutUsers_ListingImages_created_byToUsersInput[]
-    createMany?: ListingImagesCreateManyUsers_ListingImages_created_byToUsersInputEnvelope
+  export type ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<ListingImagesCreateWithoutCreatedByUserInput, ListingImagesUncheckedCreateWithoutCreatedByUserInput> | ListingImagesCreateWithoutCreatedByUserInput[] | ListingImagesUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: ListingImagesCreateOrConnectWithoutCreatedByUserInput | ListingImagesCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: ListingImagesUpsertWithWhereUniqueWithoutCreatedByUserInput | ListingImagesUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: ListingImagesCreateManyCreatedByUserInputEnvelope
     set?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     disconnect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     delete?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     connect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
-    update?: ListingImagesUpdateWithWhereUniqueWithoutUsers_ListingImages_created_byToUsersInput | ListingImagesUpdateWithWhereUniqueWithoutUsers_ListingImages_created_byToUsersInput[]
-    updateMany?: ListingImagesUpdateManyWithWhereWithoutUsers_ListingImages_created_byToUsersInput | ListingImagesUpdateManyWithWhereWithoutUsers_ListingImages_created_byToUsersInput[]
+    update?: ListingImagesUpdateWithWhereUniqueWithoutCreatedByUserInput | ListingImagesUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: ListingImagesUpdateManyWithWhereWithoutCreatedByUserInput | ListingImagesUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: ListingImagesScalarWhereInput | ListingImagesScalarWhereInput[]
   }
 
-  export type ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput = {
-    create?: XOR<ListingImagesCreateWithoutUsers_ListingImages_updated_byToUsersInput, ListingImagesUncheckedCreateWithoutUsers_ListingImages_updated_byToUsersInput> | ListingImagesCreateWithoutUsers_ListingImages_updated_byToUsersInput[] | ListingImagesUncheckedCreateWithoutUsers_ListingImages_updated_byToUsersInput[]
-    connectOrCreate?: ListingImagesCreateOrConnectWithoutUsers_ListingImages_updated_byToUsersInput | ListingImagesCreateOrConnectWithoutUsers_ListingImages_updated_byToUsersInput[]
-    upsert?: ListingImagesUpsertWithWhereUniqueWithoutUsers_ListingImages_updated_byToUsersInput | ListingImagesUpsertWithWhereUniqueWithoutUsers_ListingImages_updated_byToUsersInput[]
-    createMany?: ListingImagesCreateManyUsers_ListingImages_updated_byToUsersInputEnvelope
+  export type ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<ListingImagesCreateWithoutUpdatedByUserInput, ListingImagesUncheckedCreateWithoutUpdatedByUserInput> | ListingImagesCreateWithoutUpdatedByUserInput[] | ListingImagesUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: ListingImagesCreateOrConnectWithoutUpdatedByUserInput | ListingImagesCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: ListingImagesUpsertWithWhereUniqueWithoutUpdatedByUserInput | ListingImagesUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: ListingImagesCreateManyUpdatedByUserInputEnvelope
     set?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     disconnect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     delete?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
     connect?: ListingImagesWhereUniqueInput | ListingImagesWhereUniqueInput[]
-    update?: ListingImagesUpdateWithWhereUniqueWithoutUsers_ListingImages_updated_byToUsersInput | ListingImagesUpdateWithWhereUniqueWithoutUsers_ListingImages_updated_byToUsersInput[]
-    updateMany?: ListingImagesUpdateManyWithWhereWithoutUsers_ListingImages_updated_byToUsersInput | ListingImagesUpdateManyWithWhereWithoutUsers_ListingImages_updated_byToUsersInput[]
+    update?: ListingImagesUpdateWithWhereUniqueWithoutUpdatedByUserInput | ListingImagesUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: ListingImagesUpdateManyWithWhereWithoutUpdatedByUserInput | ListingImagesUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: ListingImagesScalarWhereInput | ListingImagesScalarWhereInput[]
   }
 
-  export type ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput = {
-    create?: XOR<ListingsCreateWithoutUsers_Listings_created_byToUsersInput, ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput> | ListingsCreateWithoutUsers_Listings_created_byToUsersInput[] | ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput[]
-    connectOrCreate?: ListingsCreateOrConnectWithoutUsers_Listings_created_byToUsersInput | ListingsCreateOrConnectWithoutUsers_Listings_created_byToUsersInput[]
-    upsert?: ListingsUpsertWithWhereUniqueWithoutUsers_Listings_created_byToUsersInput | ListingsUpsertWithWhereUniqueWithoutUsers_Listings_created_byToUsersInput[]
-    createMany?: ListingsCreateManyUsers_Listings_created_byToUsersInputEnvelope
+  export type ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<ListingsCreateWithoutCreatedByUserInput, ListingsUncheckedCreateWithoutCreatedByUserInput> | ListingsCreateWithoutCreatedByUserInput[] | ListingsUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: ListingsCreateOrConnectWithoutCreatedByUserInput | ListingsCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: ListingsUpsertWithWhereUniqueWithoutCreatedByUserInput | ListingsUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: ListingsCreateManyCreatedByUserInputEnvelope
     set?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
     disconnect?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
     delete?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
     connect?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
-    update?: ListingsUpdateWithWhereUniqueWithoutUsers_Listings_created_byToUsersInput | ListingsUpdateWithWhereUniqueWithoutUsers_Listings_created_byToUsersInput[]
-    updateMany?: ListingsUpdateManyWithWhereWithoutUsers_Listings_created_byToUsersInput | ListingsUpdateManyWithWhereWithoutUsers_Listings_created_byToUsersInput[]
+    update?: ListingsUpdateWithWhereUniqueWithoutCreatedByUserInput | ListingsUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: ListingsUpdateManyWithWhereWithoutCreatedByUserInput | ListingsUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: ListingsScalarWhereInput | ListingsScalarWhereInput[]
   }
 
-  export type ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput = {
-    create?: XOR<ListingsCreateWithoutUsers_Listings_updated_byToUsersInput, ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput> | ListingsCreateWithoutUsers_Listings_updated_byToUsersInput[] | ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput[]
-    connectOrCreate?: ListingsCreateOrConnectWithoutUsers_Listings_updated_byToUsersInput | ListingsCreateOrConnectWithoutUsers_Listings_updated_byToUsersInput[]
-    upsert?: ListingsUpsertWithWhereUniqueWithoutUsers_Listings_updated_byToUsersInput | ListingsUpsertWithWhereUniqueWithoutUsers_Listings_updated_byToUsersInput[]
-    createMany?: ListingsCreateManyUsers_Listings_updated_byToUsersInputEnvelope
+  export type ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<ListingsCreateWithoutUpdatedByUserInput, ListingsUncheckedCreateWithoutUpdatedByUserInput> | ListingsCreateWithoutUpdatedByUserInput[] | ListingsUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: ListingsCreateOrConnectWithoutUpdatedByUserInput | ListingsCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: ListingsUpsertWithWhereUniqueWithoutUpdatedByUserInput | ListingsUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: ListingsCreateManyUpdatedByUserInputEnvelope
     set?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
     disconnect?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
     delete?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
     connect?: ListingsWhereUniqueInput | ListingsWhereUniqueInput[]
-    update?: ListingsUpdateWithWhereUniqueWithoutUsers_Listings_updated_byToUsersInput | ListingsUpdateWithWhereUniqueWithoutUsers_Listings_updated_byToUsersInput[]
-    updateMany?: ListingsUpdateManyWithWhereWithoutUsers_Listings_updated_byToUsersInput | ListingsUpdateManyWithWhereWithoutUsers_Listings_updated_byToUsersInput[]
+    update?: ListingsUpdateWithWhereUniqueWithoutUpdatedByUserInput | ListingsUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: ListingsUpdateManyWithWhereWithoutUpdatedByUserInput | ListingsUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: ListingsScalarWhereInput | ListingsScalarWhereInput[]
   }
 
-  export type ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput = {
-    create?: XOR<ReviewsCreateWithoutUsers_Reviews_created_byToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_created_byToUsersInput> | ReviewsCreateWithoutUsers_Reviews_created_byToUsersInput[] | ReviewsUncheckedCreateWithoutUsers_Reviews_created_byToUsersInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutUsers_Reviews_created_byToUsersInput | ReviewsCreateOrConnectWithoutUsers_Reviews_created_byToUsersInput[]
-    upsert?: ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_created_byToUsersInput | ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_created_byToUsersInput[]
-    createMany?: ReviewsCreateManyUsers_Reviews_created_byToUsersInputEnvelope
+  export type ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<ReviewsCreateWithoutCreatedByUserInput, ReviewsUncheckedCreateWithoutCreatedByUserInput> | ReviewsCreateWithoutCreatedByUserInput[] | ReviewsUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutCreatedByUserInput | ReviewsCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: ReviewsUpsertWithWhereUniqueWithoutCreatedByUserInput | ReviewsUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: ReviewsCreateManyCreatedByUserInputEnvelope
     set?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     disconnect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     delete?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
-    update?: ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_created_byToUsersInput | ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_created_byToUsersInput[]
-    updateMany?: ReviewsUpdateManyWithWhereWithoutUsers_Reviews_created_byToUsersInput | ReviewsUpdateManyWithWhereWithoutUsers_Reviews_created_byToUsersInput[]
+    update?: ReviewsUpdateWithWhereUniqueWithoutCreatedByUserInput | ReviewsUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: ReviewsUpdateManyWithWhereWithoutCreatedByUserInput | ReviewsUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: ReviewsScalarWhereInput | ReviewsScalarWhereInput[]
   }
 
-  export type ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput = {
-    create?: XOR<ReviewsCreateWithoutUsers_Reviews_updated_byToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_updated_byToUsersInput> | ReviewsCreateWithoutUsers_Reviews_updated_byToUsersInput[] | ReviewsUncheckedCreateWithoutUsers_Reviews_updated_byToUsersInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutUsers_Reviews_updated_byToUsersInput | ReviewsCreateOrConnectWithoutUsers_Reviews_updated_byToUsersInput[]
-    upsert?: ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_updated_byToUsersInput | ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_updated_byToUsersInput[]
-    createMany?: ReviewsCreateManyUsers_Reviews_updated_byToUsersInputEnvelope
+  export type ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<ReviewsCreateWithoutUpdatedByUserInput, ReviewsUncheckedCreateWithoutUpdatedByUserInput> | ReviewsCreateWithoutUpdatedByUserInput[] | ReviewsUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutUpdatedByUserInput | ReviewsCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: ReviewsUpsertWithWhereUniqueWithoutUpdatedByUserInput | ReviewsUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: ReviewsCreateManyUpdatedByUserInputEnvelope
     set?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     disconnect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     delete?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
-    update?: ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_updated_byToUsersInput | ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_updated_byToUsersInput[]
-    updateMany?: ReviewsUpdateManyWithWhereWithoutUsers_Reviews_updated_byToUsersInput | ReviewsUpdateManyWithWhereWithoutUsers_Reviews_updated_byToUsersInput[]
+    update?: ReviewsUpdateWithWhereUniqueWithoutUpdatedByUserInput | ReviewsUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: ReviewsUpdateManyWithWhereWithoutUpdatedByUserInput | ReviewsUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: ReviewsScalarWhereInput | ReviewsScalarWhereInput[]
   }
 
-  export type ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput = {
-    create?: XOR<ReviewsCreateWithoutUsers_Reviews_user_idToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_user_idToUsersInput> | ReviewsCreateWithoutUsers_Reviews_user_idToUsersInput[] | ReviewsUncheckedCreateWithoutUsers_Reviews_user_idToUsersInput[]
-    connectOrCreate?: ReviewsCreateOrConnectWithoutUsers_Reviews_user_idToUsersInput | ReviewsCreateOrConnectWithoutUsers_Reviews_user_idToUsersInput[]
-    upsert?: ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_user_idToUsersInput | ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_user_idToUsersInput[]
-    createMany?: ReviewsCreateManyUsers_Reviews_user_idToUsersInputEnvelope
+  export type ReviewsUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<ReviewsCreateWithoutUserInput, ReviewsUncheckedCreateWithoutUserInput> | ReviewsCreateWithoutUserInput[] | ReviewsUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: ReviewsCreateOrConnectWithoutUserInput | ReviewsCreateOrConnectWithoutUserInput[]
+    upsert?: ReviewsUpsertWithWhereUniqueWithoutUserInput | ReviewsUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: ReviewsCreateManyUserInputEnvelope
     set?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     disconnect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     delete?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
     connect?: ReviewsWhereUniqueInput | ReviewsWhereUniqueInput[]
-    update?: ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_user_idToUsersInput | ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_user_idToUsersInput[]
-    updateMany?: ReviewsUpdateManyWithWhereWithoutUsers_Reviews_user_idToUsersInput | ReviewsUpdateManyWithWhereWithoutUsers_Reviews_user_idToUsersInput[]
+    update?: ReviewsUpdateWithWhereUniqueWithoutUserInput | ReviewsUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: ReviewsUpdateManyWithWhereWithoutUserInput | ReviewsUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: ReviewsScalarWhereInput | ReviewsScalarWhereInput[]
   }
 
-  export type RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput = {
-    create?: XOR<RolesCreateWithoutUsers_Roles_created_byToUsersInput, RolesUncheckedCreateWithoutUsers_Roles_created_byToUsersInput> | RolesCreateWithoutUsers_Roles_created_byToUsersInput[] | RolesUncheckedCreateWithoutUsers_Roles_created_byToUsersInput[]
-    connectOrCreate?: RolesCreateOrConnectWithoutUsers_Roles_created_byToUsersInput | RolesCreateOrConnectWithoutUsers_Roles_created_byToUsersInput[]
-    upsert?: RolesUpsertWithWhereUniqueWithoutUsers_Roles_created_byToUsersInput | RolesUpsertWithWhereUniqueWithoutUsers_Roles_created_byToUsersInput[]
-    createMany?: RolesCreateManyUsers_Roles_created_byToUsersInputEnvelope
+  export type RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<RolesCreateWithoutCreatedByUserInput, RolesUncheckedCreateWithoutCreatedByUserInput> | RolesCreateWithoutCreatedByUserInput[] | RolesUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: RolesCreateOrConnectWithoutCreatedByUserInput | RolesCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: RolesUpsertWithWhereUniqueWithoutCreatedByUserInput | RolesUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: RolesCreateManyCreatedByUserInputEnvelope
     set?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
     disconnect?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
     delete?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
     connect?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
-    update?: RolesUpdateWithWhereUniqueWithoutUsers_Roles_created_byToUsersInput | RolesUpdateWithWhereUniqueWithoutUsers_Roles_created_byToUsersInput[]
-    updateMany?: RolesUpdateManyWithWhereWithoutUsers_Roles_created_byToUsersInput | RolesUpdateManyWithWhereWithoutUsers_Roles_created_byToUsersInput[]
+    update?: RolesUpdateWithWhereUniqueWithoutCreatedByUserInput | RolesUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: RolesUpdateManyWithWhereWithoutCreatedByUserInput | RolesUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: RolesScalarWhereInput | RolesScalarWhereInput[]
   }
 
-  export type RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput = {
-    create?: XOR<RolesCreateWithoutUsers_Roles_updated_byToUsersInput, RolesUncheckedCreateWithoutUsers_Roles_updated_byToUsersInput> | RolesCreateWithoutUsers_Roles_updated_byToUsersInput[] | RolesUncheckedCreateWithoutUsers_Roles_updated_byToUsersInput[]
-    connectOrCreate?: RolesCreateOrConnectWithoutUsers_Roles_updated_byToUsersInput | RolesCreateOrConnectWithoutUsers_Roles_updated_byToUsersInput[]
-    upsert?: RolesUpsertWithWhereUniqueWithoutUsers_Roles_updated_byToUsersInput | RolesUpsertWithWhereUniqueWithoutUsers_Roles_updated_byToUsersInput[]
-    createMany?: RolesCreateManyUsers_Roles_updated_byToUsersInputEnvelope
+  export type RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<RolesCreateWithoutUpdatedByUserInput, RolesUncheckedCreateWithoutUpdatedByUserInput> | RolesCreateWithoutUpdatedByUserInput[] | RolesUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: RolesCreateOrConnectWithoutUpdatedByUserInput | RolesCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: RolesUpsertWithWhereUniqueWithoutUpdatedByUserInput | RolesUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: RolesCreateManyUpdatedByUserInputEnvelope
     set?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
     disconnect?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
     delete?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
     connect?: RolesWhereUniqueInput | RolesWhereUniqueInput[]
-    update?: RolesUpdateWithWhereUniqueWithoutUsers_Roles_updated_byToUsersInput | RolesUpdateWithWhereUniqueWithoutUsers_Roles_updated_byToUsersInput[]
-    updateMany?: RolesUpdateManyWithWhereWithoutUsers_Roles_updated_byToUsersInput | RolesUpdateManyWithWhereWithoutUsers_Roles_updated_byToUsersInput[]
+    update?: RolesUpdateWithWhereUniqueWithoutUpdatedByUserInput | RolesUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: RolesUpdateManyWithWhereWithoutUpdatedByUserInput | RolesUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: RolesScalarWhereInput | RolesScalarWhereInput[]
   }
 
-  export type UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput = {
-    create?: XOR<UserRoleCreateWithoutUsers_UserRole_created_byToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_created_byToUsersInput> | UserRoleCreateWithoutUsers_UserRole_created_byToUsersInput[] | UserRoleUncheckedCreateWithoutUsers_UserRole_created_byToUsersInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutUsers_UserRole_created_byToUsersInput | UserRoleCreateOrConnectWithoutUsers_UserRole_created_byToUsersInput[]
-    upsert?: UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_created_byToUsersInput | UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_created_byToUsersInput[]
-    createMany?: UserRoleCreateManyUsers_UserRole_created_byToUsersInputEnvelope
+  export type UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<UserRoleCreateWithoutCreatedByUserInput, UserRoleUncheckedCreateWithoutCreatedByUserInput> | UserRoleCreateWithoutCreatedByUserInput[] | UserRoleUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutCreatedByUserInput | UserRoleCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: UserRoleUpsertWithWhereUniqueWithoutCreatedByUserInput | UserRoleUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: UserRoleCreateManyCreatedByUserInputEnvelope
     set?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     disconnect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     delete?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
-    update?: UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_created_byToUsersInput | UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_created_byToUsersInput[]
-    updateMany?: UserRoleUpdateManyWithWhereWithoutUsers_UserRole_created_byToUsersInput | UserRoleUpdateManyWithWhereWithoutUsers_UserRole_created_byToUsersInput[]
+    update?: UserRoleUpdateWithWhereUniqueWithoutCreatedByUserInput | UserRoleUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: UserRoleUpdateManyWithWhereWithoutCreatedByUserInput | UserRoleUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: UserRoleScalarWhereInput | UserRoleScalarWhereInput[]
   }
 
-  export type UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput = {
-    create?: XOR<UserRoleCreateWithoutUsers_UserRole_updated_byToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_updated_byToUsersInput> | UserRoleCreateWithoutUsers_UserRole_updated_byToUsersInput[] | UserRoleUncheckedCreateWithoutUsers_UserRole_updated_byToUsersInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutUsers_UserRole_updated_byToUsersInput | UserRoleCreateOrConnectWithoutUsers_UserRole_updated_byToUsersInput[]
-    upsert?: UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_updated_byToUsersInput | UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_updated_byToUsersInput[]
-    createMany?: UserRoleCreateManyUsers_UserRole_updated_byToUsersInputEnvelope
+  export type UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<UserRoleCreateWithoutUpdatedByUserInput, UserRoleUncheckedCreateWithoutUpdatedByUserInput> | UserRoleCreateWithoutUpdatedByUserInput[] | UserRoleUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutUpdatedByUserInput | UserRoleCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: UserRoleUpsertWithWhereUniqueWithoutUpdatedByUserInput | UserRoleUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: UserRoleCreateManyUpdatedByUserInputEnvelope
     set?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     disconnect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     delete?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
-    update?: UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_updated_byToUsersInput | UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_updated_byToUsersInput[]
-    updateMany?: UserRoleUpdateManyWithWhereWithoutUsers_UserRole_updated_byToUsersInput | UserRoleUpdateManyWithWhereWithoutUsers_UserRole_updated_byToUsersInput[]
+    update?: UserRoleUpdateWithWhereUniqueWithoutUpdatedByUserInput | UserRoleUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: UserRoleUpdateManyWithWhereWithoutUpdatedByUserInput | UserRoleUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: UserRoleScalarWhereInput | UserRoleScalarWhereInput[]
   }
 
-  export type UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput = {
-    create?: XOR<UserRoleCreateWithoutUsers_UserRole_user_idToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_user_idToUsersInput> | UserRoleCreateWithoutUsers_UserRole_user_idToUsersInput[] | UserRoleUncheckedCreateWithoutUsers_UserRole_user_idToUsersInput[]
-    connectOrCreate?: UserRoleCreateOrConnectWithoutUsers_UserRole_user_idToUsersInput | UserRoleCreateOrConnectWithoutUsers_UserRole_user_idToUsersInput[]
-    upsert?: UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_user_idToUsersInput | UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_user_idToUsersInput[]
-    createMany?: UserRoleCreateManyUsers_UserRole_user_idToUsersInputEnvelope
+  export type UserRoleUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<UserRoleCreateWithoutUserInput, UserRoleUncheckedCreateWithoutUserInput> | UserRoleCreateWithoutUserInput[] | UserRoleUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: UserRoleCreateOrConnectWithoutUserInput | UserRoleCreateOrConnectWithoutUserInput[]
+    upsert?: UserRoleUpsertWithWhereUniqueWithoutUserInput | UserRoleUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: UserRoleCreateManyUserInputEnvelope
     set?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     disconnect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     delete?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
     connect?: UserRoleWhereUniqueInput | UserRoleWhereUniqueInput[]
-    update?: UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_user_idToUsersInput | UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_user_idToUsersInput[]
-    updateMany?: UserRoleUpdateManyWithWhereWithoutUsers_UserRole_user_idToUsersInput | UserRoleUpdateManyWithWhereWithoutUsers_UserRole_user_idToUsersInput[]
+    update?: UserRoleUpdateWithWhereUniqueWithoutUserInput | UserRoleUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: UserRoleUpdateManyWithWhereWithoutUserInput | UserRoleUpdateManyWithWhereWithoutUserInput[]
     deleteMany?: UserRoleScalarWhereInput | UserRoleScalarWhereInput[]
   }
 
-  export type UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutUsers_Users_created_byToUsersInput, UsersUncheckedCreateWithoutUsers_Users_created_byToUsersInput> | UsersCreateWithoutUsers_Users_created_byToUsersInput[] | UsersUncheckedCreateWithoutUsers_Users_created_byToUsersInput[]
-    connectOrCreate?: UsersCreateOrConnectWithoutUsers_Users_created_byToUsersInput | UsersCreateOrConnectWithoutUsers_Users_created_byToUsersInput[]
-    upsert?: UsersUpsertWithWhereUniqueWithoutUsers_Users_created_byToUsersInput | UsersUpsertWithWhereUniqueWithoutUsers_Users_created_byToUsersInput[]
-    createMany?: UsersCreateManyUsers_Users_created_byToUsersInputEnvelope
+  export type UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput = {
+    create?: XOR<UsersCreateWithoutCreatedByUserInput, UsersUncheckedCreateWithoutCreatedByUserInput> | UsersCreateWithoutCreatedByUserInput[] | UsersUncheckedCreateWithoutCreatedByUserInput[]
+    connectOrCreate?: UsersCreateOrConnectWithoutCreatedByUserInput | UsersCreateOrConnectWithoutCreatedByUserInput[]
+    upsert?: UsersUpsertWithWhereUniqueWithoutCreatedByUserInput | UsersUpsertWithWhereUniqueWithoutCreatedByUserInput[]
+    createMany?: UsersCreateManyCreatedByUserInputEnvelope
     set?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
     disconnect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
     delete?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
     connect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
-    update?: UsersUpdateWithWhereUniqueWithoutUsers_Users_created_byToUsersInput | UsersUpdateWithWhereUniqueWithoutUsers_Users_created_byToUsersInput[]
-    updateMany?: UsersUpdateManyWithWhereWithoutUsers_Users_created_byToUsersInput | UsersUpdateManyWithWhereWithoutUsers_Users_created_byToUsersInput[]
+    update?: UsersUpdateWithWhereUniqueWithoutCreatedByUserInput | UsersUpdateWithWhereUniqueWithoutCreatedByUserInput[]
+    updateMany?: UsersUpdateManyWithWhereWithoutCreatedByUserInput | UsersUpdateManyWithWhereWithoutCreatedByUserInput[]
     deleteMany?: UsersScalarWhereInput | UsersScalarWhereInput[]
   }
 
-  export type UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput = {
-    create?: XOR<UsersCreateWithoutUsers_Users_updated_byToUsersInput, UsersUncheckedCreateWithoutUsers_Users_updated_byToUsersInput> | UsersCreateWithoutUsers_Users_updated_byToUsersInput[] | UsersUncheckedCreateWithoutUsers_Users_updated_byToUsersInput[]
-    connectOrCreate?: UsersCreateOrConnectWithoutUsers_Users_updated_byToUsersInput | UsersCreateOrConnectWithoutUsers_Users_updated_byToUsersInput[]
-    upsert?: UsersUpsertWithWhereUniqueWithoutUsers_Users_updated_byToUsersInput | UsersUpsertWithWhereUniqueWithoutUsers_Users_updated_byToUsersInput[]
-    createMany?: UsersCreateManyUsers_Users_updated_byToUsersInputEnvelope
+  export type UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput = {
+    create?: XOR<UsersCreateWithoutUpdatedByUserInput, UsersUncheckedCreateWithoutUpdatedByUserInput> | UsersCreateWithoutUpdatedByUserInput[] | UsersUncheckedCreateWithoutUpdatedByUserInput[]
+    connectOrCreate?: UsersCreateOrConnectWithoutUpdatedByUserInput | UsersCreateOrConnectWithoutUpdatedByUserInput[]
+    upsert?: UsersUpsertWithWhereUniqueWithoutUpdatedByUserInput | UsersUpsertWithWhereUniqueWithoutUpdatedByUserInput[]
+    createMany?: UsersCreateManyUpdatedByUserInputEnvelope
     set?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
     disconnect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
     delete?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
     connect?: UsersWhereUniqueInput | UsersWhereUniqueInput[]
-    update?: UsersUpdateWithWhereUniqueWithoutUsers_Users_updated_byToUsersInput | UsersUpdateWithWhereUniqueWithoutUsers_Users_updated_byToUsersInput[]
-    updateMany?: UsersUpdateManyWithWhereWithoutUsers_Users_updated_byToUsersInput | UsersUpdateManyWithWhereWithoutUsers_Users_updated_byToUsersInput[]
+    update?: UsersUpdateWithWhereUniqueWithoutUpdatedByUserInput | UsersUpdateWithWhereUniqueWithoutUpdatedByUserInput[]
+    updateMany?: UsersUpdateManyWithWhereWithoutUpdatedByUserInput | UsersUpdateManyWithWhereWithoutUpdatedByUserInput[]
     deleteMany?: UsersScalarWhereInput | UsersScalarWhereInput[]
+  }
+
+  export type RefreshTokenUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<RefreshTokenCreateWithoutUserInput, RefreshTokenUncheckedCreateWithoutUserInput> | RefreshTokenCreateWithoutUserInput[] | RefreshTokenUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: RefreshTokenCreateOrConnectWithoutUserInput | RefreshTokenCreateOrConnectWithoutUserInput[]
+    upsert?: RefreshTokenUpsertWithWhereUniqueWithoutUserInput | RefreshTokenUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: RefreshTokenCreateManyUserInputEnvelope
+    set?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
+    disconnect?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
+    delete?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
+    connect?: RefreshTokenWhereUniqueInput | RefreshTokenWhereUniqueInput[]
+    update?: RefreshTokenUpdateWithWhereUniqueWithoutUserInput | RefreshTokenUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: RefreshTokenUpdateManyWithWhereWithoutUserInput | RefreshTokenUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: RefreshTokenScalarWhereInput | RefreshTokenScalarWhereInput[]
+  }
+
+  export type UsersCreateNestedOneWithoutRefreshTokenInput = {
+    create?: XOR<UsersCreateWithoutRefreshTokenInput, UsersUncheckedCreateWithoutRefreshTokenInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutRefreshTokenInput
+    connect?: UsersWhereUniqueInput
+  }
+
+  export type UsersUpdateOneRequiredWithoutRefreshTokenNestedInput = {
+    create?: XOR<UsersCreateWithoutRefreshTokenInput, UsersUncheckedCreateWithoutRefreshTokenInput>
+    connectOrCreate?: UsersCreateOrConnectWithoutRefreshTokenInput
+    upsert?: UsersUpsertWithoutRefreshTokenInput
+    connect?: UsersWhereUniqueInput
+    update?: XOR<XOR<UsersUpdateToOneWithWhereWithoutRefreshTokenInput, UsersUpdateWithoutRefreshTokenInput>, UsersUncheckedUpdateWithoutRefreshTokenInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -15060,6 +16265,20 @@ export namespace Prisma {
     _max?: NestedEnumbooking_statusNullableFilter<$PrismaModel>
   }
 
+  export type NestedStringFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringFilter<$PrismaModel> | string
+  }
+
   export type NestedDecimalFilter<$PrismaModel = never> = {
     equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
@@ -15094,6 +16313,23 @@ export namespace Prisma {
     gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalNullableFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string | null
+  }
+
+  export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel>
+    in?: string[] | ListStringFieldRefInput<$PrismaModel>
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    contains?: string | StringFieldRefInput<$PrismaModel>
+    startsWith?: string | StringFieldRefInput<$PrismaModel>
+    endsWith?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedStringFilter<$PrismaModel>
+    _max?: NestedStringFilter<$PrismaModel>
   }
 
   export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
@@ -15148,166 +16384,139 @@ export namespace Prisma {
     _max?: NestedDecimalNullableFilter<$PrismaModel>
   }
 
-  export type NestedStringFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringFilter<$PrismaModel> | string
-  }
-
-  export type NestedStringWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: string | StringFieldRefInput<$PrismaModel>
-    in?: string[] | ListStringFieldRefInput<$PrismaModel>
-    notIn?: string[] | ListStringFieldRefInput<$PrismaModel>
-    lt?: string | StringFieldRefInput<$PrismaModel>
-    lte?: string | StringFieldRefInput<$PrismaModel>
-    gt?: string | StringFieldRefInput<$PrismaModel>
-    gte?: string | StringFieldRefInput<$PrismaModel>
-    contains?: string | StringFieldRefInput<$PrismaModel>
-    startsWith?: string | StringFieldRefInput<$PrismaModel>
-    endsWith?: string | StringFieldRefInput<$PrismaModel>
-    not?: NestedStringWithAggregatesFilter<$PrismaModel> | string
-    _count?: NestedIntFilter<$PrismaModel>
-    _min?: NestedStringFilter<$PrismaModel>
-    _max?: NestedStringFilter<$PrismaModel>
-  }
-
-  export type UsersCreateWithoutRoles_Roles_created_byToUsersInput = {
+  export type UsersCreateWithoutCreatedRolesInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutRoles_Roles_created_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutCreatedRolesInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutRoles_Roles_created_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutCreatedRolesInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutRoles_Roles_created_byToUsersInput, UsersUncheckedCreateWithoutRoles_Roles_created_byToUsersInput>
+    create: XOR<UsersCreateWithoutCreatedRolesInput, UsersUncheckedCreateWithoutCreatedRolesInput>
   }
 
-  export type UsersCreateWithoutRoles_Roles_updated_byToUsersInput = {
+  export type UsersCreateWithoutUpdatedRolesInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutRoles_Roles_updated_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutUpdatedRolesInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutRoles_Roles_updated_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutUpdatedRolesInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutRoles_Roles_updated_byToUsersInput, UsersUncheckedCreateWithoutRoles_Roles_updated_byToUsersInput>
+    create: XOR<UsersCreateWithoutUpdatedRolesInput, UsersUncheckedCreateWithoutUpdatedRolesInput>
   }
 
-  export type UserRoleCreateWithoutRolesInput = {
+  export type UserRoleCreateWithoutRoleInput = {
     date_creation?: Date | string | null
     updated_at?: Date | string | null
-    Users_UserRole_created_byToUsers?: UsersCreateNestedOneWithoutUserRole_UserRole_created_byToUsersInput
-    Users_UserRole_updated_byToUsers?: UsersCreateNestedOneWithoutUserRole_UserRole_updated_byToUsersInput
-    Users_UserRole_user_idToUsers: UsersCreateNestedOneWithoutUserRole_UserRole_user_idToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUserRolesInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUserRolesInput
+    user: UsersCreateNestedOneWithoutUserRolesInput
   }
 
-  export type UserRoleUncheckedCreateWithoutRolesInput = {
+  export type UserRoleUncheckedCreateWithoutRoleInput = {
     user_id: number
     date_creation?: Date | string | null
     created_by?: number | null
@@ -15315,162 +16524,166 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type UserRoleCreateOrConnectWithoutRolesInput = {
+  export type UserRoleCreateOrConnectWithoutRoleInput = {
     where: UserRoleWhereUniqueInput
-    create: XOR<UserRoleCreateWithoutRolesInput, UserRoleUncheckedCreateWithoutRolesInput>
+    create: XOR<UserRoleCreateWithoutRoleInput, UserRoleUncheckedCreateWithoutRoleInput>
   }
 
-  export type UserRoleCreateManyRolesInputEnvelope = {
-    data: UserRoleCreateManyRolesInput | UserRoleCreateManyRolesInput[]
+  export type UserRoleCreateManyRoleInputEnvelope = {
+    data: UserRoleCreateManyRoleInput | UserRoleCreateManyRoleInput[]
     skipDuplicates?: boolean
   }
 
-  export type UsersUpsertWithoutRoles_Roles_created_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutRoles_Roles_created_byToUsersInput, UsersUncheckedUpdateWithoutRoles_Roles_created_byToUsersInput>
-    create: XOR<UsersCreateWithoutRoles_Roles_created_byToUsersInput, UsersUncheckedCreateWithoutRoles_Roles_created_byToUsersInput>
+  export type UsersUpsertWithoutCreatedRolesInput = {
+    update: XOR<UsersUpdateWithoutCreatedRolesInput, UsersUncheckedUpdateWithoutCreatedRolesInput>
+    create: XOR<UsersCreateWithoutCreatedRolesInput, UsersUncheckedCreateWithoutCreatedRolesInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutRoles_Roles_created_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutCreatedRolesInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutRoles_Roles_created_byToUsersInput, UsersUncheckedUpdateWithoutRoles_Roles_created_byToUsersInput>
+    data: XOR<UsersUpdateWithoutCreatedRolesInput, UsersUncheckedUpdateWithoutCreatedRolesInput>
   }
 
-  export type UsersUpdateWithoutRoles_Roles_created_byToUsersInput = {
+  export type UsersUpdateWithoutCreatedRolesInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutRoles_Roles_created_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutCreatedRolesInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUpsertWithoutRoles_Roles_updated_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutRoles_Roles_updated_byToUsersInput, UsersUncheckedUpdateWithoutRoles_Roles_updated_byToUsersInput>
-    create: XOR<UsersCreateWithoutRoles_Roles_updated_byToUsersInput, UsersUncheckedCreateWithoutRoles_Roles_updated_byToUsersInput>
+  export type UsersUpsertWithoutUpdatedRolesInput = {
+    update: XOR<UsersUpdateWithoutUpdatedRolesInput, UsersUncheckedUpdateWithoutUpdatedRolesInput>
+    create: XOR<UsersCreateWithoutUpdatedRolesInput, UsersUncheckedCreateWithoutUpdatedRolesInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutRoles_Roles_updated_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutUpdatedRolesInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutRoles_Roles_updated_byToUsersInput, UsersUncheckedUpdateWithoutRoles_Roles_updated_byToUsersInput>
+    data: XOR<UsersUpdateWithoutUpdatedRolesInput, UsersUncheckedUpdateWithoutUpdatedRolesInput>
   }
 
-  export type UsersUpdateWithoutRoles_Roles_updated_byToUsersInput = {
+  export type UsersUpdateWithoutUpdatedRolesInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutRoles_Roles_updated_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutUpdatedRolesInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type UserRoleUpsertWithWhereUniqueWithoutRolesInput = {
+  export type UserRoleUpsertWithWhereUniqueWithoutRoleInput = {
     where: UserRoleWhereUniqueInput
-    update: XOR<UserRoleUpdateWithoutRolesInput, UserRoleUncheckedUpdateWithoutRolesInput>
-    create: XOR<UserRoleCreateWithoutRolesInput, UserRoleUncheckedCreateWithoutRolesInput>
+    update: XOR<UserRoleUpdateWithoutRoleInput, UserRoleUncheckedUpdateWithoutRoleInput>
+    create: XOR<UserRoleCreateWithoutRoleInput, UserRoleUncheckedCreateWithoutRoleInput>
   }
 
-  export type UserRoleUpdateWithWhereUniqueWithoutRolesInput = {
+  export type UserRoleUpdateWithWhereUniqueWithoutRoleInput = {
     where: UserRoleWhereUniqueInput
-    data: XOR<UserRoleUpdateWithoutRolesInput, UserRoleUncheckedUpdateWithoutRolesInput>
+    data: XOR<UserRoleUpdateWithoutRoleInput, UserRoleUncheckedUpdateWithoutRoleInput>
   }
 
-  export type UserRoleUpdateManyWithWhereWithoutRolesInput = {
+  export type UserRoleUpdateManyWithWhereWithoutRoleInput = {
     where: UserRoleScalarWhereInput
-    data: XOR<UserRoleUpdateManyMutationInput, UserRoleUncheckedUpdateManyWithoutRolesInput>
+    data: XOR<UserRoleUpdateManyMutationInput, UserRoleUncheckedUpdateManyWithoutRoleInput>
   }
 
   export type UserRoleScalarWhereInput = {
@@ -15486,12 +16699,10 @@ export namespace Prisma {
   }
 
   export type ListingsCreateWithoutAvailabilityInput = {
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -15501,21 +16712,19 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Bookings?: BookingsCreateNestedManyWithoutListingsInput
-    ListingImages?: ListingImagesCreateNestedManyWithoutListingsInput
-    Users_Listings_created_byToUsers?: UsersCreateNestedOneWithoutListings_Listings_created_byToUsersInput
-    Users_Listings_updated_byToUsers?: UsersCreateNestedOneWithoutListings_Listings_updated_byToUsersInput
-    Reviews?: ReviewsCreateNestedManyWithoutListingsInput
+    Bookings?: BookingsCreateNestedManyWithoutListingInput
+    ListingImages?: ListingImagesCreateNestedManyWithoutListingInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
+    Reviews?: ReviewsCreateNestedManyWithoutListingInput
   }
 
   export type ListingsUncheckedCreateWithoutAvailabilityInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -15527,9 +16736,9 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Bookings?: BookingsUncheckedCreateNestedManyWithoutListingsInput
-    ListingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingsInput
-    Reviews?: ReviewsUncheckedCreateNestedManyWithoutListingsInput
+    Bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
+    ListingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
+    Reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
   export type ListingsCreateOrConnectWithoutAvailabilityInput = {
@@ -15549,12 +16758,10 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutAvailabilityInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15564,21 +16771,19 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings?: BookingsUpdateManyWithoutListingsNestedInput
-    ListingImages?: ListingImagesUpdateManyWithoutListingsNestedInput
-    Users_Listings_created_byToUsers?: UsersUpdateOneWithoutListings_Listings_created_byToUsersNestedInput
-    Users_Listings_updated_byToUsers?: UsersUpdateOneWithoutListings_Listings_updated_byToUsersNestedInput
-    Reviews?: ReviewsUpdateManyWithoutListingsNestedInput
+    Bookings?: BookingsUpdateManyWithoutListingNestedInput
+    ListingImages?: ListingImagesUpdateManyWithoutListingNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
+    Reviews?: ReviewsUpdateManyWithoutListingNestedInput
   }
 
   export type ListingsUncheckedUpdateWithoutAvailabilityInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -15590,78 +16795,78 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings?: BookingsUncheckedUpdateManyWithoutListingsNestedInput
-    ListingImages?: ListingImagesUncheckedUpdateManyWithoutListingsNestedInput
-    Reviews?: ReviewsUncheckedUpdateManyWithoutListingsNestedInput
+    Bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
+    ListingImages?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
+    Reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
 
-  export type UsersCreateWithoutBookings_Bookings_created_byToUsersInput = {
+  export type UsersCreateWithoutCreatedBookingsInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutBookings_Bookings_created_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutCreatedBookingsInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutBookings_Bookings_created_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutCreatedBookingsInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutBookings_Bookings_created_byToUsersInput, UsersUncheckedCreateWithoutBookings_Bookings_created_byToUsersInput>
+    create: XOR<UsersCreateWithoutCreatedBookingsInput, UsersUncheckedCreateWithoutCreatedBookingsInput>
   }
 
   export type ListingsCreateWithoutBookingsInput = {
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -15671,21 +16876,19 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Availability?: AvailabilityCreateNestedManyWithoutListingsInput
-    ListingImages?: ListingImagesCreateNestedManyWithoutListingsInput
-    Users_Listings_created_byToUsers?: UsersCreateNestedOneWithoutListings_Listings_created_byToUsersInput
-    Users_Listings_updated_byToUsers?: UsersCreateNestedOneWithoutListings_Listings_updated_byToUsersInput
-    Reviews?: ReviewsCreateNestedManyWithoutListingsInput
+    Availability?: AvailabilityCreateNestedManyWithoutListingInput
+    ListingImages?: ListingImagesCreateNestedManyWithoutListingInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
+    Reviews?: ReviewsCreateNestedManyWithoutListingInput
   }
 
   export type ListingsUncheckedCreateWithoutBookingsInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -15697,9 +16900,9 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Availability?: AvailabilityUncheckedCreateNestedManyWithoutListingsInput
-    ListingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingsInput
-    Reviews?: ReviewsUncheckedCreateNestedManyWithoutListingsInput
+    Availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
+    ListingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
+    Reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
   export type ListingsCreateOrConnectWithoutBookingsInput = {
@@ -15707,190 +16910,196 @@ export namespace Prisma {
     create: XOR<ListingsCreateWithoutBookingsInput, ListingsUncheckedCreateWithoutBookingsInput>
   }
 
-  export type UsersCreateWithoutBookings_Bookings_updated_byToUsersInput = {
+  export type UsersCreateWithoutUpdatedBookingsInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutBookings_Bookings_updated_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutUpdatedBookingsInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutBookings_Bookings_updated_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutUpdatedBookingsInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutBookings_Bookings_updated_byToUsersInput, UsersUncheckedCreateWithoutBookings_Bookings_updated_byToUsersInput>
+    create: XOR<UsersCreateWithoutUpdatedBookingsInput, UsersUncheckedCreateWithoutUpdatedBookingsInput>
   }
 
-  export type UsersCreateWithoutBookings_Bookings_user_idToUsersInput = {
+  export type UsersCreateWithoutUserBookingsInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutBookings_Bookings_user_idToUsersInput = {
+  export type UsersUncheckedCreateWithoutUserBookingsInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutBookings_Bookings_user_idToUsersInput = {
+  export type UsersCreateOrConnectWithoutUserBookingsInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutBookings_Bookings_user_idToUsersInput, UsersUncheckedCreateWithoutBookings_Bookings_user_idToUsersInput>
+    create: XOR<UsersCreateWithoutUserBookingsInput, UsersUncheckedCreateWithoutUserBookingsInput>
   }
 
-  export type UsersUpsertWithoutBookings_Bookings_created_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutBookings_Bookings_created_byToUsersInput, UsersUncheckedUpdateWithoutBookings_Bookings_created_byToUsersInput>
-    create: XOR<UsersCreateWithoutBookings_Bookings_created_byToUsersInput, UsersUncheckedCreateWithoutBookings_Bookings_created_byToUsersInput>
+  export type UsersUpsertWithoutCreatedBookingsInput = {
+    update: XOR<UsersUpdateWithoutCreatedBookingsInput, UsersUncheckedUpdateWithoutCreatedBookingsInput>
+    create: XOR<UsersCreateWithoutCreatedBookingsInput, UsersUncheckedCreateWithoutCreatedBookingsInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutBookings_Bookings_created_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutCreatedBookingsInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutBookings_Bookings_created_byToUsersInput, UsersUncheckedUpdateWithoutBookings_Bookings_created_byToUsersInput>
+    data: XOR<UsersUpdateWithoutCreatedBookingsInput, UsersUncheckedUpdateWithoutCreatedBookingsInput>
   }
 
-  export type UsersUpdateWithoutBookings_Bookings_created_byToUsersInput = {
+  export type UsersUpdateWithoutCreatedBookingsInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutBookings_Bookings_created_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutCreatedBookingsInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ListingsUpsertWithoutBookingsInput = {
@@ -15905,12 +17114,10 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutBookingsInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -15920,21 +17127,19 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Availability?: AvailabilityUpdateManyWithoutListingsNestedInput
-    ListingImages?: ListingImagesUpdateManyWithoutListingsNestedInput
-    Users_Listings_created_byToUsers?: UsersUpdateOneWithoutListings_Listings_created_byToUsersNestedInput
-    Users_Listings_updated_byToUsers?: UsersUpdateOneWithoutListings_Listings_updated_byToUsersNestedInput
-    Reviews?: ReviewsUpdateManyWithoutListingsNestedInput
+    Availability?: AvailabilityUpdateManyWithoutListingNestedInput
+    ListingImages?: ListingImagesUpdateManyWithoutListingNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
+    Reviews?: ReviewsUpdateManyWithoutListingNestedInput
   }
 
   export type ListingsUncheckedUpdateWithoutBookingsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -15946,210 +17151,214 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Availability?: AvailabilityUncheckedUpdateManyWithoutListingsNestedInput
-    ListingImages?: ListingImagesUncheckedUpdateManyWithoutListingsNestedInput
-    Reviews?: ReviewsUncheckedUpdateManyWithoutListingsNestedInput
+    Availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
+    ListingImages?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
+    Reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
 
-  export type UsersUpsertWithoutBookings_Bookings_updated_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutBookings_Bookings_updated_byToUsersInput, UsersUncheckedUpdateWithoutBookings_Bookings_updated_byToUsersInput>
-    create: XOR<UsersCreateWithoutBookings_Bookings_updated_byToUsersInput, UsersUncheckedCreateWithoutBookings_Bookings_updated_byToUsersInput>
+  export type UsersUpsertWithoutUpdatedBookingsInput = {
+    update: XOR<UsersUpdateWithoutUpdatedBookingsInput, UsersUncheckedUpdateWithoutUpdatedBookingsInput>
+    create: XOR<UsersCreateWithoutUpdatedBookingsInput, UsersUncheckedCreateWithoutUpdatedBookingsInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutBookings_Bookings_updated_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutUpdatedBookingsInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutBookings_Bookings_updated_byToUsersInput, UsersUncheckedUpdateWithoutBookings_Bookings_updated_byToUsersInput>
+    data: XOR<UsersUpdateWithoutUpdatedBookingsInput, UsersUncheckedUpdateWithoutUpdatedBookingsInput>
   }
 
-  export type UsersUpdateWithoutBookings_Bookings_updated_byToUsersInput = {
+  export type UsersUpdateWithoutUpdatedBookingsInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutBookings_Bookings_updated_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutUpdatedBookingsInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUpsertWithoutBookings_Bookings_user_idToUsersInput = {
-    update: XOR<UsersUpdateWithoutBookings_Bookings_user_idToUsersInput, UsersUncheckedUpdateWithoutBookings_Bookings_user_idToUsersInput>
-    create: XOR<UsersCreateWithoutBookings_Bookings_user_idToUsersInput, UsersUncheckedCreateWithoutBookings_Bookings_user_idToUsersInput>
+  export type UsersUpsertWithoutUserBookingsInput = {
+    update: XOR<UsersUpdateWithoutUserBookingsInput, UsersUncheckedUpdateWithoutUserBookingsInput>
+    create: XOR<UsersCreateWithoutUserBookingsInput, UsersUncheckedCreateWithoutUserBookingsInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutBookings_Bookings_user_idToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutUserBookingsInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutBookings_Bookings_user_idToUsersInput, UsersUncheckedUpdateWithoutBookings_Bookings_user_idToUsersInput>
+    data: XOR<UsersUpdateWithoutUserBookingsInput, UsersUncheckedUpdateWithoutUserBookingsInput>
   }
 
-  export type UsersUpdateWithoutBookings_Bookings_user_idToUsersInput = {
+  export type UsersUpdateWithoutUserBookingsInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutBookings_Bookings_user_idToUsersInput = {
+  export type UsersUncheckedUpdateWithoutUserBookingsInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersCreateWithoutListingImages_ListingImages_created_byToUsersInput = {
+  export type UsersCreateWithoutCreatedListingImagesInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutListingImages_ListingImages_created_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutCreatedListingImagesInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutListingImages_ListingImages_created_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutCreatedListingImagesInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutListingImages_ListingImages_created_byToUsersInput, UsersUncheckedCreateWithoutListingImages_ListingImages_created_byToUsersInput>
+    create: XOR<UsersCreateWithoutCreatedListingImagesInput, UsersUncheckedCreateWithoutCreatedListingImagesInput>
   }
 
   export type ListingsCreateWithoutListingImagesInput = {
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -16159,21 +17368,19 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Availability?: AvailabilityCreateNestedManyWithoutListingsInput
-    Bookings?: BookingsCreateNestedManyWithoutListingsInput
-    Users_Listings_created_byToUsers?: UsersCreateNestedOneWithoutListings_Listings_created_byToUsersInput
-    Users_Listings_updated_byToUsers?: UsersCreateNestedOneWithoutListings_Listings_updated_byToUsersInput
-    Reviews?: ReviewsCreateNestedManyWithoutListingsInput
+    Availability?: AvailabilityCreateNestedManyWithoutListingInput
+    Bookings?: BookingsCreateNestedManyWithoutListingInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
+    Reviews?: ReviewsCreateNestedManyWithoutListingInput
   }
 
   export type ListingsUncheckedCreateWithoutListingImagesInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -16185,9 +17392,9 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Availability?: AvailabilityUncheckedCreateNestedManyWithoutListingsInput
-    Bookings?: BookingsUncheckedCreateNestedManyWithoutListingsInput
-    Reviews?: ReviewsUncheckedCreateNestedManyWithoutListingsInput
+    Availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
+    Bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
+    Reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
   export type ListingsCreateOrConnectWithoutListingImagesInput = {
@@ -16195,130 +17402,134 @@ export namespace Prisma {
     create: XOR<ListingsCreateWithoutListingImagesInput, ListingsUncheckedCreateWithoutListingImagesInput>
   }
 
-  export type UsersCreateWithoutListingImages_ListingImages_updated_byToUsersInput = {
+  export type UsersCreateWithoutUpdatedListingImagesInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutListingImages_ListingImages_updated_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutUpdatedListingImagesInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutListingImages_ListingImages_updated_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutUpdatedListingImagesInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutListingImages_ListingImages_updated_byToUsersInput, UsersUncheckedCreateWithoutListingImages_ListingImages_updated_byToUsersInput>
+    create: XOR<UsersCreateWithoutUpdatedListingImagesInput, UsersUncheckedCreateWithoutUpdatedListingImagesInput>
   }
 
-  export type UsersUpsertWithoutListingImages_ListingImages_created_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutListingImages_ListingImages_created_byToUsersInput, UsersUncheckedUpdateWithoutListingImages_ListingImages_created_byToUsersInput>
-    create: XOR<UsersCreateWithoutListingImages_ListingImages_created_byToUsersInput, UsersUncheckedCreateWithoutListingImages_ListingImages_created_byToUsersInput>
+  export type UsersUpsertWithoutCreatedListingImagesInput = {
+    update: XOR<UsersUpdateWithoutCreatedListingImagesInput, UsersUncheckedUpdateWithoutCreatedListingImagesInput>
+    create: XOR<UsersCreateWithoutCreatedListingImagesInput, UsersUncheckedCreateWithoutCreatedListingImagesInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutListingImages_ListingImages_created_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutCreatedListingImagesInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutListingImages_ListingImages_created_byToUsersInput, UsersUncheckedUpdateWithoutListingImages_ListingImages_created_byToUsersInput>
+    data: XOR<UsersUpdateWithoutCreatedListingImagesInput, UsersUncheckedUpdateWithoutCreatedListingImagesInput>
   }
 
-  export type UsersUpdateWithoutListingImages_ListingImages_created_byToUsersInput = {
+  export type UsersUpdateWithoutCreatedListingImagesInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutListingImages_ListingImages_created_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutCreatedListingImagesInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ListingsUpsertWithoutListingImagesInput = {
@@ -16333,12 +17544,10 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutListingImagesInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -16348,21 +17557,19 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Availability?: AvailabilityUpdateManyWithoutListingsNestedInput
-    Bookings?: BookingsUpdateManyWithoutListingsNestedInput
-    Users_Listings_created_byToUsers?: UsersUpdateOneWithoutListings_Listings_created_byToUsersNestedInput
-    Users_Listings_updated_byToUsers?: UsersUpdateOneWithoutListings_Listings_updated_byToUsersNestedInput
-    Reviews?: ReviewsUpdateManyWithoutListingsNestedInput
+    Availability?: AvailabilityUpdateManyWithoutListingNestedInput
+    Bookings?: BookingsUpdateManyWithoutListingNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
+    Reviews?: ReviewsUpdateManyWithoutListingNestedInput
   }
 
   export type ListingsUncheckedUpdateWithoutListingImagesInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -16374,78 +17581,80 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Availability?: AvailabilityUncheckedUpdateManyWithoutListingsNestedInput
-    Bookings?: BookingsUncheckedUpdateManyWithoutListingsNestedInput
-    Reviews?: ReviewsUncheckedUpdateManyWithoutListingsNestedInput
+    Availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
+    Bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
+    Reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
 
-  export type UsersUpsertWithoutListingImages_ListingImages_updated_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutListingImages_ListingImages_updated_byToUsersInput, UsersUncheckedUpdateWithoutListingImages_ListingImages_updated_byToUsersInput>
-    create: XOR<UsersCreateWithoutListingImages_ListingImages_updated_byToUsersInput, UsersUncheckedCreateWithoutListingImages_ListingImages_updated_byToUsersInput>
+  export type UsersUpsertWithoutUpdatedListingImagesInput = {
+    update: XOR<UsersUpdateWithoutUpdatedListingImagesInput, UsersUncheckedUpdateWithoutUpdatedListingImagesInput>
+    create: XOR<UsersCreateWithoutUpdatedListingImagesInput, UsersUncheckedCreateWithoutUpdatedListingImagesInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutListingImages_ListingImages_updated_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutUpdatedListingImagesInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutListingImages_ListingImages_updated_byToUsersInput, UsersUncheckedUpdateWithoutListingImages_ListingImages_updated_byToUsersInput>
+    data: XOR<UsersUpdateWithoutUpdatedListingImagesInput, UsersUncheckedUpdateWithoutUpdatedListingImagesInput>
   }
 
-  export type UsersUpdateWithoutListingImages_ListingImages_updated_byToUsersInput = {
+  export type UsersUpdateWithoutUpdatedListingImagesInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutListingImages_ListingImages_updated_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutUpdatedListingImagesInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type AvailabilityCreateWithoutListingsInput = {
+  export type AvailabilityCreateWithoutListingInput = {
     start_date: Date | string
     end_date: Date | string
     created_at?: Date | string | null
@@ -16454,7 +17663,7 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type AvailabilityUncheckedCreateWithoutListingsInput = {
+  export type AvailabilityUncheckedCreateWithoutListingInput = {
     id?: number
     start_date: Date | string
     end_date: Date | string
@@ -16464,29 +17673,29 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type AvailabilityCreateOrConnectWithoutListingsInput = {
+  export type AvailabilityCreateOrConnectWithoutListingInput = {
     where: AvailabilityWhereUniqueInput
-    create: XOR<AvailabilityCreateWithoutListingsInput, AvailabilityUncheckedCreateWithoutListingsInput>
+    create: XOR<AvailabilityCreateWithoutListingInput, AvailabilityUncheckedCreateWithoutListingInput>
   }
 
-  export type AvailabilityCreateManyListingsInputEnvelope = {
-    data: AvailabilityCreateManyListingsInput | AvailabilityCreateManyListingsInput[]
+  export type AvailabilityCreateManyListingInputEnvelope = {
+    data: AvailabilityCreateManyListingInput | AvailabilityCreateManyListingInput[]
     skipDuplicates?: boolean
   }
 
-  export type BookingsCreateWithoutListingsInput = {
+  export type BookingsCreateWithoutListingInput = {
     start_date?: Date | string | null
     end_date?: Date | string | null
     status?: $Enums.booking_status | null
     booking_date?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_Bookings_created_byToUsers?: UsersCreateNestedOneWithoutBookings_Bookings_created_byToUsersInput
-    Users_Bookings_updated_byToUsers?: UsersCreateNestedOneWithoutBookings_Bookings_updated_byToUsersInput
-    Users_Bookings_user_idToUsers?: UsersCreateNestedOneWithoutBookings_Bookings_user_idToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedBookingsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedBookingsInput
+    user?: UsersCreateNestedOneWithoutUserBookingsInput
   }
 
-  export type BookingsUncheckedCreateWithoutListingsInput = {
+  export type BookingsUncheckedCreateWithoutListingInput = {
     id?: number
     start_date?: Date | string | null
     end_date?: Date | string | null
@@ -16499,180 +17708,182 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type BookingsCreateOrConnectWithoutListingsInput = {
+  export type BookingsCreateOrConnectWithoutListingInput = {
     where: BookingsWhereUniqueInput
-    create: XOR<BookingsCreateWithoutListingsInput, BookingsUncheckedCreateWithoutListingsInput>
+    create: XOR<BookingsCreateWithoutListingInput, BookingsUncheckedCreateWithoutListingInput>
   }
 
-  export type BookingsCreateManyListingsInputEnvelope = {
-    data: BookingsCreateManyListingsInput | BookingsCreateManyListingsInput[]
+  export type BookingsCreateManyListingInputEnvelope = {
+    data: BookingsCreateManyListingInput | BookingsCreateManyListingInput[]
     skipDuplicates?: boolean
   }
 
-  export type ListingImagesCreateWithoutListingsInput = {
+  export type ListingImagesCreateWithoutListingInput = {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_ListingImages_created_byToUsers?: UsersCreateNestedOneWithoutListingImages_ListingImages_created_byToUsersInput
-    Users_ListingImages_updated_byToUsers?: UsersCreateNestedOneWithoutListingImages_ListingImages_updated_byToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedListingImagesInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingImagesInput
   }
 
-  export type ListingImagesUncheckedCreateWithoutListingsInput = {
+  export type ListingImagesUncheckedCreateWithoutListingInput = {
     id?: number
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
   }
 
-  export type ListingImagesCreateOrConnectWithoutListingsInput = {
+  export type ListingImagesCreateOrConnectWithoutListingInput = {
     where: ListingImagesWhereUniqueInput
-    create: XOR<ListingImagesCreateWithoutListingsInput, ListingImagesUncheckedCreateWithoutListingsInput>
+    create: XOR<ListingImagesCreateWithoutListingInput, ListingImagesUncheckedCreateWithoutListingInput>
   }
 
-  export type ListingImagesCreateManyListingsInputEnvelope = {
-    data: ListingImagesCreateManyListingsInput | ListingImagesCreateManyListingsInput[]
+  export type ListingImagesCreateManyListingInputEnvelope = {
+    data: ListingImagesCreateManyListingInput | ListingImagesCreateManyListingInput[]
     skipDuplicates?: boolean
   }
 
-  export type UsersCreateWithoutListings_Listings_created_byToUsersInput = {
+  export type UsersCreateWithoutCreatedListingsInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutListings_Listings_created_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutCreatedListingsInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutListings_Listings_created_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutCreatedListingsInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutListings_Listings_created_byToUsersInput, UsersUncheckedCreateWithoutListings_Listings_created_byToUsersInput>
+    create: XOR<UsersCreateWithoutCreatedListingsInput, UsersUncheckedCreateWithoutCreatedListingsInput>
   }
 
-  export type UsersCreateWithoutListings_Listings_updated_byToUsersInput = {
+  export type UsersCreateWithoutUpdatedListingsInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutListings_Listings_updated_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutUpdatedListingsInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutListings_Listings_updated_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutUpdatedListingsInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutListings_Listings_updated_byToUsersInput, UsersUncheckedCreateWithoutListings_Listings_updated_byToUsersInput>
+    create: XOR<UsersCreateWithoutUpdatedListingsInput, UsersUncheckedCreateWithoutUpdatedListingsInput>
   }
 
-  export type ReviewsCreateWithoutListingsInput = {
+  export type ReviewsCreateWithoutListingInput = {
     content?: string | null
     rating?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_Reviews_created_byToUsers?: UsersCreateNestedOneWithoutReviews_Reviews_created_byToUsersInput
-    Users_Reviews_updated_byToUsers?: UsersCreateNestedOneWithoutReviews_Reviews_updated_byToUsersInput
-    Users_Reviews_user_idToUsers?: UsersCreateNestedOneWithoutReviews_Reviews_user_idToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedReviewsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedReviewsInput
+    user?: UsersCreateNestedOneWithoutUserReviewsInput
   }
 
-  export type ReviewsUncheckedCreateWithoutListingsInput = {
+  export type ReviewsUncheckedCreateWithoutListingInput = {
     id?: number
     content?: string | null
     rating?: number | null
@@ -16683,30 +17894,30 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type ReviewsCreateOrConnectWithoutListingsInput = {
+  export type ReviewsCreateOrConnectWithoutListingInput = {
     where: ReviewsWhereUniqueInput
-    create: XOR<ReviewsCreateWithoutListingsInput, ReviewsUncheckedCreateWithoutListingsInput>
+    create: XOR<ReviewsCreateWithoutListingInput, ReviewsUncheckedCreateWithoutListingInput>
   }
 
-  export type ReviewsCreateManyListingsInputEnvelope = {
-    data: ReviewsCreateManyListingsInput | ReviewsCreateManyListingsInput[]
+  export type ReviewsCreateManyListingInputEnvelope = {
+    data: ReviewsCreateManyListingInput | ReviewsCreateManyListingInput[]
     skipDuplicates?: boolean
   }
 
-  export type AvailabilityUpsertWithWhereUniqueWithoutListingsInput = {
+  export type AvailabilityUpsertWithWhereUniqueWithoutListingInput = {
     where: AvailabilityWhereUniqueInput
-    update: XOR<AvailabilityUpdateWithoutListingsInput, AvailabilityUncheckedUpdateWithoutListingsInput>
-    create: XOR<AvailabilityCreateWithoutListingsInput, AvailabilityUncheckedCreateWithoutListingsInput>
+    update: XOR<AvailabilityUpdateWithoutListingInput, AvailabilityUncheckedUpdateWithoutListingInput>
+    create: XOR<AvailabilityCreateWithoutListingInput, AvailabilityUncheckedCreateWithoutListingInput>
   }
 
-  export type AvailabilityUpdateWithWhereUniqueWithoutListingsInput = {
+  export type AvailabilityUpdateWithWhereUniqueWithoutListingInput = {
     where: AvailabilityWhereUniqueInput
-    data: XOR<AvailabilityUpdateWithoutListingsInput, AvailabilityUncheckedUpdateWithoutListingsInput>
+    data: XOR<AvailabilityUpdateWithoutListingInput, AvailabilityUncheckedUpdateWithoutListingInput>
   }
 
-  export type AvailabilityUpdateManyWithWhereWithoutListingsInput = {
+  export type AvailabilityUpdateManyWithWhereWithoutListingInput = {
     where: AvailabilityScalarWhereInput
-    data: XOR<AvailabilityUpdateManyMutationInput, AvailabilityUncheckedUpdateManyWithoutListingsInput>
+    data: XOR<AvailabilityUpdateManyMutationInput, AvailabilityUncheckedUpdateManyWithoutListingInput>
   }
 
   export type AvailabilityScalarWhereInput = {
@@ -16723,20 +17934,20 @@ export namespace Prisma {
     updated_by?: IntNullableFilter<"Availability"> | number | null
   }
 
-  export type BookingsUpsertWithWhereUniqueWithoutListingsInput = {
+  export type BookingsUpsertWithWhereUniqueWithoutListingInput = {
     where: BookingsWhereUniqueInput
-    update: XOR<BookingsUpdateWithoutListingsInput, BookingsUncheckedUpdateWithoutListingsInput>
-    create: XOR<BookingsCreateWithoutListingsInput, BookingsUncheckedCreateWithoutListingsInput>
+    update: XOR<BookingsUpdateWithoutListingInput, BookingsUncheckedUpdateWithoutListingInput>
+    create: XOR<BookingsCreateWithoutListingInput, BookingsUncheckedCreateWithoutListingInput>
   }
 
-  export type BookingsUpdateWithWhereUniqueWithoutListingsInput = {
+  export type BookingsUpdateWithWhereUniqueWithoutListingInput = {
     where: BookingsWhereUniqueInput
-    data: XOR<BookingsUpdateWithoutListingsInput, BookingsUncheckedUpdateWithoutListingsInput>
+    data: XOR<BookingsUpdateWithoutListingInput, BookingsUncheckedUpdateWithoutListingInput>
   }
 
-  export type BookingsUpdateManyWithWhereWithoutListingsInput = {
+  export type BookingsUpdateManyWithWhereWithoutListingInput = {
     where: BookingsScalarWhereInput
-    data: XOR<BookingsUpdateManyMutationInput, BookingsUncheckedUpdateManyWithoutListingsInput>
+    data: XOR<BookingsUpdateManyMutationInput, BookingsUncheckedUpdateManyWithoutListingInput>
   }
 
   export type BookingsScalarWhereInput = {
@@ -16756,20 +17967,20 @@ export namespace Prisma {
     updated_by?: IntNullableFilter<"Bookings"> | number | null
   }
 
-  export type ListingImagesUpsertWithWhereUniqueWithoutListingsInput = {
+  export type ListingImagesUpsertWithWhereUniqueWithoutListingInput = {
     where: ListingImagesWhereUniqueInput
-    update: XOR<ListingImagesUpdateWithoutListingsInput, ListingImagesUncheckedUpdateWithoutListingsInput>
-    create: XOR<ListingImagesCreateWithoutListingsInput, ListingImagesUncheckedCreateWithoutListingsInput>
+    update: XOR<ListingImagesUpdateWithoutListingInput, ListingImagesUncheckedUpdateWithoutListingInput>
+    create: XOR<ListingImagesCreateWithoutListingInput, ListingImagesUncheckedCreateWithoutListingInput>
   }
 
-  export type ListingImagesUpdateWithWhereUniqueWithoutListingsInput = {
+  export type ListingImagesUpdateWithWhereUniqueWithoutListingInput = {
     where: ListingImagesWhereUniqueInput
-    data: XOR<ListingImagesUpdateWithoutListingsInput, ListingImagesUncheckedUpdateWithoutListingsInput>
+    data: XOR<ListingImagesUpdateWithoutListingInput, ListingImagesUncheckedUpdateWithoutListingInput>
   }
 
-  export type ListingImagesUpdateManyWithWhereWithoutListingsInput = {
+  export type ListingImagesUpdateManyWithWhereWithoutListingInput = {
     where: ListingImagesScalarWhereInput
-    data: XOR<ListingImagesUpdateManyMutationInput, ListingImagesUncheckedUpdateManyWithoutListingsInput>
+    data: XOR<ListingImagesUpdateManyMutationInput, ListingImagesUncheckedUpdateManyWithoutListingInput>
   }
 
   export type ListingImagesScalarWhereInput = {
@@ -16781,159 +17992,162 @@ export namespace Prisma {
     url?: StringNullableFilter<"ListingImages"> | string | null
     description?: StringNullableFilter<"ListingImages"> | string | null
     order?: IntNullableFilter<"ListingImages"> | number | null
-    added_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     created_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     created_by?: IntNullableFilter<"ListingImages"> | number | null
     updated_at?: DateTimeNullableFilter<"ListingImages"> | Date | string | null
     updated_by?: IntNullableFilter<"ListingImages"> | number | null
   }
 
-  export type UsersUpsertWithoutListings_Listings_created_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutListings_Listings_created_byToUsersInput, UsersUncheckedUpdateWithoutListings_Listings_created_byToUsersInput>
-    create: XOR<UsersCreateWithoutListings_Listings_created_byToUsersInput, UsersUncheckedCreateWithoutListings_Listings_created_byToUsersInput>
+  export type UsersUpsertWithoutCreatedListingsInput = {
+    update: XOR<UsersUpdateWithoutCreatedListingsInput, UsersUncheckedUpdateWithoutCreatedListingsInput>
+    create: XOR<UsersCreateWithoutCreatedListingsInput, UsersUncheckedCreateWithoutCreatedListingsInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutListings_Listings_created_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutCreatedListingsInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutListings_Listings_created_byToUsersInput, UsersUncheckedUpdateWithoutListings_Listings_created_byToUsersInput>
+    data: XOR<UsersUpdateWithoutCreatedListingsInput, UsersUncheckedUpdateWithoutCreatedListingsInput>
   }
 
-  export type UsersUpdateWithoutListings_Listings_created_byToUsersInput = {
+  export type UsersUpdateWithoutCreatedListingsInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutListings_Listings_created_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutCreatedListingsInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUpsertWithoutListings_Listings_updated_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutListings_Listings_updated_byToUsersInput, UsersUncheckedUpdateWithoutListings_Listings_updated_byToUsersInput>
-    create: XOR<UsersCreateWithoutListings_Listings_updated_byToUsersInput, UsersUncheckedCreateWithoutListings_Listings_updated_byToUsersInput>
+  export type UsersUpsertWithoutUpdatedListingsInput = {
+    update: XOR<UsersUpdateWithoutUpdatedListingsInput, UsersUncheckedUpdateWithoutUpdatedListingsInput>
+    create: XOR<UsersCreateWithoutUpdatedListingsInput, UsersUncheckedCreateWithoutUpdatedListingsInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutListings_Listings_updated_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutUpdatedListingsInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutListings_Listings_updated_byToUsersInput, UsersUncheckedUpdateWithoutListings_Listings_updated_byToUsersInput>
+    data: XOR<UsersUpdateWithoutUpdatedListingsInput, UsersUncheckedUpdateWithoutUpdatedListingsInput>
   }
 
-  export type UsersUpdateWithoutListings_Listings_updated_byToUsersInput = {
+  export type UsersUpdateWithoutUpdatedListingsInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutListings_Listings_updated_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutUpdatedListingsInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type ReviewsUpsertWithWhereUniqueWithoutListingsInput = {
+  export type ReviewsUpsertWithWhereUniqueWithoutListingInput = {
     where: ReviewsWhereUniqueInput
-    update: XOR<ReviewsUpdateWithoutListingsInput, ReviewsUncheckedUpdateWithoutListingsInput>
-    create: XOR<ReviewsCreateWithoutListingsInput, ReviewsUncheckedCreateWithoutListingsInput>
+    update: XOR<ReviewsUpdateWithoutListingInput, ReviewsUncheckedUpdateWithoutListingInput>
+    create: XOR<ReviewsCreateWithoutListingInput, ReviewsUncheckedCreateWithoutListingInput>
   }
 
-  export type ReviewsUpdateWithWhereUniqueWithoutListingsInput = {
+  export type ReviewsUpdateWithWhereUniqueWithoutListingInput = {
     where: ReviewsWhereUniqueInput
-    data: XOR<ReviewsUpdateWithoutListingsInput, ReviewsUncheckedUpdateWithoutListingsInput>
+    data: XOR<ReviewsUpdateWithoutListingInput, ReviewsUncheckedUpdateWithoutListingInput>
   }
 
-  export type ReviewsUpdateManyWithWhereWithoutListingsInput = {
+  export type ReviewsUpdateManyWithWhereWithoutListingInput = {
     where: ReviewsScalarWhereInput
-    data: XOR<ReviewsUpdateManyMutationInput, ReviewsUncheckedUpdateManyWithoutListingsInput>
+    data: XOR<ReviewsUpdateManyMutationInput, ReviewsUncheckedUpdateManyWithoutListingInput>
   }
 
   export type ReviewsScalarWhereInput = {
@@ -16951,73 +18165,73 @@ export namespace Prisma {
     updated_by?: IntNullableFilter<"Reviews"> | number | null
   }
 
-  export type UsersCreateWithoutReviews_Reviews_created_byToUsersInput = {
+  export type UsersCreateWithoutCreatedReviewsInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutReviews_Reviews_created_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutCreatedReviewsInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutReviews_Reviews_created_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutCreatedReviewsInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutReviews_Reviews_created_byToUsersInput, UsersUncheckedCreateWithoutReviews_Reviews_created_byToUsersInput>
+    create: XOR<UsersCreateWithoutCreatedReviewsInput, UsersUncheckedCreateWithoutCreatedReviewsInput>
   }
 
   export type ListingsCreateWithoutReviewsInput = {
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -17027,21 +18241,19 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Availability?: AvailabilityCreateNestedManyWithoutListingsInput
-    Bookings?: BookingsCreateNestedManyWithoutListingsInput
-    ListingImages?: ListingImagesCreateNestedManyWithoutListingsInput
-    Users_Listings_created_byToUsers?: UsersCreateNestedOneWithoutListings_Listings_created_byToUsersInput
-    Users_Listings_updated_byToUsers?: UsersCreateNestedOneWithoutListings_Listings_updated_byToUsersInput
+    Availability?: AvailabilityCreateNestedManyWithoutListingInput
+    Bookings?: BookingsCreateNestedManyWithoutListingInput
+    ListingImages?: ListingImagesCreateNestedManyWithoutListingInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
   }
 
   export type ListingsUncheckedCreateWithoutReviewsInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -17053,9 +18265,9 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Availability?: AvailabilityUncheckedCreateNestedManyWithoutListingsInput
-    Bookings?: BookingsUncheckedCreateNestedManyWithoutListingsInput
-    ListingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingsInput
+    Availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
+    Bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
+    ListingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
   }
 
   export type ListingsCreateOrConnectWithoutReviewsInput = {
@@ -17063,190 +18275,196 @@ export namespace Prisma {
     create: XOR<ListingsCreateWithoutReviewsInput, ListingsUncheckedCreateWithoutReviewsInput>
   }
 
-  export type UsersCreateWithoutReviews_Reviews_updated_byToUsersInput = {
+  export type UsersCreateWithoutUpdatedReviewsInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutReviews_Reviews_updated_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutUpdatedReviewsInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutReviews_Reviews_updated_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutUpdatedReviewsInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutReviews_Reviews_updated_byToUsersInput, UsersUncheckedCreateWithoutReviews_Reviews_updated_byToUsersInput>
+    create: XOR<UsersCreateWithoutUpdatedReviewsInput, UsersUncheckedCreateWithoutUpdatedReviewsInput>
   }
 
-  export type UsersCreateWithoutReviews_Reviews_user_idToUsersInput = {
+  export type UsersCreateWithoutUserReviewsInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutReviews_Reviews_user_idToUsersInput = {
+  export type UsersUncheckedCreateWithoutUserReviewsInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutReviews_Reviews_user_idToUsersInput = {
+  export type UsersCreateOrConnectWithoutUserReviewsInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutReviews_Reviews_user_idToUsersInput, UsersUncheckedCreateWithoutReviews_Reviews_user_idToUsersInput>
+    create: XOR<UsersCreateWithoutUserReviewsInput, UsersUncheckedCreateWithoutUserReviewsInput>
   }
 
-  export type UsersUpsertWithoutReviews_Reviews_created_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutReviews_Reviews_created_byToUsersInput, UsersUncheckedUpdateWithoutReviews_Reviews_created_byToUsersInput>
-    create: XOR<UsersCreateWithoutReviews_Reviews_created_byToUsersInput, UsersUncheckedCreateWithoutReviews_Reviews_created_byToUsersInput>
+  export type UsersUpsertWithoutCreatedReviewsInput = {
+    update: XOR<UsersUpdateWithoutCreatedReviewsInput, UsersUncheckedUpdateWithoutCreatedReviewsInput>
+    create: XOR<UsersCreateWithoutCreatedReviewsInput, UsersUncheckedCreateWithoutCreatedReviewsInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutReviews_Reviews_created_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutCreatedReviewsInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutReviews_Reviews_created_byToUsersInput, UsersUncheckedUpdateWithoutReviews_Reviews_created_byToUsersInput>
+    data: XOR<UsersUpdateWithoutCreatedReviewsInput, UsersUncheckedUpdateWithoutCreatedReviewsInput>
   }
 
-  export type UsersUpdateWithoutReviews_Reviews_created_byToUsersInput = {
+  export type UsersUpdateWithoutCreatedReviewsInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutReviews_Reviews_created_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutCreatedReviewsInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type ListingsUpsertWithoutReviewsInput = {
@@ -17261,12 +18479,10 @@ export namespace Prisma {
   }
 
   export type ListingsUpdateWithoutReviewsInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17276,21 +18492,19 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Availability?: AvailabilityUpdateManyWithoutListingsNestedInput
-    Bookings?: BookingsUpdateManyWithoutListingsNestedInput
-    ListingImages?: ListingImagesUpdateManyWithoutListingsNestedInput
-    Users_Listings_created_byToUsers?: UsersUpdateOneWithoutListings_Listings_created_byToUsersNestedInput
-    Users_Listings_updated_byToUsers?: UsersUpdateOneWithoutListings_Listings_updated_byToUsersNestedInput
+    Availability?: AvailabilityUpdateManyWithoutListingNestedInput
+    Bookings?: BookingsUpdateManyWithoutListingNestedInput
+    ListingImages?: ListingImagesUpdateManyWithoutListingNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
   }
 
   export type ListingsUncheckedUpdateWithoutReviewsInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -17302,212 +18516,218 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Availability?: AvailabilityUncheckedUpdateManyWithoutListingsNestedInput
-    Bookings?: BookingsUncheckedUpdateManyWithoutListingsNestedInput
-    ListingImages?: ListingImagesUncheckedUpdateManyWithoutListingsNestedInput
+    Availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
+    Bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
+    ListingImages?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
   }
 
-  export type UsersUpsertWithoutReviews_Reviews_updated_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutReviews_Reviews_updated_byToUsersInput, UsersUncheckedUpdateWithoutReviews_Reviews_updated_byToUsersInput>
-    create: XOR<UsersCreateWithoutReviews_Reviews_updated_byToUsersInput, UsersUncheckedCreateWithoutReviews_Reviews_updated_byToUsersInput>
+  export type UsersUpsertWithoutUpdatedReviewsInput = {
+    update: XOR<UsersUpdateWithoutUpdatedReviewsInput, UsersUncheckedUpdateWithoutUpdatedReviewsInput>
+    create: XOR<UsersCreateWithoutUpdatedReviewsInput, UsersUncheckedCreateWithoutUpdatedReviewsInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutReviews_Reviews_updated_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutUpdatedReviewsInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutReviews_Reviews_updated_byToUsersInput, UsersUncheckedUpdateWithoutReviews_Reviews_updated_byToUsersInput>
+    data: XOR<UsersUpdateWithoutUpdatedReviewsInput, UsersUncheckedUpdateWithoutUpdatedReviewsInput>
   }
 
-  export type UsersUpdateWithoutReviews_Reviews_updated_byToUsersInput = {
+  export type UsersUpdateWithoutUpdatedReviewsInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutReviews_Reviews_updated_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutUpdatedReviewsInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUpsertWithoutReviews_Reviews_user_idToUsersInput = {
-    update: XOR<UsersUpdateWithoutReviews_Reviews_user_idToUsersInput, UsersUncheckedUpdateWithoutReviews_Reviews_user_idToUsersInput>
-    create: XOR<UsersCreateWithoutReviews_Reviews_user_idToUsersInput, UsersUncheckedCreateWithoutReviews_Reviews_user_idToUsersInput>
+  export type UsersUpsertWithoutUserReviewsInput = {
+    update: XOR<UsersUpdateWithoutUserReviewsInput, UsersUncheckedUpdateWithoutUserReviewsInput>
+    create: XOR<UsersCreateWithoutUserReviewsInput, UsersUncheckedCreateWithoutUserReviewsInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutReviews_Reviews_user_idToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutUserReviewsInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutReviews_Reviews_user_idToUsersInput, UsersUncheckedUpdateWithoutReviews_Reviews_user_idToUsersInput>
+    data: XOR<UsersUpdateWithoutUserReviewsInput, UsersUncheckedUpdateWithoutUserReviewsInput>
   }
 
-  export type UsersUpdateWithoutReviews_Reviews_user_idToUsersInput = {
+  export type UsersUpdateWithoutUserReviewsInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutReviews_Reviews_user_idToUsersInput = {
+  export type UsersUncheckedUpdateWithoutUserReviewsInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersCreateWithoutUserRole_UserRole_created_byToUsersInput = {
+  export type UsersCreateWithoutCreatedUserRolesInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutUserRole_UserRole_created_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutCreatedUserRolesInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutUserRole_UserRole_created_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutCreatedUserRolesInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutUserRole_UserRole_created_byToUsersInput, UsersUncheckedCreateWithoutUserRole_UserRole_created_byToUsersInput>
+    create: XOR<UsersCreateWithoutCreatedUserRolesInput, UsersUncheckedCreateWithoutCreatedUserRolesInput>
   }
 
-  export type RolesCreateWithoutUserRoleInput = {
+  export type RolesCreateWithoutUserRolesInput = {
     name?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_Roles_created_byToUsers?: UsersCreateNestedOneWithoutRoles_Roles_created_byToUsersInput
-    Users_Roles_updated_byToUsers?: UsersCreateNestedOneWithoutRoles_Roles_updated_byToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedRolesInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedRolesInput
   }
 
-  export type RolesUncheckedCreateWithoutUserRoleInput = {
+  export type RolesUncheckedCreateWithoutUserRolesInput = {
     id?: number
     name?: string | null
     created_at?: Date | string | null
@@ -17516,217 +18736,223 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type RolesCreateOrConnectWithoutUserRoleInput = {
+  export type RolesCreateOrConnectWithoutUserRolesInput = {
     where: RolesWhereUniqueInput
-    create: XOR<RolesCreateWithoutUserRoleInput, RolesUncheckedCreateWithoutUserRoleInput>
+    create: XOR<RolesCreateWithoutUserRolesInput, RolesUncheckedCreateWithoutUserRolesInput>
   }
 
-  export type UsersCreateWithoutUserRole_UserRole_updated_byToUsersInput = {
+  export type UsersCreateWithoutUpdatedUserRolesInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutUserRole_UserRole_updated_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutUpdatedUserRolesInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutUserRole_UserRole_updated_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutUpdatedUserRolesInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutUserRole_UserRole_updated_byToUsersInput, UsersUncheckedCreateWithoutUserRole_UserRole_updated_byToUsersInput>
+    create: XOR<UsersCreateWithoutUpdatedUserRolesInput, UsersUncheckedCreateWithoutUpdatedUserRolesInput>
   }
 
-  export type UsersCreateWithoutUserRole_UserRole_user_idToUsersInput = {
+  export type UsersCreateWithoutUserRolesInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutUserRole_UserRole_user_idToUsersInput = {
+  export type UsersUncheckedCreateWithoutUserRolesInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutUserRole_UserRole_user_idToUsersInput = {
+  export type UsersCreateOrConnectWithoutUserRolesInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutUserRole_UserRole_user_idToUsersInput, UsersUncheckedCreateWithoutUserRole_UserRole_user_idToUsersInput>
+    create: XOR<UsersCreateWithoutUserRolesInput, UsersUncheckedCreateWithoutUserRolesInput>
   }
 
-  export type UsersUpsertWithoutUserRole_UserRole_created_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutUserRole_UserRole_created_byToUsersInput, UsersUncheckedUpdateWithoutUserRole_UserRole_created_byToUsersInput>
-    create: XOR<UsersCreateWithoutUserRole_UserRole_created_byToUsersInput, UsersUncheckedCreateWithoutUserRole_UserRole_created_byToUsersInput>
+  export type UsersUpsertWithoutCreatedUserRolesInput = {
+    update: XOR<UsersUpdateWithoutCreatedUserRolesInput, UsersUncheckedUpdateWithoutCreatedUserRolesInput>
+    create: XOR<UsersCreateWithoutCreatedUserRolesInput, UsersUncheckedCreateWithoutCreatedUserRolesInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutUserRole_UserRole_created_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutCreatedUserRolesInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutUserRole_UserRole_created_byToUsersInput, UsersUncheckedUpdateWithoutUserRole_UserRole_created_byToUsersInput>
+    data: XOR<UsersUpdateWithoutCreatedUserRolesInput, UsersUncheckedUpdateWithoutCreatedUserRolesInput>
   }
 
-  export type UsersUpdateWithoutUserRole_UserRole_created_byToUsersInput = {
+  export type UsersUpdateWithoutCreatedUserRolesInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutUserRole_UserRole_created_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutCreatedUserRolesInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type RolesUpsertWithoutUserRoleInput = {
-    update: XOR<RolesUpdateWithoutUserRoleInput, RolesUncheckedUpdateWithoutUserRoleInput>
-    create: XOR<RolesCreateWithoutUserRoleInput, RolesUncheckedCreateWithoutUserRoleInput>
+  export type RolesUpsertWithoutUserRolesInput = {
+    update: XOR<RolesUpdateWithoutUserRolesInput, RolesUncheckedUpdateWithoutUserRolesInput>
+    create: XOR<RolesCreateWithoutUserRolesInput, RolesUncheckedCreateWithoutUserRolesInput>
     where?: RolesWhereInput
   }
 
-  export type RolesUpdateToOneWithWhereWithoutUserRoleInput = {
+  export type RolesUpdateToOneWithWhereWithoutUserRolesInput = {
     where?: RolesWhereInput
-    data: XOR<RolesUpdateWithoutUserRoleInput, RolesUncheckedUpdateWithoutUserRoleInput>
+    data: XOR<RolesUpdateWithoutUserRolesInput, RolesUncheckedUpdateWithoutUserRolesInput>
   }
 
-  export type RolesUpdateWithoutUserRoleInput = {
+  export type RolesUpdateWithoutUserRolesInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_Roles_created_byToUsers?: UsersUpdateOneWithoutRoles_Roles_created_byToUsersNestedInput
-    Users_Roles_updated_byToUsers?: UsersUpdateOneWithoutRoles_Roles_updated_byToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedRolesNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedRolesNestedInput
   }
 
-  export type RolesUncheckedUpdateWithoutUserRoleInput = {
+  export type RolesUncheckedUpdateWithoutUserRolesInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -17735,151 +18961,155 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type UsersUpsertWithoutUserRole_UserRole_updated_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutUserRole_UserRole_updated_byToUsersInput, UsersUncheckedUpdateWithoutUserRole_UserRole_updated_byToUsersInput>
-    create: XOR<UsersCreateWithoutUserRole_UserRole_updated_byToUsersInput, UsersUncheckedCreateWithoutUserRole_UserRole_updated_byToUsersInput>
+  export type UsersUpsertWithoutUpdatedUserRolesInput = {
+    update: XOR<UsersUpdateWithoutUpdatedUserRolesInput, UsersUncheckedUpdateWithoutUpdatedUserRolesInput>
+    create: XOR<UsersCreateWithoutUpdatedUserRolesInput, UsersUncheckedCreateWithoutUpdatedUserRolesInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutUserRole_UserRole_updated_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutUpdatedUserRolesInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutUserRole_UserRole_updated_byToUsersInput, UsersUncheckedUpdateWithoutUserRole_UserRole_updated_byToUsersInput>
+    data: XOR<UsersUpdateWithoutUpdatedUserRolesInput, UsersUncheckedUpdateWithoutUpdatedUserRolesInput>
   }
 
-  export type UsersUpdateWithoutUserRole_UserRole_updated_byToUsersInput = {
+  export type UsersUpdateWithoutUpdatedUserRolesInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutUserRole_UserRole_updated_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutUpdatedUserRolesInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUpsertWithoutUserRole_UserRole_user_idToUsersInput = {
-    update: XOR<UsersUpdateWithoutUserRole_UserRole_user_idToUsersInput, UsersUncheckedUpdateWithoutUserRole_UserRole_user_idToUsersInput>
-    create: XOR<UsersCreateWithoutUserRole_UserRole_user_idToUsersInput, UsersUncheckedCreateWithoutUserRole_UserRole_user_idToUsersInput>
+  export type UsersUpsertWithoutUserRolesInput = {
+    update: XOR<UsersUpdateWithoutUserRolesInput, UsersUncheckedUpdateWithoutUserRolesInput>
+    create: XOR<UsersCreateWithoutUserRolesInput, UsersUncheckedCreateWithoutUserRolesInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutUserRole_UserRole_user_idToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutUserRolesInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutUserRole_UserRole_user_idToUsersInput, UsersUncheckedUpdateWithoutUserRole_UserRole_user_idToUsersInput>
+    data: XOR<UsersUpdateWithoutUserRolesInput, UsersUncheckedUpdateWithoutUserRolesInput>
   }
 
-  export type UsersUpdateWithoutUserRole_UserRole_user_idToUsersInput = {
+  export type UsersUpdateWithoutUserRolesInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutUserRole_UserRole_user_idToUsersInput = {
+  export type UsersUncheckedUpdateWithoutUserRolesInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type BookingsCreateWithoutUsers_Bookings_created_byToUsersInput = {
+  export type BookingsCreateWithoutCreatedByUserInput = {
     start_date?: Date | string | null
     end_date?: Date | string | null
     status?: $Enums.booking_status | null
     booking_date?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    listings?: ListingsCreateNestedOneWithoutBookingsInput
-    Users_Bookings_updated_byToUsers?: UsersCreateNestedOneWithoutBookings_Bookings_updated_byToUsersInput
-    Users_Bookings_user_idToUsers?: UsersCreateNestedOneWithoutBookings_Bookings_user_idToUsersInput
+    listing?: ListingsCreateNestedOneWithoutBookingsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedBookingsInput
+    user?: UsersCreateNestedOneWithoutUserBookingsInput
   }
 
-  export type BookingsUncheckedCreateWithoutUsers_Bookings_created_byToUsersInput = {
+  export type BookingsUncheckedCreateWithoutCreatedByUserInput = {
     id?: number
     start_date?: Date | string | null
     end_date?: Date | string | null
@@ -17892,29 +19122,29 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type BookingsCreateOrConnectWithoutUsers_Bookings_created_byToUsersInput = {
+  export type BookingsCreateOrConnectWithoutCreatedByUserInput = {
     where: BookingsWhereUniqueInput
-    create: XOR<BookingsCreateWithoutUsers_Bookings_created_byToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_created_byToUsersInput>
+    create: XOR<BookingsCreateWithoutCreatedByUserInput, BookingsUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type BookingsCreateManyUsers_Bookings_created_byToUsersInputEnvelope = {
-    data: BookingsCreateManyUsers_Bookings_created_byToUsersInput | BookingsCreateManyUsers_Bookings_created_byToUsersInput[]
+  export type BookingsCreateManyCreatedByUserInputEnvelope = {
+    data: BookingsCreateManyCreatedByUserInput | BookingsCreateManyCreatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type BookingsCreateWithoutUsers_Bookings_updated_byToUsersInput = {
+  export type BookingsCreateWithoutUpdatedByUserInput = {
     start_date?: Date | string | null
     end_date?: Date | string | null
     status?: $Enums.booking_status | null
     booking_date?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_Bookings_created_byToUsers?: UsersCreateNestedOneWithoutBookings_Bookings_created_byToUsersInput
-    listings?: ListingsCreateNestedOneWithoutBookingsInput
-    Users_Bookings_user_idToUsers?: UsersCreateNestedOneWithoutBookings_Bookings_user_idToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedBookingsInput
+    listing?: ListingsCreateNestedOneWithoutBookingsInput
+    user?: UsersCreateNestedOneWithoutUserBookingsInput
   }
 
-  export type BookingsUncheckedCreateWithoutUsers_Bookings_updated_byToUsersInput = {
+  export type BookingsUncheckedCreateWithoutUpdatedByUserInput = {
     id?: number
     start_date?: Date | string | null
     end_date?: Date | string | null
@@ -17927,29 +19157,29 @@ export namespace Prisma {
     updated_at?: Date | string | null
   }
 
-  export type BookingsCreateOrConnectWithoutUsers_Bookings_updated_byToUsersInput = {
+  export type BookingsCreateOrConnectWithoutUpdatedByUserInput = {
     where: BookingsWhereUniqueInput
-    create: XOR<BookingsCreateWithoutUsers_Bookings_updated_byToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_updated_byToUsersInput>
+    create: XOR<BookingsCreateWithoutUpdatedByUserInput, BookingsUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type BookingsCreateManyUsers_Bookings_updated_byToUsersInputEnvelope = {
-    data: BookingsCreateManyUsers_Bookings_updated_byToUsersInput | BookingsCreateManyUsers_Bookings_updated_byToUsersInput[]
+  export type BookingsCreateManyUpdatedByUserInputEnvelope = {
+    data: BookingsCreateManyUpdatedByUserInput | BookingsCreateManyUpdatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type BookingsCreateWithoutUsers_Bookings_user_idToUsersInput = {
+  export type BookingsCreateWithoutUserInput = {
     start_date?: Date | string | null
     end_date?: Date | string | null
     status?: $Enums.booking_status | null
     booking_date?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_Bookings_created_byToUsers?: UsersCreateNestedOneWithoutBookings_Bookings_created_byToUsersInput
-    listings?: ListingsCreateNestedOneWithoutBookingsInput
-    Users_Bookings_updated_byToUsers?: UsersCreateNestedOneWithoutBookings_Bookings_updated_byToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedBookingsInput
+    listing?: ListingsCreateNestedOneWithoutBookingsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedBookingsInput
   }
 
-  export type BookingsUncheckedCreateWithoutUsers_Bookings_user_idToUsersInput = {
+  export type BookingsUncheckedCreateWithoutUserInput = {
     id?: number
     start_date?: Date | string | null
     end_date?: Date | string | null
@@ -17962,89 +19192,83 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type BookingsCreateOrConnectWithoutUsers_Bookings_user_idToUsersInput = {
+  export type BookingsCreateOrConnectWithoutUserInput = {
     where: BookingsWhereUniqueInput
-    create: XOR<BookingsCreateWithoutUsers_Bookings_user_idToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_user_idToUsersInput>
+    create: XOR<BookingsCreateWithoutUserInput, BookingsUncheckedCreateWithoutUserInput>
   }
 
-  export type BookingsCreateManyUsers_Bookings_user_idToUsersInputEnvelope = {
-    data: BookingsCreateManyUsers_Bookings_user_idToUsersInput | BookingsCreateManyUsers_Bookings_user_idToUsersInput[]
+  export type BookingsCreateManyUserInputEnvelope = {
+    data: BookingsCreateManyUserInput | BookingsCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type ListingImagesCreateWithoutUsers_ListingImages_created_byToUsersInput = {
+  export type ListingImagesCreateWithoutCreatedByUserInput = {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Listings?: ListingsCreateNestedOneWithoutListingImagesInput
-    Users_ListingImages_updated_byToUsers?: UsersCreateNestedOneWithoutListingImages_ListingImages_updated_byToUsersInput
+    listing?: ListingsCreateNestedOneWithoutListingImagesInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingImagesInput
   }
 
-  export type ListingImagesUncheckedCreateWithoutUsers_ListingImages_created_byToUsersInput = {
+  export type ListingImagesUncheckedCreateWithoutCreatedByUserInput = {
     id?: number
     listing_id?: number | null
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     updated_by?: number | null
   }
 
-  export type ListingImagesCreateOrConnectWithoutUsers_ListingImages_created_byToUsersInput = {
+  export type ListingImagesCreateOrConnectWithoutCreatedByUserInput = {
     where: ListingImagesWhereUniqueInput
-    create: XOR<ListingImagesCreateWithoutUsers_ListingImages_created_byToUsersInput, ListingImagesUncheckedCreateWithoutUsers_ListingImages_created_byToUsersInput>
+    create: XOR<ListingImagesCreateWithoutCreatedByUserInput, ListingImagesUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type ListingImagesCreateManyUsers_ListingImages_created_byToUsersInputEnvelope = {
-    data: ListingImagesCreateManyUsers_ListingImages_created_byToUsersInput | ListingImagesCreateManyUsers_ListingImages_created_byToUsersInput[]
+  export type ListingImagesCreateManyCreatedByUserInputEnvelope = {
+    data: ListingImagesCreateManyCreatedByUserInput | ListingImagesCreateManyCreatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type ListingImagesCreateWithoutUsers_ListingImages_updated_byToUsersInput = {
+  export type ListingImagesCreateWithoutUpdatedByUserInput = {
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_ListingImages_created_byToUsers?: UsersCreateNestedOneWithoutListingImages_ListingImages_created_byToUsersInput
-    Listings?: ListingsCreateNestedOneWithoutListingImagesInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedListingImagesInput
+    listing?: ListingsCreateNestedOneWithoutListingImagesInput
   }
 
-  export type ListingImagesUncheckedCreateWithoutUsers_ListingImages_updated_byToUsersInput = {
+  export type ListingImagesUncheckedCreateWithoutUpdatedByUserInput = {
     id?: number
     listing_id?: number | null
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
   }
 
-  export type ListingImagesCreateOrConnectWithoutUsers_ListingImages_updated_byToUsersInput = {
+  export type ListingImagesCreateOrConnectWithoutUpdatedByUserInput = {
     where: ListingImagesWhereUniqueInput
-    create: XOR<ListingImagesCreateWithoutUsers_ListingImages_updated_byToUsersInput, ListingImagesUncheckedCreateWithoutUsers_ListingImages_updated_byToUsersInput>
+    create: XOR<ListingImagesCreateWithoutUpdatedByUserInput, ListingImagesUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type ListingImagesCreateManyUsers_ListingImages_updated_byToUsersInputEnvelope = {
-    data: ListingImagesCreateManyUsers_ListingImages_updated_byToUsersInput | ListingImagesCreateManyUsers_ListingImages_updated_byToUsersInput[]
+  export type ListingImagesCreateManyUpdatedByUserInputEnvelope = {
+    data: ListingImagesCreateManyUpdatedByUserInput | ListingImagesCreateManyUpdatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type ListingsCreateWithoutUsers_Listings_created_byToUsersInput = {
-    user_id?: number | null
-    title?: string | null
+  export type ListingsCreateWithoutCreatedByUserInput = {
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -18054,21 +19278,19 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Availability?: AvailabilityCreateNestedManyWithoutListingsInput
-    Bookings?: BookingsCreateNestedManyWithoutListingsInput
-    ListingImages?: ListingImagesCreateNestedManyWithoutListingsInput
-    Users_Listings_updated_byToUsers?: UsersCreateNestedOneWithoutListings_Listings_updated_byToUsersInput
-    Reviews?: ReviewsCreateNestedManyWithoutListingsInput
+    Availability?: AvailabilityCreateNestedManyWithoutListingInput
+    Bookings?: BookingsCreateNestedManyWithoutListingInput
+    ListingImages?: ListingImagesCreateNestedManyWithoutListingInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedListingsInput
+    Reviews?: ReviewsCreateNestedManyWithoutListingInput
   }
 
-  export type ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput = {
+  export type ListingsUncheckedCreateWithoutCreatedByUserInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -18079,29 +19301,27 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Availability?: AvailabilityUncheckedCreateNestedManyWithoutListingsInput
-    Bookings?: BookingsUncheckedCreateNestedManyWithoutListingsInput
-    ListingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingsInput
-    Reviews?: ReviewsUncheckedCreateNestedManyWithoutListingsInput
+    Availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
+    Bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
+    ListingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
+    Reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
-  export type ListingsCreateOrConnectWithoutUsers_Listings_created_byToUsersInput = {
+  export type ListingsCreateOrConnectWithoutCreatedByUserInput = {
     where: ListingsWhereUniqueInput
-    create: XOR<ListingsCreateWithoutUsers_Listings_created_byToUsersInput, ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput>
+    create: XOR<ListingsCreateWithoutCreatedByUserInput, ListingsUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type ListingsCreateManyUsers_Listings_created_byToUsersInputEnvelope = {
-    data: ListingsCreateManyUsers_Listings_created_byToUsersInput | ListingsCreateManyUsers_Listings_created_byToUsersInput[]
+  export type ListingsCreateManyCreatedByUserInputEnvelope = {
+    data: ListingsCreateManyCreatedByUserInput | ListingsCreateManyCreatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type ListingsCreateWithoutUsers_Listings_updated_byToUsersInput = {
-    user_id?: number | null
-    title?: string | null
+  export type ListingsCreateWithoutUpdatedByUserInput = {
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -18111,21 +19331,19 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Availability?: AvailabilityCreateNestedManyWithoutListingsInput
-    Bookings?: BookingsCreateNestedManyWithoutListingsInput
-    ListingImages?: ListingImagesCreateNestedManyWithoutListingsInput
-    Users_Listings_created_byToUsers?: UsersCreateNestedOneWithoutListings_Listings_created_byToUsersInput
-    Reviews?: ReviewsCreateNestedManyWithoutListingsInput
+    Availability?: AvailabilityCreateNestedManyWithoutListingInput
+    Bookings?: BookingsCreateNestedManyWithoutListingInput
+    ListingImages?: ListingImagesCreateNestedManyWithoutListingInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedListingsInput
+    Reviews?: ReviewsCreateNestedManyWithoutListingInput
   }
 
-  export type ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput = {
+  export type ListingsUncheckedCreateWithoutUpdatedByUserInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -18136,33 +19354,33 @@ export namespace Prisma {
     property_type?: $Enums.property_type | null
     area?: Decimal | DecimalJsLike | number | string | null
     capacity?: number | null
-    Availability?: AvailabilityUncheckedCreateNestedManyWithoutListingsInput
-    Bookings?: BookingsUncheckedCreateNestedManyWithoutListingsInput
-    ListingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingsInput
-    Reviews?: ReviewsUncheckedCreateNestedManyWithoutListingsInput
+    Availability?: AvailabilityUncheckedCreateNestedManyWithoutListingInput
+    Bookings?: BookingsUncheckedCreateNestedManyWithoutListingInput
+    ListingImages?: ListingImagesUncheckedCreateNestedManyWithoutListingInput
+    Reviews?: ReviewsUncheckedCreateNestedManyWithoutListingInput
   }
 
-  export type ListingsCreateOrConnectWithoutUsers_Listings_updated_byToUsersInput = {
+  export type ListingsCreateOrConnectWithoutUpdatedByUserInput = {
     where: ListingsWhereUniqueInput
-    create: XOR<ListingsCreateWithoutUsers_Listings_updated_byToUsersInput, ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput>
+    create: XOR<ListingsCreateWithoutUpdatedByUserInput, ListingsUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type ListingsCreateManyUsers_Listings_updated_byToUsersInputEnvelope = {
-    data: ListingsCreateManyUsers_Listings_updated_byToUsersInput | ListingsCreateManyUsers_Listings_updated_byToUsersInput[]
+  export type ListingsCreateManyUpdatedByUserInputEnvelope = {
+    data: ListingsCreateManyUpdatedByUserInput | ListingsCreateManyUpdatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type ReviewsCreateWithoutUsers_Reviews_created_byToUsersInput = {
+  export type ReviewsCreateWithoutCreatedByUserInput = {
     content?: string | null
     rating?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Listings?: ListingsCreateNestedOneWithoutReviewsInput
-    Users_Reviews_updated_byToUsers?: UsersCreateNestedOneWithoutReviews_Reviews_updated_byToUsersInput
-    Users_Reviews_user_idToUsers?: UsersCreateNestedOneWithoutReviews_Reviews_user_idToUsersInput
+    listing?: ListingsCreateNestedOneWithoutReviewsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedReviewsInput
+    user?: UsersCreateNestedOneWithoutUserReviewsInput
   }
 
-  export type ReviewsUncheckedCreateWithoutUsers_Reviews_created_byToUsersInput = {
+  export type ReviewsUncheckedCreateWithoutCreatedByUserInput = {
     id?: number
     content?: string | null
     rating?: number | null
@@ -18173,27 +19391,27 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type ReviewsCreateOrConnectWithoutUsers_Reviews_created_byToUsersInput = {
+  export type ReviewsCreateOrConnectWithoutCreatedByUserInput = {
     where: ReviewsWhereUniqueInput
-    create: XOR<ReviewsCreateWithoutUsers_Reviews_created_byToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_created_byToUsersInput>
+    create: XOR<ReviewsCreateWithoutCreatedByUserInput, ReviewsUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type ReviewsCreateManyUsers_Reviews_created_byToUsersInputEnvelope = {
-    data: ReviewsCreateManyUsers_Reviews_created_byToUsersInput | ReviewsCreateManyUsers_Reviews_created_byToUsersInput[]
+  export type ReviewsCreateManyCreatedByUserInputEnvelope = {
+    data: ReviewsCreateManyCreatedByUserInput | ReviewsCreateManyCreatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type ReviewsCreateWithoutUsers_Reviews_updated_byToUsersInput = {
+  export type ReviewsCreateWithoutUpdatedByUserInput = {
     content?: string | null
     rating?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_Reviews_created_byToUsers?: UsersCreateNestedOneWithoutReviews_Reviews_created_byToUsersInput
-    Listings?: ListingsCreateNestedOneWithoutReviewsInput
-    Users_Reviews_user_idToUsers?: UsersCreateNestedOneWithoutReviews_Reviews_user_idToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedReviewsInput
+    listing?: ListingsCreateNestedOneWithoutReviewsInput
+    user?: UsersCreateNestedOneWithoutUserReviewsInput
   }
 
-  export type ReviewsUncheckedCreateWithoutUsers_Reviews_updated_byToUsersInput = {
+  export type ReviewsUncheckedCreateWithoutUpdatedByUserInput = {
     id?: number
     content?: string | null
     rating?: number | null
@@ -18204,27 +19422,27 @@ export namespace Prisma {
     updated_at?: Date | string | null
   }
 
-  export type ReviewsCreateOrConnectWithoutUsers_Reviews_updated_byToUsersInput = {
+  export type ReviewsCreateOrConnectWithoutUpdatedByUserInput = {
     where: ReviewsWhereUniqueInput
-    create: XOR<ReviewsCreateWithoutUsers_Reviews_updated_byToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_updated_byToUsersInput>
+    create: XOR<ReviewsCreateWithoutUpdatedByUserInput, ReviewsUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type ReviewsCreateManyUsers_Reviews_updated_byToUsersInputEnvelope = {
-    data: ReviewsCreateManyUsers_Reviews_updated_byToUsersInput | ReviewsCreateManyUsers_Reviews_updated_byToUsersInput[]
+  export type ReviewsCreateManyUpdatedByUserInputEnvelope = {
+    data: ReviewsCreateManyUpdatedByUserInput | ReviewsCreateManyUpdatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type ReviewsCreateWithoutUsers_Reviews_user_idToUsersInput = {
+  export type ReviewsCreateWithoutUserInput = {
     content?: string | null
     rating?: number | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_Reviews_created_byToUsers?: UsersCreateNestedOneWithoutReviews_Reviews_created_byToUsersInput
-    Listings?: ListingsCreateNestedOneWithoutReviewsInput
-    Users_Reviews_updated_byToUsers?: UsersCreateNestedOneWithoutReviews_Reviews_updated_byToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedReviewsInput
+    listing?: ListingsCreateNestedOneWithoutReviewsInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedReviewsInput
   }
 
-  export type ReviewsUncheckedCreateWithoutUsers_Reviews_user_idToUsersInput = {
+  export type ReviewsUncheckedCreateWithoutUserInput = {
     id?: number
     content?: string | null
     rating?: number | null
@@ -18235,79 +19453,79 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type ReviewsCreateOrConnectWithoutUsers_Reviews_user_idToUsersInput = {
+  export type ReviewsCreateOrConnectWithoutUserInput = {
     where: ReviewsWhereUniqueInput
-    create: XOR<ReviewsCreateWithoutUsers_Reviews_user_idToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_user_idToUsersInput>
+    create: XOR<ReviewsCreateWithoutUserInput, ReviewsUncheckedCreateWithoutUserInput>
   }
 
-  export type ReviewsCreateManyUsers_Reviews_user_idToUsersInputEnvelope = {
-    data: ReviewsCreateManyUsers_Reviews_user_idToUsersInput | ReviewsCreateManyUsers_Reviews_user_idToUsersInput[]
+  export type ReviewsCreateManyUserInputEnvelope = {
+    data: ReviewsCreateManyUserInput | ReviewsCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type RolesCreateWithoutUsers_Roles_created_byToUsersInput = {
+  export type RolesCreateWithoutCreatedByUserInput = {
     name?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_Roles_updated_byToUsers?: UsersCreateNestedOneWithoutRoles_Roles_updated_byToUsersInput
-    UserRole?: UserRoleCreateNestedManyWithoutRolesInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedRolesInput
+    userRoles?: UserRoleCreateNestedManyWithoutRoleInput
   }
 
-  export type RolesUncheckedCreateWithoutUsers_Roles_created_byToUsersInput = {
+  export type RolesUncheckedCreateWithoutCreatedByUserInput = {
     id?: number
     name?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    UserRole?: UserRoleUncheckedCreateNestedManyWithoutRolesInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutRoleInput
   }
 
-  export type RolesCreateOrConnectWithoutUsers_Roles_created_byToUsersInput = {
+  export type RolesCreateOrConnectWithoutCreatedByUserInput = {
     where: RolesWhereUniqueInput
-    create: XOR<RolesCreateWithoutUsers_Roles_created_byToUsersInput, RolesUncheckedCreateWithoutUsers_Roles_created_byToUsersInput>
+    create: XOR<RolesCreateWithoutCreatedByUserInput, RolesUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type RolesCreateManyUsers_Roles_created_byToUsersInputEnvelope = {
-    data: RolesCreateManyUsers_Roles_created_byToUsersInput | RolesCreateManyUsers_Roles_created_byToUsersInput[]
+  export type RolesCreateManyCreatedByUserInputEnvelope = {
+    data: RolesCreateManyCreatedByUserInput | RolesCreateManyCreatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type RolesCreateWithoutUsers_Roles_updated_byToUsersInput = {
+  export type RolesCreateWithoutUpdatedByUserInput = {
     name?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Users_Roles_created_byToUsers?: UsersCreateNestedOneWithoutRoles_Roles_created_byToUsersInput
-    UserRole?: UserRoleCreateNestedManyWithoutRolesInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedRolesInput
+    userRoles?: UserRoleCreateNestedManyWithoutRoleInput
   }
 
-  export type RolesUncheckedCreateWithoutUsers_Roles_updated_byToUsersInput = {
+  export type RolesUncheckedCreateWithoutUpdatedByUserInput = {
     id?: number
     name?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
-    UserRole?: UserRoleUncheckedCreateNestedManyWithoutRolesInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutRoleInput
   }
 
-  export type RolesCreateOrConnectWithoutUsers_Roles_updated_byToUsersInput = {
+  export type RolesCreateOrConnectWithoutUpdatedByUserInput = {
     where: RolesWhereUniqueInput
-    create: XOR<RolesCreateWithoutUsers_Roles_updated_byToUsersInput, RolesUncheckedCreateWithoutUsers_Roles_updated_byToUsersInput>
+    create: XOR<RolesCreateWithoutUpdatedByUserInput, RolesUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type RolesCreateManyUsers_Roles_updated_byToUsersInputEnvelope = {
-    data: RolesCreateManyUsers_Roles_updated_byToUsersInput | RolesCreateManyUsers_Roles_updated_byToUsersInput[]
+  export type RolesCreateManyUpdatedByUserInputEnvelope = {
+    data: RolesCreateManyUpdatedByUserInput | RolesCreateManyUpdatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type UserRoleCreateWithoutUsers_UserRole_created_byToUsersInput = {
+  export type UserRoleCreateWithoutCreatedByUserInput = {
     date_creation?: Date | string | null
     updated_at?: Date | string | null
-    Roles: RolesCreateNestedOneWithoutUserRoleInput
-    Users_UserRole_updated_byToUsers?: UsersCreateNestedOneWithoutUserRole_UserRole_updated_byToUsersInput
-    Users_UserRole_user_idToUsers: UsersCreateNestedOneWithoutUserRole_UserRole_user_idToUsersInput
+    role: RolesCreateNestedOneWithoutUserRolesInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUserRolesInput
+    user: UsersCreateNestedOneWithoutUserRolesInput
   }
 
-  export type UserRoleUncheckedCreateWithoutUsers_UserRole_created_byToUsersInput = {
+  export type UserRoleUncheckedCreateWithoutCreatedByUserInput = {
     user_id: number
     role_id: number
     date_creation?: Date | string | null
@@ -18315,25 +19533,25 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type UserRoleCreateOrConnectWithoutUsers_UserRole_created_byToUsersInput = {
+  export type UserRoleCreateOrConnectWithoutCreatedByUserInput = {
     where: UserRoleWhereUniqueInput
-    create: XOR<UserRoleCreateWithoutUsers_UserRole_created_byToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_created_byToUsersInput>
+    create: XOR<UserRoleCreateWithoutCreatedByUserInput, UserRoleUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type UserRoleCreateManyUsers_UserRole_created_byToUsersInputEnvelope = {
-    data: UserRoleCreateManyUsers_UserRole_created_byToUsersInput | UserRoleCreateManyUsers_UserRole_created_byToUsersInput[]
+  export type UserRoleCreateManyCreatedByUserInputEnvelope = {
+    data: UserRoleCreateManyCreatedByUserInput | UserRoleCreateManyCreatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type UserRoleCreateWithoutUsers_UserRole_updated_byToUsersInput = {
+  export type UserRoleCreateWithoutUpdatedByUserInput = {
     date_creation?: Date | string | null
     updated_at?: Date | string | null
-    Users_UserRole_created_byToUsers?: UsersCreateNestedOneWithoutUserRole_UserRole_created_byToUsersInput
-    Roles: RolesCreateNestedOneWithoutUserRoleInput
-    Users_UserRole_user_idToUsers: UsersCreateNestedOneWithoutUserRole_UserRole_user_idToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUserRolesInput
+    role: RolesCreateNestedOneWithoutUserRolesInput
+    user: UsersCreateNestedOneWithoutUserRolesInput
   }
 
-  export type UserRoleUncheckedCreateWithoutUsers_UserRole_updated_byToUsersInput = {
+  export type UserRoleUncheckedCreateWithoutUpdatedByUserInput = {
     user_id: number
     role_id: number
     date_creation?: Date | string | null
@@ -18341,25 +19559,25 @@ export namespace Prisma {
     updated_at?: Date | string | null
   }
 
-  export type UserRoleCreateOrConnectWithoutUsers_UserRole_updated_byToUsersInput = {
+  export type UserRoleCreateOrConnectWithoutUpdatedByUserInput = {
     where: UserRoleWhereUniqueInput
-    create: XOR<UserRoleCreateWithoutUsers_UserRole_updated_byToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_updated_byToUsersInput>
+    create: XOR<UserRoleCreateWithoutUpdatedByUserInput, UserRoleUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type UserRoleCreateManyUsers_UserRole_updated_byToUsersInputEnvelope = {
-    data: UserRoleCreateManyUsers_UserRole_updated_byToUsersInput | UserRoleCreateManyUsers_UserRole_updated_byToUsersInput[]
+  export type UserRoleCreateManyUpdatedByUserInputEnvelope = {
+    data: UserRoleCreateManyUpdatedByUserInput | UserRoleCreateManyUpdatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type UserRoleCreateWithoutUsers_UserRole_user_idToUsersInput = {
+  export type UserRoleCreateWithoutUserInput = {
     date_creation?: Date | string | null
     updated_at?: Date | string | null
-    Users_UserRole_created_byToUsers?: UsersCreateNestedOneWithoutUserRole_UserRole_created_byToUsersInput
-    Roles: RolesCreateNestedOneWithoutUserRoleInput
-    Users_UserRole_updated_byToUsers?: UsersCreateNestedOneWithoutUserRole_UserRole_updated_byToUsersInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUserRolesInput
+    role: RolesCreateNestedOneWithoutUserRolesInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUserRolesInput
   }
 
-  export type UserRoleUncheckedCreateWithoutUsers_UserRole_user_idToUsersInput = {
+  export type UserRoleUncheckedCreateWithoutUserInput = {
     role_id: number
     date_creation?: Date | string | null
     created_by?: number | null
@@ -18367,360 +19585,389 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type UserRoleCreateOrConnectWithoutUsers_UserRole_user_idToUsersInput = {
+  export type UserRoleCreateOrConnectWithoutUserInput = {
     where: UserRoleWhereUniqueInput
-    create: XOR<UserRoleCreateWithoutUsers_UserRole_user_idToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_user_idToUsersInput>
+    create: XOR<UserRoleCreateWithoutUserInput, UserRoleUncheckedCreateWithoutUserInput>
   }
 
-  export type UserRoleCreateManyUsers_UserRole_user_idToUsersInputEnvelope = {
-    data: UserRoleCreateManyUsers_UserRole_user_idToUsersInput | UserRoleCreateManyUsers_UserRole_user_idToUsersInput[]
+  export type UserRoleCreateManyUserInputEnvelope = {
+    data: UserRoleCreateManyUserInput | UserRoleCreateManyUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type UsersCreateWithoutOther_Users_Users_created_byToUsersInput = {
+  export type UsersCreateWithoutCreatedUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutOther_Users_Users_created_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutCreatedUsersInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutOther_Users_Users_created_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutCreatedUsersInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutOther_Users_Users_created_byToUsersInput, UsersUncheckedCreateWithoutOther_Users_Users_created_byToUsersInput>
+    create: XOR<UsersCreateWithoutCreatedUsersInput, UsersUncheckedCreateWithoutCreatedUsersInput>
   }
 
-  export type UsersCreateWithoutUsers_Users_created_byToUsersInput = {
+  export type UsersCreateWithoutCreatedByUserInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutUsers_Users_created_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutCreatedByUserInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutUsers_Users_created_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutCreatedByUserInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutUsers_Users_created_byToUsersInput, UsersUncheckedCreateWithoutUsers_Users_created_byToUsersInput>
+    create: XOR<UsersCreateWithoutCreatedByUserInput, UsersUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type UsersCreateManyUsers_Users_created_byToUsersInputEnvelope = {
-    data: UsersCreateManyUsers_Users_created_byToUsersInput | UsersCreateManyUsers_Users_created_byToUsersInput[]
+  export type UsersCreateManyCreatedByUserInputEnvelope = {
+    data: UsersCreateManyCreatedByUserInput | UsersCreateManyCreatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type UsersCreateWithoutOther_Users_Users_updated_byToUsersInput = {
+  export type UsersCreateWithoutUpdatedUsersInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    Users_Users_updated_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutOther_Users_Users_updated_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutUpdatedUsersInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutOther_Users_Users_updated_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutUpdatedUsersInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutOther_Users_Users_updated_byToUsersInput, UsersUncheckedCreateWithoutOther_Users_Users_updated_byToUsersInput>
+    create: XOR<UsersCreateWithoutUpdatedUsersInput, UsersUncheckedCreateWithoutUpdatedUsersInput>
   }
 
-  export type UsersCreateWithoutUsers_Users_updated_byToUsersInput = {
+  export type UsersCreateWithoutUpdatedByUserInput = {
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    Users_Users_created_byToUsers?: UsersCreateNestedOneWithoutOther_Users_Users_created_byToUsersInput
-    other_Users_Users_created_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenCreateNestedManyWithoutUserInput
   }
 
-  export type UsersUncheckedCreateWithoutUsers_Users_updated_byToUsersInput = {
+  export type UsersUncheckedCreateWithoutUpdatedByUserInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_created_byToUsersInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_updated_byToUsersInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedCreateNestedManyWithoutUsers_Bookings_user_idToUsersInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_created_byToUsersInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedCreateNestedManyWithoutUsers_ListingImages_updated_byToUsersInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_created_byToUsersInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedCreateNestedManyWithoutUsers_Listings_updated_byToUsersInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_created_byToUsersInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_updated_byToUsersInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedCreateNestedManyWithoutUsers_Reviews_user_idToUsersInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_created_byToUsersInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedCreateNestedManyWithoutUsers_Roles_updated_byToUsersInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_created_byToUsersInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_updated_byToUsersInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedCreateNestedManyWithoutUsers_UserRole_user_idToUsersInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_created_byToUsersInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedCreateNestedManyWithoutUsers_Users_updated_byToUsersInput
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    RefreshToken?: RefreshTokenUncheckedCreateNestedManyWithoutUserInput
   }
 
-  export type UsersCreateOrConnectWithoutUsers_Users_updated_byToUsersInput = {
+  export type UsersCreateOrConnectWithoutUpdatedByUserInput = {
     where: UsersWhereUniqueInput
-    create: XOR<UsersCreateWithoutUsers_Users_updated_byToUsersInput, UsersUncheckedCreateWithoutUsers_Users_updated_byToUsersInput>
+    create: XOR<UsersCreateWithoutUpdatedByUserInput, UsersUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type UsersCreateManyUsers_Users_updated_byToUsersInputEnvelope = {
-    data: UsersCreateManyUsers_Users_updated_byToUsersInput | UsersCreateManyUsers_Users_updated_byToUsersInput[]
+  export type UsersCreateManyUpdatedByUserInputEnvelope = {
+    data: UsersCreateManyUpdatedByUserInput | UsersCreateManyUpdatedByUserInput[]
     skipDuplicates?: boolean
   }
 
-  export type BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_created_byToUsersInput = {
-    where: BookingsWhereUniqueInput
-    update: XOR<BookingsUpdateWithoutUsers_Bookings_created_byToUsersInput, BookingsUncheckedUpdateWithoutUsers_Bookings_created_byToUsersInput>
-    create: XOR<BookingsCreateWithoutUsers_Bookings_created_byToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_created_byToUsersInput>
+  export type RefreshTokenCreateWithoutUserInput = {
+    token: string
+    createdAt?: Date | string
   }
 
-  export type BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_created_byToUsersInput = {
-    where: BookingsWhereUniqueInput
-    data: XOR<BookingsUpdateWithoutUsers_Bookings_created_byToUsersInput, BookingsUncheckedUpdateWithoutUsers_Bookings_created_byToUsersInput>
+  export type RefreshTokenUncheckedCreateWithoutUserInput = {
+    id?: number
+    token: string
+    createdAt?: Date | string
   }
 
-  export type BookingsUpdateManyWithWhereWithoutUsers_Bookings_created_byToUsersInput = {
+  export type RefreshTokenCreateOrConnectWithoutUserInput = {
+    where: RefreshTokenWhereUniqueInput
+    create: XOR<RefreshTokenCreateWithoutUserInput, RefreshTokenUncheckedCreateWithoutUserInput>
+  }
+
+  export type RefreshTokenCreateManyUserInputEnvelope = {
+    data: RefreshTokenCreateManyUserInput | RefreshTokenCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BookingsUpsertWithWhereUniqueWithoutCreatedByUserInput = {
+    where: BookingsWhereUniqueInput
+    update: XOR<BookingsUpdateWithoutCreatedByUserInput, BookingsUncheckedUpdateWithoutCreatedByUserInput>
+    create: XOR<BookingsCreateWithoutCreatedByUserInput, BookingsUncheckedCreateWithoutCreatedByUserInput>
+  }
+
+  export type BookingsUpdateWithWhereUniqueWithoutCreatedByUserInput = {
+    where: BookingsWhereUniqueInput
+    data: XOR<BookingsUpdateWithoutCreatedByUserInput, BookingsUncheckedUpdateWithoutCreatedByUserInput>
+  }
+
+  export type BookingsUpdateManyWithWhereWithoutCreatedByUserInput = {
     where: BookingsScalarWhereInput
-    data: XOR<BookingsUpdateManyMutationInput, BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersInput>
+    data: XOR<BookingsUpdateManyMutationInput, BookingsUncheckedUpdateManyWithoutCreatedByUserInput>
   }
 
-  export type BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_updated_byToUsersInput = {
+  export type BookingsUpsertWithWhereUniqueWithoutUpdatedByUserInput = {
     where: BookingsWhereUniqueInput
-    update: XOR<BookingsUpdateWithoutUsers_Bookings_updated_byToUsersInput, BookingsUncheckedUpdateWithoutUsers_Bookings_updated_byToUsersInput>
-    create: XOR<BookingsCreateWithoutUsers_Bookings_updated_byToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_updated_byToUsersInput>
+    update: XOR<BookingsUpdateWithoutUpdatedByUserInput, BookingsUncheckedUpdateWithoutUpdatedByUserInput>
+    create: XOR<BookingsCreateWithoutUpdatedByUserInput, BookingsUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_updated_byToUsersInput = {
+  export type BookingsUpdateWithWhereUniqueWithoutUpdatedByUserInput = {
     where: BookingsWhereUniqueInput
-    data: XOR<BookingsUpdateWithoutUsers_Bookings_updated_byToUsersInput, BookingsUncheckedUpdateWithoutUsers_Bookings_updated_byToUsersInput>
+    data: XOR<BookingsUpdateWithoutUpdatedByUserInput, BookingsUncheckedUpdateWithoutUpdatedByUserInput>
   }
 
-  export type BookingsUpdateManyWithWhereWithoutUsers_Bookings_updated_byToUsersInput = {
+  export type BookingsUpdateManyWithWhereWithoutUpdatedByUserInput = {
     where: BookingsScalarWhereInput
-    data: XOR<BookingsUpdateManyMutationInput, BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersInput>
+    data: XOR<BookingsUpdateManyMutationInput, BookingsUncheckedUpdateManyWithoutUpdatedByUserInput>
   }
 
-  export type BookingsUpsertWithWhereUniqueWithoutUsers_Bookings_user_idToUsersInput = {
+  export type BookingsUpsertWithWhereUniqueWithoutUserInput = {
     where: BookingsWhereUniqueInput
-    update: XOR<BookingsUpdateWithoutUsers_Bookings_user_idToUsersInput, BookingsUncheckedUpdateWithoutUsers_Bookings_user_idToUsersInput>
-    create: XOR<BookingsCreateWithoutUsers_Bookings_user_idToUsersInput, BookingsUncheckedCreateWithoutUsers_Bookings_user_idToUsersInput>
+    update: XOR<BookingsUpdateWithoutUserInput, BookingsUncheckedUpdateWithoutUserInput>
+    create: XOR<BookingsCreateWithoutUserInput, BookingsUncheckedCreateWithoutUserInput>
   }
 
-  export type BookingsUpdateWithWhereUniqueWithoutUsers_Bookings_user_idToUsersInput = {
+  export type BookingsUpdateWithWhereUniqueWithoutUserInput = {
     where: BookingsWhereUniqueInput
-    data: XOR<BookingsUpdateWithoutUsers_Bookings_user_idToUsersInput, BookingsUncheckedUpdateWithoutUsers_Bookings_user_idToUsersInput>
+    data: XOR<BookingsUpdateWithoutUserInput, BookingsUncheckedUpdateWithoutUserInput>
   }
 
-  export type BookingsUpdateManyWithWhereWithoutUsers_Bookings_user_idToUsersInput = {
+  export type BookingsUpdateManyWithWhereWithoutUserInput = {
     where: BookingsScalarWhereInput
-    data: XOR<BookingsUpdateManyMutationInput, BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersInput>
+    data: XOR<BookingsUpdateManyMutationInput, BookingsUncheckedUpdateManyWithoutUserInput>
   }
 
-  export type ListingImagesUpsertWithWhereUniqueWithoutUsers_ListingImages_created_byToUsersInput = {
+  export type ListingImagesUpsertWithWhereUniqueWithoutCreatedByUserInput = {
     where: ListingImagesWhereUniqueInput
-    update: XOR<ListingImagesUpdateWithoutUsers_ListingImages_created_byToUsersInput, ListingImagesUncheckedUpdateWithoutUsers_ListingImages_created_byToUsersInput>
-    create: XOR<ListingImagesCreateWithoutUsers_ListingImages_created_byToUsersInput, ListingImagesUncheckedCreateWithoutUsers_ListingImages_created_byToUsersInput>
+    update: XOR<ListingImagesUpdateWithoutCreatedByUserInput, ListingImagesUncheckedUpdateWithoutCreatedByUserInput>
+    create: XOR<ListingImagesCreateWithoutCreatedByUserInput, ListingImagesUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type ListingImagesUpdateWithWhereUniqueWithoutUsers_ListingImages_created_byToUsersInput = {
+  export type ListingImagesUpdateWithWhereUniqueWithoutCreatedByUserInput = {
     where: ListingImagesWhereUniqueInput
-    data: XOR<ListingImagesUpdateWithoutUsers_ListingImages_created_byToUsersInput, ListingImagesUncheckedUpdateWithoutUsers_ListingImages_created_byToUsersInput>
+    data: XOR<ListingImagesUpdateWithoutCreatedByUserInput, ListingImagesUncheckedUpdateWithoutCreatedByUserInput>
   }
 
-  export type ListingImagesUpdateManyWithWhereWithoutUsers_ListingImages_created_byToUsersInput = {
+  export type ListingImagesUpdateManyWithWhereWithoutCreatedByUserInput = {
     where: ListingImagesScalarWhereInput
-    data: XOR<ListingImagesUpdateManyMutationInput, ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersInput>
+    data: XOR<ListingImagesUpdateManyMutationInput, ListingImagesUncheckedUpdateManyWithoutCreatedByUserInput>
   }
 
-  export type ListingImagesUpsertWithWhereUniqueWithoutUsers_ListingImages_updated_byToUsersInput = {
+  export type ListingImagesUpsertWithWhereUniqueWithoutUpdatedByUserInput = {
     where: ListingImagesWhereUniqueInput
-    update: XOR<ListingImagesUpdateWithoutUsers_ListingImages_updated_byToUsersInput, ListingImagesUncheckedUpdateWithoutUsers_ListingImages_updated_byToUsersInput>
-    create: XOR<ListingImagesCreateWithoutUsers_ListingImages_updated_byToUsersInput, ListingImagesUncheckedCreateWithoutUsers_ListingImages_updated_byToUsersInput>
+    update: XOR<ListingImagesUpdateWithoutUpdatedByUserInput, ListingImagesUncheckedUpdateWithoutUpdatedByUserInput>
+    create: XOR<ListingImagesCreateWithoutUpdatedByUserInput, ListingImagesUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type ListingImagesUpdateWithWhereUniqueWithoutUsers_ListingImages_updated_byToUsersInput = {
+  export type ListingImagesUpdateWithWhereUniqueWithoutUpdatedByUserInput = {
     where: ListingImagesWhereUniqueInput
-    data: XOR<ListingImagesUpdateWithoutUsers_ListingImages_updated_byToUsersInput, ListingImagesUncheckedUpdateWithoutUsers_ListingImages_updated_byToUsersInput>
+    data: XOR<ListingImagesUpdateWithoutUpdatedByUserInput, ListingImagesUncheckedUpdateWithoutUpdatedByUserInput>
   }
 
-  export type ListingImagesUpdateManyWithWhereWithoutUsers_ListingImages_updated_byToUsersInput = {
+  export type ListingImagesUpdateManyWithWhereWithoutUpdatedByUserInput = {
     where: ListingImagesScalarWhereInput
-    data: XOR<ListingImagesUpdateManyMutationInput, ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersInput>
+    data: XOR<ListingImagesUpdateManyMutationInput, ListingImagesUncheckedUpdateManyWithoutUpdatedByUserInput>
   }
 
-  export type ListingsUpsertWithWhereUniqueWithoutUsers_Listings_created_byToUsersInput = {
+  export type ListingsUpsertWithWhereUniqueWithoutCreatedByUserInput = {
     where: ListingsWhereUniqueInput
-    update: XOR<ListingsUpdateWithoutUsers_Listings_created_byToUsersInput, ListingsUncheckedUpdateWithoutUsers_Listings_created_byToUsersInput>
-    create: XOR<ListingsCreateWithoutUsers_Listings_created_byToUsersInput, ListingsUncheckedCreateWithoutUsers_Listings_created_byToUsersInput>
+    update: XOR<ListingsUpdateWithoutCreatedByUserInput, ListingsUncheckedUpdateWithoutCreatedByUserInput>
+    create: XOR<ListingsCreateWithoutCreatedByUserInput, ListingsUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type ListingsUpdateWithWhereUniqueWithoutUsers_Listings_created_byToUsersInput = {
+  export type ListingsUpdateWithWhereUniqueWithoutCreatedByUserInput = {
     where: ListingsWhereUniqueInput
-    data: XOR<ListingsUpdateWithoutUsers_Listings_created_byToUsersInput, ListingsUncheckedUpdateWithoutUsers_Listings_created_byToUsersInput>
+    data: XOR<ListingsUpdateWithoutCreatedByUserInput, ListingsUncheckedUpdateWithoutCreatedByUserInput>
   }
 
-  export type ListingsUpdateManyWithWhereWithoutUsers_Listings_created_byToUsersInput = {
+  export type ListingsUpdateManyWithWhereWithoutCreatedByUserInput = {
     where: ListingsScalarWhereInput
-    data: XOR<ListingsUpdateManyMutationInput, ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersInput>
+    data: XOR<ListingsUpdateManyMutationInput, ListingsUncheckedUpdateManyWithoutCreatedByUserInput>
   }
 
   export type ListingsScalarWhereInput = {
@@ -18728,12 +19975,10 @@ export namespace Prisma {
     OR?: ListingsScalarWhereInput[]
     NOT?: ListingsScalarWhereInput | ListingsScalarWhereInput[]
     id?: IntFilter<"Listings"> | number
-    user_id?: IntNullableFilter<"Listings"> | number | null
-    title?: StringNullableFilter<"Listings"> | string | null
+    user_id?: IntFilter<"Listings"> | number
+    title?: StringFilter<"Listings"> | string
     description?: StringNullableFilter<"Listings"> | string | null
     price?: DecimalFilter<"Listings"> | Decimal | DecimalJsLike | number | string
-    available_from?: DateTimeNullableFilter<"Listings"> | Date | string | null
-    available_until?: DateTimeNullableFilter<"Listings"> | Date | string | null
     status?: Enumlisting_statusNullableFilter<"Listings"> | $Enums.listing_status | null
     created_at?: DateTimeNullableFilter<"Listings"> | Date | string | null
     created_by?: IntNullableFilter<"Listings"> | number | null
@@ -18747,84 +19992,84 @@ export namespace Prisma {
     capacity?: IntNullableFilter<"Listings"> | number | null
   }
 
-  export type ListingsUpsertWithWhereUniqueWithoutUsers_Listings_updated_byToUsersInput = {
+  export type ListingsUpsertWithWhereUniqueWithoutUpdatedByUserInput = {
     where: ListingsWhereUniqueInput
-    update: XOR<ListingsUpdateWithoutUsers_Listings_updated_byToUsersInput, ListingsUncheckedUpdateWithoutUsers_Listings_updated_byToUsersInput>
-    create: XOR<ListingsCreateWithoutUsers_Listings_updated_byToUsersInput, ListingsUncheckedCreateWithoutUsers_Listings_updated_byToUsersInput>
+    update: XOR<ListingsUpdateWithoutUpdatedByUserInput, ListingsUncheckedUpdateWithoutUpdatedByUserInput>
+    create: XOR<ListingsCreateWithoutUpdatedByUserInput, ListingsUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type ListingsUpdateWithWhereUniqueWithoutUsers_Listings_updated_byToUsersInput = {
+  export type ListingsUpdateWithWhereUniqueWithoutUpdatedByUserInput = {
     where: ListingsWhereUniqueInput
-    data: XOR<ListingsUpdateWithoutUsers_Listings_updated_byToUsersInput, ListingsUncheckedUpdateWithoutUsers_Listings_updated_byToUsersInput>
+    data: XOR<ListingsUpdateWithoutUpdatedByUserInput, ListingsUncheckedUpdateWithoutUpdatedByUserInput>
   }
 
-  export type ListingsUpdateManyWithWhereWithoutUsers_Listings_updated_byToUsersInput = {
+  export type ListingsUpdateManyWithWhereWithoutUpdatedByUserInput = {
     where: ListingsScalarWhereInput
-    data: XOR<ListingsUpdateManyMutationInput, ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersInput>
+    data: XOR<ListingsUpdateManyMutationInput, ListingsUncheckedUpdateManyWithoutUpdatedByUserInput>
   }
 
-  export type ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_created_byToUsersInput = {
+  export type ReviewsUpsertWithWhereUniqueWithoutCreatedByUserInput = {
     where: ReviewsWhereUniqueInput
-    update: XOR<ReviewsUpdateWithoutUsers_Reviews_created_byToUsersInput, ReviewsUncheckedUpdateWithoutUsers_Reviews_created_byToUsersInput>
-    create: XOR<ReviewsCreateWithoutUsers_Reviews_created_byToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_created_byToUsersInput>
+    update: XOR<ReviewsUpdateWithoutCreatedByUserInput, ReviewsUncheckedUpdateWithoutCreatedByUserInput>
+    create: XOR<ReviewsCreateWithoutCreatedByUserInput, ReviewsUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_created_byToUsersInput = {
+  export type ReviewsUpdateWithWhereUniqueWithoutCreatedByUserInput = {
     where: ReviewsWhereUniqueInput
-    data: XOR<ReviewsUpdateWithoutUsers_Reviews_created_byToUsersInput, ReviewsUncheckedUpdateWithoutUsers_Reviews_created_byToUsersInput>
+    data: XOR<ReviewsUpdateWithoutCreatedByUserInput, ReviewsUncheckedUpdateWithoutCreatedByUserInput>
   }
 
-  export type ReviewsUpdateManyWithWhereWithoutUsers_Reviews_created_byToUsersInput = {
+  export type ReviewsUpdateManyWithWhereWithoutCreatedByUserInput = {
     where: ReviewsScalarWhereInput
-    data: XOR<ReviewsUpdateManyMutationInput, ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersInput>
+    data: XOR<ReviewsUpdateManyMutationInput, ReviewsUncheckedUpdateManyWithoutCreatedByUserInput>
   }
 
-  export type ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_updated_byToUsersInput = {
+  export type ReviewsUpsertWithWhereUniqueWithoutUpdatedByUserInput = {
     where: ReviewsWhereUniqueInput
-    update: XOR<ReviewsUpdateWithoutUsers_Reviews_updated_byToUsersInput, ReviewsUncheckedUpdateWithoutUsers_Reviews_updated_byToUsersInput>
-    create: XOR<ReviewsCreateWithoutUsers_Reviews_updated_byToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_updated_byToUsersInput>
+    update: XOR<ReviewsUpdateWithoutUpdatedByUserInput, ReviewsUncheckedUpdateWithoutUpdatedByUserInput>
+    create: XOR<ReviewsCreateWithoutUpdatedByUserInput, ReviewsUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_updated_byToUsersInput = {
+  export type ReviewsUpdateWithWhereUniqueWithoutUpdatedByUserInput = {
     where: ReviewsWhereUniqueInput
-    data: XOR<ReviewsUpdateWithoutUsers_Reviews_updated_byToUsersInput, ReviewsUncheckedUpdateWithoutUsers_Reviews_updated_byToUsersInput>
+    data: XOR<ReviewsUpdateWithoutUpdatedByUserInput, ReviewsUncheckedUpdateWithoutUpdatedByUserInput>
   }
 
-  export type ReviewsUpdateManyWithWhereWithoutUsers_Reviews_updated_byToUsersInput = {
+  export type ReviewsUpdateManyWithWhereWithoutUpdatedByUserInput = {
     where: ReviewsScalarWhereInput
-    data: XOR<ReviewsUpdateManyMutationInput, ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersInput>
+    data: XOR<ReviewsUpdateManyMutationInput, ReviewsUncheckedUpdateManyWithoutUpdatedByUserInput>
   }
 
-  export type ReviewsUpsertWithWhereUniqueWithoutUsers_Reviews_user_idToUsersInput = {
+  export type ReviewsUpsertWithWhereUniqueWithoutUserInput = {
     where: ReviewsWhereUniqueInput
-    update: XOR<ReviewsUpdateWithoutUsers_Reviews_user_idToUsersInput, ReviewsUncheckedUpdateWithoutUsers_Reviews_user_idToUsersInput>
-    create: XOR<ReviewsCreateWithoutUsers_Reviews_user_idToUsersInput, ReviewsUncheckedCreateWithoutUsers_Reviews_user_idToUsersInput>
+    update: XOR<ReviewsUpdateWithoutUserInput, ReviewsUncheckedUpdateWithoutUserInput>
+    create: XOR<ReviewsCreateWithoutUserInput, ReviewsUncheckedCreateWithoutUserInput>
   }
 
-  export type ReviewsUpdateWithWhereUniqueWithoutUsers_Reviews_user_idToUsersInput = {
+  export type ReviewsUpdateWithWhereUniqueWithoutUserInput = {
     where: ReviewsWhereUniqueInput
-    data: XOR<ReviewsUpdateWithoutUsers_Reviews_user_idToUsersInput, ReviewsUncheckedUpdateWithoutUsers_Reviews_user_idToUsersInput>
+    data: XOR<ReviewsUpdateWithoutUserInput, ReviewsUncheckedUpdateWithoutUserInput>
   }
 
-  export type ReviewsUpdateManyWithWhereWithoutUsers_Reviews_user_idToUsersInput = {
+  export type ReviewsUpdateManyWithWhereWithoutUserInput = {
     where: ReviewsScalarWhereInput
-    data: XOR<ReviewsUpdateManyMutationInput, ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersInput>
+    data: XOR<ReviewsUpdateManyMutationInput, ReviewsUncheckedUpdateManyWithoutUserInput>
   }
 
-  export type RolesUpsertWithWhereUniqueWithoutUsers_Roles_created_byToUsersInput = {
+  export type RolesUpsertWithWhereUniqueWithoutCreatedByUserInput = {
     where: RolesWhereUniqueInput
-    update: XOR<RolesUpdateWithoutUsers_Roles_created_byToUsersInput, RolesUncheckedUpdateWithoutUsers_Roles_created_byToUsersInput>
-    create: XOR<RolesCreateWithoutUsers_Roles_created_byToUsersInput, RolesUncheckedCreateWithoutUsers_Roles_created_byToUsersInput>
+    update: XOR<RolesUpdateWithoutCreatedByUserInput, RolesUncheckedUpdateWithoutCreatedByUserInput>
+    create: XOR<RolesCreateWithoutCreatedByUserInput, RolesUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type RolesUpdateWithWhereUniqueWithoutUsers_Roles_created_byToUsersInput = {
+  export type RolesUpdateWithWhereUniqueWithoutCreatedByUserInput = {
     where: RolesWhereUniqueInput
-    data: XOR<RolesUpdateWithoutUsers_Roles_created_byToUsersInput, RolesUncheckedUpdateWithoutUsers_Roles_created_byToUsersInput>
+    data: XOR<RolesUpdateWithoutCreatedByUserInput, RolesUncheckedUpdateWithoutCreatedByUserInput>
   }
 
-  export type RolesUpdateManyWithWhereWithoutUsers_Roles_created_byToUsersInput = {
+  export type RolesUpdateManyWithWhereWithoutCreatedByUserInput = {
     where: RolesScalarWhereInput
-    data: XOR<RolesUpdateManyMutationInput, RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersInput>
+    data: XOR<RolesUpdateManyMutationInput, RolesUncheckedUpdateManyWithoutCreatedByUserInput>
   }
 
   export type RolesScalarWhereInput = {
@@ -18839,150 +20084,152 @@ export namespace Prisma {
     updated_by?: IntNullableFilter<"Roles"> | number | null
   }
 
-  export type RolesUpsertWithWhereUniqueWithoutUsers_Roles_updated_byToUsersInput = {
+  export type RolesUpsertWithWhereUniqueWithoutUpdatedByUserInput = {
     where: RolesWhereUniqueInput
-    update: XOR<RolesUpdateWithoutUsers_Roles_updated_byToUsersInput, RolesUncheckedUpdateWithoutUsers_Roles_updated_byToUsersInput>
-    create: XOR<RolesCreateWithoutUsers_Roles_updated_byToUsersInput, RolesUncheckedCreateWithoutUsers_Roles_updated_byToUsersInput>
+    update: XOR<RolesUpdateWithoutUpdatedByUserInput, RolesUncheckedUpdateWithoutUpdatedByUserInput>
+    create: XOR<RolesCreateWithoutUpdatedByUserInput, RolesUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type RolesUpdateWithWhereUniqueWithoutUsers_Roles_updated_byToUsersInput = {
+  export type RolesUpdateWithWhereUniqueWithoutUpdatedByUserInput = {
     where: RolesWhereUniqueInput
-    data: XOR<RolesUpdateWithoutUsers_Roles_updated_byToUsersInput, RolesUncheckedUpdateWithoutUsers_Roles_updated_byToUsersInput>
+    data: XOR<RolesUpdateWithoutUpdatedByUserInput, RolesUncheckedUpdateWithoutUpdatedByUserInput>
   }
 
-  export type RolesUpdateManyWithWhereWithoutUsers_Roles_updated_byToUsersInput = {
+  export type RolesUpdateManyWithWhereWithoutUpdatedByUserInput = {
     where: RolesScalarWhereInput
-    data: XOR<RolesUpdateManyMutationInput, RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersInput>
+    data: XOR<RolesUpdateManyMutationInput, RolesUncheckedUpdateManyWithoutUpdatedByUserInput>
   }
 
-  export type UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_created_byToUsersInput = {
+  export type UserRoleUpsertWithWhereUniqueWithoutCreatedByUserInput = {
     where: UserRoleWhereUniqueInput
-    update: XOR<UserRoleUpdateWithoutUsers_UserRole_created_byToUsersInput, UserRoleUncheckedUpdateWithoutUsers_UserRole_created_byToUsersInput>
-    create: XOR<UserRoleCreateWithoutUsers_UserRole_created_byToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_created_byToUsersInput>
+    update: XOR<UserRoleUpdateWithoutCreatedByUserInput, UserRoleUncheckedUpdateWithoutCreatedByUserInput>
+    create: XOR<UserRoleCreateWithoutCreatedByUserInput, UserRoleUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_created_byToUsersInput = {
+  export type UserRoleUpdateWithWhereUniqueWithoutCreatedByUserInput = {
     where: UserRoleWhereUniqueInput
-    data: XOR<UserRoleUpdateWithoutUsers_UserRole_created_byToUsersInput, UserRoleUncheckedUpdateWithoutUsers_UserRole_created_byToUsersInput>
+    data: XOR<UserRoleUpdateWithoutCreatedByUserInput, UserRoleUncheckedUpdateWithoutCreatedByUserInput>
   }
 
-  export type UserRoleUpdateManyWithWhereWithoutUsers_UserRole_created_byToUsersInput = {
+  export type UserRoleUpdateManyWithWhereWithoutCreatedByUserInput = {
     where: UserRoleScalarWhereInput
-    data: XOR<UserRoleUpdateManyMutationInput, UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersInput>
+    data: XOR<UserRoleUpdateManyMutationInput, UserRoleUncheckedUpdateManyWithoutCreatedByUserInput>
   }
 
-  export type UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_updated_byToUsersInput = {
+  export type UserRoleUpsertWithWhereUniqueWithoutUpdatedByUserInput = {
     where: UserRoleWhereUniqueInput
-    update: XOR<UserRoleUpdateWithoutUsers_UserRole_updated_byToUsersInput, UserRoleUncheckedUpdateWithoutUsers_UserRole_updated_byToUsersInput>
-    create: XOR<UserRoleCreateWithoutUsers_UserRole_updated_byToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_updated_byToUsersInput>
+    update: XOR<UserRoleUpdateWithoutUpdatedByUserInput, UserRoleUncheckedUpdateWithoutUpdatedByUserInput>
+    create: XOR<UserRoleCreateWithoutUpdatedByUserInput, UserRoleUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_updated_byToUsersInput = {
+  export type UserRoleUpdateWithWhereUniqueWithoutUpdatedByUserInput = {
     where: UserRoleWhereUniqueInput
-    data: XOR<UserRoleUpdateWithoutUsers_UserRole_updated_byToUsersInput, UserRoleUncheckedUpdateWithoutUsers_UserRole_updated_byToUsersInput>
+    data: XOR<UserRoleUpdateWithoutUpdatedByUserInput, UserRoleUncheckedUpdateWithoutUpdatedByUserInput>
   }
 
-  export type UserRoleUpdateManyWithWhereWithoutUsers_UserRole_updated_byToUsersInput = {
+  export type UserRoleUpdateManyWithWhereWithoutUpdatedByUserInput = {
     where: UserRoleScalarWhereInput
-    data: XOR<UserRoleUpdateManyMutationInput, UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersInput>
+    data: XOR<UserRoleUpdateManyMutationInput, UserRoleUncheckedUpdateManyWithoutUpdatedByUserInput>
   }
 
-  export type UserRoleUpsertWithWhereUniqueWithoutUsers_UserRole_user_idToUsersInput = {
+  export type UserRoleUpsertWithWhereUniqueWithoutUserInput = {
     where: UserRoleWhereUniqueInput
-    update: XOR<UserRoleUpdateWithoutUsers_UserRole_user_idToUsersInput, UserRoleUncheckedUpdateWithoutUsers_UserRole_user_idToUsersInput>
-    create: XOR<UserRoleCreateWithoutUsers_UserRole_user_idToUsersInput, UserRoleUncheckedCreateWithoutUsers_UserRole_user_idToUsersInput>
+    update: XOR<UserRoleUpdateWithoutUserInput, UserRoleUncheckedUpdateWithoutUserInput>
+    create: XOR<UserRoleCreateWithoutUserInput, UserRoleUncheckedCreateWithoutUserInput>
   }
 
-  export type UserRoleUpdateWithWhereUniqueWithoutUsers_UserRole_user_idToUsersInput = {
+  export type UserRoleUpdateWithWhereUniqueWithoutUserInput = {
     where: UserRoleWhereUniqueInput
-    data: XOR<UserRoleUpdateWithoutUsers_UserRole_user_idToUsersInput, UserRoleUncheckedUpdateWithoutUsers_UserRole_user_idToUsersInput>
+    data: XOR<UserRoleUpdateWithoutUserInput, UserRoleUncheckedUpdateWithoutUserInput>
   }
 
-  export type UserRoleUpdateManyWithWhereWithoutUsers_UserRole_user_idToUsersInput = {
+  export type UserRoleUpdateManyWithWhereWithoutUserInput = {
     where: UserRoleScalarWhereInput
-    data: XOR<UserRoleUpdateManyMutationInput, UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersInput>
+    data: XOR<UserRoleUpdateManyMutationInput, UserRoleUncheckedUpdateManyWithoutUserInput>
   }
 
-  export type UsersUpsertWithoutOther_Users_Users_created_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutOther_Users_Users_created_byToUsersInput, UsersUncheckedUpdateWithoutOther_Users_Users_created_byToUsersInput>
-    create: XOR<UsersCreateWithoutOther_Users_Users_created_byToUsersInput, UsersUncheckedCreateWithoutOther_Users_Users_created_byToUsersInput>
+  export type UsersUpsertWithoutCreatedUsersInput = {
+    update: XOR<UsersUpdateWithoutCreatedUsersInput, UsersUncheckedUpdateWithoutCreatedUsersInput>
+    create: XOR<UsersCreateWithoutCreatedUsersInput, UsersUncheckedCreateWithoutCreatedUsersInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutOther_Users_Users_created_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutCreatedUsersInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutOther_Users_Users_created_byToUsersInput, UsersUncheckedUpdateWithoutOther_Users_Users_created_byToUsersInput>
+    data: XOR<UsersUpdateWithoutCreatedUsersInput, UsersUncheckedUpdateWithoutCreatedUsersInput>
   }
 
-  export type UsersUpdateWithoutOther_Users_Users_created_byToUsersInput = {
+  export type UsersUpdateWithoutCreatedUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutOther_Users_Users_created_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutCreatedUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUpsertWithWhereUniqueWithoutUsers_Users_created_byToUsersInput = {
+  export type UsersUpsertWithWhereUniqueWithoutCreatedByUserInput = {
     where: UsersWhereUniqueInput
-    update: XOR<UsersUpdateWithoutUsers_Users_created_byToUsersInput, UsersUncheckedUpdateWithoutUsers_Users_created_byToUsersInput>
-    create: XOR<UsersCreateWithoutUsers_Users_created_byToUsersInput, UsersUncheckedCreateWithoutUsers_Users_created_byToUsersInput>
+    update: XOR<UsersUpdateWithoutCreatedByUserInput, UsersUncheckedUpdateWithoutCreatedByUserInput>
+    create: XOR<UsersCreateWithoutCreatedByUserInput, UsersUncheckedCreateWithoutCreatedByUserInput>
   }
 
-  export type UsersUpdateWithWhereUniqueWithoutUsers_Users_created_byToUsersInput = {
+  export type UsersUpdateWithWhereUniqueWithoutCreatedByUserInput = {
     where: UsersWhereUniqueInput
-    data: XOR<UsersUpdateWithoutUsers_Users_created_byToUsersInput, UsersUncheckedUpdateWithoutUsers_Users_created_byToUsersInput>
+    data: XOR<UsersUpdateWithoutCreatedByUserInput, UsersUncheckedUpdateWithoutCreatedByUserInput>
   }
 
-  export type UsersUpdateManyWithWhereWithoutUsers_Users_created_byToUsersInput = {
+  export type UsersUpdateManyWithWhereWithoutCreatedByUserInput = {
     where: UsersScalarWhereInput
-    data: XOR<UsersUpdateManyMutationInput, UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersInput>
+    data: XOR<UsersUpdateManyMutationInput, UsersUncheckedUpdateManyWithoutCreatedByUserInput>
   }
 
   export type UsersScalarWhereInput = {
@@ -18992,7 +20239,7 @@ export namespace Prisma {
     id?: IntFilter<"Users"> | number
     name?: StringFilter<"Users"> | string
     email?: StringFilter<"Users"> | string
-    password?: StringNullableFilter<"Users"> | string | null
+    password?: StringFilter<"Users"> | string
     profile_picture?: StringNullableFilter<"Users"> | string | null
     created_at?: DateTimeNullableFilter<"Users"> | Date | string | null
     created_by?: IntNullableFilter<"Users"> | number | null
@@ -19000,89 +20247,247 @@ export namespace Prisma {
     updated_by?: IntNullableFilter<"Users"> | number | null
   }
 
-  export type UsersUpsertWithoutOther_Users_Users_updated_byToUsersInput = {
-    update: XOR<UsersUpdateWithoutOther_Users_Users_updated_byToUsersInput, UsersUncheckedUpdateWithoutOther_Users_Users_updated_byToUsersInput>
-    create: XOR<UsersCreateWithoutOther_Users_Users_updated_byToUsersInput, UsersUncheckedCreateWithoutOther_Users_Users_updated_byToUsersInput>
+  export type UsersUpsertWithoutUpdatedUsersInput = {
+    update: XOR<UsersUpdateWithoutUpdatedUsersInput, UsersUncheckedUpdateWithoutUpdatedUsersInput>
+    create: XOR<UsersCreateWithoutUpdatedUsersInput, UsersUncheckedCreateWithoutUpdatedUsersInput>
     where?: UsersWhereInput
   }
 
-  export type UsersUpdateToOneWithWhereWithoutOther_Users_Users_updated_byToUsersInput = {
+  export type UsersUpdateToOneWithWhereWithoutUpdatedUsersInput = {
     where?: UsersWhereInput
-    data: XOR<UsersUpdateWithoutOther_Users_Users_updated_byToUsersInput, UsersUncheckedUpdateWithoutOther_Users_Users_updated_byToUsersInput>
+    data: XOR<UsersUpdateWithoutUpdatedUsersInput, UsersUncheckedUpdateWithoutUpdatedUsersInput>
   }
 
-  export type UsersUpdateWithoutOther_Users_Users_updated_byToUsersInput = {
+  export type UsersUpdateWithoutUpdatedUsersInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutOther_Users_Users_updated_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutUpdatedUsersInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUpsertWithWhereUniqueWithoutUsers_Users_updated_byToUsersInput = {
+  export type UsersUpsertWithWhereUniqueWithoutUpdatedByUserInput = {
     where: UsersWhereUniqueInput
-    update: XOR<UsersUpdateWithoutUsers_Users_updated_byToUsersInput, UsersUncheckedUpdateWithoutUsers_Users_updated_byToUsersInput>
-    create: XOR<UsersCreateWithoutUsers_Users_updated_byToUsersInput, UsersUncheckedCreateWithoutUsers_Users_updated_byToUsersInput>
+    update: XOR<UsersUpdateWithoutUpdatedByUserInput, UsersUncheckedUpdateWithoutUpdatedByUserInput>
+    create: XOR<UsersCreateWithoutUpdatedByUserInput, UsersUncheckedCreateWithoutUpdatedByUserInput>
   }
 
-  export type UsersUpdateWithWhereUniqueWithoutUsers_Users_updated_byToUsersInput = {
+  export type UsersUpdateWithWhereUniqueWithoutUpdatedByUserInput = {
     where: UsersWhereUniqueInput
-    data: XOR<UsersUpdateWithoutUsers_Users_updated_byToUsersInput, UsersUncheckedUpdateWithoutUsers_Users_updated_byToUsersInput>
+    data: XOR<UsersUpdateWithoutUpdatedByUserInput, UsersUncheckedUpdateWithoutUpdatedByUserInput>
   }
 
-  export type UsersUpdateManyWithWhereWithoutUsers_Users_updated_byToUsersInput = {
+  export type UsersUpdateManyWithWhereWithoutUpdatedByUserInput = {
     where: UsersScalarWhereInput
-    data: XOR<UsersUpdateManyMutationInput, UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersInput>
+    data: XOR<UsersUpdateManyMutationInput, UsersUncheckedUpdateManyWithoutUpdatedByUserInput>
   }
 
-  export type UserRoleCreateManyRolesInput = {
+  export type RefreshTokenUpsertWithWhereUniqueWithoutUserInput = {
+    where: RefreshTokenWhereUniqueInput
+    update: XOR<RefreshTokenUpdateWithoutUserInput, RefreshTokenUncheckedUpdateWithoutUserInput>
+    create: XOR<RefreshTokenCreateWithoutUserInput, RefreshTokenUncheckedCreateWithoutUserInput>
+  }
+
+  export type RefreshTokenUpdateWithWhereUniqueWithoutUserInput = {
+    where: RefreshTokenWhereUniqueInput
+    data: XOR<RefreshTokenUpdateWithoutUserInput, RefreshTokenUncheckedUpdateWithoutUserInput>
+  }
+
+  export type RefreshTokenUpdateManyWithWhereWithoutUserInput = {
+    where: RefreshTokenScalarWhereInput
+    data: XOR<RefreshTokenUpdateManyMutationInput, RefreshTokenUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type RefreshTokenScalarWhereInput = {
+    AND?: RefreshTokenScalarWhereInput | RefreshTokenScalarWhereInput[]
+    OR?: RefreshTokenScalarWhereInput[]
+    NOT?: RefreshTokenScalarWhereInput | RefreshTokenScalarWhereInput[]
+    id?: IntFilter<"RefreshToken"> | number
+    token?: StringFilter<"RefreshToken"> | string
+    userId?: IntFilter<"RefreshToken"> | number
+    createdAt?: DateTimeFilter<"RefreshToken"> | Date | string
+  }
+
+  export type UsersCreateWithoutRefreshTokenInput = {
+    name: string
+    email: string
+    password: string
+    profile_picture?: string | null
+    created_at?: Date | string | null
+    updated_at?: Date | string | null
+    createdBookings?: BookingsCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsCreateNestedManyWithoutUserInput
+    createdRoles?: RolesCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleCreateNestedManyWithoutUserInput
+    createdByUser?: UsersCreateNestedOneWithoutCreatedUsersInput
+    createdUsers?: UsersCreateNestedManyWithoutCreatedByUserInput
+    updatedByUser?: UsersCreateNestedOneWithoutUpdatedUsersInput
+    updatedUsers?: UsersCreateNestedManyWithoutUpdatedByUserInput
+  }
+
+  export type UsersUncheckedCreateWithoutRefreshTokenInput = {
+    id?: number
+    name: string
+    email: string
+    password: string
+    profile_picture?: string | null
+    created_at?: Date | string | null
+    created_by?: number | null
+    updated_at?: Date | string | null
+    updated_by?: number | null
+    createdBookings?: BookingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedBookings?: BookingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userBookings?: BookingsUncheckedCreateNestedManyWithoutUserInput
+    createdListingImages?: ListingImagesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListingImages?: ListingImagesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdListings?: ListingsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedListings?: ListingsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdReviews?: ReviewsUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedReviews?: ReviewsUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userReviews?: ReviewsUncheckedCreateNestedManyWithoutUserInput
+    createdRoles?: RolesUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedRoles?: RolesUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    createdUserRoles?: UserRoleUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUserRoles?: UserRoleUncheckedCreateNestedManyWithoutUpdatedByUserInput
+    userRoles?: UserRoleUncheckedCreateNestedManyWithoutUserInput
+    createdUsers?: UsersUncheckedCreateNestedManyWithoutCreatedByUserInput
+    updatedUsers?: UsersUncheckedCreateNestedManyWithoutUpdatedByUserInput
+  }
+
+  export type UsersCreateOrConnectWithoutRefreshTokenInput = {
+    where: UsersWhereUniqueInput
+    create: XOR<UsersCreateWithoutRefreshTokenInput, UsersUncheckedCreateWithoutRefreshTokenInput>
+  }
+
+  export type UsersUpsertWithoutRefreshTokenInput = {
+    update: XOR<UsersUpdateWithoutRefreshTokenInput, UsersUncheckedUpdateWithoutRefreshTokenInput>
+    create: XOR<UsersCreateWithoutRefreshTokenInput, UsersUncheckedCreateWithoutRefreshTokenInput>
+    where?: UsersWhereInput
+  }
+
+  export type UsersUpdateToOneWithWhereWithoutRefreshTokenInput = {
+    where?: UsersWhereInput
+    data: XOR<UsersUpdateWithoutRefreshTokenInput, UsersUncheckedUpdateWithoutRefreshTokenInput>
+  }
+
+  export type UsersUpdateWithoutRefreshTokenInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+  }
+
+  export type UsersUncheckedUpdateWithoutRefreshTokenInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_by?: NullableIntFieldUpdateOperationsInput | number | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+  }
+
+  export type UserRoleCreateManyRoleInput = {
     user_id: number
     date_creation?: Date | string | null
     created_by?: number | null
@@ -19090,15 +20495,15 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type UserRoleUpdateWithoutRolesInput = {
+  export type UserRoleUpdateWithoutRoleInput = {
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_UserRole_created_byToUsers?: UsersUpdateOneWithoutUserRole_UserRole_created_byToUsersNestedInput
-    Users_UserRole_updated_byToUsers?: UsersUpdateOneWithoutUserRole_UserRole_updated_byToUsersNestedInput
-    Users_UserRole_user_idToUsers?: UsersUpdateOneRequiredWithoutUserRole_UserRole_user_idToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUserRolesNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUserRolesNestedInput
+    user?: UsersUpdateOneRequiredWithoutUserRolesNestedInput
   }
 
-  export type UserRoleUncheckedUpdateWithoutRolesInput = {
+  export type UserRoleUncheckedUpdateWithoutRoleInput = {
     user_id?: IntFieldUpdateOperationsInput | number
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19106,7 +20511,7 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type UserRoleUncheckedUpdateManyWithoutRolesInput = {
+  export type UserRoleUncheckedUpdateManyWithoutRoleInput = {
     user_id?: IntFieldUpdateOperationsInput | number
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19114,7 +20519,7 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type AvailabilityCreateManyListingsInput = {
+  export type AvailabilityCreateManyListingInput = {
     id?: number
     start_date: Date | string
     end_date: Date | string
@@ -19124,7 +20529,7 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type BookingsCreateManyListingsInput = {
+  export type BookingsCreateManyListingInput = {
     id?: number
     start_date?: Date | string | null
     end_date?: Date | string | null
@@ -19137,19 +20542,18 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type ListingImagesCreateManyListingsInput = {
+  export type ListingImagesCreateManyListingInput = {
     id?: number
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
     updated_by?: number | null
   }
 
-  export type ReviewsCreateManyListingsInput = {
+  export type ReviewsCreateManyListingInput = {
     id?: number
     content?: string | null
     rating?: number | null
@@ -19160,7 +20564,7 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type AvailabilityUpdateWithoutListingsInput = {
+  export type AvailabilityUpdateWithoutListingInput = {
     start_date?: DateTimeFieldUpdateOperationsInput | Date | string
     end_date?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19169,7 +20573,7 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type AvailabilityUncheckedUpdateWithoutListingsInput = {
+  export type AvailabilityUncheckedUpdateWithoutListingInput = {
     id?: IntFieldUpdateOperationsInput | number
     start_date?: DateTimeFieldUpdateOperationsInput | Date | string
     end_date?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -19179,7 +20583,7 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type AvailabilityUncheckedUpdateManyWithoutListingsInput = {
+  export type AvailabilityUncheckedUpdateManyWithoutListingInput = {
     id?: IntFieldUpdateOperationsInput | number
     start_date?: DateTimeFieldUpdateOperationsInput | Date | string
     end_date?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -19189,32 +20593,19 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type BookingsUpdateWithoutListingsInput = {
+  export type BookingsUpdateWithoutListingInput = {
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumbooking_statusFieldUpdateOperationsInput | $Enums.booking_status | null
     booking_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_Bookings_created_byToUsers?: UsersUpdateOneWithoutBookings_Bookings_created_byToUsersNestedInput
-    Users_Bookings_updated_byToUsers?: UsersUpdateOneWithoutBookings_Bookings_updated_byToUsersNestedInput
-    Users_Bookings_user_idToUsers?: UsersUpdateOneWithoutBookings_Bookings_user_idToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedBookingsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedBookingsNestedInput
+    user?: UsersUpdateOneWithoutUserBookingsNestedInput
   }
 
-  export type BookingsUncheckedUpdateWithoutListingsInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    status?: NullableEnumbooking_statusFieldUpdateOperationsInput | $Enums.booking_status | null
-    booking_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_by?: NullableIntFieldUpdateOperationsInput | number | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-  }
-
-  export type BookingsUncheckedUpdateManyWithoutListingsInput = {
+  export type BookingsUncheckedUpdateWithoutListingInput = {
     id?: IntFieldUpdateOperationsInput | number
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19227,52 +20618,62 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type ListingImagesUpdateWithoutListingsInput = {
-    url?: NullableStringFieldUpdateOperationsInput | string | null
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_ListingImages_created_byToUsers?: UsersUpdateOneWithoutListingImages_ListingImages_created_byToUsersNestedInput
-    Users_ListingImages_updated_byToUsers?: UsersUpdateOneWithoutListingImages_ListingImages_updated_byToUsersNestedInput
-  }
-
-  export type ListingImagesUncheckedUpdateWithoutListingsInput = {
+  export type BookingsUncheckedUpdateManyWithoutListingInput = {
     id?: IntFieldUpdateOperationsInput | number
-    url?: NullableStringFieldUpdateOperationsInput | string | null
-    description?: NullableStringFieldUpdateOperationsInput | string | null
-    order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: NullableEnumbooking_statusFieldUpdateOperationsInput | $Enums.booking_status | null
+    booking_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type ListingImagesUncheckedUpdateManyWithoutListingsInput = {
+  export type ListingImagesUpdateWithoutListingInput = {
+    url?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdByUser?: UsersUpdateOneWithoutCreatedListingImagesNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedListingImagesNestedInput
+  }
+
+  export type ListingImagesUncheckedUpdateWithoutListingInput = {
     id?: IntFieldUpdateOperationsInput | number
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type ReviewsUpdateWithoutListingsInput = {
+  export type ListingImagesUncheckedUpdateManyWithoutListingInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    url?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    order?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_by?: NullableIntFieldUpdateOperationsInput | number | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type ReviewsUpdateWithoutListingInput = {
     content?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_Reviews_created_byToUsers?: UsersUpdateOneWithoutReviews_Reviews_created_byToUsersNestedInput
-    Users_Reviews_updated_byToUsers?: UsersUpdateOneWithoutReviews_Reviews_updated_byToUsersNestedInput
-    Users_Reviews_user_idToUsers?: UsersUpdateOneWithoutReviews_Reviews_user_idToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedReviewsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedReviewsNestedInput
+    user?: UsersUpdateOneWithoutUserReviewsNestedInput
   }
 
-  export type ReviewsUncheckedUpdateWithoutListingsInput = {
+  export type ReviewsUncheckedUpdateWithoutListingInput = {
     id?: IntFieldUpdateOperationsInput | number
     content?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19283,7 +20684,7 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type ReviewsUncheckedUpdateManyWithoutListingsInput = {
+  export type ReviewsUncheckedUpdateManyWithoutListingInput = {
     id?: IntFieldUpdateOperationsInput | number
     content?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19294,7 +20695,7 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type BookingsCreateManyUsers_Bookings_created_byToUsersInput = {
+  export type BookingsCreateManyCreatedByUserInput = {
     id?: number
     start_date?: Date | string | null
     end_date?: Date | string | null
@@ -19307,7 +20708,7 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type BookingsCreateManyUsers_Bookings_updated_byToUsersInput = {
+  export type BookingsCreateManyUpdatedByUserInput = {
     id?: number
     start_date?: Date | string | null
     end_date?: Date | string | null
@@ -19320,7 +20721,7 @@ export namespace Prisma {
     updated_at?: Date | string | null
   }
 
-  export type BookingsCreateManyUsers_Bookings_user_idToUsersInput = {
+  export type BookingsCreateManyUserInput = {
     id?: number
     start_date?: Date | string | null
     end_date?: Date | string | null
@@ -19333,38 +20734,34 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type ListingImagesCreateManyUsers_ListingImages_created_byToUsersInput = {
+  export type ListingImagesCreateManyCreatedByUserInput = {
     id?: number
     listing_id?: number | null
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     updated_by?: number | null
   }
 
-  export type ListingImagesCreateManyUsers_ListingImages_updated_byToUsersInput = {
+  export type ListingImagesCreateManyUpdatedByUserInput = {
     id?: number
     listing_id?: number | null
     url?: string | null
     description?: string | null
     order?: number | null
-    added_at?: Date | string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
   }
 
-  export type ListingsCreateManyUsers_Listings_created_byToUsersInput = {
+  export type ListingsCreateManyCreatedByUserInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
@@ -19377,14 +20774,12 @@ export namespace Prisma {
     capacity?: number | null
   }
 
-  export type ListingsCreateManyUsers_Listings_updated_byToUsersInput = {
+  export type ListingsCreateManyUpdatedByUserInput = {
     id?: number
-    user_id?: number | null
-    title?: string | null
+    user_id: number
+    title: string
     description?: string | null
     price: Decimal | DecimalJsLike | number | string
-    available_from?: Date | string | null
-    available_until?: Date | string | null
     status?: $Enums.listing_status | null
     created_at?: Date | string | null
     created_by?: number | null
@@ -19397,7 +20792,7 @@ export namespace Prisma {
     capacity?: number | null
   }
 
-  export type ReviewsCreateManyUsers_Reviews_created_byToUsersInput = {
+  export type ReviewsCreateManyCreatedByUserInput = {
     id?: number
     content?: string | null
     rating?: number | null
@@ -19408,7 +20803,7 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type ReviewsCreateManyUsers_Reviews_updated_byToUsersInput = {
+  export type ReviewsCreateManyUpdatedByUserInput = {
     id?: number
     content?: string | null
     rating?: number | null
@@ -19419,7 +20814,7 @@ export namespace Prisma {
     updated_at?: Date | string | null
   }
 
-  export type ReviewsCreateManyUsers_Reviews_user_idToUsersInput = {
+  export type ReviewsCreateManyUserInput = {
     id?: number
     content?: string | null
     rating?: number | null
@@ -19430,7 +20825,7 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type RolesCreateManyUsers_Roles_created_byToUsersInput = {
+  export type RolesCreateManyCreatedByUserInput = {
     id?: number
     name?: string | null
     created_at?: Date | string | null
@@ -19438,7 +20833,7 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type RolesCreateManyUsers_Roles_updated_byToUsersInput = {
+  export type RolesCreateManyUpdatedByUserInput = {
     id?: number
     name?: string | null
     created_at?: Date | string | null
@@ -19446,7 +20841,7 @@ export namespace Prisma {
     updated_at?: Date | string | null
   }
 
-  export type UserRoleCreateManyUsers_UserRole_created_byToUsersInput = {
+  export type UserRoleCreateManyCreatedByUserInput = {
     user_id: number
     role_id: number
     date_creation?: Date | string | null
@@ -19454,7 +20849,7 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type UserRoleCreateManyUsers_UserRole_updated_byToUsersInput = {
+  export type UserRoleCreateManyUpdatedByUserInput = {
     user_id: number
     role_id: number
     date_creation?: Date | string | null
@@ -19462,7 +20857,7 @@ export namespace Prisma {
     updated_at?: Date | string | null
   }
 
-  export type UserRoleCreateManyUsers_UserRole_user_idToUsersInput = {
+  export type UserRoleCreateManyUserInput = {
     role_id: number
     date_creation?: Date | string | null
     created_by?: number | null
@@ -19470,54 +20865,47 @@ export namespace Prisma {
     updated_by?: number | null
   }
 
-  export type UsersCreateManyUsers_Users_created_byToUsersInput = {
+  export type UsersCreateManyCreatedByUserInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     updated_at?: Date | string | null
     updated_by?: number | null
   }
 
-  export type UsersCreateManyUsers_Users_updated_byToUsersInput = {
+  export type UsersCreateManyUpdatedByUserInput = {
     id?: number
     name: string
     email: string
-    password?: string | null
+    password: string
     profile_picture?: string | null
     created_at?: Date | string | null
     created_by?: number | null
     updated_at?: Date | string | null
   }
 
-  export type BookingsUpdateWithoutUsers_Bookings_created_byToUsersInput = {
+  export type RefreshTokenCreateManyUserInput = {
+    id?: number
+    token: string
+    createdAt?: Date | string
+  }
+
+  export type BookingsUpdateWithoutCreatedByUserInput = {
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumbooking_statusFieldUpdateOperationsInput | $Enums.booking_status | null
     booking_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    listings?: ListingsUpdateOneWithoutBookingsNestedInput
-    Users_Bookings_updated_byToUsers?: UsersUpdateOneWithoutBookings_Bookings_updated_byToUsersNestedInput
-    Users_Bookings_user_idToUsers?: UsersUpdateOneWithoutBookings_Bookings_user_idToUsersNestedInput
+    listing?: ListingsUpdateOneWithoutBookingsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedBookingsNestedInput
+    user?: UsersUpdateOneWithoutUserBookingsNestedInput
   }
 
-  export type BookingsUncheckedUpdateWithoutUsers_Bookings_created_byToUsersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    listing_id?: NullableIntFieldUpdateOperationsInput | number | null
-    status?: NullableEnumbooking_statusFieldUpdateOperationsInput | $Enums.booking_status | null
-    booking_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-  }
-
-  export type BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersInput = {
+  export type BookingsUncheckedUpdateWithoutCreatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19530,19 +20918,32 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type BookingsUpdateWithoutUsers_Bookings_updated_byToUsersInput = {
+  export type BookingsUncheckedUpdateManyWithoutCreatedByUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
+    listing_id?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: NullableEnumbooking_statusFieldUpdateOperationsInput | $Enums.booking_status | null
+    booking_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type BookingsUpdateWithoutUpdatedByUserInput = {
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumbooking_statusFieldUpdateOperationsInput | $Enums.booking_status | null
     booking_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_Bookings_created_byToUsers?: UsersUpdateOneWithoutBookings_Bookings_created_byToUsersNestedInput
-    listings?: ListingsUpdateOneWithoutBookingsNestedInput
-    Users_Bookings_user_idToUsers?: UsersUpdateOneWithoutBookings_Bookings_user_idToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedBookingsNestedInput
+    listing?: ListingsUpdateOneWithoutBookingsNestedInput
+    user?: UsersUpdateOneWithoutUserBookingsNestedInput
   }
 
-  export type BookingsUncheckedUpdateWithoutUsers_Bookings_updated_byToUsersInput = {
+  export type BookingsUncheckedUpdateWithoutUpdatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19555,7 +20956,7 @@ export namespace Prisma {
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersInput = {
+  export type BookingsUncheckedUpdateManyWithoutUpdatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19568,32 +20969,19 @@ export namespace Prisma {
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type BookingsUpdateWithoutUsers_Bookings_user_idToUsersInput = {
+  export type BookingsUpdateWithoutUserInput = {
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumbooking_statusFieldUpdateOperationsInput | $Enums.booking_status | null
     booking_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_Bookings_created_byToUsers?: UsersUpdateOneWithoutBookings_Bookings_created_byToUsersNestedInput
-    listings?: ListingsUpdateOneWithoutBookingsNestedInput
-    Users_Bookings_updated_byToUsers?: UsersUpdateOneWithoutBookings_Bookings_updated_byToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedBookingsNestedInput
+    listing?: ListingsUpdateOneWithoutBookingsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedBookingsNestedInput
   }
 
-  export type BookingsUncheckedUpdateWithoutUsers_Bookings_user_idToUsersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    listing_id?: NullableIntFieldUpdateOperationsInput | number | null
-    status?: NullableEnumbooking_statusFieldUpdateOperationsInput | $Enums.booking_status | null
-    booking_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_by?: NullableIntFieldUpdateOperationsInput | number | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-  }
-
-  export type BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersInput = {
+  export type BookingsUncheckedUpdateWithoutUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19606,83 +20994,88 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type ListingImagesUpdateWithoutUsers_ListingImages_created_byToUsersInput = {
+  export type BookingsUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    start_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    end_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    listing_id?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: NullableEnumbooking_statusFieldUpdateOperationsInput | $Enums.booking_status | null
+    booking_date?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_by?: NullableIntFieldUpdateOperationsInput | number | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type ListingImagesUpdateWithoutCreatedByUserInput = {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Listings?: ListingsUpdateOneWithoutListingImagesNestedInput
-    Users_ListingImages_updated_byToUsers?: UsersUpdateOneWithoutListingImages_ListingImages_updated_byToUsersNestedInput
+    listing?: ListingsUpdateOneWithoutListingImagesNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedListingImagesNestedInput
   }
 
-  export type ListingImagesUncheckedUpdateWithoutUsers_ListingImages_created_byToUsersInput = {
+  export type ListingImagesUncheckedUpdateWithoutCreatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     listing_id?: NullableIntFieldUpdateOperationsInput | number | null
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersInput = {
+  export type ListingImagesUncheckedUpdateManyWithoutCreatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     listing_id?: NullableIntFieldUpdateOperationsInput | number | null
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type ListingImagesUpdateWithoutUsers_ListingImages_updated_byToUsersInput = {
+  export type ListingImagesUpdateWithoutUpdatedByUserInput = {
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_ListingImages_created_byToUsers?: UsersUpdateOneWithoutListingImages_ListingImages_created_byToUsersNestedInput
-    Listings?: ListingsUpdateOneWithoutListingImagesNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedListingImagesNestedInput
+    listing?: ListingsUpdateOneWithoutListingImagesNestedInput
   }
 
-  export type ListingImagesUncheckedUpdateWithoutUsers_ListingImages_updated_byToUsersInput = {
+  export type ListingImagesUncheckedUpdateWithoutUpdatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     listing_id?: NullableIntFieldUpdateOperationsInput | number | null
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersInput = {
+  export type ListingImagesUncheckedUpdateManyWithoutUpdatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     listing_id?: NullableIntFieldUpdateOperationsInput | number | null
     url?: NullableStringFieldUpdateOperationsInput | string | null
     description?: NullableStringFieldUpdateOperationsInput | string | null
     order?: NullableIntFieldUpdateOperationsInput | number | null
-    added_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type ListingsUpdateWithoutUsers_Listings_created_byToUsersInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+  export type ListingsUpdateWithoutCreatedByUserInput = {
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19692,21 +21085,19 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Availability?: AvailabilityUpdateManyWithoutListingsNestedInput
-    Bookings?: BookingsUpdateManyWithoutListingsNestedInput
-    ListingImages?: ListingImagesUpdateManyWithoutListingsNestedInput
-    Users_Listings_updated_byToUsers?: UsersUpdateOneWithoutListings_Listings_updated_byToUsersNestedInput
-    Reviews?: ReviewsUpdateManyWithoutListingsNestedInput
+    Availability?: AvailabilityUpdateManyWithoutListingNestedInput
+    Bookings?: BookingsUpdateManyWithoutListingNestedInput
+    ListingImages?: ListingImagesUpdateManyWithoutListingNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedListingsNestedInput
+    Reviews?: ReviewsUpdateManyWithoutListingNestedInput
   }
 
-  export type ListingsUncheckedUpdateWithoutUsers_Listings_created_byToUsersInput = {
+  export type ListingsUncheckedUpdateWithoutCreatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19717,20 +21108,18 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Availability?: AvailabilityUncheckedUpdateManyWithoutListingsNestedInput
-    Bookings?: BookingsUncheckedUpdateManyWithoutListingsNestedInput
-    ListingImages?: ListingImagesUncheckedUpdateManyWithoutListingsNestedInput
-    Reviews?: ReviewsUncheckedUpdateManyWithoutListingsNestedInput
+    Availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
+    Bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
+    ListingImages?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
+    Reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
 
-  export type ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersInput = {
+  export type ListingsUncheckedUpdateManyWithoutCreatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19743,13 +21132,11 @@ export namespace Prisma {
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type ListingsUpdateWithoutUsers_Listings_updated_byToUsersInput = {
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+  export type ListingsUpdateWithoutUpdatedByUserInput = {
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19759,21 +21146,19 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Availability?: AvailabilityUpdateManyWithoutListingsNestedInput
-    Bookings?: BookingsUpdateManyWithoutListingsNestedInput
-    ListingImages?: ListingImagesUpdateManyWithoutListingsNestedInput
-    Users_Listings_created_byToUsers?: UsersUpdateOneWithoutListings_Listings_created_byToUsersNestedInput
-    Reviews?: ReviewsUpdateManyWithoutListingsNestedInput
+    Availability?: AvailabilityUpdateManyWithoutListingNestedInput
+    Bookings?: BookingsUpdateManyWithoutListingNestedInput
+    ListingImages?: ListingImagesUpdateManyWithoutListingNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedListingsNestedInput
+    Reviews?: ReviewsUpdateManyWithoutListingNestedInput
   }
 
-  export type ListingsUncheckedUpdateWithoutUsers_Listings_updated_byToUsersInput = {
+  export type ListingsUncheckedUpdateWithoutUpdatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19784,20 +21169,18 @@ export namespace Prisma {
     property_type?: NullableEnumproperty_typeFieldUpdateOperationsInput | $Enums.property_type | null
     area?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
-    Availability?: AvailabilityUncheckedUpdateManyWithoutListingsNestedInput
-    Bookings?: BookingsUncheckedUpdateManyWithoutListingsNestedInput
-    ListingImages?: ListingImagesUncheckedUpdateManyWithoutListingsNestedInput
-    Reviews?: ReviewsUncheckedUpdateManyWithoutListingsNestedInput
+    Availability?: AvailabilityUncheckedUpdateManyWithoutListingNestedInput
+    Bookings?: BookingsUncheckedUpdateManyWithoutListingNestedInput
+    ListingImages?: ListingImagesUncheckedUpdateManyWithoutListingNestedInput
+    Reviews?: ReviewsUncheckedUpdateManyWithoutListingNestedInput
   }
 
-  export type ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersInput = {
+  export type ListingsUncheckedUpdateManyWithoutUpdatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    title?: NullableStringFieldUpdateOperationsInput | string | null
+    user_id?: IntFieldUpdateOperationsInput | number
+    title?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     price?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
-    available_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    available_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     status?: NullableEnumlisting_statusFieldUpdateOperationsInput | $Enums.listing_status | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19810,28 +21193,17 @@ export namespace Prisma {
     capacity?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type ReviewsUpdateWithoutUsers_Reviews_created_byToUsersInput = {
+  export type ReviewsUpdateWithoutCreatedByUserInput = {
     content?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Listings?: ListingsUpdateOneWithoutReviewsNestedInput
-    Users_Reviews_updated_byToUsers?: UsersUpdateOneWithoutReviews_Reviews_updated_byToUsersNestedInput
-    Users_Reviews_user_idToUsers?: UsersUpdateOneWithoutReviews_Reviews_user_idToUsersNestedInput
+    listing?: ListingsUpdateOneWithoutReviewsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedReviewsNestedInput
+    user?: UsersUpdateOneWithoutUserReviewsNestedInput
   }
 
-  export type ReviewsUncheckedUpdateWithoutUsers_Reviews_created_byToUsersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    content?: NullableStringFieldUpdateOperationsInput | string | null
-    rating?: NullableIntFieldUpdateOperationsInput | number | null
-    user_id?: NullableIntFieldUpdateOperationsInput | number | null
-    listing_id?: NullableIntFieldUpdateOperationsInput | number | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-  }
-
-  export type ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersInput = {
+  export type ReviewsUncheckedUpdateWithoutCreatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     content?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19842,17 +21214,28 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type ReviewsUpdateWithoutUsers_Reviews_updated_byToUsersInput = {
+  export type ReviewsUncheckedUpdateManyWithoutCreatedByUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableIntFieldUpdateOperationsInput | number | null
+    user_id?: NullableIntFieldUpdateOperationsInput | number | null
+    listing_id?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type ReviewsUpdateWithoutUpdatedByUserInput = {
     content?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_Reviews_created_byToUsers?: UsersUpdateOneWithoutReviews_Reviews_created_byToUsersNestedInput
-    Listings?: ListingsUpdateOneWithoutReviewsNestedInput
-    Users_Reviews_user_idToUsers?: UsersUpdateOneWithoutReviews_Reviews_user_idToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedReviewsNestedInput
+    listing?: ListingsUpdateOneWithoutReviewsNestedInput
+    user?: UsersUpdateOneWithoutUserReviewsNestedInput
   }
 
-  export type ReviewsUncheckedUpdateWithoutUsers_Reviews_updated_byToUsersInput = {
+  export type ReviewsUncheckedUpdateWithoutUpdatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     content?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19863,7 +21246,7 @@ export namespace Prisma {
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersInput = {
+  export type ReviewsUncheckedUpdateManyWithoutUpdatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     content?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19874,28 +21257,17 @@ export namespace Prisma {
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type ReviewsUpdateWithoutUsers_Reviews_user_idToUsersInput = {
+  export type ReviewsUpdateWithoutUserInput = {
     content?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableIntFieldUpdateOperationsInput | number | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_Reviews_created_byToUsers?: UsersUpdateOneWithoutReviews_Reviews_created_byToUsersNestedInput
-    Listings?: ListingsUpdateOneWithoutReviewsNestedInput
-    Users_Reviews_updated_byToUsers?: UsersUpdateOneWithoutReviews_Reviews_updated_byToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedReviewsNestedInput
+    listing?: ListingsUpdateOneWithoutReviewsNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedReviewsNestedInput
   }
 
-  export type ReviewsUncheckedUpdateWithoutUsers_Reviews_user_idToUsersInput = {
-    id?: IntFieldUpdateOperationsInput | number
-    content?: NullableStringFieldUpdateOperationsInput | string | null
-    rating?: NullableIntFieldUpdateOperationsInput | number | null
-    listing_id?: NullableIntFieldUpdateOperationsInput | number | null
-    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    created_by?: NullableIntFieldUpdateOperationsInput | number | null
-    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-  }
-
-  export type ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersInput = {
+  export type ReviewsUncheckedUpdateWithoutUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     content?: NullableStringFieldUpdateOperationsInput | string | null
     rating?: NullableIntFieldUpdateOperationsInput | number | null
@@ -19906,24 +21278,35 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type RolesUpdateWithoutUsers_Roles_created_byToUsersInput = {
+  export type ReviewsUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    content?: NullableStringFieldUpdateOperationsInput | string | null
+    rating?: NullableIntFieldUpdateOperationsInput | number | null
+    listing_id?: NullableIntFieldUpdateOperationsInput | number | null
+    created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_by?: NullableIntFieldUpdateOperationsInput | number | null
+    updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_by?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type RolesUpdateWithoutCreatedByUserInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_Roles_updated_byToUsers?: UsersUpdateOneWithoutRoles_Roles_updated_byToUsersNestedInput
-    UserRole?: UserRoleUpdateManyWithoutRolesNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedRolesNestedInput
+    userRoles?: UserRoleUpdateManyWithoutRoleNestedInput
   }
 
-  export type RolesUncheckedUpdateWithoutUsers_Roles_created_byToUsersInput = {
+  export type RolesUncheckedUpdateWithoutCreatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    UserRole?: UserRoleUncheckedUpdateManyWithoutRolesNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutRoleNestedInput
   }
 
-  export type RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersInput = {
+  export type RolesUncheckedUpdateManyWithoutCreatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19931,24 +21314,24 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type RolesUpdateWithoutUsers_Roles_updated_byToUsersInput = {
+  export type RolesUpdateWithoutUpdatedByUserInput = {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_Roles_created_byToUsers?: UsersUpdateOneWithoutRoles_Roles_created_byToUsersNestedInput
-    UserRole?: UserRoleUpdateManyWithoutRolesNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedRolesNestedInput
+    userRoles?: UserRoleUpdateManyWithoutRoleNestedInput
   }
 
-  export type RolesUncheckedUpdateWithoutUsers_Roles_updated_byToUsersInput = {
+  export type RolesUncheckedUpdateWithoutUpdatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    UserRole?: UserRoleUncheckedUpdateManyWithoutRolesNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutRoleNestedInput
   }
 
-  export type RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersInput = {
+  export type RolesUncheckedUpdateManyWithoutUpdatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19956,15 +21339,15 @@ export namespace Prisma {
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type UserRoleUpdateWithoutUsers_UserRole_created_byToUsersInput = {
+  export type UserRoleUpdateWithoutCreatedByUserInput = {
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Roles?: RolesUpdateOneRequiredWithoutUserRoleNestedInput
-    Users_UserRole_updated_byToUsers?: UsersUpdateOneWithoutUserRole_UserRole_updated_byToUsersNestedInput
-    Users_UserRole_user_idToUsers?: UsersUpdateOneRequiredWithoutUserRole_UserRole_user_idToUsersNestedInput
+    role?: RolesUpdateOneRequiredWithoutUserRolesNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUserRolesNestedInput
+    user?: UsersUpdateOneRequiredWithoutUserRolesNestedInput
   }
 
-  export type UserRoleUncheckedUpdateWithoutUsers_UserRole_created_byToUsersInput = {
+  export type UserRoleUncheckedUpdateWithoutCreatedByUserInput = {
     user_id?: IntFieldUpdateOperationsInput | number
     role_id?: IntFieldUpdateOperationsInput | number
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19972,7 +21355,7 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersInput = {
+  export type UserRoleUncheckedUpdateManyWithoutCreatedByUserInput = {
     user_id?: IntFieldUpdateOperationsInput | number
     role_id?: IntFieldUpdateOperationsInput | number
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19980,15 +21363,15 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type UserRoleUpdateWithoutUsers_UserRole_updated_byToUsersInput = {
+  export type UserRoleUpdateWithoutUpdatedByUserInput = {
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_UserRole_created_byToUsers?: UsersUpdateOneWithoutUserRole_UserRole_created_byToUsersNestedInput
-    Roles?: RolesUpdateOneRequiredWithoutUserRoleNestedInput
-    Users_UserRole_user_idToUsers?: UsersUpdateOneRequiredWithoutUserRole_UserRole_user_idToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUserRolesNestedInput
+    role?: RolesUpdateOneRequiredWithoutUserRolesNestedInput
+    user?: UsersUpdateOneRequiredWithoutUserRolesNestedInput
   }
 
-  export type UserRoleUncheckedUpdateWithoutUsers_UserRole_updated_byToUsersInput = {
+  export type UserRoleUncheckedUpdateWithoutUpdatedByUserInput = {
     user_id?: IntFieldUpdateOperationsInput | number
     role_id?: IntFieldUpdateOperationsInput | number
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -19996,7 +21379,7 @@ export namespace Prisma {
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersInput = {
+  export type UserRoleUncheckedUpdateManyWithoutUpdatedByUserInput = {
     user_id?: IntFieldUpdateOperationsInput | number
     role_id?: IntFieldUpdateOperationsInput | number
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -20004,15 +21387,15 @@ export namespace Prisma {
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
-  export type UserRoleUpdateWithoutUsers_UserRole_user_idToUsersInput = {
+  export type UserRoleUpdateWithoutUserInput = {
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Users_UserRole_created_byToUsers?: UsersUpdateOneWithoutUserRole_UserRole_created_byToUsersNestedInput
-    Roles?: RolesUpdateOneRequiredWithoutUserRoleNestedInput
-    Users_UserRole_updated_byToUsers?: UsersUpdateOneWithoutUserRole_UserRole_updated_byToUsersNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUserRolesNestedInput
+    role?: RolesUpdateOneRequiredWithoutUserRolesNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUserRolesNestedInput
   }
 
-  export type UserRoleUncheckedUpdateWithoutUsers_UserRole_user_idToUsersInput = {
+  export type UserRoleUncheckedUpdateWithoutUserInput = {
     role_id?: IntFieldUpdateOperationsInput | number
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -20020,7 +21403,7 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersInput = {
+  export type UserRoleUncheckedUpdateManyWithoutUserInput = {
     role_id?: IntFieldUpdateOperationsInput | number
     date_creation?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
@@ -20028,136 +21411,157 @@ export namespace Prisma {
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type UsersUpdateWithoutUsers_Users_created_byToUsersInput = {
+  export type UsersUpdateWithoutCreatedByUserInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    Users_Users_updated_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_updated_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedByUser?: UsersUpdateOneWithoutUpdatedUsersNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutUsers_Users_created_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutCreatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersInput = {
+  export type UsersUncheckedUpdateManyWithoutCreatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_by?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
-  export type UsersUpdateWithoutUsers_Users_updated_byToUsersInput = {
+  export type UsersUpdateWithoutUpdatedByUserInput = {
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    Users_Users_created_byToUsers?: UsersUpdateOneWithoutOther_Users_Users_created_byToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUpdateManyWithoutUserNestedInput
+    createdByUser?: UsersUpdateOneWithoutCreatedUsersNestedInput
+    createdUsers?: UsersUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateWithoutUsers_Users_updated_byToUsersInput = {
+  export type UsersUncheckedUpdateWithoutUpdatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    Bookings_Bookings_created_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_created_byToUsersNestedInput
-    Bookings_Bookings_updated_byToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_updated_byToUsersNestedInput
-    Bookings_Bookings_user_idToUsers?: BookingsUncheckedUpdateManyWithoutUsers_Bookings_user_idToUsersNestedInput
-    ListingImages_ListingImages_created_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_created_byToUsersNestedInput
-    ListingImages_ListingImages_updated_byToUsers?: ListingImagesUncheckedUpdateManyWithoutUsers_ListingImages_updated_byToUsersNestedInput
-    Listings_Listings_created_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_created_byToUsersNestedInput
-    Listings_Listings_updated_byToUsers?: ListingsUncheckedUpdateManyWithoutUsers_Listings_updated_byToUsersNestedInput
-    Reviews_Reviews_created_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_created_byToUsersNestedInput
-    Reviews_Reviews_updated_byToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_updated_byToUsersNestedInput
-    Reviews_Reviews_user_idToUsers?: ReviewsUncheckedUpdateManyWithoutUsers_Reviews_user_idToUsersNestedInput
-    Roles_Roles_created_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_created_byToUsersNestedInput
-    Roles_Roles_updated_byToUsers?: RolesUncheckedUpdateManyWithoutUsers_Roles_updated_byToUsersNestedInput
-    UserRole_UserRole_created_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_created_byToUsersNestedInput
-    UserRole_UserRole_updated_byToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_updated_byToUsersNestedInput
-    UserRole_UserRole_user_idToUsers?: UserRoleUncheckedUpdateManyWithoutUsers_UserRole_user_idToUsersNestedInput
-    other_Users_Users_created_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_created_byToUsersNestedInput
-    other_Users_Users_updated_byToUsers?: UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersNestedInput
+    createdBookings?: BookingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedBookings?: BookingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userBookings?: BookingsUncheckedUpdateManyWithoutUserNestedInput
+    createdListingImages?: ListingImagesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListingImages?: ListingImagesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdListings?: ListingsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedListings?: ListingsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdReviews?: ReviewsUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedReviews?: ReviewsUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userReviews?: ReviewsUncheckedUpdateManyWithoutUserNestedInput
+    createdRoles?: RolesUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedRoles?: RolesUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    createdUserRoles?: UserRoleUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUserRoles?: UserRoleUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    userRoles?: UserRoleUncheckedUpdateManyWithoutUserNestedInput
+    createdUsers?: UsersUncheckedUpdateManyWithoutCreatedByUserNestedInput
+    updatedUsers?: UsersUncheckedUpdateManyWithoutUpdatedByUserNestedInput
+    RefreshToken?: RefreshTokenUncheckedUpdateManyWithoutUserNestedInput
   }
 
-  export type UsersUncheckedUpdateManyWithoutUsers_Users_updated_byToUsersInput = {
+  export type UsersUncheckedUpdateManyWithoutUpdatedByUserInput = {
     id?: IntFieldUpdateOperationsInput | number
     name?: StringFieldUpdateOperationsInput | string
     email?: StringFieldUpdateOperationsInput | string
-    password?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
     profile_picture?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_by?: NullableIntFieldUpdateOperationsInput | number | null
     updated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  }
+
+  export type RefreshTokenUpdateWithoutUserInput = {
+    token?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RefreshTokenUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type RefreshTokenUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    token?: StringFieldUpdateOperationsInput | string
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

@@ -1,0 +1,21 @@
+/* Conteneur des boutons */
+.buttonContainer {
+  @apply flex justify-between items-center mt-8 gap-x-10;
+}
+
+/* Boutons principaux */
+.button {
+  @apply px-8 py-4 text-white text-lg rounded-lg font-semibold shadow-lg transition-transform duration-300 ease-in-out;
+  background: linear-gradient(90deg, #1d4ed8, #4c1d95);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(90deg, #1e40af, #5b21b6);
+}
+
+/* Boutons secondaires */
+.buttonSecondary {
+  @apply px-8 py-4 bg-gray-300 text-gray-700 text-lg rounded-lg font-semibold shadow-lg hover:bg-gray-400 transition-colors duration-300 ease-in-out;
+}

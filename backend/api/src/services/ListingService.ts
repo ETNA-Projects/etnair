@@ -2,6 +2,18 @@
 
 import { ListingRepository } from '../repositories/listingRepository';
 import { listing_status, property_type } from '../models/index';
+import minioClient from '../config/minio/minioClient';
+
+async function generatePresignedUrl(objectName: string): Promise<string> {
+  const bucketName = 'etnair-bucket';
+  const expirySeconds = 60 * 60; // URL valide pendant 1 heure
+
+  return await minioClient.presignedGetObject(
+    bucketName,
+    objectName,
+    expirySeconds
+  );
+}
 
 interface ListingData {
   title: string;
@@ -20,6 +32,8 @@ interface ListingData {
     url: string;
     description?: string;
     order: number;
+    originalname: string;
+    buffer: Buffer;
   }>;
   availabilities?: Array<{
     start_date: Date;
@@ -28,22 +42,76 @@ interface ListingData {
 }
 
 export class ListingService {
-  
   private repository: ListingRepository;
 
-  constructor() {
-    this.repository = new ListingRepository();
+  constructor(ListingRepository: ListingRepository) {
+    this.repository = ListingRepository;
+  }
+  async getMyListings(userId: number) {
+    const listings = await this.repository.getByUserId(userId);
+
+    // Générer les URLs signées pour les images
+    for (const listing of listings) {
+      for (const image of listing.ListingImages) {
+        if (image.url) {
+          image.url = await generatePresignedUrl(image.url);
+        }
+      }
+    }
+
+    return listings;
   }
 
   async createListing(data: ListingData) {
-    return this.repository.create({
+    const uploadedImages = [];
+    for (const file of data.images) {
+      const fileName = `${Date.now()}-${file.originalname}`; // Assurez-vous de créer un nom unique pour le fichier
+      const fileStream = file.buffer; // En supposant que vous utilisez `multer` avec `memoryStorage` pour récupérer le fichier dans un buffer
+
+      // Upload sur MinIO
+      await minioClient.putObject('etnair-bucket', fileName, fileStream);
+
+      // Ajouter l'URL de l'image sur MinIO
+      uploadedImages.push({
+        url: fileName,
+        description: file.description || '',
+        order: file.order || 1,
+      });
+    }
+
+    // Prépare les données de l'annonce
+    const listingData = {
       ...data,
+      images: uploadedImages,
       user_id: data.created_by,
-    });
+    };
+
+    const listing = await this.repository.create(listingData);
+
+    for (const image of listing.ListingImages) {
+      if (image.url) {
+        image.url = await generatePresignedUrl(image.url);
+      }
+    }
+
+    return listing;
   }
-async getAllListing() {
-  return await this.repository.getAll();
-}
+
+  async getAllListing() {
+    const listings = await this.repository.getAll();
+
+    // Générer les URLs signées pour chaque annonce
+    for (const listing of listings) {
+      for (const image of listing.ListingImages) {
+        if (image.url) {
+          image.url = await generatePresignedUrl(image.url);
+        }
+      }
+    }
+
+    return listings;
+  }
+
   async updateListing(id: number, data: ListingData) {
     // Validation des champs optionnels
     const updateData: any = {};
@@ -59,7 +127,18 @@ async getAllListing() {
   }
 
   async getListingById(id: number) {
-    return await this.repository.getById(id);
+    const listing = await this.repository.getById(id);
+    if (!listing) {
+      return null;
+    }
+    // Générer les URLs signées pour les images
+    for (const image of listing.ListingImages) {
+      if (image.url) {
+        image.url = await generatePresignedUrl(image.url);
+      }
+    }
+
+    return listing;
   }
 
   async deleteListing(id: number) {
@@ -75,7 +154,7 @@ async getAllListing() {
     orderBy: string,
     order: 'asc' | 'desc'
   ) {
-    return await this.repository.searchWithFilters(
+    const listings = await this.repository.searchWithFilters(
       location,
       startDate,
       endDate,
@@ -84,15 +163,17 @@ async getAllListing() {
       orderBy,
       order
     );
-  }
 
-  async addImageToListing(id: number, file: Express.Multer.File, userId: number) {
-    const image = {
-      url: `/uploads/listings/${file.filename}`,
-      description: '',
-      order: 1,
-    };
-    return await this.repository.addImage(id, image, userId);
+    // Générer les URLs signées pour chaque annonce
+    for (const listing of listings.data) {
+      for (const image of listing.ListingImages) {
+        if (image.url) {
+          image.url = await generatePresignedUrl(image.url);
+        }
+      }
+    }
+
+    return listings;
   }
 
   async deleteImageFromBien(id: number, imageId: number) {
@@ -100,4 +181,4 @@ async getAllListing() {
   }
 }
 
-export default new ListingService();
+export default new ListingService(new ListingRepository());

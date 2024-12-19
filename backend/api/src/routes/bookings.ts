@@ -1,12 +1,12 @@
 import express from 'express';
 import {
-    getBookings,
-    getBookingById,
-    createBooking,
-    updateBooking,
-    deleteBooking,
-    searchBookings,
-    getMyBookings,
+  getBookings,
+  getBookingById,
+  createBooking,
+  updateBooking,
+  deleteBooking,
+  searchBookings,
+  getMyBookings,
 } from '../controllers/bookingController';
 import { body, param, query } from 'express-validator';
 import { validate, validateIdParam } from '../middleware/validateEndpoint'; // Assurez-vous que le chemin est correct
@@ -22,54 +22,54 @@ const router = express.Router();
  *       properties:
  *         id:
  *           type: integer
- *           description: The booking ID.
+ *           description: L'ID de la réservation.
  *         start_date:
  *           type: string
  *           format: date
- *           description: The start date of the booking.
+ *           description: La date de début de la réservation.
  *         end_date:
  *           type: string
  *           format: date
- *           description: The end date of the booking.
+ *           description: La date de fin de la réservation.
  *         user_id:
  *           type: integer
- *           description: The ID of the user who made the booking.
+ *           description: L'ID de l'utilisateur qui a fait la réservation.
  *         listing_id:
  *           type: integer
- *           description: The ID of the listing being booked.
+ *           description: L'ID de l'annonce réservée.
  *         status:
  *           type: string
  *           enum: [confirmed, pending, cancelled]
- *           description: The status of the booking.
+ *           description: Le statut de la réservation.
  *         booking_date:
  *           type: string
  *           format: date-time
- *           description: The date when the booking was made.
+ *           description: La date à laquelle la réservation a été faite.
  *         created_at:
  *           type: string
  *           format: date-time
- *           description: The date when the booking was created.
+ *           description: La date de création de la réservation.
  *         created_by:
  *           type: integer
- *           description: The ID of the user who created the booking.
+ *           description: L'ID de l'utilisateur qui a créé la réservation.
  *         updated_at:
  *           type: string
  *           format: date-time
- *           description: The date when the booking was last updated.
+ *           description: La date de la dernière mise à jour de la réservation.
  *         updated_by:
  *           type: integer
- *           description: The ID of the user who last updated the booking.
+ *           description: L'ID de l'utilisateur qui a fait la dernière mise à jour de la réservation.
  */
 
 /**
  * @swagger
  * /bookings:
  *   get:
- *     summary: Retrieve a list of bookings
+ *     summary: Récupérer une liste de réservations
  *     tags: [Bookings]
  *     responses:
  *       200:
- *         description: A list of bookings.
+ *         description: Une liste de réservations.
  *         content:
  *           application/json:
  *             schema:
@@ -77,7 +77,7 @@ const router = express.Router();
  *               items:
  *                 $ref: '#/components/schemas/Booking'
  *       500:
- *         description: Server error.
+ *         description: Erreur serveur.
  */
 router.get('/', getBookings);
 
@@ -85,11 +85,11 @@ router.get('/', getBookings);
  * @swagger
  * /bookings/mesReservations:
  *   get:
- *     summary: Retrieve a list of bookings for the authenticated user
+ *     summary: Récupérer une liste de réservations pour l'utilisateur authentifié
  *     tags: [Bookings]
  *     responses:
  *       200:
- *         description: A list of bookings for the authenticated user.
+ *         description: Une liste de réservations pour l'utilisateur authentifié.
  *         content:
  *           application/json:
  *             schema:
@@ -97,52 +97,53 @@ router.get('/', getBookings);
  *               items:
  *                 $ref: '#/components/schemas/Booking'
  *       400:
- *         description: Missing user ID.
+ *         description: ID utilisateur manquant.
  *       500:
- *         description: Server error.
+ *         description: Erreur serveur.
  */
 router.get('/mesReservations', validate([]), getMyBookings);
+
 /**
  * @swagger
  * /bookings/search:
  *   get:
- *     summary: Search for bookings with filters
+ *     summary: Rechercher des réservations avec des filtres
  *     tags: [Bookings]
  *     parameters:
  *       - in: query
  *         name: query
  *         schema:
  *           type: string
- *         description: The search query.
+ *         description: La requête de recherche.
  *       - in: query
  *         name: page
  *         schema:
  *           type: integer
- *         description: The page number.
+ *         description: Le numéro de page.
  *       - in: query
  *         name: limit
  *         schema:
  *           type: integer
- *         description: The number of results per page.
+ *         description: Le nombre de résultats par page.
  *       - in: query
  *         name: sortBy
  *         schema:
  *           type: string
- *         description: The field to sort by.
+ *         description: Le champ par lequel trier.
  *       - in: query
  *         name: order
  *         schema:
  *           type: string
  *           enum: [asc, desc]
- *         description: The sort order.
+ *         description: L'ordre de tri.
  *       - in: query
  *         name: filters
  *         schema:
  *           type: string
- *         description: The filters to apply.
+ *         description: Les filtres à appliquer.
  *     responses:
  *       200:
- *         description: A list of bookings matching the search criteria.
+ *         description: Une liste de réservations correspondant aux critères de recherche.
  *         content:
  *           application/json:
  *             schema:
@@ -150,51 +151,50 @@ router.get('/mesReservations', validate([]), getMyBookings);
  *               items:
  *                 $ref: '#/components/schemas/Booking'
  *       500:
- *         description: Server error.
+ *         description: Erreur serveur.
  */
-// Route pour rechercher des réservations avec validation des paramètres de requête
 router.get(
-    '/search',
-    validate([
-      query('query')
-        .optional()
-        .isString()
-        .withMessage(
-          'Le paramètre de recherche doit être une chaîne de caractères'
-        )
-        .trim()
-        .escape(),
-      query('page')
-        .optional()
-        .isInt({ gt: 0 })
-        .withMessage('Le numéro de page doit être un entier positif')
-        .toInt(),
-      query('limit')
-        .optional()
-        .isInt({ gt: 0 })
-        .withMessage('La limite doit être un entier positif')
-        .toInt(),
-      query('sortBy')
-        .optional()
-        .isIn(['start_date', 'end_date', 'statut'])
-        .withMessage('SortBy invalide (doit être start_date, end_date ou statut)'),
-      query('order')
-        .optional()
-        .isIn(['asc', 'desc'])
-        .withMessage('L\'ordre doit être "asc" ou "desc"'),
-      query('filters')
-        .optional()
-        .isString()
-        .withMessage('Les filtres doivent être une chaîne de caractères'),
-    ]),
-    searchBookings
+  '/search',
+  validate([
+    query('query')
+    .optional()
+    .isString()
+    .withMessage(
+      'Le paramètre de recherche doit être une chaîne de caractères'
+    )
+    .trim()
+    .escape(),
+    query('page')
+    .optional()
+    .isInt({ gt: 0 })
+    .withMessage('Le numéro de page doit être un entier positif')
+    .toInt(),
+    query('limit')
+    .optional()
+    .isInt({ gt: 0 })
+    .withMessage('La limite doit être un entier positif')
+    .toInt(),
+    query('sortBy')
+    .optional()
+    .isIn(['start_date', 'end_date', 'statut'])
+    .withMessage('SortBy invalide (doit être start_date, end_date ou statut)'),
+    query('order')
+    .optional()
+    .isIn(['asc', 'desc'])
+    .withMessage('L\'ordre doit être "asc" ou "desc"'),
+    query('filters')
+    .optional()
+    .isString()
+    .withMessage('Les filtres doivent être une chaîne de caractères'),
+  ]),
+  searchBookings
   );
 
 /**
  * @swagger
  * /bookings/{id}:
  *   get:
- *     summary: Retrieve a booking by ID
+ *     summary: Récupérer une réservation par ID
  *     tags: [Bookings]
  *     parameters:
  *       - in: path
@@ -202,20 +202,20 @@ router.get(
  *         schema:
  *           type: integer
  *         required: true
- *         description: The booking ID.
+ *         description: L'ID de la réservation.
  *     responses:
  *       200:
- *         description: The booking details.
+ *         description: Les détails de la réservation.
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/Booking'
  *       400:
- *         description: Invalid booking ID.
+ *         description: ID de réservation invalide.
  *       404:
- *         description: Booking not found.
+ *         description: Réservation non trouvée.
  *       500:
- *         description: Server error.
+ *         description: Erreur serveur.
  */
 router.get('/:id', validateIdParam, getBookingById);
 
@@ -223,7 +223,7 @@ router.get('/:id', validateIdParam, getBookingById);
  * @swagger
  * /bookings:
  *   post:
- *     summary: Create a new booking
+ *     summary: Créer une nouvelle réservation
  *     tags: [Bookings]
  *     requestBody:
  *       required: true
@@ -234,66 +234,65 @@ router.get('/:id', validateIdParam, getBookingById);
  *             properties:
  *               annonce_id:
  *                 type: integer
- *                 description: The ID of the listing being booked.
+ *                 description: L'ID de l'annonce réservée.
  *               user_id:
  *                 type: integer
- *                 description: The ID of the user making the booking.
+ *                 description: L'ID de l'utilisateur faisant la réservation.
  *               start_date:
  *                 type: string
  *                 format: date
- *                 description: The start date of the booking.
+ *                 description: La date de début de la réservation.
  *               end_date:
  *                 type: string
  *                 format: date
- *                 description: The end date of the booking.
+ *                 description: La date de fin de la réservation.
  *               statut:
  *                 type: string
  *                 enum: [confirmed, pending, cancelled]
- *                 description: The status of the booking.
+ *                 description: Le statut de la réservation.
  *     responses:
  *       201:
- *         description: The booking was successfully created.
+ *         description: La réservation a été créée avec succès.
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/Booking'
  *       400:
- *         description: Missing required fields.
+ *         description: Champs requis manquants.
  *       500:
- *         description: Server error.
+ *         description: Erreur serveur.
  */
-// Route pour créer une nouvelle réservation avec validations
 router.post(
-    '/',
-    validate([
-      body('annonce_id')
-        .isInt({ gt: 0 })
-        .withMessage('annonce_id doit être un entier positif')
-        .toInt(),
-      body('user_id')
-        .isInt({ gt: 0 })
-        .withMessage('user_id doit être un entier positif')
-        .toInt(),
-      body('start_date')
-        .isISO8601()
-        .withMessage('start_date doit être une date valide')
-        .toDate(),
-      body('end_date')
-        .isISO8601()
-        .withMessage('end_date doit être une date valide')
-        .toDate(),
-      body('statut')
-        .isIn(['confirmed', 'cancelled', 'pending'])
-        .withMessage('Statut invalide'),
-    ]),
-    createBooking
+  '/',
+  validate([
+    body('annonce_id')
+    .isInt({ gt: 0 })
+    .withMessage('annonce_id doit être un entier positif')
+    .toInt(),
+    body('user_id')
+    .isInt({ gt: 0 })
+    .withMessage('user_id doit être un entier positif')
+    .toInt(),
+    body('start_date')
+    .isISO8601()
+    .withMessage('start_date doit être une date valide')
+    .toDate(),
+    body('end_date')
+    .isISO8601()
+    .withMessage('end_date doit être une date valide')
+    .toDate(),
+    body('statut')
+    .isIn(['confirmed', 'cancelled', 'pending'])
+    .withMessage('Statut invalide'),
+  ]),
+  createBooking
   );
 
 /**
  * @swagger
  * /bookings/{id}:
  *   put:
- *     summary: Update a booking by ID
+ *     summary: Mettre à jour une réservation par ID
  *     tags: [Bookings]
  *     parameters:
  *       - in: path
@@ -301,7 +300,7 @@ router.post(
  *         schema:
  *           type: integer
  *         required: true
- *         description: The booking ID.
+ *         description: L'ID de la réservation.
  *     requestBody:
  *       required: true
  *       content:
@@ -311,73 +310,71 @@ router.post(
  *             properties:
  *               listing_id:
  *                 type: integer
- *                 description: The ID of the listing being booked.
+ *                 description: L'ID de l'annonce réservée.
  *               user_id:
  *                 type: integer
- *                 description: The ID of the user making the booking.
+ *                 description: L'ID de l'utilisateur faisant la réservation.
  *               start_date:
  *                 type: string
  *                 format: date
- *                 description: The start date of the booking.
+ *                 description: La date de début de la réservation.
  *               end_date:
  *                 type: string
  *                 format: date
- *                 description: The end date of the booking.
+ *                 description: La date de fin de la réservation.
  *               statut:
  *                 type: string
  *                 enum: [confirmed, pending, cancelled]
- *                 description: The status of the booking.
+ *                 description: Le statut de la réservation.
  *     responses:
  *       200:
- *         description: The booking was successfully updated.
+ *         description: La réservation a été mise à jour avec succès.
  *         content:
  *           application/json:
  *             schema:
  *               $ref: '#/components/schemas/Booking'
  *       400:
- *         description: Invalid booking ID or missing update data.
+ *         description: ID de réservation invalide ou données de mise à jour manquantes.
  *       500:
- *         description: Server error.
+ *         description: Erreur serveur.
  */
-
-// Route pour mettre à jour une réservation par ID avec validations
 router.put(
-    '/:id',
-    validateIdParam,
-    validate([
-      body('annonce_id')
-        .optional()
-        .isInt({ gt: 0 })
-        .withMessage('annonce_id doit être un entier positif')
-        .toInt(),
-      body('user_id')
-        .optional()
-        .isInt({ gt: 0 })
-        .withMessage('user_id doit être un entier positif')
-        .toInt(),
-      body('start_date')
-        .optional()
-        .isISO8601()
-        .withMessage('start_date doit être une date valide')
-        .toDate(),
-      body('end_date')
-        .optional()
-        .isISO8601()
-        .withMessage('end_date doit être une date valide')
-        .toDate(),
-      body('statut')
-        .optional()
-        .isIn(['confirmed', 'cancelled', 'pending'])
-        .withMessage('Statut invalide'),
-    ]),
-    updateBooking
+  '/:id',
+  validateIdParam,
+  validate([
+    body('annonce_id')
+    .optional()
+    .isInt({ gt: 0 })
+    .withMessage('annonce_id doit être un entier positif')
+    .toInt(),
+    body('user_id')
+    .optional()
+    .isInt({ gt: 0 })
+    .withMessage('user_id doit être un entier positif')
+    .toInt(),
+    body('start_date')
+    .optional()
+    .isISO8601()
+    .withMessage('start_date doit être une date valide')
+    .toDate(),
+    body('end_date')
+    .optional()
+    .isISO8601()
+    .withMessage('end_date doit être une date valide')
+    .toDate(),
+    body('statut')
+    .optional()
+    .isIn(['confirmed', 'cancelled', 'pending'])
+    .withMessage('Statut invalide'),
+  ]),
+  updateBooking
   );
 
 /**
  * @swagger
  * /bookings/{id}:
  *   delete:
- *     summary: Delete a booking by ID
+ *     summary: Supprimer une réservation par ID
  *     tags: [Bookings]
  *     parameters:
  *       - in: path
@@ -385,16 +382,15 @@ router.put(
  *         schema:
  *           type: integer
  *         required: true
- *         description: The booking ID.
+ *         description: L'ID de la réservation.
  *     responses:
  *       204:
- *         description: The booking was successfully deleted.
+ *         description: La réservation a été supprimée avec succès.
  *       400:
- *         description: Invalid booking ID.
+ *         description: ID de réservation invalide.
  *       500:
- *         description: Server error.
+ *         description: Erreur serveur.
  */
-
 router.delete('/:id', validateIdParam, deleteBooking);
 
 module.exports = router;

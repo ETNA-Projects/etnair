@@ -1,13 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { toast, ToastContainer } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import UserService from "@/services/user.service";
+import { register } from "@/redux/slices/userSlice";
 import { RegisterRequestDto } from "@/types/registerRequest.dto";
 import styles from "./Register.module.css";
+import { useRouter } from "next/navigation";
+import { useAppDispatch } from "@/redux/hooks";
+import { authService } from "@/services/auth.service";
+import { showErrorToast, showSuccessToast } from "@/components/Toast/toast.utils";
+import { PAGE_URL } from "@/constants/routes";
 
 export default function RegisterPage() {
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -19,33 +27,16 @@ export default function RegisterPage() {
 
     try {
       const registerRequest = new RegisterRequestDto(name, email, password);
-      await UserService.register(registerRequest);
+      const user = await authService.register(registerRequest);
 
-      toast.success("Inscription réussie !", {
-        position: "top-center",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        theme: "colored",
-      });
-
-      setTimeout(() => {
-        window.location.href = "/login";
-      }, 2000);
+      dispatch(register(user));
+      showSuccessToast("Bienvue sur ETNAir !");
+      router.push(PAGE_URL.HOME);
     } catch (error: any) {
-      console.error("Erreur lors de l'inscription :", error);
-      setErrorMessage(error.message || "Une erreur est survenue.");
-      toast.error(error.message || "Une erreur est survenue.", {
-        position: "top-center",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        theme: "colored",
-      });
+      console.error("Erreur lors de la connexion :", error);
+      const message = error.response?.data?.message || "Une erreur est survenue.";
+      setErrorMessage(message);
+      showErrorToast(message);
     }
   };
 

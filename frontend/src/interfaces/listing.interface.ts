@@ -1,21 +1,23 @@
 import { ListingStatus, PropertyType } from "@/types/enums";
+import { IAvailability } from "./availability.interface";
+import { IListingImage } from "./listingImage.interface";
 
 export interface IListing {
-    id: number;
+    id?: number;
     title: string;
     description: string;
     price: number;
-    available_from: Date;
-    available_until: Date;
     status: ListingStatus;
-    created_at: Date;
-    created_by: number;
-    updated_at?: Date;
-    updated_by?: number;
     address: string;
     city: string;
     country: string;
-    property_type: PropertyType;
+    propertyType: PropertyType;
     area: number;
     capacity: number;
+    availabilities: IAvailability[];
+    images?: IListingImage[] | File[];
+    createdAt?: Date;
+    createdBy?: number;
+    updatedAt?: Date;
+    updatedBy?: number;
 }

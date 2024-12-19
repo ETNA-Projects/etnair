@@ -4,14 +4,14 @@ import { IUserLoginResponse } from "@/interfaces/userLoginResponse.interface";
 export class LoginResponseDto {
     constructor(
         public message: string,
-        public token: string,
+        public accessToken: string,
         public user: IUserLoginResponse
     ) { }
 
     static fromJson(data: ILoginResponse): LoginResponseDto {
         return new LoginResponseDto(
             data.message,
-            data.token,
+            data.accessToken,
             data.user
         );
     }

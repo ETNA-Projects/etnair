@@ -157,7 +157,6 @@ exports.Prisma.ListingImagesScalarFieldEnum = {
   url: 'url',
   description: 'description',
   order: 'order',
-  added_at: 'added_at',
   created_at: 'created_at',
   created_by: 'created_by',
   updated_at: 'updated_at',
@@ -170,8 +169,6 @@ exports.Prisma.ListingsScalarFieldEnum = {
   title: 'title',
   description: 'description',
   price: 'price',
-  available_from: 'available_from',
-  available_until: 'available_until',
   status: 'status',
   created_at: 'created_at',
   created_by: 'created_by',
@@ -218,6 +215,13 @@ exports.Prisma.UsersScalarFieldEnum = {
   updated_by: 'updated_by'
 };
 
+exports.Prisma.RefreshTokenScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  userId: 'userId',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -258,7 +262,8 @@ exports.Prisma.ModelName = {
   Listings: 'Listings',
   Reviews: 'Reviews',
   UserRole: 'UserRole',
-  Users: 'Users'
+  Users: 'Users',
+  RefreshToken: 'RefreshToken'
 };
 
 /**
