@@ -4,26 +4,26 @@ import { BookingRepository } from '../repositories/BookingRepository';
 export class BookingService {
   private repository: BookingRepository;
 
-  constructor() {
-    this.repository = new BookingRepository();
+  constructor(bookingsRepository: BookingRepository) {
+    this.repository = bookingsRepository;
   }
 
   async getAllBookings() {
     return this.repository.getAll();
   }
 
-  async getBookingById(id: number) {
+  async getBookingById(id: number) : Promise<any> {
     return this.repository.getById(id);
   }
 
-  async createReservation(listing_id: number, user_id: number, start_date: Date, end_date: Date, status: "confirmed" | "cancelled" | 'pending', created_by?: number) {
+  async createReservation(listingId: number, userId: number, startDate: Date, endDate: Date, status: "confirmed" | "cancelled" | 'pending', createdBy?: number) {
     return this.repository.create({
-      listing_id,
-      user_id,
-      start_date,
-      end_date,
+      listingId,
+      userId,
+      startDate,
+      endDate,
       status,
-      created_by,
+      createdBy,
     });
   }
 
@@ -31,12 +31,12 @@ export class BookingService {
     return this.repository.update(id, data);
   }
 
-  async deleteBooking(id: number) {
+  async deleteBooking(id: number) : Promise<any> {
     return this.repository.delete(id);
   }
 
-  async getMyBookings(user_id: number) {
-    return this.repository.getMyBookings(user_id);
+  async getMyBookings(userId: number) {
+    return this.repository.getMyBookings(userId);
   }
 
     async searchBookingsWithFilters(query: string, page: number, limit: number, sortBy: string, order: 'asc' | 'desc', filters: any) {

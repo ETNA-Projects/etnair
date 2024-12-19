@@ -22,11 +22,11 @@ const getFilteredReviews = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { page = 1, limit = 10, sort = 'created_by', order = 'desc', rating, listing_id } = req.query;
+    const { page = 1, limit = 20, sort = 'createdBy', order = 'desc', rating, listingId } = req.query;
 
     const filters: any = {};
     if (rating) filters.rating = parseInt(rating as string, 10);
-    if (listing_id) filters.listing_id = parseInt(listing_id as string, 10);
+    if (listingId) filters.listingId = parseInt(listingId as string, 10);
 
     const reviews = await ReviewService.getFilteredReviews({
       page: parseInt(page as string, 10),
@@ -45,6 +45,7 @@ const getFilteredReviews = async (
     });
   }
 };
+
 const getReviewById = async (
   req: Request,
   res: Response
@@ -71,26 +72,26 @@ const createReview = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { content, rating, listing_id } = req.body;
+    const { content, rating, listingId } = req.body;
 
     // Vérification des champs obligatoires
-    if (!content || rating === undefined || !listing_id) {
+    if (!content || rating === undefined || !listingId) {
       res.status(400).json({
         message:
-          'Les champs contenu, note, user_id et annonce_id sont obligatoires.',
+          'Les champs contenu, note, userId et annonceId sont obligatoires.',
       });
       return;
     }
 
     const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
-    const user_id = user.id;
+    const userId = user.id;
 
     const newReview = await ReviewService.createReview({
       content,
       rating,
-      user_id: user_id,
-      listing_id,
-      created_by: user_id,
+      userId: userId,
+      listingId,
+      createdBy: userId,
     });
 
     res.status(201).json({
@@ -112,16 +113,15 @@ const updateReview = async (
 ): Promise<void> => {
   try {
     const id = parseInt(req.params.id, 10);
-    const { content, rating, listing_id } = req.body;
+    const { content, rating, listingId } = req.body;
 
     const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
-    const user_id = user.id;
+    const userId = user.id;
 
     const updatedReview = await ReviewService.updateReview(id, {
       content,
       rating,
-      listing_id,
-      updated_by: user_id,
+      modifiedBy: userId,
     });
 
     if (!updatedReview) {

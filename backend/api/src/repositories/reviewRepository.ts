@@ -7,25 +7,31 @@ export class ReviewRepository {
     const skip = (page - 1) * limit;
     const orderBy = { [sort]: order };
 
+    console.log('filters', filters);
     const reviews = await prisma.reviews.findMany({
-      where: filters,
+      where: {
+      rating: {
+        gte: filters.rating, // Minimum rating filter
+      },
+      listingId: filters.listingId,
+      },
       skip,
       take: limit,
       orderBy,
       select: {
+      id: true,
+      content: true,
+      rating: true,
+      listingId: true,
+      createdAt: true,
+      user: {
+        select: {
         id: true,
-        content: true,
-        rating: true,
-        listing_id: true,
-        created_at: true,
-        Users_Reviews_user_idToUsers: {
-          select: {
-            id: true,
-            name: true,
-            profile_picture: true,
-            created_at: true,
-          },
+        name: true,
+        profilePicture: true,
+        createdAt: true,
         },
+      },
       },
     });
 
@@ -53,9 +59,9 @@ export class ReviewRepository {
   async create(data: {
     content: string;
     rating: number;
-    user_id: number;
-    listing_id: number;
-    created_by: number;
+    userId: number;
+    listingId: number;
+    createdBy: number;
   }) {
     return prisma.reviews.create({
       data,
@@ -67,8 +73,7 @@ export class ReviewRepository {
     data: {
       content?: string;
       rating?: number;
-      listing_id?: number;
-      modified_by: number;
+      modifiedBy: number;
     }
   ) {
     return prisma.reviews.update({
@@ -89,7 +94,7 @@ export class ReviewRepository {
     order: 'asc' | 'desc'
   ) {
     return prisma.reviews.findMany({
-      where: { listing_id: annonceId },
+      where: { listingId: annonceId },
       orderBy: {
         [orderBy]: order,
       },
@@ -97,14 +102,14 @@ export class ReviewRepository {
         id: true,
         content: true,
         rating: true,
-        listing_id: true,
-        created_at: true,
-        Users_Reviews_user_idToUsers: {
+        listingId: true,
+        createdAt: true,
+        user: {
           select: {
             id: true,
             name: true,
-            profile_picture: true,
-            created_at: true,
+            profilePicture: true,
+            createdAt: true,
           },
         },
       },

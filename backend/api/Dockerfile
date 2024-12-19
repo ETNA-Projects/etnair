@@ -13,11 +13,17 @@ RUN npm install
 # Copier tout le reste du code dans le conteneur
 COPY . .
 COPY prisma ./prisma/
-# Exécuter prisma generate pour générer le client Prisma
-#RUN npx prisma generate
+
+
+# Copier le script wait-for-it.sh dans le conteneur
+RUN chmod +x ./wait-for-it.sh
+
+# Générer le client Prisma
+RUN npx prisma generate
+
 
 # Exposer le port utilisé par l'application
 EXPOSE 3000
 
-# Démarrer l'application avec ts-node ou le fichier JavaScript compilé
-CMD ["npm", "run", "dev"]
+# Démarrer l'application et exécuter les migrations au démarrage
+CMD ["sh", "-c", "./wait-for-it.sh db:5432 -- npm run seed && npm run dev"]

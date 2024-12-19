@@ -32,6 +32,9 @@ kubectl rollout restart deployment express-api
 
 kubectl logs -l app=express-api
 
+MIGRATION BD
+npx prisma migrate dev --name add_refresh_token
+
 Guide de Déploiement : API Express + PostgreSQL sur Kubernetes avec Nginx
 Prérequis
 Un VPS avec Kubernetes installé (par exemple, Minikube ou K3s).
