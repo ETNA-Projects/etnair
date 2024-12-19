@@ -11,7 +11,7 @@ export interface IListing {
     address: string;
     city: string;
     country: string;
-    propertyType: PropertyType;
+    propertytype: PropertyType;
     area: number;
     capacity: number;
     availabilities: IAvailability[];

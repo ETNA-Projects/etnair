@@ -16,7 +16,7 @@ const CreateListingPage = () => {
 		address: "",
 		city: "",
 		country: "",
-		propertyType: "apartment",
+		propertytype: "apartment",
 		area: 0,
 		capacity: 0,
 		availabilities: [],

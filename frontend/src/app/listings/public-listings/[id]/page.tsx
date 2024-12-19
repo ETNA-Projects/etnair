@@ -68,7 +68,7 @@ const PublicListingsDetails = ({ params }: { params: Promise<{ id: string }> }) 
                             <strong>Prix :</strong> {listing.formatPrice()}
                         </li>
                         <li>
-                            <strong>Type :</strong> {listing.propertyType}
+                            <strong>Type :</strong> {listing.propertytype}
                         </li>
                         <li>
                             <strong>Surface :</strong> {listing.area} m²

@@ -1,6 +1,7 @@
 import { IListing } from "@/interfaces/listing.interface";
 import { ListingStatus, PropertyType } from "../types/enums";
 import { IAvailability } from "@/interfaces/availability.interface";
+import { IListingImage } from "@/interfaces/listingImage.interface";
 
 interface FormField {
     label: string;
@@ -25,10 +26,11 @@ export class Listing implements IListing {
         public address: string,
         public city: string,
         public country: string,
-        public propertyType: PropertyType,
+        public propertytype: PropertyType,
         public area: number,
         public capacity: number,
         public availabilities: IAvailability[] = [],
+        public images: IListingImage[] = [],
         public createdAt?: Date,
         public createdBy?: number,
         public updatedAt?: Date, // à voir pour mettre --> updatedAt: Date | null = null,
@@ -57,10 +59,11 @@ export class Listing implements IListing {
             data.address,
             data.city,
             data.country,
-            data.propertyType,
+            data.propertytype,
             data.area,
             data.capacity,
             data.availabilities || [] as IAvailability[],
+            data.images as IListingImage[],
             data.createdAt ? new Date(data.createdAt) : undefined,
             data.createdBy,
             data.updatedAt ? new Date(data.updatedAt) : undefined,
@@ -78,7 +81,7 @@ export class Listing implements IListing {
             address: this.address,
             city: this.city,
             country: this.country,
-            propertyType: this.propertyType,
+            propertytype: this.propertytype,
             area: this.area,
             capacity: this.capacity,
             availabilities: this.availabilities,
@@ -156,7 +159,7 @@ export class Listing implements IListing {
                 {
                     label: "Type de propriété",
                     type: "select",
-                    name: "propertyType",
+                    name: "propertytype",
                     options: Listing.getPropertyTypeOptions(),
                 },
                 {

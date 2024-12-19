@@ -1,0 +1,52 @@
+.card {
+    @apply bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg cursor-pointer;
+}
+
+.carousel {
+    @apply relative h-40 lg:h-48 overflow-hidden;
+}
+
+.carouselImage {
+    @apply w-full h-full object-cover;
+}
+
+.placeholder {
+    @apply flex items-center justify-center w-full h-full bg-gray-200 text-gray-500 text-sm;
+}
+
+.prevButton,
+.nextButton {
+    @apply absolute top-1/2 transform -translate-y-1/2 bg-gray-900 bg-opacity-75 text-white rounded-full p-2 w-8 h-8 flex items-center justify-center text-lg font-bold hover:bg-gray-800 shadow-lg;
+}
+
+.prevButton {
+    @apply left-2;
+}
+
+.nextButton {
+    @apply right-2;
+}
+
+.details {
+    @apply p-4 flex flex-col justify-between;
+}
+
+.title {
+    @apply text-base font-bold text-gray-800 truncate;
+}
+
+.meta {
+    @apply text-sm text-gray-500 truncate;
+}
+
+.price {
+    @apply flex items-baseline mt-2 mb-1;
+}
+
+.priceValue {
+    @apply text-base font-semibold text-black;
+}
+
+.priceText {
+    @apply text-base text-gray-500 ml-1;
+}
