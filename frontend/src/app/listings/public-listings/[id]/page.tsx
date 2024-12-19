@@ -11,6 +11,9 @@ import styles from './PublicListingsDetails.module.css';
 import { Carousel } from 'react-responsive-carousel';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
 
+if (typeof window !== 'undefined') {
+  Modal.setAppElement('body');
+}
 const PublicListingsDetails = () => {
   const { id } = useParams();
   const [listing, setListing] = useState<Listing | null>(null);
@@ -57,6 +60,7 @@ const PublicListingsDetails = () => {
         (1000 * 3600 * 24);
       setTotalPrice(days * parseFloat(listing.formatPrice()));
     }
+    console.log('Selected Dates:', selectedDates); // Ajoutez ce log pour vérifier les dates
   }, [selectedDates, listing]);
 
   if (isLoading) {
@@ -87,13 +91,16 @@ const PublicListingsDetails = () => {
     setIsModalOpen(false);
     setSelectedImage(null);
   };
-
   const handleDateChange = (dates: [Date | null, Date | null]) => {
+    console.log('Dates sélectionnées:', dates); // Log des dates sélectionnées
     setSelectedDates(dates);
     if (dates[0] && dates[1] && listing) {
       const days =
         (dates[1].getTime() - dates[0].getTime()) / (1000 * 3600 * 24);
-      setTotalPrice(days * parseFloat(listing.formatPrice()));
+      const pricePerNight = listing.price; // Utilisez la propriété numérique 'price'
+      console.log('Nombre de jours:', days);
+      console.log('Prix par nuit:', pricePerNight);
+      setTotalPrice(days * pricePerNight);
     }
   };
 

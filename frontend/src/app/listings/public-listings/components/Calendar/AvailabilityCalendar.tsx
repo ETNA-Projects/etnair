@@ -6,7 +6,6 @@ import Calendar from 'react-calendar';
 import 'react-calendar/dist/Calendar.css';
 import styles from './AvailabilityCalendar.module.css';
 import { IAvailability } from '../../../../../interfaces/availability.interface';
-import { VoteIcon } from 'lucide-react';
 
 interface AvailabilityCalendarProps {
   availabilities: IAvailability[];
@@ -15,6 +14,7 @@ interface AvailabilityCalendarProps {
 
 const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({
   availabilities,
+  onChange,
 }) => {
   const [selection, setSelection] = useState<{
     start: Date | null;
@@ -46,34 +46,31 @@ const AvailabilityCalendar: React.FC<AvailabilityCalendarProps> = ({
     return dates;
   });
 
-  console.log('availableDates:', availableDates);
   const tileDisabled = ({ date, view }: { date: Date; view: string }) => {
-    console.log('date:', date);
     if (view !== 'month') return false;
     return !availableDates.some((availableDate) =>
       isSameDay(availableDate, date)
     );
   };
 
-  const onChange = (value: Date | Date[] | null) => {
+  const onCalendarChange = (value: Date | Date[] | null) => {
     if (Array.isArray(value)) {
       setSelection({ start: value[0], end: value[1] });
+      onChange([value[0], value[1]]); // Assurez-vous que le parent reçoive la mise à jour
     } else if (value instanceof Date) {
       setSelection({ start: value, end: null });
+      onChange([value, null]); // Mise à jour au parent si une seule date est sélectionnée
     } else {
       setSelection({ start: null, end: null });
+      onChange([null, null]);
     }
-  };
-
-  const handleDateChange = (dates: [Date | null, Date | null]) => {
-    onChange(dates);
   };
 
   return (
     <div className={styles.calendarContainer}>
       <Calendar
         selectRange
-        onChange={onChange}
+        onChange={onCalendarChange}
         tileDisabled={tileDisabled}
         minDate={new Date()}
       />
