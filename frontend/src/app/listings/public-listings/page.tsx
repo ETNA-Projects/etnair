@@ -13,7 +13,7 @@ const ListingPage = () => {
     const [state, dispatch] = useReducer(listingsReducer, initialState);
 
     const [currentPage, setCurrentPage] = useState(1);
-    const [totalPages, setTotalPages] = useState(1);
+    const [totalPages, setTotalPages] = useState(0);
     const [totalResults, setTotalResults] = useState(0);
     const [searchParams, setSearchParams] = useState<{
         location: string;
@@ -41,7 +41,7 @@ const ListingPage = () => {
                     'desc'
                 );
                 console.log("Response:", response);
-                const { data, pagination } = response;
+                const { data, pagination } = response;                
                 setTotalResults(pagination.total);
                 setTotalPages(pagination.totalPages);
                 setCurrentPage(pagination.page);
@@ -56,14 +56,6 @@ const ListingPage = () => {
     }, [currentPage, searchParams]);
 
     const { listings, isLoading, error } = state;
-
-    if (isLoading) {
-        return <div className={styles.loading}>Chargement...</div>;
-    }
-
-    if (error) {
-        return <div className={styles.error}>Erreur : {error}</div>;
-    }
 
     const handleRedirect = (id: number) => {
         router.push(`/listing/${id}`);
@@ -84,19 +76,44 @@ const ListingPage = () => {
             setSearchParams(params);
             setTotalResults(pagination.total);
             setTotalPages(pagination.totalPages);
-            setCurrentPage(pagination.page);
+            setCurrentPage(1);
         } else {
-            dispatch({
-                type: "FETCH_SUCCESS",
-                payload: [],
-                pagination: { total: 0, totalPages: 1, page: 1 }
-            });
+            if (currentPage > 1) {
+                dispatch({
+                    type: "FETCH_SUCCESS",
+                    payload: [],
+                    pagination: { total: 0, totalPages: 0, page: currentPage }
+                });
+            } else {
+                dispatch({
+                    type: "FETCH_SUCCESS",
+                    payload: [],
+                    pagination: { total: 0, totalPages: 0, page: 1 }
+                });
+            }
+            setTotalResults(0);
+            setTotalPages(0);
         }
     };
 
     const handlePageChange = (newPage: number) => {
+        if (totalResults === 0 && newPage !== 1) return;
         setCurrentPage(newPage);
     };
+
+    useEffect(() => {
+        if (totalPages > 0 || totalResults > 0) {
+            console.log('Pagination updated:', { totalPages, totalResults });
+        }
+    }, [totalPages, totalResults]);
+
+    if (isLoading) {
+        return <div className={styles.loading}>Chargement...</div>;
+    }
+
+    if (error) {
+        return <div className={styles.error}>Erreur : {error}</div>;
+    }
 
     return (
         <div className={styles.container}>
@@ -119,7 +136,7 @@ const ListingPage = () => {
                 )}
             </div>
 
-            {totalPages > 1 && (
+            {totalResults > 0 && totalPages > 1 && (
                 <Pagination
                     currentPage={currentPage}
                     totalPages={totalPages}

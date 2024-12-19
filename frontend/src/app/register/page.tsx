@@ -19,25 +19,50 @@ export default function RegisterPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
 
+    if (!name || !email || !password || !confirmPassword) {
+      setErrorMessage("Veuillez remplir tous les champs.");
+      resetPasswordFields();
+      return;
+    }
+
+    if (password.length < 6) {
+      setErrorMessage("Le mot de passe doit contenir au moins 6 caractères.");
+      resetPasswordFields();
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setErrorMessage("Les mots de passe ne correspondent pas.");
+      resetPasswordFields();
+      return;
+    }
+
     try {
       const registerRequest = new RegisterRequestDto(name, email, password);
       const user = await authService.register(registerRequest);
 
       dispatch(register(user));
-      showSuccessToast("Bienvue sur ETNAir !");
+      showSuccessToast("Bienvenue sur ETNAir !");
       router.push(PAGE_URL.HOME);
     } catch (error: any) {
-      console.error("Erreur lors de la connexion :", error);
-      const message = error.response?.data?.message || "Une erreur est survenue.";
+      console.error("Erreur lors de l'inscription :", error);
+      const message = error.message || "Une erreur est survenue.";
       setErrorMessage(message);
       showErrorToast(message);
+      resetPasswordFields();
     }
+  };
+
+  const resetPasswordFields = () => {
+    setPassword("");
+    setConfirmPassword("");
   };
 
   return (
@@ -81,6 +106,19 @@ export default function RegisterPage() {
             placeholder="Entrez votre mot de passe"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+          />
+        </div>
+        <div className={styles.formGroup}>
+          <label htmlFor="confirmPassword" className={styles.label}>
+            Confirmer le mot de passe
+          </label>
+          <input
+            type="password"
+            id="confirmPassword"
+            className={styles.input}
+            placeholder="Confirmez votre mot de passe"
+            value={confirmPassword}
+            onChange={(e) => setConfirmPassword(e.target.value)}
           />
         </div>
         {errorMessage && (
