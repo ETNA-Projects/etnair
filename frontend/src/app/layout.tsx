@@ -1,14 +1,12 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import Navbar from "../components/layout/Navbar/Navbar";
-import Footer from "../components/layout/Footer/Footer";
-import MainContent from "../components/MainContent/MainContent";
-import AppProviders from "../components/AppProviders/AppProviders";
+'use client';
 
-export const metadata: Metadata = {
-  title: "ETNAir",
-  description: "The best place to find accommodation",
-};
+import type { Metadata } from 'next';
+import './globals.css';
+import Navbar from '../components/layout/Navbar/Navbar';
+import Footer from '../components/layout/Footer/Footer';
+import MainContent from '../components/MainContent/MainContent';
+import AppProviders from '../components/AppProviders/AppProviders';
+import Head from 'next/head';
 
 export default function RootLayout({
   children,
@@ -16,20 +14,30 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr">
-      <body
-        style={{
-          margin: 0,
-          fontFamily: "var(--font-geist-sans)",
-          backgroundColor: "#FFFFFF",
-        }}
-      >
-        <AppProviders>
-          <Navbar />
-          <MainContent>{children}</MainContent>
-          <Footer />
-        </AppProviders>
-      </body>
-    </html>
+    <>
+      {/* Utilisez Head pour définir les métadonnées */}
+      <Head>
+        <title>ETNAir</title>
+        <meta
+          name="description"
+          content="The best place to find accommodation"
+        />
+      </Head>
+      <html lang="fr">
+        <body
+          style={{
+            margin: 0,
+            fontFamily: 'var(--font-geist-sans)',
+            backgroundColor: '#FFFFFF',
+          }}
+        >
+          <AppProviders>
+            <Navbar />
+            <MainContent>{children}</MainContent>
+            <Footer />
+          </AppProviders>
+        </body>
+      </html>
+    </>
   );
 }
