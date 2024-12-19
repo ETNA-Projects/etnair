@@ -63,8 +63,12 @@ export class ListingService {
   }
 
   async createListing(data: ListingData) {
-    const uploadedImages = [];
-    for (const file of data.images) {
+    const uploadedImages: {
+      url: string;
+      description: string;
+      order: number;
+    }[] = [];
+    const uploadPromises = data.images.map(async (file, index) => {
       const fileName = `${Date.now()}-${file.originalname}`; // Assurez-vous de créer un nom unique pour le fichier
       const fileStream = file.buffer; // En supposant que vous utilisez `multer` avec `memoryStorage` pour récupérer le fichier dans un buffer
 
@@ -75,16 +79,24 @@ export class ListingService {
       uploadedImages.push({
         url: fileName,
         description: file.description || '',
-        order: file.order || 1,
+        order: file.order || index + 1,
       });
-    }
+    });
+
+    // Attendre que tous les fichiers soient téléchargés
+    await Promise.all(uploadPromises);
 
     // Prépare les données de l'annonce
     const listingData = {
       ...data,
       images: uploadedImages,
       userId: data.createdBy,
+      availabilities: data.availabilities?.map((availability) => ({
+        startDate: new Date(availability.startDate),
+        endDate: new Date(availability.endDate),
+      })),
     };
+    console.log(listingData);
 
     const listing = await this.repository.create(listingData);
 
@@ -102,7 +114,7 @@ export class ListingService {
 
     // Générer les URLs signées pour chaque annonce
     for (const listing of listings) {
-        for (const image of listing.images) {
+      for (const image of listing.images) {
         if (image.url) {
           image.url = await generatePresignedUrl(image.url);
         }
