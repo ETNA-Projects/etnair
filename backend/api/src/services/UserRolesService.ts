@@ -11,23 +11,23 @@ export class UserRolesService {
     return this.repository.getAllUserRoles();
   }
 
-  async getRoleById(user_id: number, role_id: number) {
-    return this.repository.getUserRoleById(user_id, role_id);
+  async getRoleById(userId: number, roleId: number) {
+    return this.repository.getUserRoleById(userId, roleId);
   }
 
-  async addRoleToUser(user_id: number, role_id: number, created_by?: number) {
+  async addRoleToUser(userId: number, roleId: number, createdBy?: number) {
     return this.repository.createUserRole({
-      user_id,
-      role_id,
-      created_by,
+      userId,
+      roleId,
+      createdBy,
     });
   }
 
-  async updateUserRole(user_id: number, role_id: number, data: any) {
-    return this.repository.updateUserRole(user_id, role_id, data);
+  async updateUserRole(userId: number, roleId: number, data: any) {
+    return this.repository.updateUserRole(userId, roleId, data);
   }
 
-  async removeRoleFromUser(user_id: number, role_id: number) {
-    return this.repository.deleteUserRole(user_id, role_id);
+  async removeRoleFromUser(userId: number, roleId: number) {
+    return this.repository.deleteUserRole(userId, roleId);
   }
 }

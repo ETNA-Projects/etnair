@@ -6,34 +6,34 @@ export class UserRolesRepository {
   async getAllUserRoles() {
     const roles = await prisma.userRoles.findMany({
       include: {
-        Roles: true,
-        UserRole_UserRole_created_byToUsers: true,
-        UserRole_UserRole_updated_byToUsers: true,
-        UserRole_UserRole_user_idToUsers: true,
+        roles: true,
+        userRoleCreatedByUsers: true,
+        userRoleUpdatedByUsers: true,
+        userRoleUserIdToUsers: true,
       },
     });
     return JSON.stringify(roles);
   }
 
-  async getUserRoleById(user_id: number, role_id: number) {
+  async getUserRoleById(userId: number, roleId: number) {
     const role = await prisma.userRoles.findUnique({
       where: {
-        user_id_role_id: {
-          user_id,
-          role_id,
+        userIdRoleId: {
+          userId,
+          roleId,
         },
       },
       include: {
-        Roles: true,
+        roles: true,
       },
     });
     return JSON.stringify(role);
   }
 
   async createUserRole(data: {
-    user_id: number;
-    role_id: number;
-    created_by?: number;
+    userId: number;
+    roleId: number;
+    createdBy?: number;
   }) {
     const newRole = await prisma.userRoles.create({
       data,
@@ -41,12 +41,12 @@ export class UserRolesRepository {
     return JSON.stringify(newRole);
   }
 
-  async updateUserRole(user_id: number, role_id: number, data: any) {
+  async updateUserRole(userId: number, roleId: number, data: any) {
     const updatedRole = await prisma.userRoles.update({
       where: {
-        user_id_role_id: {
-          user_id,
-          role_id,
+        userIdRoleId: {
+          userId,
+          roleId,
         },
       },
       data,
@@ -54,12 +54,12 @@ export class UserRolesRepository {
     return JSON.stringify(updatedRole);
   }
 
-  async deleteUserRole(user_id: number, role_id: number) {
+  async deleteUserRole(userId: number, roleId: number) {
     const deletedRole = await prisma.userRoles.delete({
       where: {
-        user_id_role_id: {
-          user_id,
-          role_id,
+        userIdRoleId: {
+          userId,
+          roleId,
         },
       },
     });

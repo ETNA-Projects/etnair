@@ -393,4 +393,4 @@ router.put(
  */
 router.delete('/:id', validateIdParam, deleteBooking);
 
-module.exports = router;
+export default router;

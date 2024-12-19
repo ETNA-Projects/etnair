@@ -89,7 +89,7 @@ const updateProfilePicture = async (
     return;
   }
 
-  const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
+  const user = (req as any).user;
 
   try {
     res.status(200).json({
@@ -137,9 +137,9 @@ const deleteUser = async (req: Request, res: Response): Promise<void> => {
 };
 
 const getUserByToken = async (req: Request, res: Response): Promise<void> => {
-  const userID = (req as any).user.id;
+  const userId = (req as any).user.id;
   try {
-    const user = await usersService.getUserById(userID);
+    const user = await usersService.getUserById(userId);
     if (user) {
       res.status(200).json(user);
     } else {
@@ -154,7 +154,7 @@ const getUserByToken = async (req: Request, res: Response): Promise<void> => {
       res.status(500).json({
         error:
           "Erreur de récupération de l'utilisateur pour l'id : {" +
-          userID +
+          userId +
           '}',
       });
     } else {
@@ -168,7 +168,7 @@ const deleteProfilePicture = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  const user = (req as any).user; // Récupérer l'utilisateur ajouté par le middleware
+  const user = (req as any).user;
   try {
     res.status(200).json({
       message: 'Image de profil supprimée avec succès',

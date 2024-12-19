@@ -13,7 +13,7 @@ export class ReviewRepository {
       rating: {
         gte: filters.rating, // Minimum rating filter
       },
-      listing_id: filters.listing_id,
+      listingId: filters.listingId,
       },
       skip,
       take: limit,
@@ -22,14 +22,14 @@ export class ReviewRepository {
       id: true,
       content: true,
       rating: true,
-      listing_id: true,
-      created_at: true,
+      listingId: true,
+      createdAt: true,
       user: {
         select: {
         id: true,
         name: true,
-        profile_picture: true,
-        created_at: true,
+        profilePicture: true,
+        createdAt: true,
         },
       },
       },
@@ -59,9 +59,9 @@ export class ReviewRepository {
   async create(data: {
     content: string;
     rating: number;
-    user_id: number;
-    listing_id: number;
-    created_by: number;
+    userId: number;
+    listingId: number;
+    createdBy: number;
   }) {
     return prisma.reviews.create({
       data,
@@ -73,7 +73,7 @@ export class ReviewRepository {
     data: {
       content?: string;
       rating?: number;
-      modified_by: number;
+      modifiedBy: number;
     }
   ) {
     return prisma.reviews.update({
@@ -94,7 +94,7 @@ export class ReviewRepository {
     order: 'asc' | 'desc'
   ) {
     return prisma.reviews.findMany({
-      where: { listing_id: annonceId },
+      where: { listingId: annonceId },
       orderBy: {
         [orderBy]: order,
       },
@@ -102,14 +102,14 @@ export class ReviewRepository {
         id: true,
         content: true,
         rating: true,
-        listing_id: true,
-        created_at: true,
+        listingId: true,
+        createdAt: true,
         user: {
           select: {
             id: true,
             name: true,
-            profile_picture: true,
-            created_at: true,
+            profilePicture: true,
+            createdAt: true,
           },
         },
       },
