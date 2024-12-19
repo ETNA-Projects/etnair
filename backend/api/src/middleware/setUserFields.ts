@@ -11,8 +11,8 @@ export const setUserFields = (
     // Vous devez adapter cela en fonction de votre logique d'authentification
     const userId = req.user?.id; // Supposons que req.user est défini par un autre middleware
     if (userId) {
-      req.body.created_by = userId;
-      req.body.updated_by = userId;
+      req.body.createdBy = userId;
+      req.body.updatedBy = userId;
     }
     next();
   } catch (error) {
