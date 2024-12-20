@@ -22,7 +22,7 @@ const TopListingsTable: React.FC<Props> = ({ listings }) => {
           {listings?.map((listing) => (
             <tr key={listing.id}>
               <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                <a href={`/listings/public-listing/${listing.id}`} className="text-blue-500 hover:underline">
+                <a href={`/listings/public-listings/${listing.id}`} className="text-blue-500 hover:underline">
                   {listing.title}
                 </a>
               </td>
