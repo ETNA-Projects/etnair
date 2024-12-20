@@ -229,7 +229,7 @@ router.get('/:id', validateIdParam, getBookingById);
  *           schema:
  *             type: object
  *             properties:
- *               annonceId:
+ *               listingId:
  *                 type: integer
  *                 description: L'ID de l'annonce réservée.
  *               startDate:
@@ -259,9 +259,9 @@ router.get('/:id', validateIdParam, getBookingById);
 router.post(
   '/',
   validate([
-    body('annonceId')
+    body('listingId')
     .isInt({ gt: 0 })
-    .withMessage('annonceId doit être un entier positif')
+    .withMessage('listingId doit être un entier positif')
     .toInt(),
     body('startDate')
     .isISO8601()
@@ -329,10 +329,10 @@ router.put(
   '/:id',
   validateIdParam,
   validate([
-    body('annonceId')
+    body('listingId')
     .optional()
     .isInt({ gt: 0 })
-    .withMessage('annonceId doit être un entier positif')
+    .withMessage('listingId doit être un entier positif')
     .toInt(),
     body('startDate')
     .optional()

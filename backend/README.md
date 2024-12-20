@@ -210,3 +210,8 @@ kubectl exec -it express-api-5bff994994-vps56 -- /bin/bash
 migration
 
 npx prisma migrate dev
+
+
+
+mc ls myminio
+mc ls myminio/etnair-bucket/
