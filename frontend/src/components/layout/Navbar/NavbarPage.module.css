@@ -1,0 +1,64 @@
+/* Navbar container */
+.navbar {
+  @apply bg-gray-950 flex justify-between items-center px-6 py-4 shadow-lg;
+  position: relative;
+  z-index: 1000;
+}
+
+/* Brand logo */
+.brandLink {
+  @apply text-white text-2xl font-extrabold hover:text-gray-300 transition-colors duration-300;
+}
+
+/* Hamburger menu (hidden on desktop) */
+.hamburger {
+  @apply flex flex-col justify-center items-center gap-1 w-8 h-8 cursor-pointer md:hidden;
+  background: none;
+  border: none;
+}
+
+.hamburgerBar {
+  @apply w-full h-[2px] bg-white transition-all duration-300;
+}
+
+/* Navigation links container */
+.navLinks {
+  @apply flex list-none items-center gap-2;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Mobile menu (hidden by default) */
+.navLinks {
+  @apply md:flex md:relative md:flex-row md:items-center md:bg-transparent hidden;
+}
+
+.navLinks.active {
+  @apply flex flex-col absolute top-full left-0 w-full bg-gray-950 text-white p-4 rounded-md;
+}
+
+/* Individual link styled as buttons */
+.navLink {
+  @apply text-white px-4 py-2 rounded-lg font-medium border border-transparent flex items-center gap-2 hover:bg-gray-800 hover:border-gray-700 transition-colors duration-300 shadow-sm;
+}
+
+/* Login button (with emphasis) */
+.loginButton {
+  @apply bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-blue-600 transition-transform duration-200 shadow-md;
+}
+
+/* Logout button */
+.logoutButton {
+  @apply border border-white text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-red-600 hover:border-red-600 transition-colors duration-200;
+}
+
+/* Icons styling within links */
+.navLink svg {
+  @apply w-5 h-5 text-gray-400;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.navLink:hover svg {
+  transform: scale(1.1);
+  /* Slight zoom on hover */
+  color: #ffffff;
+}

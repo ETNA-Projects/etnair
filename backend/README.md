@@ -1,6 +1,8 @@
 # ETNAir-API
 
-docker-compose down -v
+chmod 777 api/wait-for-it.sh
+
+docker-compose down (-v)
 docker-compose up --build
 
 connexion pgAdmin 8080

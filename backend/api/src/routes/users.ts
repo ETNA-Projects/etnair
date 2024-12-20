@@ -223,7 +223,7 @@ const router = express.Router();
  *
  * @swagger
  * /users/profilePicture:
- *   post:
+ *   put:
  *     summary: Mettre à jour la photo de profil de l'utilisateur authentifié
  *     tags: [Utilisateurs]
  *     requestBody:

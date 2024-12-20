@@ -6,16 +6,16 @@ export const PAGE_URL = {
   REGISTER: "/register",
 
   // Listings (annonces)
-  ALL_LISTINGS: "/listings", // Toutes les annonces publiques
-  LISTING_DETAILS: (id: string) => `/listings/${id}`, // Page générique pour une annonce spécifique
-  LISTING_CREATE: "/listings/create", // Formulaire de création
-  LISTING_EDIT: (id: string) => `/listings/${id}/edit`, // Formulaire d'édition
+  ALL_LISTINGS: "/listings/public-listings/", // Toutes les annonces publiques
+  LISTING_DETAILS: (id: string) => `/listings/public-listings/${id}`, // Page générique pour une annonce spécifique
+  LISTING_EDIT: (id: string) => `/listings/public-listings/${id}/edit`, // Formulaire d'édition
 
   // My Listings (annonces de l'utilisateur connecté)
-  MY_LISTINGS: "/my-listings", // Mes annonces
-  MY_LISTING_DETAILS: (id: string) => `/my-listings/${id}`,
-  MY_LISTING_CREATE: "/my-listing/create",
-  MY_LISTING_EDIT: (id: string) => `/my-listing/${id}/edit`,
+  MY_LISTINGS: "/listings/my-listings", // Mes annonces
+  MY_LISTING_DETAILS: (id: string) => `/listings/my-listings/${id}`,
+  MY_LISTING_CREATE: "/listings/my-listings/create",
+  MY_LISTING_EDIT: (id: string) => `/listings/my-listings/${id}/edit`,
+  LISTING_SEARCH: '/listings/search', // Route pour la recherche
 
   // Réservations
   MY_BOOKINGS: "/bookings", // Mes réservations
@@ -34,6 +34,7 @@ export const PAGE_URL = {
   DASHBOARD: "/dashboard",
   PROFILE: "/profile",
   PROFILE_EDIT: "/profile/edit",
+
 };
 
 // Routes spécifiques à l'API (back-end)
@@ -52,9 +53,10 @@ export const API_ROUTES = {
   // Listings
   LISTINGS: "/listings",
   LISTING_BY_ID: (id: string) => `/listings/${id}`,
-  CREATE_LISTING: "/listings/create",
-  UPDATE_LISTING: (id: string) => `/listings/${id}/update`,
-  DELETE_LISTING: (id: string) => `/listings/${id}/delete`,
+  CREATE_LISTING: "/listings",
+  UPDATE_LISTING: (id: string) => `/listings/${id}`,
+  DELETE_LISTING: (id: string) => `/listings/${id}`,
+  LISTING_SEARCH: '/listings/search',
 
   // Réservations
   BOOKINGS: "/bookings",
@@ -77,4 +79,16 @@ export const API_ROUTES = {
     `/listings/${listingId}/availability/add`,
   UPDATE_AVAILABILITY: (id: string) => `/availability/${id}/update`,
   DELETE_AVAILABILITY: (id: string) => `/availability/${id}/delete`,
+
+  // Dashboard
+  DASHBOARD: {
+    ALL: "/dashboard/all",
+    GLOBAL_STATISTICS: "/dashboard/global-statistics",
+    BOOKINGS_OVER_TIME: "/dashboard/bookings-over-time",
+    BOOKINGS_BY_STATUS: "/dashboard/bookings-by-status",
+    TOP_LISTINGS: "/dashboard/top-listings",
+    LISTINGS_BY_PROPERTY_TYPE: "/dashboard/listings-by-property-type",
+    USER_STATISTICS: "/dashboard/user-statistics",
+    RATINGS_OVER_TIME: "/dashboard/ratings-over-time",
+  },
 };

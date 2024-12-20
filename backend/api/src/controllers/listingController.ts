@@ -187,6 +187,28 @@ const getReviewsByListingId = async (
   } catch (error: any) {
     res.status(500).json({ error: 'Erreur de récupération des commentaires' });
   }
+  
+};
+const acceptBooking = async (req: Request, res: Response): Promise<void> => {
+  const { id } = req.params;
+  const user = (req as any).user;
+  try {
+    await listingService.acceptBooking(parseInt(id, 10), user.id);
+    res.status(200).json({ message: 'Réservation acceptée avec succès' });
+  } catch (error: any) {
+    res.status(500).json({ error: 'Erreur lors de l\'acceptation de la réservation' });
+  }
+};
+
+const rejectBooking = async (req: Request, res: Response): Promise<void> => {
+  const { id } = req.params;
+  const user = (req as any).user;
+  try {
+    await listingService.rejectBooking(parseInt(id, 10), user.id);
+    res.status(200).json({ message: 'Réservation rejetée avec succès' });
+  } catch (error: any) {
+    res.status(500).json({ error: 'Erreur lors du rejet de la réservation' });
+  }
 };
 
 export {
@@ -198,4 +220,6 @@ export {
   deleteListing,
   searchListings,
   getReviewsByListingId,
+  acceptBooking,
+  rejectBooking,
 };

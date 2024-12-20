@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./Home.module.css";
+import { PAGE_URL } from "@/constants/routes";
 
 export default function Home() {
   return (
@@ -15,7 +16,7 @@ export default function Home() {
           <p className={styles.subtitle}>
             Découvrez des logements uniques et vivez une expérience inoubliable.
           </p>
-          <Link href="/listings">
+          <Link href={PAGE_URL.ALL_LISTINGS}>
             <button className={styles.heroButton}>Découvrez nos annonces</button>
           </Link>
         </div>
@@ -73,7 +74,7 @@ export default function Home() {
         <div className={styles.ctaOverlay}></div>
         <div className={styles.ctaContent}>
           <h2 className={styles.ctaText}>Prêt pour votre prochaine aventure ?</h2>
-          <Link href="/listings">
+          <Link href={PAGE_URL.ALL_LISTINGS}>
             <button className={styles.ctaButton}>Explorez maintenant</button>
           </Link>
         </div>

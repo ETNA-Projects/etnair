@@ -1,0 +1,41 @@
+/* Container de la page */
+.container {
+    @apply min-h-screen bg-gradient-to-r from-blue-50 via-purple-50 to-pink-50 flex flex-col items-center justify-center py-8 px-4;
+}
+
+/* Titre principal */
+.title {
+    @apply text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-600 mb-8;
+}
+
+/* Pagination Wrapper */
+.paginationWrapper {
+    @apply mt-10; /* Espacement entre la liste et la pagination */
+}
+
+/* Pagination */
+.pagination {
+    @apply flex justify-center items-center space-x-4;
+}
+
+.pagination button {
+    @apply px-4 py-2 text-sm font-medium text-white bg-blue-500 hover:bg-blue-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400;
+}
+
+.pagination button:disabled {
+    @apply bg-gray-300 text-gray-500 cursor-not-allowed;
+}
+
+.pagination span {
+    @apply text-lg text-gray-700;
+}
+
+/* Chargement */
+.loading {
+    @apply text-lg text-gray-500 italic animate-pulse;
+}
+
+/* Erreur */
+.error {
+    @apply text-lg text-red-500 font-semibold;
+}

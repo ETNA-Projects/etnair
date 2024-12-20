@@ -1,13 +1,27 @@
 "use client";
 
-import { useState } from "react";
-import { toast, ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import { LoginRequestDto } from "@/types/loginRequest.dto";
-import UserService from "@/services/user.service";
+import { useState, useEffect } from "react";
 import styles from "./LoginPage.module.css";
+import { authService } from "@/services/auth.service";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { login } from "@/redux/slices/userSlice";
+import { showErrorToast, showSuccessToast } from "@/components/Toast/toast.utils";
+import Toast from "@/components/Toast/Toast";
+import { useRouter } from "next/navigation";
+import { PAGE_URL } from "@/constants/routes";
+import { ILoginRequest } from "@/interfaces/loginRequest.interface";
 
 export default function LoginPage() {
+  const router = useRouter();
+  const dispatch = useAppDispatch();
+  const user = useAppSelector((state) => state.user.isLoggedIn);
+
+  useEffect(() => {
+    if (user) {
+      router.push(PAGE_URL.HOME);
+    }
+  }, [user, router]);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -16,36 +30,24 @@ export default function LoginPage() {
     e.preventDefault();
     setErrorMessage(null);
 
+    if (!email || !password) {
+      setErrorMessage("Veuillez remplir tous les champs.");
+      return;
+    }
+
     try {
-      const loginRequest = new LoginRequestDto(email, password);
-      const response = await UserService.login(loginRequest);
-      localStorage.setItem("token", response.token);
-
-      toast.success("Connexion réussie !", {
-        position: "top-center",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        theme: "colored",
-      });
-
+      const credentials: ILoginRequest = { email, password };
+      const user = await authService.login(credentials);
+      dispatch(login(user));
+      showSuccessToast("Vous êtes connecté.");
       setTimeout(() => {
-        window.location.href = "/";
-      }, 2000);
-    } catch (error: any) {
-      console.error("Erreur lors de la connexion :", error);
-      setErrorMessage(error.message || "Une erreur est survenue.");
-      toast.error(error.message || "Une erreur est survenue.", {
-        position: "top-center",
-        autoClose: 3000,
-        hideProgressBar: false,
-        closeOnClick: true,
-        pauseOnHover: true,
-        draggable: true,
-        theme: "colored",
-      });
+        router.push(PAGE_URL.HOME);
+    }, 2000);
+
+    } catch (error: unknown) {
+      const message = error instanceof Error ? error.message : "Une erreur est survenue";
+      setErrorMessage(message);
+      showErrorToast(message);
     }
   };
 
@@ -89,10 +91,10 @@ export default function LoginPage() {
       <p className={styles.link}>
         Pas encore de compte ?{" "}
         <a href="/register" className={styles.linkUnderline}>
-          S'inscrire ici
+          S&apos;inscrire ici
         </a>
       </p>
-      <ToastContainer />
+      <Toast />
     </main>
   );
 }

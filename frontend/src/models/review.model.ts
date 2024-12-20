@@ -1,12 +1,14 @@
-export class Review {
+import { IReview } from "@/interfaces/review.interface";
+
+export class Review implements IReview {
     constructor(
         public id: number,
         public content: string,
         public rating: number,
-        public userId: number,
-        public listingId: number,
-        public createdAt: Date,
-        public createdBy: number,
+        public userId?: number,
+        public listingId?: number,
+        public createdAt?: Date,
+        public createdBy?: number,
         public updatedAt?: Date,
         public updatedBy?: number
     ) { }
@@ -18,7 +20,7 @@ export class Review {
             data.rating,
             data.user_id,
             data.listing_id,
-            new Date(data.created_at),
+            data.created_at ? new Date(data.created_at) : undefined,
             data.created_by,
             data.updated_at ? new Date(data.updated_at) : undefined,
             data.updated_by
