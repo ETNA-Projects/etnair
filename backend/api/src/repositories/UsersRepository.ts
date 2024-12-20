@@ -180,15 +180,19 @@ export class UsersRepository {
     data: {
       name?: string;
       email?: string;
-    }
+    },
   ) {
     const updatedUser = await prisma.users.update({
       where: { id },
       data: {
         name: data.name,
         email: data.email,
+        updatedBy: id,
+        updatedAt: new Date(),
       },
     });
+  
+    
     return JSON.stringify(updatedUser);
   }
 
@@ -200,8 +204,6 @@ export class UsersRepository {
   }
 
   async updateProfilePicture(id: number, imagePath: string) {
-    console.log('imagePath', imagePath);
-    console.log('id', id);
     const updatedUser = await prisma.users.update({
       where: { id },
       data: {

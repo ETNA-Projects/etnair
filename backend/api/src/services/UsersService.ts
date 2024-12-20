@@ -97,8 +97,22 @@ export class UsersService {
     return user;
   }
 
-  async updateUser(id: number, data: any) {
-    return this.repository.updateUser(id, data);
+  async updateUser(id: number, data: any, image?: Express.Multer.File) {
+
+    try{
+      // Si l'image est fournie, la mettre à jour
+      if (image) {
+        await this.updateProfilePicture(id, image);
+      }
+      return this.repository.updateUser(id, data);
+    }catch(error){
+      console.error(
+        `Error uploading profile picture for user ${id}:`,
+        error
+      );
+      throw new Error('Failed to upload profile picture.');
+    }
+
   }
 
   async updateProfilePicture(
@@ -119,6 +133,7 @@ export class UsersService {
           'Content-Type': profilePicture.mimetype,
         }
       );
+
       console.log(`Profile picture uploaded: ${objectName}`);
 
       // Mettre à jour le chemin de l'image dans la base de données

@@ -54,11 +54,11 @@ const getUserById = async (req: Request, res: Response): Promise<void> => {
 const updateUser = async (req: Request, res: Response): Promise<void> => {
   const user = (req as any).user;
   const data = req.body;
-
+  const image = req.file;
   try {
     res.status(200).json({
       message: 'Utilisateur mis à jour avec succès',
-      data: JSON.parse(await usersService.updateUser(user.id, data)),
+      data: JSON.parse(await usersService.updateUser(user.id, data, image)),
     });
   } catch (error) {
     if (error instanceof Error) {
@@ -216,7 +216,6 @@ const addRole = async (req: Request, res: Response) => {
     
     // Vérifier si l'utilisateur a déjà ce rôle
     const userRoles = await userRolesService.getRoleById(roleId, user.id);
-    console.log(userRoles);
     if (userRoles !== null) {
       res.status(400).json({ error: 'L\'utilisateur a déjà ce rôle' });
       return;
@@ -244,9 +243,6 @@ const removeRole = async (req: Request, res: Response) => {
       res.status(400).json({ error: 'L\'utilisateur n\'a pas ce rôle' });
     } else {
       try {
-        console.log(userRoles);
-        console.log(user.id);
-        console.log(roleId);
         await userRolesService.removeRoleFromUser(user.id, roleId);
         res.status(200).json({ message: 'Rôle supprimé avec succès' });
       } catch (error) {
