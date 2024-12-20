@@ -112,7 +112,8 @@ export const authService = {
       );
   
       if (response.data.message) {
-        console.log(response.data.message);
+        const data = response.data as { message: string };
+        console.log(data.message);
       }
     } catch (error: unknown) {
       if (isAxiosError(error as AxiosError) && (error as AxiosError).response) {
@@ -125,6 +126,29 @@ export const authService = {
         console.error("Erreur inattendue (Forgot Password) :", (error as Error).message);
         throw new Error("Une erreur inattendue est survenue lors de la réinitialisation du mot de passe");
       }
+    }
+  },
+  // service pour réinitialiser le mot de passe
+  async resetPassword(token: string | null, newPassword: string): Promise<void> {
+    if (!token) {
+      throw new Error("Token manquant.");
+    }
+  
+    try {
+      console.log("Payload envoyé :", { token, newPassword });
+  
+      const response = await api.post(API_ROUTES.RESET_PASSWORD, {
+        token,
+        newPassword, // Mettre newPassword ici au lieu de password
+      });
+      const data = response.data as { message: string };
+      console.log(data.message);
+    } catch (error: unknown) {
+      if (isAxiosError(error as AxiosError) && (error as AxiosError).response) {
+        const axiosError = error as AxiosError;
+        throw new Error(axiosError.response?.data.error || "Erreur lors de la réinitialisation du mot de passe");
+      }
+      throw new Error("Une erreur inattendue est survenue.");
     }
   }  
   
