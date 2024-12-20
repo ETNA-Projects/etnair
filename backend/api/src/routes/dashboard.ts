@@ -33,12 +33,35 @@ router.get('/all', dashboardController.getAllDashboardData);
  *     tags:
  *       - Dashboard
  *     summary: Récupérer les statistiques globales
- *     description: Retourne les statistiques globales (nombre total d'utilisateurs, réservations, etc.)
+ *     description: Retourne les statistiques globales de la plateforme
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
  *         description: Statistiques globales récupérées avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 totalUsers:
+ *                   type: number
+ *                 totalBookings:
+ *                   type: number
+ *                 totalListings:
+ *                   type: number
+ *                 totalReviews:
+ *                   type: number
+ *                 averageRating:
+ *                   type: number
+ *                 userGrowthRate:
+ *                   type: number
+ *                 bookingGrowthRate:
+ *                   type: number
+ *                 listingGrowthRate:
+ *                   type: number
+ *                 reviewGrowthRate:
+ *                   type: number
  *       401:
  *         description: Non autorisé
  *       500:
@@ -53,12 +76,24 @@ router.get('/global-statistics', dashboardController.getGlobalStatistics);
  *     tags:
  *       - Dashboard
  *     summary: Récupérer l'évolution des réservations
- *     description: Retourne les données des réservations dans le temps
+ *     description: Retourne les données des réservations des 6 derniers mois
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
  *         description: Données des réservations récupérées avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 type: object
+ *                 properties:
+ *                   moisAnnee:
+ *                     type: string
+ *                     example: "12/2023"
+ *                   nombreDeReservations:
+ *                     type: number
  *       401:
  *         description: Non autorisé
  *       500:
@@ -153,12 +188,27 @@ router.get('/ratings-over-time', dashboardController.getAverageRatingOverTime);
  *     tags:
  *       - Dashboard
  *     summary: Récupérer les statistiques utilisateurs
- *     description: Retourne les statistiques concernant les utilisateurs
+ *     description: Retourne les statistiques détaillées des utilisateurs
  *     security:
  *       - bearerAuth: []
  *     responses:
  *       200:
  *         description: Statistiques utilisateurs récupérées avec succès
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 totalUsers:
+ *                   type: number
+ *                 averageBookingsPerUser:
+ *                   type: number
+ *                 bookingsDistribution:
+ *                   type: object
+ *                   additionalProperties:
+ *                     type: number
+ *                 userGrowthRate:
+ *                   type: number
  *       401:
  *         description: Non autorisé
  *       500:

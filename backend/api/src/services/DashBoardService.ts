@@ -20,12 +20,13 @@ export class DashboardService {
   async getBookingsOverTime() {
     const bookings = JSON.parse(await this.bookingRepository.getAll());
     const bookingsByMonth: { [key: string]: number } = {};
-    const today = new Date();
-    const sixMonthsAgo = new Date(today.getFullYear(), today.getMonth() - 6, today.getDate());
+    var today = new Date();
+    var lastDayOfMonth = new Date(today.getFullYear(), today.getMonth()+1, 0);
+    const sixMonthsAgo = new Date(lastDayOfMonth.getFullYear(), lastDayOfMonth.getMonth() - 6, lastDayOfMonth.getDate());
 
     bookings.forEach((booking: any) => {
       const date = new Date(booking.startDate);
-      if (date >= sixMonthsAgo && date <= today) {
+      if (date >= sixMonthsAgo && date <= lastDayOfMonth) {
         const monthYear = `${date.getMonth() + 1}/${date.getFullYear()}`;
         bookingsByMonth[monthYear] = (bookingsByMonth[monthYear] || 0) + 1;
       }
@@ -72,7 +73,7 @@ export class DashboardService {
 
     const sortedListings = validListings
       .sort(([, a], [, b]) => b - a)
-      .slice(0, 10)
+      .slice(0, 5)
       .map(([listingId]) => listingId);
 
     const topListings = await Promise.all(
@@ -84,16 +85,36 @@ export class DashboardService {
 
     return topListings.filter(listing => listing !== null);
   }
-
   async getListingsByPropertyType() {
     const listings = await this.listingRepository.getAll();
-    const propertyTypeCount: { [key: string]: number } = {};
+    const propertyTypeCountByMonth: { [key: string]: { [key: string]: number } } = {};
 
     listings.forEach((listing: any) => {
-      propertyTypeCount[listing.propertytype] = (propertyTypeCount[listing.propertytype] || 0) + 1;
+      const date = new Date(listing.createdAt);
+      const monthYear = `${date.getMonth() + 1}/${date.getFullYear()}`;
+
+      if (!propertyTypeCountByMonth[monthYear]) {
+        propertyTypeCountByMonth[monthYear] = {};
+      }
+
+      propertyTypeCountByMonth[monthYear][listing.propertytype] = 
+        (propertyTypeCountByMonth[monthYear][listing.propertytype] || 0) + 1;
     });
 
-    return propertyTypeCount;
+    // Trier par date année puis mois
+    const sortedPropertyTypeCountByMonth = Object.entries(propertyTypeCountByMonth)
+      .sort(([a], [b]) => {
+        const [monthA, yearA] = a.split('/').map(Number);
+        const [monthB, yearB] = b.split('/').map(Number);
+        return yearA - yearB || monthA - monthB;
+      })
+      .slice(-6) // Prendre les 6 derniers mois
+      .reduce((acc: { [key: string]: { [key: string]: number } }, [monthYear, count]) => {
+        acc[monthYear] = count;
+        return acc;
+      }, {} as { [key: string]: { [key: string]: number } });
+
+    return sortedPropertyTypeCountByMonth;
   }
 
   // Analyse des avis
@@ -180,79 +201,80 @@ export class DashboardService {
       await this.reviewRepository.getAll()
     ]);
 
-    // Calculer les statistiques d'évolution
-    const currentMonth = new Date().getMonth() + 1;
+    const currentMonth = new Date().getMonth()+1;
+    console.log(currentMonth);
     const currentYear = new Date().getFullYear();
     const previousMonth = currentMonth === 1 ? 12 : currentMonth - 1;
+    console.log(previousMonth);
+
     const previousMonthYear = currentMonth === 1 ? currentYear - 1 : currentYear;
 
-    const usersPreviousMonth = users.filter((user: any) => {
-      const userDate = new Date(user.createdAt);
-      return userDate.getMonth() + 1 === previousMonth && userDate.getFullYear() === previousMonthYear;
-    });
-
-    const usersCurrentMonth = users.filter((user: any) => {
-      const userDate = new Date(user.createdAt);
-      return userDate.getMonth() + 1 === currentMonth && userDate.getFullYear() === currentYear;
-    });
-
-    const bookingsPreviousMonth = bookings.filter((booking: any) => {
-      const bookingDate = new Date(booking.createdAt);
-      return bookingDate.getMonth() + 1 === previousMonth && bookingDate.getFullYear() === previousMonthYear;
-    });
 
     const bookingsCurrentMonth = bookings.filter((booking: any) => {
-      const bookingDate = new Date(booking.createdAt);
+      const bookingDate = new Date(booking.startDate);
       return bookingDate.getMonth() + 1 === currentMonth && bookingDate.getFullYear() === currentYear;
     });
 
-    const listingsPreviousMonth = listings.filter((listing: any) => {
-      const listingDate = new Date(listing.createdAt);
-      return listingDate.getMonth() + 1 === previousMonth && listingDate.getFullYear() === previousMonthYear;
+    console.log(currentMonth, currentYear);
+    console.log(previousMonth, previousMonthYear);
+    
+    console.log("Current month bookings");
+    bookings.forEach((booking: any) => {
+      const bookingDate = new Date(booking.startDate);
+      if(bookingDate.getMonth() + 1 === currentMonth && bookingDate.getFullYear() === currentYear){
+        console.log(booking.startDate);
+      }
     });
 
-    const listingsCurrentMonth = listings.filter((listing: any) => {
+    console.log("Previous month bookings");
+    bookings.forEach((booking: any) => {
+      const bookingDate = new Date(booking.startDate);
+      if(bookingDate.getMonth() + 1 === previousMonth && bookingDate.getFullYear() === previousMonthYear){
+        console.log(booking.startDate);
+      }
+    });
+
+    const totalUsers = users.length;
+    const totalBookings = bookings.length;
+    const totalListings = listings.length;
+    const totalReviews = reviews.length;
+    const averageRating = reviews.reduce((acc: number, review: any) => acc + review.rating, 0) / reviews.length;
+
+    const currentMonthUsers = users.filter((user: any) => {
+      const userDate = new Date(user.createdAt);
+      return userDate.getMonth() + 1 === currentMonth && userDate.getFullYear() === currentYear;
+    }).length;
+
+
+    const currentMonthListings = listings.filter((listing: any) => {
       const listingDate = new Date(listing.createdAt);
       return listingDate.getMonth() + 1 === currentMonth && listingDate.getFullYear() === currentYear;
-    });
+    }).length;
 
-    const reviewsPreviousMonth = reviews.filter((review: any) => {
-      const reviewDate = new Date(review.createdAt);
-      return reviewDate.getMonth() + 1 === previousMonth && reviewDate.getFullYear() === previousMonthYear;
-    });
 
-    const reviewsCurrentMonth = reviews.filter((review: any) => {
+    const currentMonthReviews = reviews.filter((review: any) => {
       const reviewDate = new Date(review.createdAt);
       return reviewDate.getMonth() + 1 === currentMonth && reviewDate.getFullYear() === currentYear;
-    });
+    }).length;
 
-    const userGrowthRate = usersPreviousMonth.length > 0 
-      ? (usersCurrentMonth.length - usersPreviousMonth.length)
-      : 0;
+    const userGrowthRate = currentMonthUsers;
 
-    const bookingGrowthRate = bookingsPreviousMonth.length > 0 
-      ? ((bookingsCurrentMonth.length - bookingsPreviousMonth.length) / bookingsPreviousMonth.length) * 100 
-      : 0;
-
-    const listingGrowthRate = listingsPreviousMonth.length > 0 
-      ? ((listingsCurrentMonth.length - listingsPreviousMonth.length) / listingsPreviousMonth.length) * 100 
-      : 0;
-
-    const reviewGrowthRate = reviewsPreviousMonth.length > 0 
-      ? ((reviewsCurrentMonth.length - reviewsPreviousMonth.length) / reviewsPreviousMonth.length) * 100 
-      : 0;
-
+    console.log(bookingsCurrentMonth.length);
+    const bookingGrowthRate = (bookingsCurrentMonth.length + bookings.length) / bookings.length;
+    const listingGrowthRate = (currentMonthListings + listings.length) / listings.length;
+    const reviewGrowthRate = (currentMonthReviews + reviews.length) / reviews.length;
+   
 
     return {
-      totalUsers: users.length,
-      totalBookings: bookings.length,
-      totalListings: listings.length,
-      totalReviews: reviews.length,
-      averageRating: reviews.reduce((acc: number, review: any) => acc + review.rating, 0) / reviews.length,
+      totalUsers,
+      totalBookings,
+      totalListings,
+      totalReviews,
+      averageRating,
       userGrowthRate,
       bookingGrowthRate,
       listingGrowthRate,
-      reviewGrowthRate
+      reviewGrowthRate,
     };
   }
 }

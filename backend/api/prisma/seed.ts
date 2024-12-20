@@ -47,7 +47,7 @@ async function seedDatabase() {
     profilePicture: string | null;
   }> = [];
 
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 100; i++) {
     const plainPassword = faker.internet.password();
     const hashedPassword = await bcrypt.hash(plainPassword, SALT_ROUNDS);
     const user = await prisma.users.create({
@@ -56,10 +56,13 @@ async function seedDatabase() {
         email: faker.internet.email(),
         password: hashedPassword,
         profilePicture: faker.image.avatar(),
-        createdAt: faker.date.between({ from: '2023-01-01', to: '2025-12-31' })
+        createdAt: faker.date.between({ from: '2024-01-01', to: '2024-12-31' })
       },
     });
-    users.push(user);
+    // Ajouter 1 utilisateur sur 10 à la liste
+    if (i % 10 === 0) {
+      users.push(user);
+    }
   }
   console.log('Utilisateurs créés');
 
@@ -100,7 +103,7 @@ async function seedDatabase() {
   }> = [];
 
   for (const user of users) {
-    for (let j = 0; j < 3; j++) {
+    for (let j = 0; j < faker.number.int({ min: 1, max: 10 }); j++) {
       const listing = await prisma.listings.create({
         data: {
           userId: user.id,
@@ -127,6 +130,7 @@ async function seedDatabase() {
           ),
           capacity: faker.number.int({ min: 1, max: 10 }),
           // Optionnel: vous pouvez attribuer createdBy et updatedBy si nécessaire
+          createdAt: faker.date.between({ from: '2024-01-01', to: '2024-12-31' }),
         },
       });
       listings.push(listing);
@@ -153,7 +157,7 @@ async function seedDatabase() {
 
   // 6. Créer les bookings
   for (const listing of listings) {
-    const numberOfBookings = faker.number.int({ min: 1, max: 2 });
+    const numberOfBookings = faker.number.int({ min: 1, max: 5 });
     for (let m = 0; m < numberOfBookings; m++) {
       // Sélectionner un utilisateur aléatoire (différent du propriétaire)
       const bookingUser = faker.helpers.arrayElement(
@@ -213,7 +217,7 @@ async function seedDatabase() {
           userId: reviewUser.id,
           listingId: listing.id,
           // Optionnel: vous pouvez attribuer createdBy et updatedBy si nécessaire
-          createdAt: faker.date.between({ from: '2023-01-01', to: '2025-12-31' }),
+          createdAt: faker.date.between({ from: '2024-01-01', to: '2024-12-31' }),
         },
       });
     }
