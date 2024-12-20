@@ -44,13 +44,13 @@ export const createBooking = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { annonceId, startDate, endDate, status } = req.body;
+    const { listingId, startDate, endDate, status } = req.body;
 
     const user = (req as any).user;
     const userCreation = user.id;
 
     const newReservation = await bookingService.createReservation(
-      annonceId,
+      listingId,
       userCreation,
       startDate,
       endDate,
