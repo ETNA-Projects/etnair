@@ -11,7 +11,7 @@ import { PAGE_URL } from "@/constants/routes";
 import { ILoginRequest } from "@/interfaces/loginRequest.interface";
 
 export default function LoginPage() {
-  const router = useRouter(); 
+  const router = useRouter();
   const dispatch = useAppDispatch();
   const user = useAppSelector((state) => state.user.isLoggedIn);
   const [email, setEmail] = useState("");
@@ -82,6 +82,10 @@ export default function LoginPage() {
         {errorMessage && <div className={styles.errorMessage}>{errorMessage}</div>}
         <button type="submit" className={styles.button}>Se connecter</button>
       </form>
+      <p className={styles.link}>
+        Mot de passe oublié ?{" "}
+        <a href="/forgot-password" className={styles.linkUnderline}>Réinitialiser ici</a>
+      </p>
       <p className={styles.link}>
         Pas encore de compte ?{" "}
         <a href="/register" className={styles.linkUnderline}>S&apos;inscrire ici</a>
