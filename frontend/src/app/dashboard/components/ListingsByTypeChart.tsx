@@ -6,45 +6,42 @@ interface Props {
   data?: ListingsByPropertyType;
 }
 
-interface EChartsParams {
-  dataIndex: number;
-}
-
 const ListingsByTypeChart: React.FC<Props> = ({ data }) => {
   if (!data) return null;
+
+  // Obtenir les 6 derniers mois de données
+  const dates = Object.keys(data).sort().slice(-6);
+
+  // Types de propriété spécifiques à afficher
+  const propertyTypes = ['apartment', 'studio', 'house'];
 
   const option = {
     tooltip: {
       trigger: 'axis',
-      formatter: '{b}: {c}'
+      axisPointer: { type: 'line' }
+    },
+    legend: {
+      data: propertyTypes
     },
     xAxis: {
       type: 'category',
-      data: ['Studio', 'House', 'Apartment']
+      data: dates
     },
     yAxis: {
       type: 'value'
     },
-    series: [
-      {
-        type: 'bar',
-        data: [
-          { value: data['studio'] || 0, name: 'Studio' },
-          { value: data['house'] || 0, name: 'House' },
-          { value: data['apartment'] || 0, name: 'Apartement' }
-        ],
-        itemStyle: {
-          color: (params: EChartsParams) => {
-            const colors = ['#5470C6', '#91CC75', '#FAC858'];
-            return colors[params.dataIndex];
-          },
-          borderRadius: [10, 10, 0, 0],
-          borderWidth: 2,
-          borderColor: '#fff',
-          borderType: 'solid'
-        }
-      }
-    ]
+    series: propertyTypes.map(type => ({
+      name: type,
+      type: 'line',
+      smooth: false,
+      lineStyle: {
+        width: 2,
+        type: 'solid'
+      },
+      symbol: 'circle',
+      symbolSize: 8,
+      data: dates.map(date => data[date][type] || 0)
+    }))
   };
 
   return <ReactECharts option={option} style={{ height: '400px' }} />;

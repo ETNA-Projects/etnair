@@ -16,13 +16,16 @@ const GlobalStatsCard: React.FC<Props> = ({ globalStats }) => {
     marginLeft: '5px'
   });
 
-  const getGrowthIcon = (rate: number) => (
-    <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+  const getGrowthIcon = (rate: number, type: 'percentage' | 'number') => (
+    <span style={{ display: 'inline-flex', alignItems: 'center' , marginLeft: '10px'}}>
       {rate >= 0 ? 
         <LuArrowUp className="text-green-500" style={{ fontSize: '0.8em', marginRight: '3px' }} /> : 
         <LuArrowDown className="text-red-500" style={{ fontSize: '0.8em', marginRight: '3px' }} />
       }
-      <span style={getGrowthStyle(rate)}>{rate.toFixed(1)}</span>
+      <span style={getGrowthStyle(rate)}>
+        {type === 'percentage' ? rate.toFixed(2) : rate.toFixed(0)}
+        {type === 'percentage' ? '%' : ''}
+      </span>
     </span>
   );
   
@@ -34,7 +37,7 @@ const GlobalStatsCard: React.FC<Props> = ({ globalStats }) => {
         <p>
           {globalStats.totalUsers}
           <span style={getGrowthStyle(globalStats.userGrowthRate)}>
-          {getGrowthIcon(globalStats.userGrowthRate)} 
+          {getGrowthIcon(globalStats.userGrowthRate, 'number')} 
           </span>
         </p>
         <div className="icon-bottom-left">
@@ -46,7 +49,7 @@ const GlobalStatsCard: React.FC<Props> = ({ globalStats }) => {
         <p>
           {globalStats.totalBookings}
           <span style={getGrowthStyle(globalStats.bookingGrowthRate)}>
-          {getGrowthIcon(globalStats.bookingGrowthRate)} %
+          {getGrowthIcon(globalStats.bookingGrowthRate, 'percentage')}
           </span>
         </p>
         
@@ -56,7 +59,7 @@ const GlobalStatsCard: React.FC<Props> = ({ globalStats }) => {
         <p>
           {globalStats.totalListings}
           <span style={getGrowthStyle(globalStats.listingGrowthRate)}>
-          {getGrowthIcon(globalStats.listingGrowthRate)}
+          {getGrowthIcon(globalStats.listingGrowthRate, 'percentage')}
           </span>
         </p>
       </div>
@@ -65,7 +68,7 @@ const GlobalStatsCard: React.FC<Props> = ({ globalStats }) => {
         <p>
           {globalStats.totalReviews}
           <span style={getGrowthStyle(globalStats.reviewGrowthRate)}>
-          {getGrowthIcon(globalStats.reviewGrowthRate)}
+          {getGrowthIcon(globalStats.reviewGrowthRate, 'percentage')}
           </span>
         </p>
        

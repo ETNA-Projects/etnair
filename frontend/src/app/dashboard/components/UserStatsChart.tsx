@@ -21,11 +21,15 @@ const UserStatsChart: React.FC<Props> = ({ data }) => {
     xAxis: {
       type: 'category',
       data: ['0', '1-2', '3-5', '6-10', '10+'],
-      name: 'Nombre de réservations'
+      name: 'Nombre de réservations',
+      nameLocation: 'middle',
+      nameGap: 30,
     },
     yAxis: {
       type: 'value',
-      name: 'Nombre d\'utilisateurs'
+      name: 'Nombre d\'utilisateurs',
+      nameLocation: 'middle',
+      nameGap: 30,
     },
     series: [
       {
@@ -36,10 +40,17 @@ const UserStatsChart: React.FC<Props> = ({ data }) => {
           bookingsDistribution.filter(n => n >= 6 && n <= 10).length,
           bookingsDistribution.filter(n => n > 10).length
         ],
-        type: 'bar'
+        type: 'bar',
+        itemStyle: {
+          color: (params: { dataIndex: number }) => {
+            const colors = ['#e6194b', '#f58231', '#ffe119', '#bfef45', '#3cb44b'];
+            return colors[params.dataIndex];
+          }
+        }
       }
     ]
   };
+
 
   return (
     <div>
