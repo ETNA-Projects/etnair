@@ -1,4 +1,4 @@
-import { PrismaClient, listingstatus, propertytype } from '../models/index';
+import { PrismaClient, bookingstatus, listingstatus, propertytype } from '../models/index';
 
 const prisma = new PrismaClient();
 
@@ -517,4 +517,20 @@ export class ListingRepository {
       },
     };
   }
+
+  async acceptBooking(bookingId: number) {
+    return prisma.bookings.update({
+      where: { id: bookingId },
+      data: { status: bookingstatus.confirmed },
+    });
+  }
+
+  async rejectBooking(bookingId: number) {
+    return prisma.bookings.update({
+      where: { id: bookingId },
+      data: { status: bookingstatus.cancelled },
+    });
+  }
+
+  
 }

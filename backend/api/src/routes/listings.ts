@@ -8,6 +8,8 @@ import {
   deleteListing,
   searchListings,
   getReviewsByListingId,
+  acceptBooking,
+  rejectBooking,
 } from '../controllers/listingController';
 import { uploadListings } from '../middleware/upload';
 import { setUserFields } from '../middleware/setUserFields';
@@ -392,6 +394,36 @@ const router = express.Router();
  *         description: Annonce non trouvée
  */
 
+/**
+ * @swagger
+ * /listings/{id}/accept-booking:
+ *   post:
+ *     summary: Accepter une réservation
+ *     tags: [Listing]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: ID de l'annonce
+ */
+
+/**
+ * @swagger
+ * /listings/{id}/reject-booking:
+ *   post:
+ *     summary: Rejeter une réservation
+ *     tags: [Listing]
+ *     parameters:
+ *       - in: path
+ *         name: id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: ID de l'annonce
+ */
+
 router.get('/', getListings);
 
 router.get('/my-listings', getMyListings);
@@ -548,5 +580,9 @@ router.get(
   ]),
   getReviewsByListingId
 );
+
+
+router.post('/:id/accept-booking', validateIdParam, acceptBooking);
+router.post('/:id/reject-booking', validateIdParam, rejectBooking);
 
 export default router;
