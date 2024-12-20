@@ -1,12 +1,16 @@
 import { toast } from "react-toastify";
 import { defaultToastConfig } from "./toast.config";
 
-// Fonction pour afficher un toast de succès
 export const showSuccessToast = (message: string) => {
-    toast.success(message, defaultToastConfig);
+    const toastId = toast.success(message, defaultToastConfig);
+    setTimeout(() => {
+        toast.dismiss(toastId);
+    }, 3000);
 };
 
-// Fonction pour afficher un toast d'erreur
 export const showErrorToast = (message: string) => {
-    toast.error(message, defaultToastConfig);
+    const toastId = toast.error(message, defaultToastConfig);
+    setTimeout(() => {
+        toast.dismiss(toastId);
+    }, 3000);
 };

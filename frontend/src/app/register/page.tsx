@@ -9,7 +9,7 @@ import styles from "./Register.module.css";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/redux/hooks";
 import { authService } from "@/services/auth.service";
-import { showErrorToast, showSuccessToast } from "@/components/Toast/toast.utils";
+import { showSuccessToast } from "@/components/Toast/toast.utils";
 import { PAGE_URL } from "@/constants/routes";
 
 export default function RegisterPage() {
@@ -55,7 +55,6 @@ export default function RegisterPage() {
       console.error("Erreur lors de l'inscription :", error);
       const message = (error instanceof Error) ? error.message : "Une erreur est survenue.";
       setErrorMessage(message);
-      showErrorToast(message);
       resetPasswordFields();
     }
   };
