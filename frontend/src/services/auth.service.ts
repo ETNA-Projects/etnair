@@ -103,4 +103,29 @@ export const authService = {
       }
     }
   },
+  // service pour l'email de réinitialisation du mot de passe'
+  async ForgotPassword(email: string): Promise<void> {
+    try {
+      const response = await api.post<{ message: string }>(
+        API_ROUTES.FORGOT_PASSWORD,
+        { email }
+      );
+  
+      if (response.data.message) {
+        console.log(response.data.message);
+      }
+    } catch (error: unknown) {
+      if (isAxiosError(error as AxiosError) && (error as AxiosError).response) {
+        const axiosError = error as AxiosError;
+        console.error("Erreur API (Forgot Password) :", axiosError.response?.data);
+        throw new Error(
+          axiosError.response?.data.error || "Erreur de réinitialisation du mot de passe"
+        );
+      } else {
+        console.error("Erreur inattendue (Forgot Password) :", (error as Error).message);
+        throw new Error("Une erreur inattendue est survenue lors de la réinitialisation du mot de passe");
+      }
+    }
+  }  
+  
 };
