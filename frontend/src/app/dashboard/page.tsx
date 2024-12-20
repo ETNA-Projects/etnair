@@ -47,38 +47,38 @@ const DashboardPage: React.FC = () => {
 
       <div className={styles.dashboardRow}>
         <div className={styles.dashboardSection}>
-          <h2>Réservations dans le temps</h2>
+          <h2>Historique des Réservations</h2>
           <BookingsOverTimeChart data={data?.bookingsOverTime as unknown as BookingData[]} />
         </div>
         <div className={styles.dashboardSection}>
-          <h2>Réservations par statut</h2>
+          <h2>Répartition des Réservations</h2>
           <BookingsByStatusChart data={data?.bookingsByStatus} />
         </div>
       </div>
 
       <div className={styles.dashboardRow}>
         <div className={styles.dashboardSection}>
-          <h2>Top Listings</h2>
+          <h2>Meilleurs Annonces</h2>
           <TopListingsTable listings={data?.topListings} />
         </div>
+        
         <div className={styles.dashboardSection}>
-          <h2>Évolution des notes</h2>
-          <RatingsOverTimeChart data={data?.ratings} />
+          <h2>Annonces par Type</h2>
+          <ListingsByTypeChart data={data?.listingsByType} />
         </div>
       </div>
 
       <div className={styles.dashboardRow}>
-        <div className={styles.dashboardSection}>
-          <h2>Listings par type</h2>
-          <ListingsByTypeChart data={data?.listingsByType} />
+      <div className={styles.dashboardSection}>
+          <h2>Notes des prestations</h2>
+          <RatingsOverTimeChart data={data?.ratings} />
         </div>
         <div className={styles.dashboardSection}>
-          <h2>Statistiques Utilisateurs</h2>
+          <h2>Statistiques des Utilisateurs</h2>
           <UserStatsChart data={data?.userStats} />
         </div>
       </div>
     </div>
   );
-};
-
+}
 export default DashboardPage;
