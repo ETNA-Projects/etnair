@@ -1,13 +1,49 @@
-/* Navbar container */
-.navbar {
-  @apply bg-gray-950 flex justify-between items-center px-6 py-4 shadow-lg;
-  position: relative;
+/* Navbar container - horizontal top bar */
+.topNavbar {
+  @apply bg-yellow-200 flex justify-between items-center px-6 my-0 shadow-lg fixed w-full top-0;
   z-index: 1000;
 }
 
-/* Brand logo */
+/* Vertical navbar */
+.sideNavbar {
+  @apply bg-yellow-200 fixed left-0 top-0 h-screen shadow-lg pt-16 transition-all duration-300;
+  width: 64px; /* Largeur rétractée par défaut */
+  z-index: 900;
+}
+
+.sideNavbar:hover,
+.sideNavbar.expanded {
+  width: 256px; /* Largeur déployée */
+}
+
+/* Brand logo - now in vertical navbar */
 .brandLink {
-  @apply text-white text-2xl font-extrabold hover:text-gray-300 transition-colors duration-300;
+  @apply text-black text-2xl font-extrabold hover:text-yellow-600 transition-colors duration-300 px-4 py-4 block cursor-pointer whitespace-nowrap;
+}
+
+/* Navigation links container */
+.navLinks {
+  @apply flex flex-col list-none gap-2 mt-4 overflow-hidden;
+}
+
+/* Individual link with text overflow hidden */
+.navLink {
+  @apply text-black px-4 py-3 font-medium border-l-4 border-transparent flex items-center gap-3 hover:bg-yellow-600 hover:border-yellow-400 transition-colors duration-300 whitespace-nowrap;
+}
+
+/* Link text wrapper */
+.linkText {
+  @apply opacity-0 transition-opacity duration-300;
+}
+
+.sideNavbar:hover .linkText,
+.sideNavbar.expanded .linkText {
+  @apply opacity-100;
+}
+
+/* Top navbar buttons container */
+.topNavButtons {
+  @apply flex items-center gap-4;
 }
 
 /* Hamburger menu (hidden on desktop) */
@@ -18,47 +54,26 @@
 }
 
 .hamburgerBar {
-  @apply w-full h-[2px] bg-white transition-all duration-300;
-}
-
-/* Navigation links container */
-.navLinks {
-  @apply flex list-none items-center gap-2;
-  transition: all 0.3s ease-in-out;
-}
-
-/* Mobile menu (hidden by default) */
-.navLinks {
-  @apply md:flex md:relative md:flex-row md:items-center md:bg-transparent hidden;
-}
-
-.navLinks.active {
-  @apply flex flex-col absolute top-full left-0 w-full bg-gray-950 text-white p-4 rounded-md;
-}
-
-/* Individual link styled as buttons */
-.navLink {
-  @apply text-white px-4 py-2 rounded-lg font-medium border border-transparent flex items-center gap-2 hover:bg-gray-800 hover:border-gray-700 transition-colors duration-300 shadow-sm;
+  @apply w-full h-[2px] bg-brown-700 transition-all duration-300;
 }
 
 /* Login button (with emphasis) */
 .loginButton {
-  @apply bg-blue-500 text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-blue-600 transition-transform duration-200 shadow-md;
+  @apply bg-yellow-600 text-brown-700 px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-yellow-700 transition-transform duration-200 shadow-md;
 }
 
 /* Logout button */
 .logoutButton {
-  @apply border border-white text-white px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-red-600 hover:border-red-600 transition-colors duration-200;
+  @apply border border-brown-700 text-brown-700 px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-red-600 hover:border-red-600 transition-colors duration-200;
 }
 
-/* Icons styling within links */
+/* Icons styling within links - always visible */
 .navLink svg {
-  @apply w-5 h-5 text-gray-400;
+  @apply w-5 h-5  min-w-[20px];
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .navLink:hover svg {
+  @apply text-brown-700;
   transform: scale(1.1);
-  /* Slight zoom on hover */
-  color: #ffffff;
 }

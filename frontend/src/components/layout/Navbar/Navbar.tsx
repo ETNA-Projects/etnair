@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FiHome, FiInfo, FiPhone, FiUser, FiLogOut, FiEdit } from "react-icons/fi";
+import { FiHome, FiInfo, FiPhone, FiUser, FiLogOut, FiEdit, FiList } from "react-icons/fi";
 import { FaBlog } from "react-icons/fa";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -15,17 +15,15 @@ import LoadingScreen from "@/components/LoadingScreen/LoadingScreen";
 import { useLoading } from "@/hooks/useLoading";
 
 const Navbar = () => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
   const { isLoading, startLoading, stopLoading } = useLoading();
   const [isInitialized, setIsInitialized] = React.useState(false);
+  const [isExpanded, setIsExpanded] = React.useState(false);
 
   const router = useRouter();
   const dispatch = useAppDispatch();
   const isLoggedIn = useAppSelector((state) => state.user.isLoggedIn);
 
   const userRole = useAppSelector((state) => state.user.userInfo);
-
-  console.log(userRole);
 
   // Gérer l'initialisation avec useLoading
   useEffect(() => {
@@ -42,6 +40,10 @@ const Navbar = () => {
     router.push(PAGE_URL.LOGIN);
   };
 
+  const toggleNavbar = () => {
+    setIsExpanded(!isExpanded);
+  };
+
   // Afficher un écran de chargement tant que l'application n'est pas initialisée
   if (!isInitialized || isLoading) {
     return <LoadingScreen />;
@@ -49,75 +51,76 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className={styles.navbar}>
-        <div className={styles.brand}>
-          <Link href={PAGE_URL.HOME} className={styles.brandLink}>
-            ETNAir
-          </Link>
+      {/* Top Navbar */}
+      <nav className={styles.topNavbar}>
+        <div className={styles.brandLink} onClick={toggleNavbar}>
+          ETNAir
         </div>
-        <button
-          className={styles.hamburger}
-          onClick={() => setIsMenuOpen((prev) => !prev)}
-        >
-          <span className={styles.hamburgerBar}></span>
-          <span className={styles.hamburgerBar}></span>
-          <span className={styles.hamburgerBar}></span>
-        </button>
-        <ul className={`${styles.navLinks} ${isMenuOpen ? styles.active : ""}`}>
+        <div className={styles.topNavButtons}>
+          {isLoggedIn ? (
+            <>
+              {userRole?.roles?.some(role => role.role.name === 'admin') && (
+                <Link href={PAGE_URL.DASHBOARD} className={styles.navLink}>
+                  <FiUser className="w-4 h-4" /> Admin
+                </Link>
+              )}
+              <button onClick={handleLogout} className={styles.logoutButton}>
+                <FiLogOut className="w-4 h-4" /> Déconnexion
+              </button>
+            </>
+          ) : (
+            <Link href={PAGE_URL.LOGIN}>
+              <button className={styles.loginButton}>
+                <FiUser className="w-4 h-4" /> Connexion
+              </button>
+            </Link>
+          )}
+        </div>
+      </nav>
+
+      {/* Side Navbar */}
+      <nav className={`${styles.sideNavbar} ${isExpanded ? styles.expanded : ''}`}>
+        <ul className={styles.navLinks}>
           <li>
             <Link href={PAGE_URL.HOME} className={styles.navLink}>
-              <FiHome className="w-4 h-4" /> Accueil
+              <FiHome className="w-4 h-4" />
+              <span className={styles.linkText}>Accueil</span>
             </Link>
           </li>
-          <li>
-            <Link href={PAGE_URL.ABOUT} className={styles.navLink}>
-              <FiInfo className="w-4 h-4" /> À propos
-            </Link>
-          </li>
-          <li>
-            <Link href={PAGE_URL.CONTACT} className={styles.navLink}>
-              <FiPhone className="w-4 h-4" /> Contact
-            </Link>
-          </li>
-          <li>
-            <Link href={PAGE_URL.BLOG} className={styles.navLink}>
-              <FaBlog className="w-4 h-4" /> Blog
-            </Link>
-          </li>
-          {isLoggedIn ? (
+          {isLoggedIn && (
             <>
               <li>
                 <Link href={PAGE_URL.ALL_LISTINGS} className={styles.navLink}>
-                  <FiHome className="w-5 h-5" /> Annonces
+                  <FiList className="w-5 h-5" />
+                  <span className={styles.linkText}>Annonces</span>
                 </Link>
               </li>
               <li>
                 <Link href={PAGE_URL.MY_LISTING_CREATE} className={styles.navLink}>
-                  <FiEdit className="w-5 h-5" /> Mettre mon logement en ligne
+                  <FiEdit className="w-5 h-5" />
+                  <span className={styles.linkText}>Mettre mon logement</span>
                 </Link>
               </li>
-              <li>
-                {userRole?.roles?.some(role => role.role.name === 'admin') && (
-                  <Link href={PAGE_URL.DASHBOARD} className={styles.navLink}>
-                    <FiUser className="w-4 h-4" />
-                  </Link>
-                )}
-              </li>
-              <li>
-                <button onClick={handleLogout} className={styles.logoutButton}>
-                  <FiLogOut className="w-4 h-4" /> Déconnexion
-                </button>
-              </li>
             </>
-          ) : (
-            <li>
-              <Link href={PAGE_URL.LOGIN}>
-                <button className={styles.loginButton}>
-                  <FiUser className="w-4 h-4" /> Connexion
-                </button>
-              </Link>
-            </li>
           )}
+          <li>
+            <Link href={PAGE_URL.ABOUT} className={styles.navLink}>
+              <FiInfo className="w-4 h-4" />
+              <span className={styles.linkText}>À propos</span>
+            </Link>
+          </li>
+          <li>
+            <Link href={PAGE_URL.CONTACT} className={styles.navLink}>
+              <FiPhone className="w-4 h-4" />
+              <span className={styles.linkText}>Contact</span>
+            </Link>
+          </li>
+          <li>
+            <Link href={PAGE_URL.BLOG} className={styles.navLink}>
+              <FaBlog className="w-4 h-4" />
+              <span className={styles.linkText}>Blog</span>
+            </Link>
+          </li>
         </ul>
       </nav>
       <ToastContainer />
