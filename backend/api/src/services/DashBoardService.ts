@@ -18,254 +18,280 @@ export class DashboardService {
 
   // Analyse des réservations
   async getBookingsOverTime() {
-    const bookings = JSON.parse(await this.bookingRepository.getAll());
-    const bookingsByMonth: { [key: string]: number } = {};
-    var today = new Date();
-    var lastDayOfMonth = new Date(today.getFullYear(), today.getMonth()+1, 0);
-    const sixMonthsAgo = new Date(lastDayOfMonth.getFullYear(), lastDayOfMonth.getMonth() - 6, lastDayOfMonth.getDate());
+    const reservations = JSON.parse(await this.bookingRepository.getAll());
+    const reservationsParMois: { [key: string]: number } = {};
+    const reservationsParTypeEtMois: { [key: string]: { [key: string]: number } } = {};
+    var aujourdhui = new Date();
+    var dernierJourDuMois = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth()+1, 0);
+    const ilYaSixMois = new Date(dernierJourDuMois.getFullYear(), dernierJourDuMois.getMonth() - 6, dernierJourDuMois.getDate());
 
-    bookings.forEach((booking: any) => {
-      const date = new Date(booking.startDate);
-      if (date >= sixMonthsAgo && date <= lastDayOfMonth) {
-        const monthYear = `${date.getMonth() + 1}/${date.getFullYear()}`;
-        bookingsByMonth[monthYear] = (bookingsByMonth[monthYear] || 0) + 1;
+    reservations.forEach((reservation: any) => {
+      const date = new Date(reservation.startDate);
+      if (date >= ilYaSixMois && date <= dernierJourDuMois) {
+        const moisAnnee = `${date.getMonth() + 1}/${date.getFullYear()}`;
+        reservationsParMois[moisAnnee] = (reservationsParMois[moisAnnee] || 0) + 1;
+
+        // Initialiser l'objet pour ce mois s'il n'existe pas
+        if (!reservationsParTypeEtMois[moisAnnee]) {
+          reservationsParTypeEtMois[moisAnnee] = {};
+        }
+        
+        const typeLogement = reservation.listing?.propertytype || 'Non spécifié';
+        reservationsParTypeEtMois[moisAnnee][typeLogement] = (reservationsParTypeEtMois[moisAnnee][typeLogement] || 0) + 1;
       }
     });
 
     // Trier les réservations par date (année puis mois)
-    const sortedBookingsByMonth = Object.entries(bookingsByMonth)
+    const reservationsTrieesParMois = Object.entries(reservationsParMois)
       .sort(([a], [b]) => {
-        const [monthA, yearA] = a.split('/').map(Number);
-        const [monthB, yearB] = b.split('/').map(Number);
-        return yearA - yearB || monthA - monthB;
+        const [moisA, anneeA] = a.split('/').map(Number);
+        const [moisB, anneeB] = b.split('/').map(Number);
+        return anneeA - anneeB || moisA - moisB;
       })
-      .map(([monthYear, count]) => ({ moisAnnee: monthYear, nombreDeReservations: count }));
+      .map(([moisAnnee, nombre]) => ({
+        moisAnnee: moisAnnee,
+        nombreDeReservations: nombre,
+        reservationsParType: reservationsParTypeEtMois[moisAnnee]
+      }));
 
-    return sortedBookingsByMonth;
+    return reservationsTrieesParMois;
   }
 
   async getBookingsByStatus() {
-    const bookings = JSON.parse(await this.bookingRepository.getAll());
-    const statusCount: { [key: string]: number } = {
+    const reservations = JSON.parse(await this.bookingRepository.getAll());
+    const nombreParStatut: { [key: string]: number } = {
       confirmed: 0,
       pending: 0,
       cancelled: 0,
     };
 
-    bookings.forEach((booking: any) => {
-      statusCount[booking.status]++;
+    reservations.forEach((reservation: any) => {
+      nombreParStatut[reservation.status]++;
     });
 
-    return statusCount;
+    return nombreParStatut;
   }
 
-  // Analyse des listings
+  // Analyse des logements
   async getTopBookedListings() {
-    const bookings = JSON.parse(await this.bookingRepository.getAll());
-    const listingCount: { [key: number]: number } = {};
+    const reservations = JSON.parse(await this.bookingRepository.getAll());
+    const nombreParLogement: { [key: number]: number } = {};
 
-    bookings.forEach((booking: any) => {
-      listingCount[booking.listingId] = (listingCount[booking.listingId] || 0) + 1;
+    reservations.forEach((reservation: any) => {
+      nombreParLogement[reservation.listingId] = (nombreParLogement[reservation.listingId] || 0) + 1;
     });
 
-    // Assurez-vous que les identifiants de listing sont des nombres valides
-    const validListings = Object.entries(listingCount).filter(([listingId]) => !isNaN(Number(listingId)));
+    // Vérifier que les identifiants de logement sont valides
+    const logementsValides = Object.entries(nombreParLogement).filter(([idLogement]) => !isNaN(Number(idLogement)));
 
-    const sortedListings = validListings
+    const logementsTries = logementsValides
       .sort(([, a], [, b]) => b - a)
       .slice(0, 5)
-      .map(([listingId]) => listingId);
+      .map(([idLogement]) => idLogement);
 
-    const topListings = await Promise.all(
-      sortedListings.map(async (listingId) => {
-        const listing = await this.listingRepository.getById(Number(listingId));
-        return listing;
+    const meilleursLogements = await Promise.all(
+      logementsTries.map(async (idLogement) => {
+        const logement = await this.listingRepository.getById(Number(idLogement));
+        return logement;
       })
     );
 
-    return topListings.filter(listing => listing !== null);
+    return meilleursLogements.filter(logement => logement !== null);
   }
+
   async getListingsByPropertyType() {
-    const listings = await this.listingRepository.getAll();
-    const propertyTypeCountByMonth: { [key: string]: { [key: string]: number } } = {};
+    const logements = await this.listingRepository.getAll();
+    const nombreParTypeEtMois: { [key: string]: { [key: string]: number } } = {};
 
-    listings.forEach((listing: any) => {
-      const date = new Date(listing.createdAt);
-      const monthYear = `${date.getMonth() + 1}/${date.getFullYear()}`;
+    logements.forEach((logement: any) => {
+      const date = new Date(logement.createdAt);
+      const moisAnnee = `${date.getMonth() + 1}/${date.getFullYear()}`;
 
-      if (!propertyTypeCountByMonth[monthYear]) {
-        propertyTypeCountByMonth[monthYear] = {};
+      if (!nombreParTypeEtMois[moisAnnee]) {
+        nombreParTypeEtMois[moisAnnee] = {};
       }
 
-      propertyTypeCountByMonth[monthYear][listing.propertytype] = 
-        (propertyTypeCountByMonth[monthYear][listing.propertytype] || 0) + 1;
+      nombreParTypeEtMois[moisAnnee][logement.propertytype] = 
+        (nombreParTypeEtMois[moisAnnee][logement.propertytype] || 0) + 1;
     });
 
     // Trier par date année puis mois
-    const sortedPropertyTypeCountByMonth = Object.entries(propertyTypeCountByMonth)
+    const nombreParTypeEtMoisTrie = Object.entries(nombreParTypeEtMois)
       .sort(([a], [b]) => {
-        const [monthA, yearA] = a.split('/').map(Number);
-        const [monthB, yearB] = b.split('/').map(Number);
-        return yearA - yearB || monthA - monthB;
+        const [moisA, anneeA] = a.split('/').map(Number);
+        const [moisB, anneeB] = b.split('/').map(Number);
+        return anneeA - anneeB || moisA - moisB;
       })
       .slice(-6) // Prendre les 6 derniers mois
-      .reduce((acc: { [key: string]: { [key: string]: number } }, [monthYear, count]) => {
-        acc[monthYear] = count;
+      .reduce((acc: { [key: string]: { [key: string]: number } }, [moisAnnee, nombre]) => {
+        acc[moisAnnee] = nombre;
         return acc;
       }, {} as { [key: string]: { [key: string]: number } });
 
-    return sortedPropertyTypeCountByMonth;
+    return nombreParTypeEtMoisTrie;
   }
 
   // Analyse des avis
   async getAverageRatingOverTime() {
-    const reviews = await this.reviewRepository.getAll();
-    const ratingsByMonth: { [key: string]: { total: number; count: number } } = {};
+    const avis = await this.reviewRepository.getAll();
+    const notesParMois: { [key: string]: { total: number; nombre: number } } = {};
 
-    reviews.forEach((review: any) => {
-      const date = new Date(review.createdAt);
-      const monthYear = `${date.getMonth() + 1}/${date.getFullYear()}`;
+    avis.forEach((avis: any) => {
+      const date = new Date(avis.createdAt);
+      const moisAnnee = `${date.getMonth() + 1}/${date.getFullYear()}`;
       
-      if (!ratingsByMonth[monthYear]) {
-        ratingsByMonth[monthYear] = { total: 0, count: 0 };
+      if (!notesParMois[moisAnnee]) {
+        notesParMois[moisAnnee] = { total: 0, nombre: 0 };
       }
-      ratingsByMonth[monthYear].total += review.rating;
-      ratingsByMonth[monthYear].count++;
+      notesParMois[moisAnnee].total += avis.rating;
+      notesParMois[moisAnnee].nombre++;
     });
 
     // Calculer la moyenne pour chaque mois
-    const averageRatings: { [key: string]: number } = {};
-    for (const [month, data] of Object.entries(ratingsByMonth)) {
-      averageRatings[month] = data.total / data.count;
+    const moyennesParMois: { [key: string]: number } = {};
+    for (const [mois, donnees] of Object.entries(notesParMois)) {
+      moyennesParMois[mois] = donnees.total / donnees.nombre;
     }
 
     //Trier par date année puis mois
-    const sortedAverageRatings = Object.entries(averageRatings)
+    const moyennesParMoisTriees = Object.entries(moyennesParMois)
       .sort(([a], [b]) => {
-        const [monthA, yearA] = a.split('/').map(Number);
-        const [monthB, yearB] = b.split('/').map(Number);
-        return yearA - yearB || monthA - monthB;
+        const [moisA, anneeA] = a.split('/').map(Number);
+        const [moisB, anneeB] = b.split('/').map(Number);
+        return anneeA - anneeB || moisA - moisB;
       })
-      .map(([monthYear, rating]) => ({ monthYear, rating }));
+      .map(([moisAnnee, note]) => ({ moisAnnee, note }));
 
-
-    return sortedAverageRatings;
+    return moyennesParMoisTriees;
   }
 
   // Analyse des utilisateurs
   async getUserStatistics() {
-    const users = await this.usersRepository.getAllUsers();
-    const bookings = JSON.parse(await this.bookingRepository.getAll());
+    const utilisateurs = await this.usersRepository.getAllUsers();
+    const reservations = JSON.parse(await this.bookingRepository.getAll());
 
-    const bookingsPerUser: { [key: number]: number } = {};
-    bookings.forEach((booking: any) => {
-      bookingsPerUser[booking.userId] = (bookingsPerUser[booking.userId] || 0) + 1;
+    const reservationsParUtilisateur: { [key: number]: number } = {};
+    reservations.forEach((reservation: any) => {
+      reservationsParUtilisateur[reservation.userId] = (reservationsParUtilisateur[reservation.userId] || 0) + 1;
     });
 
-    const averageBookingsPerUser = Object.values(bookingsPerUser).reduce((a, b) => a + b, 0) / users.length;
+    const moyenneReservationsParUtilisateur = Object.values(reservationsParUtilisateur).reduce((a, b) => a + b, 0) / utilisateurs.length;
 
     // Calculer le pourcentage d'évolution du nombre d'utilisateurs par rapport au mois précédent
-    const currentMonth = new Date().getMonth() + 1;
-    const currentYear = new Date().getFullYear();
-    const previousMonth = currentMonth === 1 ? 12 : currentMonth - 1;
-    const previousMonthYear = currentMonth === 1 ? currentYear - 1 : currentYear;
+    const moisActuel = new Date().getMonth() + 1;
+    const anneeActuelle = new Date().getFullYear();
+    const moisPrecedent = moisActuel === 1 ? 12 : moisActuel - 1;
+    const anneePrecedente = moisActuel === 1 ? anneeActuelle - 1 : anneeActuelle;
 
-    const usersPreviousMonth = users.filter((user: any) => {
-      const userDate = new Date(user.createdAt);
-      return userDate.getMonth() + 1 === previousMonth && userDate.getFullYear() === previousMonthYear;
+    const utilisateursMoisPrecedent = utilisateurs.filter((utilisateur: any) => {
+      const dateUtilisateur = new Date(utilisateur.createdAt);
+      return dateUtilisateur.getMonth() + 1 === moisPrecedent && dateUtilisateur.getFullYear() === anneePrecedente;
     });
 
-    const usersCurrentMonth = users.filter((user: any) => {
-      const userDate = new Date(user.createdAt);
-      return userDate.getMonth() + 1 === currentMonth && userDate.getFullYear() === currentYear;
+    const utilisateursMoisActuel = utilisateurs.filter((utilisateur: any) => {
+      const dateUtilisateur = new Date(utilisateur.createdAt);
+      return dateUtilisateur.getMonth() + 1 === moisActuel && dateUtilisateur.getFullYear() === anneeActuelle;
     });
 
-    const userGrowthRate = usersPreviousMonth.length > 0 
-      ? ((usersCurrentMonth.length - usersPreviousMonth.length) / usersPreviousMonth.length) * 100 
+    const tauxCroissanceUtilisateurs = utilisateursMoisPrecedent.length > 0 
+      ? ((utilisateursMoisActuel.length - utilisateursMoisPrecedent.length) / utilisateursMoisPrecedent.length) * 100 
       : 0; // Si le mois précédent n'a pas d'utilisateurs, éviter la division par zéro
 
     return {
-      totalUsers: users.length,
-      averageBookingsPerUser,
-      bookingsDistribution: bookingsPerUser,
-      userGrowthRate
+      nombreTotalUtilisateurs: utilisateurs.length,
+      moyenneReservationsParUtilisateur,
+      distributionReservations: reservationsParUtilisateur,
+      tauxCroissanceUtilisateurs
     };
   }
 
   // Statistiques globales
   async getGlobalStatistics() {
-    const [users, bookings, listings, reviews] = await Promise.all([
+    const [utilisateurs, reservations, logements, avis] = await Promise.all([
       this.usersRepository.getAllUsers(),
       JSON.parse(await this.bookingRepository.getAll()),
       await this.listingRepository.getAll(),
       await this.reviewRepository.getAll()
     ]);
 
-    const currentMonth = new Date().getMonth()+1;
-    const currentYear = new Date().getFullYear();
-    const previousMonth = currentMonth === 1 ? 12 : currentMonth - 1;
+    const moisActuel = new Date().getMonth()+1;
+    const anneeActuelle = new Date().getFullYear();
+    const moisPrecedent = moisActuel === 1 ? 12 : moisActuel - 1;
 
-    const previousMonthYear = currentMonth === 1 ? currentYear - 1 : currentYear;
+    const anneePrecedente = moisActuel === 1 ? anneeActuelle - 1 : anneeActuelle;
 
-
-    const bookingsCurrentMonth = bookings.filter((booking: any) => {
-      const bookingDate = new Date(booking.startDate);
-      return bookingDate.getMonth() + 1 === currentMonth && bookingDate.getFullYear() === currentYear;
+    const reservationsMoisActuel = reservations.filter((reservation: any) => {
+      const dateReservation = new Date(reservation.startDate);
+      return dateReservation.getMonth() + 1 === moisActuel && dateReservation.getFullYear() === anneeActuelle;
     });
 
    
-    bookings.forEach((booking: any) => {
-      const bookingDate = new Date(booking.startDate);
-      if(bookingDate.getMonth() + 1 === currentMonth && bookingDate.getFullYear() === currentYear){
+    reservations.forEach((reservation: any) => {
+      const dateReservation = new Date(reservation.startDate);
+      if(dateReservation.getMonth() + 1 === moisActuel && dateReservation.getFullYear() === anneeActuelle){
+        console.log(reservation.startDate);
       }
     });
 
-    bookings.forEach((booking: any) => {
-      const bookingDate = new Date(booking.startDate);
-      if(bookingDate.getMonth() + 1 === previousMonth && bookingDate.getFullYear() === previousMonthYear){
+    reservations.forEach((reservation: any) => {
+      const dateReservation = new Date(reservation.startDate);
+      if(dateReservation.getMonth() + 1 === moisPrecedent && dateReservation.getFullYear() === anneePrecedente){
+        console.log(reservation.startDate);
       }
     });
 
-    const totalUsers = users.length;
-    const totalBookings = bookings.length;
-    const totalListings = listings.length;
-    const totalReviews = reviews.length;
-    const averageRating = reviews.reduce((acc: number, review: any) => acc + review.rating, 0) / reviews.length;
+    
+    reservations.forEach((reservation: any) => {
+      const dateReservation = new Date(reservation.startDate);
+      if(dateReservation.getMonth() + 1 === moisActuel && dateReservation.getFullYear() === anneeActuelle){
+        console.log(reservation.startDate);
+      }
+    });
 
-    const currentMonthUsers = users.filter((user: any) => {
-      const userDate = new Date(user.createdAt);
-      return userDate.getMonth() + 1 === currentMonth && userDate.getFullYear() === currentYear;
+    reservations.forEach((reservation: any) => {
+      const dateReservation = new Date(reservation.startDate);
+      if(dateReservation.getMonth() + 1 === moisPrecedent && dateReservation.getFullYear() === anneePrecedente){
+        console.log(reservation.startDate);
+      }
+    });
+
+    const nombreTotalUtilisateurs = utilisateurs.length;
+    const nombreTotalReservations = reservations.length;
+    const nombreTotalLogements = logements.length;
+    const nombreTotalAvis = avis.length;
+    const noteMoyenne = avis.reduce((acc: number, avis: any) => acc + avis.rating, 0) / avis.length;
+
+    const utilisateursMoisActuel = utilisateurs.filter((utilisateur: any) => {
+      const dateUtilisateur = new Date(utilisateur.createdAt);
+      return dateUtilisateur.getMonth() + 1 === moisActuel && dateUtilisateur.getFullYear() === anneeActuelle;
     }).length;
 
-
-    const currentMonthListings = listings.filter((listing: any) => {
-      const listingDate = new Date(listing.createdAt);
-      return listingDate.getMonth() + 1 === currentMonth && listingDate.getFullYear() === currentYear;
+    const logementsMoisActuel = logements.filter((logement: any) => {
+      const dateLogement = new Date(logement.createdAt);
+      return dateLogement.getMonth() + 1 === moisActuel && dateLogement.getFullYear() === anneeActuelle;
     }).length;
 
-
-    const currentMonthReviews = reviews.filter((review: any) => {
-      const reviewDate = new Date(review.createdAt);
-      return reviewDate.getMonth() + 1 === currentMonth && reviewDate.getFullYear() === currentYear;
+    const avisMoisActuel = avis.filter((avis: any) => {
+      const dateAvis = new Date(avis.createdAt);
+      return dateAvis.getMonth() + 1 === moisActuel && dateAvis.getFullYear() === anneeActuelle;
     }).length;
 
-    const userGrowthRate = currentMonthUsers;
+    const tauxCroissanceUtilisateurs = utilisateursMoisActuel;
 
-    const bookingGrowthRate = (bookingsCurrentMonth.length + bookings.length) / bookings.length;
-    const listingGrowthRate = (currentMonthListings + listings.length) / listings.length;
-    const reviewGrowthRate = (currentMonthReviews + reviews.length) / reviews.length;
-   
+    const tauxCroissanceReservations = (reservationsMoisActuel.length + reservations.length) / reservations.length;
+    const tauxCroissanceLogements = (logementsMoisActuel + logements.length) / logements.length;
+    const tauxCroissanceAvis = (avisMoisActuel + avis.length) / avis.length;
 
     return {
-      totalUsers,
-      totalBookings,
-      totalListings,
-      totalReviews,
-      averageRating,
-      userGrowthRate,
-      bookingGrowthRate,
-      listingGrowthRate,
-      reviewGrowthRate,
+      nombreTotalUtilisateurs,
+      nombreTotalReservations,
+      nombreTotalLogements,
+      nombreTotalAvis,
+      noteMoyenne,
+      tauxCroissanceUtilisateurs,
+      tauxCroissanceReservations,
+      tauxCroissanceLogements,
+      tauxCroissanceAvis,
     };
   }
 }

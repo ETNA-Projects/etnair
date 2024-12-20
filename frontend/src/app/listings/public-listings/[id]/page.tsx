@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import ListingService from '@/services/listing.service';
+import BookingService from '@/services/booking.service';
 import { Listing } from '@/models/listing.model';
 import AvailabilityCalendar from '../components/Calendar/AvailabilityCalendar';
 import { ChevronDown, Plus, Minus } from 'lucide-react';
@@ -10,10 +11,12 @@ import Modal from 'react-modal';
 import styles from './PublicListingsDetails.module.css';
 import { Carousel } from 'react-responsive-carousel';
 import 'react-responsive-carousel/lib/styles/carousel.min.css';
+import { BookingStatus } from "@/types/enums";
 
 if (typeof window !== 'undefined') {
   Modal.setAppElement('body');
 }
+
 const PublicListingsDetails = () => {
   const { id } = useParams();
   const [listing, setListing] = useState<Listing | null>(null);
@@ -21,9 +24,7 @@ const PublicListingsDetails = () => {
   const [error, setError] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
-  const [selectedDates, setSelectedDates] = useState<
-    [Date | null, Date | null]
-  >([null, null]);
+  const [selectedDates, setSelectedDates] = useState<[Date | null, Date | null]>([null, null]);
   const [totalPrice, setTotalPrice] = useState<number>(0);
 
   // États pour le nombre de voyageurs
@@ -31,6 +32,10 @@ const PublicListingsDetails = () => {
   const [children, setChildren] = useState(0);
   const [babies, setBabies] = useState(0);
   const [showGuestDropdown, setShowGuestDropdown] = useState(false);
+
+  // États pour le chargement et les erreurs de réservation
+  const [bookingLoading, setBookingLoading] = useState(false);
+  const [bookingError, setBookingError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchListing = async () => {
@@ -58,10 +63,45 @@ const PublicListingsDetails = () => {
       const days =
         (selectedDates[1].getTime() - selectedDates[0].getTime()) /
         (1000 * 3600 * 24);
-      setTotalPrice(days * parseFloat(listing.formatPrice()));
+      setTotalPrice(days * listing.price);
     }
-    console.log('Selected Dates:', selectedDates); // Ajoutez ce log pour vérifier les dates
+    console.log('Selected Dates:', selectedDates);
   }, [selectedDates, listing]);
+
+  // Fonction pour gérer la réservation
+  const handleBooking = async () => {
+    if (!selectedDates[0] || !selectedDates[1]) {
+      alert('Veuillez sélectionner des dates pour votre réservation.');
+      return;
+    }
+
+    setBookingLoading(true);
+    setBookingError(null);
+
+    try {
+      const bookingData = {
+        listingId: listing!.id,
+        startDate: selectedDates[0],
+        endDate: selectedDates[1],
+        status: 'pending' as BookingStatus,
+      };
+
+      console.log('Données de la réservation:', bookingData);
+
+      await BookingService.createBooking(bookingData);
+
+      // Afficher un message de succès ou rediriger l'utilisateur
+      alert('Votre réservation a été créée avec succès !');
+    } catch (error: any) {
+      console.error('Erreur lors de la création de la réservation :', error);
+      setBookingError(
+        error.response?.data?.message ||
+          'Une erreur est survenue lors de la réservation.'
+      );
+    } finally {
+      setBookingLoading(false);
+    }
+  };
 
   if (isLoading) {
     return <div className="text-center text-lg mt-20">Chargement...</div>;
@@ -91,13 +131,14 @@ const PublicListingsDetails = () => {
     setIsModalOpen(false);
     setSelectedImage(null);
   };
+
   const handleDateChange = (dates: [Date | null, Date | null]) => {
-    console.log('Dates sélectionnées:', dates); // Log des dates sélectionnées
+    console.log('Dates sélectionnées:', dates);
     setSelectedDates(dates);
     if (dates[0] && dates[1] && listing) {
       const days =
         (dates[1].getTime() - dates[0].getTime()) / (1000 * 3600 * 24);
-      const pricePerNight = listing.price; // Utilisez la propriété numérique 'price'
+      const pricePerNight = listing.price;
       console.log('Nombre de jours:', days);
       console.log('Prix par nuit:', pricePerNight);
       setTotalPrice(days * pricePerNight);
@@ -162,7 +203,7 @@ const PublicListingsDetails = () => {
         <div className={styles.carouselContainer}>
           <Carousel
             showThumbs={false}
-            selectedItem={images.indexOf(selectedImage)}
+            selectedItem={images.indexOf(selectedImage!)}
             showStatus={false}
             infiniteLoop
             useKeyboardArrows
@@ -191,8 +232,7 @@ const PublicListingsDetails = () => {
         {/* Carte de réservation */}
         <div className="bg-white shadow-lg rounded-lg p-6 flex flex-col gap-4">
           <div className="text-2xl font-bold">
-            <span className="text-green-600">{listing.formatPrice()}</span> /
-            nuit
+            <span className="text-green-600">{listing.formatPrice()}</span> / nuit
           </div>
 
           <AvailabilityCalendar
@@ -270,9 +310,20 @@ const PublicListingsDetails = () => {
           </div>
 
           {/* Bouton Réserver */}
-          <button className="bg-red-500 text-white py-2 rounded hover:bg-red-600">
-            Réserver
+          <button
+            className="bg-red-500 text-white py-2 rounded hover:bg-red-600"
+            onClick={handleBooking}
+            disabled={bookingLoading}
+          >
+            {bookingLoading ? 'Réservation en cours...' : 'Réserver'}
           </button>
+
+          {/* Afficher l'erreur s'il y a lieu */}
+          {bookingError && (
+            <div className="text-red-500 mt-2">
+              {bookingError}
+            </div>
+          )}
 
           {/* Détail du prix total */}
           <div className="flex justify-between mt-4 text-lg font-semibold">

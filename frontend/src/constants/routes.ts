@@ -4,6 +4,10 @@ export const PAGE_URL = {
   HOME: "/",
   LOGIN: "/login",
   REGISTER: "/register",
+  LOGOUT: "/auth/logout",
+  REFRESH: "/auth/refresh",
+  FORGOT_PASSWORD: "/auth/forgot-password",
+  RESET_PASSWORD: "/auth/reset-password",
 
   // Listings (annonces)
   ALL_LISTINGS: "/listings/public-listings/", // Toutes les annonces publiques
@@ -43,6 +47,10 @@ export const API_ROUTES = {
   // Authentification
   REGISTER: "/auth/register",
   LOGIN: "/auth/login",
+  LOGOUT: "/auth/logout",
+  REFRESH: "/auth/refresh",
+  FORGOT_PASSWORD: "/auth/forgot-password",
+  RESET_PASSWORD: "/auth/reset-password",
 
   // Utilisateurs
   USERS: "/users",
@@ -58,10 +66,13 @@ export const API_ROUTES = {
   DELETE_LISTING: (id: string) => `/listings/${id}`,
   LISTING_SEARCH: '/listings/search',
 
+  // My Listings (annonces de l'utilisateur connecté)
+  MY_LISTINGS: "/listings/my-listings",
+
   // Réservations
   BOOKINGS: "/bookings",
   BOOKING_BY_ID: (id: string) => `/bookings/${id}`,
-  CREATE_BOOKING: "/bookings/create",
+  CREATE_BOOKING: "/bookings/",
   UPDATE_BOOKING: (id: string) => `/bookings/${id}/update`,
   CANCEL_BOOKING: (id: string) => `/bookings/${id}/cancel`,
 
@@ -90,5 +101,10 @@ export const API_ROUTES = {
     LISTINGS_BY_PROPERTY_TYPE: "/dashboard/listings-by-property-type",
     USER_STATISTICS: "/dashboard/user-statistics",
     RATINGS_OVER_TIME: "/dashboard/ratings-over-time",
+  },
+
+  // Contact
+  CONTACT: {
+    SEND: "/contact/",
   },
 };

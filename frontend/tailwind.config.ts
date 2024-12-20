@@ -14,6 +14,9 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        brown: {
+          700: '#8B4513', // couleur marron personnalisée
+        },
       },
     },
   },

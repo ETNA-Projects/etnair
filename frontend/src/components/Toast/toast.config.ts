@@ -2,7 +2,7 @@ import { ToastOptions } from "react-toastify";
 
 export const defaultToastConfig: ToastOptions = {
     position: "top-center",
-    autoClose: 1000,
+    autoClose: 3000,
     hideProgressBar: false,
     closeOnClick: true,
     pauseOnHover: false,
