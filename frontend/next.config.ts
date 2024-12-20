@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    appDir: true, // Active les fonctionnalités expérimentales de Next.js
+  },
   images: {
     remotePatterns: [
       {

@@ -1,0 +1,12 @@
+.listings {
+  /* On utilise une grille avec un nombre de colonnes variable selon la taille de l'écran */
+  @apply grid gap-10;
+  @apply grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mx-10;
+
+}
+
+@media (max-width: 768px) {
+  .listings {
+    @apply gap-4;
+  }
+}

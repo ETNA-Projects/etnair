@@ -2,11 +2,12 @@
 
 import React, { useState } from 'react';
 import { useListings } from '@/hooks/useListings';
-import ListingsGrid from '@/components/ListingGrid/ListingGrid';
+import ListingsGrid from '../components/ListingsGrid/ListingsGrid';
 import Pagination from '@/components/Pagination/Pagination';
 import Search from '@/components/Search/Search';
 import styles from './PublicListings.module.css';
 import { useRouter } from 'next/navigation';
+import { PAGE_URL } from '@/constants/routes';
 
 const ListingPage = () => {
   const router = useRouter();
@@ -33,7 +34,7 @@ const ListingPage = () => {
   };
 
   const handleItemClick = (id: number) => {
-    router.push(`/listings/public-listings/${id}`);
+    router.push(PAGE_URL.LISTING_DETAILS(id.toString()));
   };
 
   const hasListings = data?.data && data.data.length > 0;

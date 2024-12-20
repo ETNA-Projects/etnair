@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { FiHome, FiInfo, FiPhone, FiUser, FiLogOut, FiEdit, FiList } from "react-icons/fi";
-import { FaBlog } from "react-icons/fa";
+import { FaBlog, FaBullhorn } from "react-icons/fa";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { PAGE_URL } from "@/constants/routes";
@@ -14,6 +14,7 @@ import React, { useEffect } from "react";
 import LoadingScreen from "@/components/LoadingScreen/LoadingScreen";
 import { useLoading } from "@/hooks/useLoading";
 import { showSuccessToast } from "@/components/Toast/toast.utils";
+import { MdOutlineHomeWork } from "react-icons/md";
 
 const Navbar = () => {
   const { isLoading, startLoading, stopLoading } = useLoading();
@@ -93,14 +94,12 @@ const Navbar = () => {
             <>
               <li>
                 <Link href={PAGE_URL.ALL_LISTINGS} className={styles.navLink}>
-                  <FiList className="w-5 h-5" />
-                  <span className={styles.linkText}>Annonces</span>
+                  <FaBullhorn className="w-4 h-4" /> Annonces
                 </Link>
               </li>
               <li>
-                <Link href={PAGE_URL.MY_LISTING_CREATE} className={styles.navLink}>
-                  <FiEdit className="w-5 h-5" />
-                  <span className={styles.linkText}>Mettre mon logement</span>
+                <Link href={PAGE_URL.MY_LISTINGS} className={styles.navLink}>
+                  <MdOutlineHomeWork className="w-5 h-5" /> Mes logements
                 </Link>
               </li>
             </>

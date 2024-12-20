@@ -20,9 +20,9 @@ export class Review implements IReview {
             data.rating,
             data.user_id,
             data.listing_id,
-            data.created_at ? new Date(data.created_at) : undefined,
+            data.createdAt ? new Date(data.createdAt) : undefined,
             data.created_by,
-            data.updated_at ? new Date(data.updated_at) : undefined,
+            data.updated_at ? new Date(data.updatedAt) : undefined,
             data.updated_by
         );
     }
