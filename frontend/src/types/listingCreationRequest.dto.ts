@@ -1,5 +1,5 @@
 import { IAvailability } from "@/interfaces/availability.interface";
-import { ListingStatus } from "./enums";
+import { ListingStatus, PropertyType } from "./enums";
 import { IListing } from "@/interfaces/listing.interface";
 
 export class ListingCreationRequestDto {
@@ -10,7 +10,7 @@ export class ListingCreationRequestDto {
         public address: string,
         public city: string,
         public country: string,
-        public propertyType: string,
+        public propertytype: PropertyType,
         public area: number,
         public capacity: number,
         public availabilities: IAvailability[],
@@ -26,7 +26,7 @@ export class ListingCreationRequestDto {
             data.address,
             data.city,
             data.country,
-            data.propertyType,
+            data.propertytype,
             data.area,
             data.capacity,
             data.availabilities,
