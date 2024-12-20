@@ -1,12 +1,12 @@
 import { ILoginResponse } from "@/interfaces/loginResponse.interface";
 import api from "./api";
+import { isAxiosError, AxiosError } from "axios";
 import { storageService } from "./storage.service";
 import { API_ROUTES } from '../constants/routes';
 import { ILoginRequest } from "@/interfaces/loginRequest.interface";
 import { IRegisterRequest } from "@/interfaces/registerRequest.interface";
 import { IRegisterResponse } from "@/interfaces/registerResponse.interface";
 import { IUserInfo } from "@/interfaces/userInfo.interface";
-
 // Interface pour typer la réponse attendue
 interface RefreshTokenResponse { // TODO A revoir (utiliser le type ILoginResponse)
     accessToken: string;
@@ -50,12 +50,14 @@ export const authService = {
             storageService.setRefreshToken(refreshToken);
     
             return { name: user.name, email: user.email, roles: user.userRoles };
-        } catch (error: any) {
-            if (error.response) {
-                console.error("Erreur API :", error.response.data);
-                throw new Error(error.response.data.error || "Erreur de connexion");
+        } catch (error: unknown) {
+            if (isAxiosError(error as AxiosError) && (error as AxiosError).response) {
+                const axiosError = error as AxiosError;
+                console.error("Erreur API :", axiosError.response?.data);
+                throw new Error(axiosError.response?.data.error || "Erreur de connexion");
             } else {
-                console.error("Erreur inattendue :", error.message);
+                const unexpectedError = error as Error;
+                console.error("Erreur inattendue :", unexpectedError.message);
                 throw new Error("Une erreur inattendue est survenue");
             }
         }
@@ -77,12 +79,13 @@ export const authService = {
             storageService.setRefreshToken(refreshToken);
     
             return { name: user.name, email: user.email, roles: [] };
-        } catch (error: any) {
-            if (error.response) {
-                console.error("Erreur API (Register) :", error.response.data);
-                throw new Error(error.response.data.error || "Erreur d'inscription");
+        } catch (error: unknown) {
+            if (isAxiosError(error as AxiosError) && (error as AxiosError).response) {
+                const axiosError = error as AxiosError;
+                console.error("Erreur API (Register) :", axiosError.response?.data);
+                throw new Error(axiosError.response.data.error || "Erreur d'inscription");
             } else {
-                console.error("Erreur inattendue (Register) :", error.message);
+                console.error("Erreur inattendue (Register) :", (error as Error).message);
                 throw new Error("Une erreur inattendue est survenue");
             }
         }
