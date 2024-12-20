@@ -15,30 +15,31 @@ interface RefreshTokenResponse {
 }
 
 export const authService = {
-  // Rafraîchir le token avec le refresh token
-  async refreshAccessToken(): Promise<string | null> {
-    const refreshToken = storageService.getRefreshToken();
-    if (!refreshToken) return null;
-
-    try {
-      const response = await api.post<RefreshTokenResponse>("/refresh", {
-        refreshToken,
-      });
-
-      const { accessToken, refreshToken: newRefreshToken } = response.data;
-
-      storageService.setAccessToken(accessToken);
-      if (newRefreshToken) {
-        storageService.setRefreshToken(newRefreshToken);
+    async refreshAccessToken(): Promise<string | null> {
+      const refreshToken = storageService.getRefreshToken();
+      if (!refreshToken) {
+        console.warn("Aucun refresh token disponible.");
+        return null;
       }
-
-      return accessToken;
-    } catch (error) {
-      console.error("Échec du rafraîchissement du token :", error);
-      authService.logout();
-      return null;
-    }
-  },
+  
+      try {
+        const response = await api.post<RefreshTokenResponse>(API_ROUTES.REFRESH, {
+          refreshToken,
+        });
+  
+        const { accessToken, refreshToken: newRefreshToken } = response.data;
+  
+        storageService.setAccessToken(accessToken);
+        if (newRefreshToken) {
+          storageService.setRefreshToken(newRefreshToken);
+        }
+  
+        return accessToken;
+      } catch (error) {
+        console.error("Échec du rafraîchissement du token :", error);
+        return null;
+      }
+    },
 
   async login(credentials: ILoginRequest): Promise<IUserInfo> {
     try {
