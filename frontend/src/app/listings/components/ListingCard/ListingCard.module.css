@@ -1,11 +1,11 @@
 .card {
-    @apply bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg cursor-pointer;
-    max-width: 350px;
-    min-width: 350px;
+    @apply bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg cursor-pointer flex flex-col;
 }
 
 .carousel {
-    @apply relative h-40 lg:h-48 overflow-hidden;
+    @apply relative overflow-hidden;
+    @apply h-40 md:h-48;
+    /* La hauteur est fixe, ce qui permet d'avoir des cartes relativement uniformes verticalement. */
 }
 
 .carouselImage {
@@ -30,7 +30,7 @@
 }
 
 .details {
-    @apply p-4 flex flex-col justify-between;
+    @apply p-4 flex flex-col;
 }
 
 .title {

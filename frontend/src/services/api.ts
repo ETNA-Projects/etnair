@@ -3,7 +3,7 @@ import { storageService } from "./storage.service";
 import { authService } from "./auth.service";
 
 const api = axios.create({
-    baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3000/api",
+    baseURL: process.env.NEXT_PUBLIC_API_BASE_URL || "http://85.31.237.14/api",
 });
 
 api.interceptors.request.use((config) => {

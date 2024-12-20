@@ -1,10 +1,12 @@
 .listings {
-  @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 justify-items-center;
+  /* On utilise une grille avec un nombre de colonnes variable selon la taille de l'écran */
+  @apply grid gap-10;
+  @apply grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 mx-10;
+
 }
 
 @media (max-width: 768px) {
   .listings {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
+    @apply gap-4;
   }
 }
