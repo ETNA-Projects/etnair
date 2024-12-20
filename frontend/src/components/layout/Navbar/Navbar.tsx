@@ -6,7 +6,7 @@ import { FaBlog } from "react-icons/fa";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { PAGE_URL } from "@/constants/routes";
-import styles from "./NavbarPage.module.css";
+import styles from "@/components/layout/Navbar/NavbarPage.module.css";
 import { useRouter } from "next/navigation";
 import { useAppSelector, useAppDispatch } from "@/redux/hooks";
 import { logout } from "@/redux/slices/userSlice";

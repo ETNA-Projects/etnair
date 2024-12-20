@@ -95,4 +95,9 @@ export const API_ROUTES = {
     USER_STATISTICS: "/dashboard/user-statistics",
     RATINGS_OVER_TIME: "/dashboard/ratings-over-time",
   },
+
+  // Contact
+  CONTACT: {
+    SEND: "/contact/",
+  },
 };

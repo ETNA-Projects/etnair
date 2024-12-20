@@ -32,6 +32,7 @@ export default function RootLayout({
         >
           <AppProviders>
             <Navbar />
+            <div style={{ marginTop: '64px' }}></div>
             <MainContent>{children}</MainContent>
             <Footer />
           </AppProviders>

@@ -6,7 +6,7 @@
 
 /* Vertical navbar */
 .sideNavbar {
-  @apply bg-yellow-200 fixed left-0 top-0 h-screen shadow-lg pt-16 transition-all duration-300;
+  @apply fixed left-0 top-0 h-screen shadow-lg pt-16 transition-all duration-300 bg-yellow-200 bg-opacity-50;
   width: 64px; /* Largeur rétractée par défaut */
   z-index: 900;
 }
