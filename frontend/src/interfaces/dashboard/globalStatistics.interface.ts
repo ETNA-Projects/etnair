@@ -1,11 +1,11 @@
 export interface GlobalStatistics {
-    totalUsers: number;
-    totalBookings: number;
-    totalListings: number;
-    totalReviews: number;
-    averageRating: number;
-    userGrowthRate: number;
-    bookingGrowthRate: number;
-    listingGrowthRate: number;
-    reviewGrowthRate: number;
-  }
+  nombreTotalUtilisateurs: number;
+  nombreTotalReservations: number;
+  nombreTotalLogements: number;
+  nombreTotalAvis: number;
+  noteMoyenne: number;
+  tauxCroissanceUtilisateurs: number;
+  tauxCroissanceReservations: number;
+  tauxCroissanceLogements: number;
+  tauxCroissanceAvis: number;
+}

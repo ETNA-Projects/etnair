@@ -35,9 +35,9 @@ const GlobalStatsCard: React.FC<Props> = ({ globalStats }) => {
       <div className={styles.statCard}>
         <h3>Utilisateurs</h3>
         <p>
-          {globalStats.totalUsers}
-          <span style={getGrowthStyle(globalStats.userGrowthRate)}>
-          {getGrowthIcon(globalStats.userGrowthRate, 'number')} 
+          {globalStats.nombreTotalUtilisateurs}
+          <span style={getGrowthStyle(globalStats.tauxCroissanceUtilisateurs)}>
+          {getGrowthIcon(globalStats.tauxCroissanceUtilisateurs, 'number')} 
           </span>
         </p>
         <div className="icon-bottom-left">
@@ -47,9 +47,9 @@ const GlobalStatsCard: React.FC<Props> = ({ globalStats }) => {
       <div className={styles.statCard}>
         <h3>Réservations</h3>
         <p>
-          {globalStats.totalBookings}
-          <span style={getGrowthStyle(globalStats.bookingGrowthRate)}>
-          {getGrowthIcon(globalStats.bookingGrowthRate, 'percentage')}
+          {globalStats.nombreTotalReservations}
+          <span style={getGrowthStyle(globalStats.tauxCroissanceReservations)}>
+          {getGrowthIcon(globalStats.tauxCroissanceReservations, 'percentage')}
           </span>
         </p>
         
@@ -57,25 +57,25 @@ const GlobalStatsCard: React.FC<Props> = ({ globalStats }) => {
       <div className={styles.statCard}>
         <h3>Annonces</h3>
         <p>
-          {globalStats.totalListings}
-          <span style={getGrowthStyle(globalStats.listingGrowthRate)}>
-          {getGrowthIcon(globalStats.listingGrowthRate, 'percentage')}
+          {globalStats.nombreTotalLogements}
+          <span style={getGrowthStyle(globalStats.tauxCroissanceLogements)}>
+          {getGrowthIcon(globalStats.tauxCroissanceLogements, 'number')}
           </span>
         </p>
       </div>
       <div className={styles.statCard}>
         <h3>Avis</h3>
         <p>
-          {globalStats.totalReviews}
-          <span style={getGrowthStyle(globalStats.reviewGrowthRate)}>
-          {getGrowthIcon(globalStats.reviewGrowthRate, 'percentage')}
+          {globalStats.nombreTotalAvis}
+          <span style={getGrowthStyle(globalStats.tauxCroissanceAvis)}>
+            {getGrowthIcon(globalStats.tauxCroissanceAvis, 'number')}
           </span>
         </p>
        
       </div>
       <div className={styles.statCard}>
         <h3>Note moyenne</h3>
-        <p>{globalStats.averageRating.toFixed(1)}/5</p>
+        <p>{globalStats.noteMoyenne.toFixed(1)}/5</p>
       </div>
     </div>
   );

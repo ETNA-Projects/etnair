@@ -40,7 +40,7 @@ const DashboardPage: React.FC = () => {
   );
 
   return (
-    <div className={styles.dashboardContainer}>
+    <div className={styles.dashboardContainerFluid}>
       <div className={styles.dashboardRow}>
         <GlobalStatsCard globalStats={data?.globalStats} />
       </div>
@@ -54,28 +54,25 @@ const DashboardPage: React.FC = () => {
           <h2>Répartition des Réservations</h2>
           <BookingsByStatusChart data={data?.bookingsByStatus} />
         </div>
-      </div>
-
-      <div className={styles.dashboardRow}>
-        <div className={styles.dashboardSection}>
-          <h2>Meilleurs Annonces</h2>
-          <TopListingsTable listings={data?.topListings} />
-        </div>
-        
         <div className={styles.dashboardSection}>
           <h2>Annonces par Type</h2>
           <ListingsByTypeChart data={data?.listingsByType} />
         </div>
       </div>
-
       <div className={styles.dashboardRow}>
-      <div className={styles.dashboardSection}>
-          <h2>Notes des prestations</h2>
-          <RatingsOverTimeChart data={data?.ratings} />
-        </div>
+          <div className={styles.dashboardSection}>
+            <h2>Notes des prestations</h2>
+            <RatingsOverTimeChart data={data?.ratings} />
+          </div>
         <div className={styles.dashboardSection}>
           <h2>Statistiques des Utilisateurs</h2>
           <UserStatsChart data={data?.userStats} />
+        </div>
+      </div>
+      <div className={styles.dashboardRow}>
+        <div className={styles.dashboardSection}>
+          <h2>Meilleurs Annonces</h2>
+          <TopListingsTable listings={data?.topListings} />
         </div>
       </div>
     </div>

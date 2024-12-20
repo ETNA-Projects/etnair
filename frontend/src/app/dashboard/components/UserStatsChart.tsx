@@ -9,7 +9,7 @@ interface Props {
 const UserStatsChart: React.FC<Props> = ({ data }) => {
   if (!data) return null;
   
-  const bookingsDistribution = Object.values(data.bookingsDistribution);
+  const bookingsDistribution = Object.values(data.distributionReservations);
   
   const option = {
     tooltip: {
@@ -55,8 +55,8 @@ const UserStatsChart: React.FC<Props> = ({ data }) => {
   return (
     <div>
       <div style={{ marginBottom: '20px' }}>
-        <p>Nombre total d&apos;utilisateurs: {data?.totalUsers}</p>
-        <p>Moyenne de réservations par utilisateur: {data?.averageBookingsPerUser.toFixed(2)}</p>
+        <p>Nombre total d&apos;utilisateurs: {data?.nombreTotalUtilisateurs}</p>
+        <p>Moyenne de réservations par utilisateur: {data?.moyenneReservationsParUtilisateur.toFixed(2)}</p>
       </div>
       <ReactECharts option={option} style={{ height: '400px' }} />
     </div>
