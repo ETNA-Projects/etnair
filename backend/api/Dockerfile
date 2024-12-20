@@ -30,4 +30,4 @@ EXPOSE 3000
 CMD ["sh", "-c", "./wait-for-it.sh db:5432 -- npx prisma migrate deploy && npx prisma db seed && npm run dev"]
 
 # SI MIGRATION
-# CMD ["sh", "-c", "./wait-for-it.sh db:5432 -- npx prisma migrate reset --force && npx prisma db seed && npm run dev"]
+CMD ["sh", "-c", "./wait-for-it.sh db:5432 -- npx prisma migrate reset --force && npx prisma db seed && npm run dev"]
