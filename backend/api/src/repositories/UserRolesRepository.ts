@@ -12,20 +12,33 @@ export class UserRolesRepository {
     return JSON.stringify(roles);
   }
 
-  async getUserRoleById(userId: number, roleId: number) {
-    const role = await prisma.userRole.findUnique({
-      where: {
-        userId_roleId: {
-          userId,
-          roleId,
-        },
-      },
-      include: {
-        role: true,
-      },
-    });
-    return JSON.stringify(role);
+  async getUserRoleById(roleId: number,userId: number) {
+  // Test pour vérifier si la donnée existe
+  const user = await prisma.users.findUnique({
+    where: {
+      id: userId,
+    },
+    include: {
+      userRoles: true,
+    },
+  });
+
+  if (!user) {
+    return null;
   }
+
+  // Si la donnée existe, test de la méthode findUnique
+  const userRole = await prisma.userRole.findUnique({
+    where: {
+      userId_roleId: {
+        userId,
+        roleId,
+      },
+    },
+  });
+  
+  return userRole;
+}
 
   async createUserRole(data: {
     userId: number;

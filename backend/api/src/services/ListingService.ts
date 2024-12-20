@@ -1,6 +1,7 @@
 // src/services/listingService.ts
 
 import { ListingRepository } from '../repositories/listingRepository';
+import { BookingRepository } from '../repositories/BookingRepository';
 import { listingstatus, propertytype } from '../models/index';
 import minioClient from '../config/minio/minioClient';
 
@@ -43,9 +44,10 @@ interface ListingData {
 
 export class ListingService {
   private repository: ListingRepository;
-
+  private bookingRepository: BookingRepository;
   constructor(ListingRepository: ListingRepository) {
     this.repository = ListingRepository;
+    this.bookingRepository = new BookingRepository();
   }
   async getMyListings(userId: number) {
     const listings = await this.repository.getByUserId(userId);
@@ -191,6 +193,23 @@ export class ListingService {
   async deleteImageFromBien(id: number, imageId: number) {
     return await this.repository.deleteImage(id, imageId);
   }
+
+  async acceptBooking(bookingId: number, userId: number) {
+    const booking = JSON.parse(await this.bookingRepository.getById(bookingId));
+    if (booking.userId !== userId) {
+      throw new Error("Vous n'êtes pas autorisé à accepter cette réservation.");
+    }
+    return await this.repository.acceptBooking(bookingId);
+  }
+
+  async rejectBooking(bookingId: number, userId: number) {
+    const booking = JSON.parse(await this.bookingRepository.getById(bookingId));
+    if (booking.userId !== userId) {
+      throw new Error("Vous n'êtes pas autorisé à rejeter cette réservation.");
+    }
+    return await this.repository.rejectBooking(bookingId);
+  }
+  
 }
 
 export default new ListingService(new ListingRepository());

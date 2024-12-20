@@ -1,4 +1,4 @@
-import { Request, Response } from 'express';
+import { Request, Response, RequestHandler } from 'express';
 import { UsersService } from '../services/UsersService';
 import { UsersRepository } from '../repositories/UsersRepository';
 import { UserRolesService } from '../services/UserRolesService';
@@ -213,6 +213,15 @@ const addRole = async (req: Request, res: Response) => {
   try{
     const { roleId } = req.body;
     const user = (req as any).user;
+    
+    // Vérifier si l'utilisateur a déjà ce rôle
+    const userRoles = await userRolesService.getRoleById(roleId, user.id);
+    console.log(userRoles);
+    if (userRoles !== null) {
+      res.status(400).json({ error: 'L\'utilisateur a déjà ce rôle' });
+      return;
+    }
+
     await userRolesService.addRoleToUser(user.id, roleId);
     res.status(200).json({ message: 'Rôle ajouté avec succès' });
   }catch(error){
@@ -228,13 +237,28 @@ const removeRole = async (req: Request, res: Response) => {
   try{
     const { roleId } = req.body;
     const user = (req as any).user;
-    await userRolesService.removeRoleFromUser(user.id, roleId);
-    res.status(200).json({ message: 'Rôle supprimé avec succès' });
+
+    // Vérifier si l'utilisateur a vraiment ce rôle
+    const userRoles = await userRolesService.getRoleById(roleId, user.id);
+    if (userRoles === null) {
+      res.status(400).json({ error: 'L\'utilisateur n\'a pas ce rôle' });
+    } else {
+      try {
+        console.log(userRoles);
+        console.log(user.id);
+        console.log(roleId);
+        await userRolesService.removeRoleFromUser(user.id, roleId);
+        res.status(200).json({ message: 'Rôle supprimé avec succès' });
+      } catch (error) {
+        res.status(500).json({ error: 'Une erreur est survenue lors de la suppression du rôle' + error});
+      }
+    }
+
   }catch(error){
     if (error instanceof Error) {
-      res.status(500).json({ error: error.message });
+      res.status(400).json({ error: error.message });
     } else {
-      res.status(500).json({ error: 'Une erreur est survenue lors de la suppression du rôle' });
+      res.status(500).json({ error: 'Une erreur est survenue lors de la suppression du rôle' + error});
     }
   }
 };

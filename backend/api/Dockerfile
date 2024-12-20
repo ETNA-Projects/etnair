@@ -26,4 +26,8 @@ RUN npx prisma generate
 EXPOSE 3000
 
 # Démarrer l'application et exécuter les migrations au démarrage
-CMD ["sh", "-c", "./wait-for-it.sh db:5432 -- npm run seed && npm run dev"]
+
+CMD ["sh", "-c", "./wait-for-it.sh db:5432 -- npx prisma migrate deploy && npx prisma db seed && npm run dev"]
+
+# SI MIGRATION
+# CMD ["sh", "-c", "./wait-for-it.sh db:5432 -- npx prisma migrate reset --force && npx prisma db seed && npm run dev"]
