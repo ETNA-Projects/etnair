@@ -1,0 +1,62 @@
+/* AvailabilityCalendar.module.css */
+
+/* Conteneur du Calendrier */
+.calendarContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+
+/* Styles de base du Calendrier */
+.react-calendar {
+  width: 100%;
+  max-width: 500px;
+  border: none;
+  font-family: 'Arial', sans-serif;
+  line-height: 1.125em;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Style pour la date actuelle */
+.react-calendar__tile--now {
+  background: #ff385c;
+  color: white;
+  border-radius: 50%;
+}
+
+/* Style pour les dates sélectionnées */
+.react-calendar__tile--active {
+  background: #ff5a5f;
+  color: white;
+  border-radius: 50%;
+}
+
+/* Style pour le début et la fin de la plage */
+.react-calendar__tile--rangeStart,
+.react-calendar__tile--rangeEnd {
+  background: #ff5a5f;
+  color: white;
+  border-radius: 50%;
+}
+
+/* Style pour les dates dans la plage sélectionnée */
+.react-calendar__tile--range {
+  background: #ffccd5;
+  color: #333;
+}
+
+/* Style pour les dates désactivées */
+.react-calendar__tile--disabled {
+  background: #e1e1e1;
+  color: #a1a1a1;
+}
+
+/* Affichage des plages de dates sélectionnées */
+.selectedRange {
+  margin-top: 15px;
+  font-size: 16px;
+  text-align: center;
+  color: #333;
+}

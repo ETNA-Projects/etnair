@@ -117,7 +117,7 @@ export class DashboardController {
       });
     } catch (error) {
       console.error('Erreur lors de la récupération des données du tableau de bord:', error);
-      res.status(500).json({ message: 'Erreur serveur lors de la récupération des données du tableau de bord' });
+      res.status(500).json({ message: 'Erreur serveur lors de la récupération des données du tableau de bord' + error  });
     }
   };
 }

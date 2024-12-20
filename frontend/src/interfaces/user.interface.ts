@@ -3,9 +3,9 @@ export interface IUser {
     name: string;
     email: string;
     password: string;
-    profile_picture: string;
-    created_at: Date;
-    created_by: number;
-    updated_at?: Date;
-    updated_by?: number;
+    profilePicture: string;
+    createdAt: Date;
+    createdBy: number;
+    updatedAt?: Date;
+    updatedBy?: number;
 }

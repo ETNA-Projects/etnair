@@ -1,0 +1,31 @@
+.pagination button {
+    padding: 10px 20px;
+    margin: 0 10px;
+    font-size: 16px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+  }
+  
+  .pagination button:disabled {
+    background-color: #d3d3d3;
+    cursor: not-allowed;
+  }
+  
+  .pagination button.active {
+    background-color: #333;
+    color: white;
+  }
+  
+  .pagination span {
+    font-size: 16px;
+    margin: 0 10px;
+    color: black; /* Mettre la couleur noire pour les numéros de page */
+  }
+  
+  .pagination .page-number {
+    color: black; /* Ajout de la couleur noire spécifiquement pour les numéros de page */
+  }
+  

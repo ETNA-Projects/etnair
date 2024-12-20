@@ -1,0 +1,46 @@
+/* Formulaire */
+.form {
+  @apply bg-white shadow-2xl rounded-lg px-16 py-14 w-full max-w-screen-lg mx-auto space-y-10 transition-all duration-300 hover:shadow-3xl;
+}
+
+/* Animation pour chaque page */
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.form>h2 {
+  @apply text-4xl font-bold text-gray-800 mb-6 text-center;
+  /* Réduction de la taille du titre */
+}
+
+.form>label {
+  @apply block text-gray-700 font-medium mb-3;
+  /* Plus d'espace et une police plus lisible */
+}
+
+.formInput {
+  @apply w-full mt-2 p-4 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-4 focus:ring-indigo-500 shadow-sm;
+  max-width: 100%;
+  /* S'assure que l'input prend toute la largeur */
+}
+
+/* Responsive: Assurez-vous que le formulaire s'adapte sur des écrans plus étroits */
+@media (max-width: 768px) {
+  .form {
+    @apply px-8 py-10 max-w-full;
+    /* Réduction de la marge interne et de la largeur max */
+  }
+
+  .form>h2 {
+    @apply text-2xl;
+    /* Taille réduite sur mobile */
+  }
+}

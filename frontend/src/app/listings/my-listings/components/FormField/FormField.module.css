@@ -1,0 +1,21 @@
+/* FormField.module.css */
+
+/* Label du champ */
+.label {
+  @apply block text-gray-700 font-medium mb-2;
+}
+
+/* Champ de saisie générique */
+.formInput {
+  @apply w-full mt-2 p-4 border border-gray-300 rounded-lg text-gray-800 focus:outline-none focus:ring-4 focus:ring-indigo-500 shadow-sm;
+}
+
+/* Champ de texte (textarea) spécifique */
+textarea.formInput {
+  @apply h-32 resize-none;
+}
+
+/* Champ select */
+select.formInput {
+  @apply bg-white cursor-pointer;
+}
