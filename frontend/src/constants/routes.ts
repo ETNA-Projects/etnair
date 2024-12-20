@@ -65,7 +65,7 @@ export const API_ROUTES = {
   // Réservations
   BOOKINGS: "/bookings",
   BOOKING_BY_ID: (id: string) => `/bookings/${id}`,
-  CREATE_BOOKING: "/bookings/create",
+  CREATE_BOOKING: "/bookings/",
   UPDATE_BOOKING: (id: string) => `/bookings/${id}/update`,
   CANCEL_BOOKING: (id: string) => `/bookings/${id}/cancel`,
 
