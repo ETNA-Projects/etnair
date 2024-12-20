@@ -4,27 +4,31 @@ export async function sendEmail(to: string, resetToken: string) {
 
 
   const transporter = nodemailer.createTransport({
-    host: process.env.SMTP_HOST,
-    port: Number(process.env.SMTP_PORT),
+    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+    port: Number(process.env.SMTP_PORT || 587),
     auth: {
-      user: process.env.SMTP_USER,
-      pass: process.env.SMTP_PASS
+      user: process.env.SMTP_USER || 'etnair.contact.us@gmail.com',
+      pass: process.env.SMTP_PASS || 'wpsd gedw vxzf lgsg'
     }
   });
+
 
 
   const resetLink = `${process.env.FRONTEND_URL}/reset-password?token=${resetToken}`;
 
   try {
     await transporter.sendMail({
-      from: process.env.SMTP_FROM,
+      from: process.env.SMTP_FROM || 'etnair.contact.us@gmail.com',
       to: to,
       subject: 'Réinitialisation de mot de passe',
       html: `
-        <h1>Réinitialisation de votre mot de passe</h1>
-        <p>Cliquez sur le lien ci-dessous pour réinitialiser votre mot de passe :</p>
-        <a href="${resetLink}">Réinitialiser mon mot de passe</a>
-        <p>Ce lien expirera dans 1 heure.</p>
+        <div style="text-align: center; font-family: Arial, sans-serif; color: #333;">
+          <h1> Etnair </h1>
+          <h1 style="font-size: 24px; color: #007BFF;">Réinitialisation de votre mot de passe</h1>
+          <p style="font-size: 16px;">Cliquez sur le lien ci-dessous pour réinitialiser votre mot de passe :</p>
+          <a href="${resetLink}" style="display: inline-block; padding: 12px 25px; margin: 20px 0; background-color: #007BFF; color: #ffffff; text-decoration: none; border-radius: 5px; font-size: 16px;">Réinitialiser mon mot de passe</a>
+          <p style="font-size: 14px; color: #666;">Ce lien expirera dans 1 heure.</p>
+        </div>
       `
     });
     return true;
