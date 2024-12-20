@@ -94,12 +94,14 @@ const Navbar = () => {
             <>
               <li>
                 <Link href={PAGE_URL.ALL_LISTINGS} className={styles.navLink}>
-                  <FaBullhorn className="w-4 h-4" /> Annonces
+                  <FaBullhorn className="w-4 h-4" /> 
+                  <span className={styles.linkText}>Annonces</span>
                 </Link>
               </li>
               <li>
                 <Link href={PAGE_URL.MY_LISTINGS} className={styles.navLink}>
-                  <MdOutlineHomeWork className="w-5 h-5" /> Mes logements
+                  <MdOutlineHomeWork className="w-5 h-5" />
+                  <span className={styles.linkText}>Mes logements</span>
                 </Link>
               </li>
             </>
