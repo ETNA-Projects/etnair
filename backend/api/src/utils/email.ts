@@ -15,7 +15,7 @@ export async function sendEmail(to: string, resetToken: string) {
 
 
 
-  const resetLink = `${process.env.FRONTEND_URL}/reset-password?token=${resetToken}`;
+  const resetLink = `${process.env.FRONTEND_URL || 'http://localhost:4000'}/reset-password?token=${resetToken}`;
 
   try {
     await transporter.sendMail({
