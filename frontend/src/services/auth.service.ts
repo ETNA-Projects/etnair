@@ -41,23 +41,26 @@ export const authService = {
     },
 
     async login(credentials: ILoginRequest): Promise<IUserInfo> {
-        try {
+        try {            
             const response = await api.post<ILoginResponse>(API_ROUTES.LOGIN, credentials);
-
+        
             const { accessToken, refreshToken, user } = response.data;
-
+    
             storageService.setAccessToken(accessToken);
             storageService.setRefreshToken(refreshToken);
-
-            return { name: user.name, email: user.email , roles: user.userRoles};
-        } catch (error) {
-            if (error instanceof Error) {
-                const errorMessage = error.message || "Erreur de connexion";
-                throw new Error(errorMessage);
+    
+            return { name: user.name, email: user.email, roles: user.userRoles };
+        } catch (error: any) {
+            if (error.response) {
+                console.error("Erreur API :", error.response.data);
+                throw new Error(error.response.data.error || "Erreur de connexion");
+            } else {
+                console.error("Erreur inattendue :", error.message);
+                throw new Error("Une erreur inattendue est survenue");
             }
-            throw error;
         }
     },
+    
 
     logout() {
         storageService.clearAllTokens();
@@ -65,21 +68,24 @@ export const authService = {
     },
 
     async register(credentials: IRegisterRequest): Promise<IUserInfo> {
-        try {
+        try {            
             const response = await api.post<IRegisterResponse>(API_ROUTES.REGISTER, credentials);
-
+        
             const { accessToken, refreshToken, user } = response.data;
-
+    
             storageService.setAccessToken(accessToken);
             storageService.setRefreshToken(refreshToken);
-
-            return { name: user.name, email: user.email , roles: []};
-        } catch (error) {
-            if (error instanceof Error) {
-                const errorMessage = error.message || "Erreur de connexion";
-                throw new Error(errorMessage);
+    
+            return { name: user.name, email: user.email, roles: [] };
+        } catch (error: any) {
+            if (error.response) {
+                console.error("Erreur API (Register) :", error.response.data);
+                throw new Error(error.response.data.error || "Erreur d'inscription");
+            } else {
+                console.error("Erreur inattendue (Register) :", error.message);
+                throw new Error("Une erreur inattendue est survenue");
             }
-            throw error;
         }
-    },
+    }
+    
 };
