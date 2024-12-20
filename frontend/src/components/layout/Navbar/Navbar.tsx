@@ -13,6 +13,7 @@ import { logout } from "@/redux/slices/userSlice";
 import React, { useEffect } from "react";
 import LoadingScreen from "@/components/LoadingScreen/LoadingScreen";
 import { useLoading } from "@/hooks/useLoading";
+import { showSuccessToast } from "@/components/Toast/toast.utils";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -39,6 +40,7 @@ const Navbar = () => {
 
   const handleLogout = () => {
     dispatch(logout());
+    showSuccessToast("Vous êtes déconnecté avec succès.");
     router.push(PAGE_URL.LOGIN);
   };
 
