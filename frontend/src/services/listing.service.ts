@@ -99,7 +99,7 @@ class ListingService {
     startDate: string = '',
     endDate: string = '',
     page: number = 1,
-    limit: number = 10,
+    limit: number = 12,
     orderBy: string = 'createdAt',
     order: 'asc' | 'desc' = 'desc'
   ): Promise<{ data: Listing[]; pagination: { total: number; totalPages: number; page: number } }> => {

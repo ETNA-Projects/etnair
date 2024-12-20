@@ -1,5 +1,7 @@
 .card {
     @apply bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg cursor-pointer;
+    max-width: 350px;
+    min-width: 350px;
 }
 
 .carousel {

@@ -13,9 +13,7 @@ import { logout } from "@/redux/slices/userSlice";
 import React, { useEffect } from "react";
 import LoadingScreen from "@/components/LoadingScreen/LoadingScreen";
 import { useLoading } from "@/hooks/useLoading";
-import { BsHouseDoorFill } from "react-icons/bs";
-import { MdOutlineCampaign, MdOutlineHomeWork } from "react-icons/md";
-import { RiAdvertisementLine } from "react-icons/ri";
+import { MdOutlineHomeWork } from "react-icons/md";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);

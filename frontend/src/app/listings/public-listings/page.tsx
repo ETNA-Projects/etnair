@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { useListings } from '@/hooks/useListings';
-import ListingsGrid from '@/components/ListingGrid/ListingGrid';
+import ListingsGrid from '../components/ListingsGrid/ListingsGrid';
 import Pagination from '@/components/Pagination/Pagination';
 import Search from '@/components/Search/Search';
 import styles from './PublicListings.module.css';

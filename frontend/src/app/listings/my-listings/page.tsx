@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { Listing } from "@/models/listing.model";
 import { PAGE_URL } from "@/constants/routes";
 import { FaPlusCircle } from "react-icons/fa";
+import { withAuth } from "@/hoc/withAuth";
 
 const MyListingsPage: React.FC = () => {
 	const router = useRouter();
@@ -60,4 +61,4 @@ const MyListingsPage: React.FC = () => {
 	);
 };
 
-export default MyListingsPage;
+export default withAuth(MyListingsPage);
