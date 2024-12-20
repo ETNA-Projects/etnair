@@ -14,8 +14,6 @@ export class UserRolesRepository {
 
   async getUserRoleById(roleId: number,userId: number) {
   // Test pour vérifier si la donnée existe
-  console.log(userId);
-  console.log(roleId);
   const user = await prisma.users.findUnique({
     where: {
       id: userId,
@@ -28,14 +26,6 @@ export class UserRolesRepository {
   if (!user) {
     return null;
   }
-  console.log(user);
-  
-  const userRoles = await prisma.userRole.findMany({
-    where: { userId, roleId },
-  });
-
-
-  console.log('UserRoles trouvés :', userRoles);
 
   // Si la donnée existe, test de la méthode findUnique
   const userRole = await prisma.userRole.findUnique({
@@ -47,7 +37,6 @@ export class UserRolesRepository {
     },
   });
   
-  console.log('UserRole findUnique :', userRole);
   return userRole;
 }
 
