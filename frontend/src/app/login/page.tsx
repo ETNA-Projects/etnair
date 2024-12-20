@@ -29,12 +29,17 @@ export default function LoginPage() {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
-
+  
     if (!email || !password) {
       setErrorMessage("Veuillez remplir tous les champs.");
       return;
     }
-
+  
+    if (password.length < 6) {
+      setErrorMessage("Le mot de passe doit contenir au moins 6 caractères.");
+      return;
+    }
+  
     try {
       const credentials: ILoginRequest = { email, password };
       const user = await authService.login(credentials);
@@ -42,14 +47,14 @@ export default function LoginPage() {
       showSuccessToast("Vous êtes connecté.");
       setTimeout(() => {
         router.push(PAGE_URL.HOME);
-    }, 2000);
-
+      }, 2000);
     } catch (error: unknown) {
       const message = error instanceof Error ? error.message : "Une erreur est survenue";
       setErrorMessage(message);
       showErrorToast(message);
     }
   };
+  
 
   return (
     <main className={styles.main}>
