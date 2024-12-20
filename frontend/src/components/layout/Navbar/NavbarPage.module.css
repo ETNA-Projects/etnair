@@ -1,12 +1,12 @@
 /* Navbar container - horizontal top bar */
 .topNavbar {
-  @apply bg-yellow-200 flex justify-between items-center px-6 my-0 shadow-lg fixed w-full top-0;
+  @apply bg-blue-200 flex justify-between items-center px-6 my-0 shadow-lg fixed w-full top-0;
   z-index: 1000;
 }
 
 /* Vertical navbar */
 .sideNavbar {
-  @apply fixed left-0 top-0 h-screen shadow-lg pt-16 transition-all duration-300 bg-yellow-400;
+  @apply fixed left-0 top-0 h-screen shadow-lg pt-16 transition-all duration-300 bg-blue-100;
   width: 64px; /* Largeur rétractée par défaut */
   z-index: 900;
 }
@@ -18,7 +18,7 @@
 
 /* Brand logo - now in vertical navbar */
 .brandLink {
-  @apply text-black text-2xl font-extrabold hover:text-yellow-600 transition-colors duration-300 px-4 py-4 block cursor-pointer whitespace-nowrap;
+  @apply text-black text-2xl font-extrabold hover:text-gray-600 transition-colors duration-300 px-4 py-4 block cursor-pointer whitespace-nowrap;
 }
 
 /* Navigation links container */
@@ -28,7 +28,7 @@
 
 /* Individual link with text overflow hidden */
 .navLink {
-  @apply text-black px-4 py-3 font-medium border-l-4 border-transparent flex items-center gap-3 hover:bg-yellow-600 hover:border-yellow-400 transition-colors duration-300 whitespace-nowrap;
+  @apply text-black px-4 py-3 font-medium border-l-4 border-transparent flex items-center gap-3 hover:bg-gray-200 hover:border-blue-400 transition-colors duration-300 whitespace-nowrap;
 }
 
 /* Link text wrapper */
@@ -59,12 +59,12 @@
 
 /* Login button (with emphasis) */
 .loginButton {
-  @apply bg-yellow-600 text-brown-700 px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-yellow-700 transition-transform duration-200 shadow-md;
+  @apply border border-blue-700 text-blue-700 px-4 py-2 rounded-lg font-semibold flex items-center gap-2  hover:border-blue-400  transition-colors duration-200 hover:bg-blue-400;
 }
 
 /* Logout button */
 .logoutButton {
-  @apply border border-brown-700 text-brown-700 px-4 py-2 rounded-lg font-semibold flex items-center gap-2 hover:bg-red-600 hover:border-red-600 transition-colors duration-200;
+  @apply border border-blue-700 text-blue-700 px-4 py-2 rounded-lg font-semibold flex items-center gap-2  hover:border-blue-400  transition-colors duration-200 hover:bg-blue-400;
 }
 
 /* Icons styling within links - always visible */
@@ -74,6 +74,10 @@
 }
 
 .navLink:hover svg {
-  @apply text-brown-700;
+  @apply text-blue-700;
   transform: scale(1.1);
+}
+
+.navLink:hover {
+  @apply bg-blue-200;
 }
