@@ -5,6 +5,7 @@ export const PAGE_URL = {
   LOGIN: "/login",
   REGISTER: "/register",
   LOGOUT: "/auth/logout",
+  REFRESH: "/auth/refresh",
 
   // Listings (annonces)
   ALL_LISTINGS: "/listings/public-listings/", // Toutes les annonces publiques
@@ -45,6 +46,7 @@ export const API_ROUTES = {
   REGISTER: "/auth/register",
   LOGIN: "/auth/login",
   LOGOUT: "/auth/logout",
+  REFRESH: "/auth/refresh",
 
   // Utilisateurs
   USERS: "/users",
