@@ -41,7 +41,6 @@ const ContactPage = () => {
         toast.error('Une erreur est survenue lors de l\'envoi du message.');
     }
     
-    toast.success('Message envoyé avec succès !');
     setFormData({ name: '', email: '', subject: '', message: '' });
 
     router.push(PAGE_URL.HOME);
