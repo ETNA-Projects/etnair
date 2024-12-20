@@ -1,18 +1,25 @@
 "use client";
 
+import LoadingScreen from "@/components/LoadingScreen/LoadingScreen";
+import { PAGE_URL } from "@/constants/routes";
+import { useLoading } from "@/hooks/useLoading";
+import { useAppDispatch, useAppSelector } from "@/redux/hooks";
+import { logout } from "@/redux/slices/userSlice";
 import Link from "next/link";
-import { FiHome, FiInfo, FiPhone, FiUser, FiLogOut, FiEdit } from "react-icons/fi";
+import { useRouter } from "next/navigation";
+import React, { useEffect } from "react";
 import { FaBlog } from "react-icons/fa";
+import {
+  FiEdit,
+  FiHome,
+  FiInfo,
+  FiLogOut,
+  FiPhone,
+  FiUser,
+} from "react-icons/fi";
 import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { PAGE_URL } from "@/constants/routes";
 import styles from "./NavbarPage.module.css";
-import { useRouter } from "next/navigation";
-import { useAppSelector, useAppDispatch } from "@/redux/hooks";
-import { logout } from "@/redux/slices/userSlice";
-import React, { useEffect } from "react";
-import LoadingScreen from "@/components/LoadingScreen/LoadingScreen";
-import { useLoading } from "@/hooks/useLoading";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = React.useState(false);
@@ -88,12 +95,15 @@ const Navbar = () => {
                 </Link>
               </li>
               <li>
-                <Link href={PAGE_URL.MY_LISTING_CREATE} className={styles.navLink}>
+                <Link
+                  href={PAGE_URL.MY_LISTING_CREATE}
+                  className={styles.navLink}
+                >
                   <FiEdit className="w-5 h-5" /> Mettre mon logement en ligne
                 </Link>
               </li>
               <li>
-                <Link href={PAGE_URL.DASHBOARD} className={styles.navLink}>
+                <Link href={PAGE_URL.PROFILE} className={styles.navLink}>
                   <FiUser className="w-4 h-4" />
                 </Link>
               </li>

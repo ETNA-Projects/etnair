@@ -15,7 +15,7 @@ export const PAGE_URL = {
   MY_LISTING_DETAILS: (id: string) => `/listings/my-listings/${id}`,
   MY_LISTING_CREATE: "/listings/my-listings/create",
   MY_LISTING_EDIT: (id: string) => `/listings/my-listings/${id}/edit`,
-  LISTING_SEARCH: '/listings/search', // Route pour la recherche
+  LISTING_SEARCH: "/listings/search", // Route pour la recherche
 
   // Réservations
   MY_BOOKINGS: "/bookings", // Mes réservations
@@ -38,7 +38,6 @@ export const PAGE_URL = {
 
 // Routes spécifiques à l'API (back-end)
 export const API_ROUTES = {
-
   // Authentification
   REGISTER: "/auth/register",
   LOGIN: "/auth/login",
@@ -48,6 +47,8 @@ export const API_ROUTES = {
   USER_BY_ID: (id: string) => `/users/${id}`,
   USER_BOOKINGS: (userId: string) => `/users/${userId}/bookings`,
   USER_LISTINGS: (userId: string) => `/users/${userId}/listings`,
+  CURRENT_USER: "/users/currentUser",
+  UPDATE_PROFILE_PICTURE: "/users/profilePicture",
 
   // Listings
   LISTINGS: "/listings",
@@ -55,7 +56,7 @@ export const API_ROUTES = {
   CREATE_LISTING: "/listings",
   UPDATE_LISTING: (id: string) => `/listings/${id}`,
   DELETE_LISTING: (id: string) => `/listings/${id}`,
-  LISTING_SEARCH: '/listings/search',
+  LISTING_SEARCH: "/listings/search",
 
   // Réservations
   BOOKINGS: "/bookings",
@@ -67,13 +68,11 @@ export const API_ROUTES = {
   // Avis (reviews)
   REVIEWS: "/reviews",
   REVIEW_BY_ID: (id: string) => `/reviews/${id}`,
-  REVIEWS_FOR_LISTING: (listingId: string) =>
-    `/listings/${listingId}/reviews`,
+  REVIEWS_FOR_LISTING: (listingId: string) => `/listings/${listingId}/reviews`,
   ADD_REVIEW: (listingId: string) => `/listings/${listingId}/reviews/add`,
 
   // Disponibilités
-  AVAILABILITY: (listingId: string) =>
-    `/listings/${listingId}/availability`,
+  AVAILABILITY: (listingId: string) => `/listings/${listingId}/availability`,
   CREATE_AVAILABILITY: (listingId: string) =>
     `/listings/${listingId}/availability/add`,
   UPDATE_AVAILABILITY: (id: string) => `/availability/${id}/update`,
