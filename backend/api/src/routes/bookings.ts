@@ -23,24 +23,21 @@ const router = express.Router();
  *         id:
  *           type: integer
  *           description: L'ID de la réservation.
- *         start_date:
+ *         startDate:
  *           type: string
  *           format: date
  *           description: La date de début de la réservation.
- *         end_date:
+ *         endDate:
  *           type: string
  *           format: date
  *           description: La date de fin de la réservation.
- *         user_id:
- *           type: integer
- *           description: L'ID de l'utilisateur qui a fait la réservation.
  *         listing_id:
  *           type: integer
  *           description: L'ID de l'annonce réservée.
  *         status:
  *           type: string
  *           enum: [confirmed, pending, cancelled]
- *           description: Le statut de la réservation.
+ *           description: Le status de la réservation.
  *         booking_date:
  *           type: string
  *           format: date-time
@@ -176,8 +173,8 @@ router.get(
     .toInt(),
     query('sortBy')
     .optional()
-    .isIn(['start_date', 'end_date', 'statut'])
-    .withMessage('SortBy invalide (doit être start_date, end_date ou statut)'),
+    .isIn(['startDate', 'endDate', 'status'])
+    .withMessage('SortBy invalide (doit être startDate, endDate ou status)'),
     query('order')
     .optional()
     .isIn(['asc', 'desc'])
@@ -232,24 +229,21 @@ router.get('/:id', validateIdParam, getBookingById);
  *           schema:
  *             type: object
  *             properties:
- *               annonce_id:
+ *               annonceId:
  *                 type: integer
  *                 description: L'ID de l'annonce réservée.
- *               user_id:
- *                 type: integer
- *                 description: L'ID de l'utilisateur faisant la réservation.
- *               start_date:
+ *               startDate:
  *                 type: string
  *                 format: date
  *                 description: La date de début de la réservation.
- *               end_date:
+ *               endDate:
  *                 type: string
  *                 format: date
  *                 description: La date de fin de la réservation.
- *               statut:
+ *               status:
  *                 type: string
  *                 enum: [confirmed, pending, cancelled]
- *                 description: Le statut de la réservation.
+ *                 description: Le status de la réservation.
  *     responses:
  *       201:
  *         description: La réservation a été créée avec succès.
@@ -265,25 +259,21 @@ router.get('/:id', validateIdParam, getBookingById);
 router.post(
   '/',
   validate([
-    body('annonce_id')
+    body('annonceId')
     .isInt({ gt: 0 })
-    .withMessage('annonce_id doit être un entier positif')
+    .withMessage('annonceId doit être un entier positif')
     .toInt(),
-    body('user_id')
-    .isInt({ gt: 0 })
-    .withMessage('user_id doit être un entier positif')
-    .toInt(),
-    body('start_date')
+    body('startDate')
     .isISO8601()
-    .withMessage('start_date doit être une date valide')
+    .withMessage('startDate doit être une date valide')
     .toDate(),
-    body('end_date')
+    body('endDate')
     .isISO8601()
-    .withMessage('end_date doit être une date valide')
+    .withMessage('endDate doit être une date valide')
     .toDate(),
-    body('statut')
+    body('status')
     .isIn(['confirmed', 'cancelled', 'pending'])
-    .withMessage('Statut invalide'),
+    .withMessage('status invalide'),
   ]),
   createBooking
   );
@@ -311,21 +301,18 @@ router.post(
  *               listing_id:
  *                 type: integer
  *                 description: L'ID de l'annonce réservée.
- *               user_id:
- *                 type: integer
- *                 description: L'ID de l'utilisateur faisant la réservation.
- *               start_date:
+ *               startDate:
  *                 type: string
  *                 format: date
  *                 description: La date de début de la réservation.
- *               end_date:
+ *               endDate:
  *                 type: string
  *                 format: date
  *                 description: La date de fin de la réservation.
- *               statut:
+ *               status:
  *                 type: string
  *                 enum: [confirmed, pending, cancelled]
- *                 description: Le statut de la réservation.
+ *                 description: Le status de la réservation.
  *     responses:
  *       200:
  *         description: La réservation a été mise à jour avec succès.
@@ -342,30 +329,25 @@ router.put(
   '/:id',
   validateIdParam,
   validate([
-    body('annonce_id')
+    body('annonceId')
     .optional()
     .isInt({ gt: 0 })
-    .withMessage('annonce_id doit être un entier positif')
+    .withMessage('annonceId doit être un entier positif')
     .toInt(),
-    body('user_id')
-    .optional()
-    .isInt({ gt: 0 })
-    .withMessage('user_id doit être un entier positif')
-    .toInt(),
-    body('start_date')
+    body('startDate')
     .optional()
     .isISO8601()
-    .withMessage('start_date doit être une date valide')
+    .withMessage('startDate doit être une date valide')
     .toDate(),
-    body('end_date')
+    body('endDate')
     .optional()
     .isISO8601()
-    .withMessage('end_date doit être une date valide')
+    .withMessage('endDate doit être une date valide')
     .toDate(),
-    body('statut')
+    body('status')
     .optional()
     .isIn(['confirmed', 'cancelled', 'pending'])
-    .withMessage('Statut invalide'),
+    .withMessage('status invalide'),
   ]),
   updateBooking
   );
