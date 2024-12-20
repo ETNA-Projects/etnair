@@ -2,7 +2,7 @@
 import express from 'express';
 import { body, param, query } from 'express-validator';
 import { validate, validateIdParam } from '../middleware/validateEndpoint';
-import { uploadUsers } from '../middleware/upload';
+import { uploadUsers,canUploadUsers } from '../middleware/upload';
 
 // Importer le contrôleur des utilisateurs
 import {
@@ -383,11 +383,6 @@ const updateUserValidation = [
     .optional()
     .isLength({ min: 6 })
     .withMessage('Le mot de passe doit contenir au moins 6 caractères'),
-  body('image_profil')
-    .optional()
-    .isString()
-    .withMessage('image_profil doit être une chaîne de caractères')
-    .trim(),
 ];
 
 const deleteUserValidation = [
@@ -442,7 +437,8 @@ router.put(
   updateProfilePicture
 ); // Route pour mettre à jour l'image de profil
 router.delete('/profilePicture', deleteProfilePicture); // Route pour supprimer l'image de profil
-router.put('/', validate(updateUserValidation), updateUser); // Route pour mettre à jour un utilisateur
+router.put('/', canUploadUsers.single('image'),
+validate(updateUserValidation), updateUser); // Route pour mettre à jour un utilisateur
 router.get('/:id', validateIdParam, getUserById); // Route pour obtenir un utilisateur par ID
 router.delete('/:id', validate(deleteUserValidation), deleteUser); // Route pour supprimer un utilisateur
 
