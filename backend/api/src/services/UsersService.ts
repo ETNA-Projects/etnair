@@ -134,7 +134,6 @@ export class UsersService {
         }
       );
 
-      console.log(`Profile picture uploaded: ${objectName}`);
 
       // Mettre à jour le chemin de l'image dans la base de données
       await this.repository.updateProfilePicture(userId, objectName);
@@ -163,7 +162,6 @@ export class UsersService {
 
         // Supprimer l'objet de MinIO
         await minioClient.removeObject('etnair-bucket', objectName);
-        console.log(`Profile picture deleted: ${objectName}`);
 
         // Mettre à jour la base de données
         await this.repository.deleteProfilePicture(id);

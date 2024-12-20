@@ -210,12 +210,10 @@ export class ListingRepository {
   }
 
   async update(id: number, data: ListingUpdateData) {
-    console.log('Update Data received in repository:', data);
 
     return await prisma.$transaction(async (prisma) => {
       // Supprimer les images existantes si images sont fournies
       if (data.images) {
-        console.log(`Deleting existing images for listing ID: ${id}`);
         await prisma.listingImages.deleteMany({
           where: { listingId: id },
         });
@@ -223,7 +221,6 @@ export class ListingRepository {
 
       // Supprimer les disponibilités existantes si availability est fourni
       if (data.availabilities) {
-        console.log(`Deleting existing availability for listing ID: ${id}`);
         await prisma.availability.deleteMany({
           where: { listingId: id },
         });
@@ -276,7 +273,6 @@ export class ListingRepository {
         },
       });
 
-      console.log('Listing successfully updated:', updatedListing);
       return updatedListing;
     });
   }
@@ -414,16 +410,7 @@ export class ListingRepository {
     orderBy: string,
     order: 'asc' | 'desc'
   ) {
-    console.log('Searching listings with filters:', {
-      location,
-      startDate,
-      endDate,
-      page,
-      limit,
-      orderBy,
-      order,
-    });
-
+  
     const [listings, totalCount] = await prisma.$transaction([
       prisma.listings.findMany({
         where: {

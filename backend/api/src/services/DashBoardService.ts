@@ -202,10 +202,8 @@ export class DashboardService {
     ]);
 
     const currentMonth = new Date().getMonth()+1;
-    console.log(currentMonth);
     const currentYear = new Date().getFullYear();
     const previousMonth = currentMonth === 1 ? 12 : currentMonth - 1;
-    console.log(previousMonth);
 
     const previousMonthYear = currentMonth === 1 ? currentYear - 1 : currentYear;
 
@@ -215,22 +213,16 @@ export class DashboardService {
       return bookingDate.getMonth() + 1 === currentMonth && bookingDate.getFullYear() === currentYear;
     });
 
-    console.log(currentMonth, currentYear);
-    console.log(previousMonth, previousMonthYear);
-    
-    console.log("Current month bookings");
+   
     bookings.forEach((booking: any) => {
       const bookingDate = new Date(booking.startDate);
       if(bookingDate.getMonth() + 1 === currentMonth && bookingDate.getFullYear() === currentYear){
-        console.log(booking.startDate);
       }
     });
 
-    console.log("Previous month bookings");
     bookings.forEach((booking: any) => {
       const bookingDate = new Date(booking.startDate);
       if(bookingDate.getMonth() + 1 === previousMonth && bookingDate.getFullYear() === previousMonthYear){
-        console.log(booking.startDate);
       }
     });
 
@@ -259,7 +251,6 @@ export class DashboardService {
 
     const userGrowthRate = currentMonthUsers;
 
-    console.log(bookingsCurrentMonth.length);
     const bookingGrowthRate = (bookingsCurrentMonth.length + bookings.length) / bookings.length;
     const listingGrowthRate = (currentMonthListings + listings.length) / listings.length;
     const reviewGrowthRate = (currentMonthReviews + reviews.length) / reviews.length;

@@ -7,7 +7,6 @@ export class ReviewRepository {
     const skip = (page - 1) * limit;
     const orderBy = { [sort]: order };
 
-    console.log('filters', filters);
     const reviews = await prisma.reviews.findMany({
       where: {
       rating: {

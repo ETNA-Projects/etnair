@@ -98,7 +98,6 @@ export class ListingService {
         endDate: new Date(availability.endDate),
       })),
     };
-    console.log(listingData);
 
     const listing = await this.repository.create(listingData);
 
