@@ -5,7 +5,7 @@ import ListingForm from "../components/ListingForm/ListingForm";
 import { IListing } from "@/interfaces/listing.interface";
 import ListingService from "@/services/listing.service";
 import { ListingCreationRequestDto } from "@/types/listingCreationRequest.dto";
-
+import styles from "./CreatingListing.module.css";
 const CreateListingPage = () => {
 	// Données initiales pour une nouvelle annonce
 	const initialData: IListing = {
@@ -34,12 +34,14 @@ const CreateListingPage = () => {
 
 	return (
 		<div>
-			<h1>Créer une annonce</h1>
-			<ListingForm
-				initialData={initialData}
+			<div className={styles.container}>
+				<h1 className="text-2xl px-4 py-4 font-bold">Créer une annonce</h1>
+				</div>
+				<ListingForm
+					initialData={initialData}
 				onSubmit={handleCreateListing}
-				isUpdate={false}
-			/>
+				isUpdate={false}/>
+			
 		</div>
 	);
 };
