@@ -2,7 +2,7 @@ import axios, { AxiosRequestConfig } from "axios";
 import { storageService } from "./storage.service";
 import { authService } from "./auth.service";
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:3000/api";
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://85.31.237.14/api"; // "http://localhost:3000/api";
 const api = axios.create({
     baseURL: BASE_URL,
 });

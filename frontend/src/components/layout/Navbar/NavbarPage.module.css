@@ -1,13 +1,13 @@
 /* Navbar container - horizontal top bar */
 .topNavbar {
-  @apply bg-blue-200 flex justify-between items-center px-6 my-0 shadow-lg fixed w-full top-0;
+  @apply bg-gray-900 flex justify-between items-center px-6 my-0 shadow-2xl fixed w-full top-0;
   z-index: 1000;
 }
 
 /* Vertical navbar */
 .sideNavbar {
-  @apply fixed left-0 top-0 h-screen shadow-lg pt-16 transition-all duration-300 bg-blue-100;
-  width: 64px; /* Largeur rétractée par défaut */
+  @apply fixed left-0 top-0 h-screen shadow-2xl pt-16 transition-all duration-300 bg-gray-800;
+  width: 72px; /* Slightly wider by default for a sleek look */
   z-index: 900;
 }
 
@@ -18,17 +18,17 @@
 
 /* Brand logo - now in vertical navbar */
 .brandLink {
-  @apply text-black text-2xl font-extrabold hover:text-gray-600 transition-colors duration-300 px-4 py-4 block cursor-pointer whitespace-nowrap;
+  @apply text-white text-2xl font-extrabold hover:text-gray-400 transition-colors duration-300 px-4 py-4 block cursor-pointer whitespace-nowrap;
 }
 
 /* Navigation links container */
 .navLinks {
-  @apply flex flex-col list-none gap-2 mt-4 overflow-hidden;
+  @apply flex flex-col list-none gap-3 mt-6 overflow-hidden;
 }
 
 /* Individual link with text overflow hidden */
 .navLink {
-  @apply text-black px-4 py-3 font-medium border-l-4 border-transparent flex items-center gap-3 hover:bg-gray-200 hover:border-blue-400 transition-colors duration-300 whitespace-nowrap;
+  @apply text-white px-4 py-3 font-medium border-l-4 border-transparent flex items-center gap-3 hover:bg-gray-700 hover:border-blue-500 transition-colors duration-300 whitespace-nowrap;
 }
 
 /* Link text wrapper */
@@ -43,41 +43,41 @@
 
 /* Top navbar buttons container */
 .topNavButtons {
-  @apply flex items-center gap-4;
+  @apply flex items-center gap-6;
 }
 
 /* Hamburger menu (hidden on desktop) */
 .hamburger {
-  @apply flex flex-col justify-center items-center gap-1 w-8 h-8 cursor-pointer md:hidden;
+  @apply flex flex-col justify-center items-center gap-1 w-10 h-10 cursor-pointer md:hidden;
   background: none;
   border: none;
 }
 
 .hamburgerBar {
-  @apply w-full h-[2px] bg-brown-700 transition-all duration-300;
+  @apply w-full h-[3px] bg-gray-500 transition-all duration-300;
 }
 
 /* Login button (with emphasis) */
 .loginButton {
-  @apply border border-blue-700 text-blue-700 px-4 py-2 rounded-lg font-semibold flex items-center gap-2  hover:border-blue-400  transition-colors duration-200 hover:bg-blue-400;
+  @apply border border-blue-500 text-blue-500 px-5 py-2 rounded-lg font-semibold flex items-center gap-3 hover:border-blue-300 hover:bg-blue-500 hover:text-white transition-colors duration-300;
 }
 
 /* Logout button */
 .logoutButton {
-  @apply border border-blue-700 text-blue-700 px-4 py-2 rounded-lg font-semibold flex items-center gap-2  hover:border-blue-400  transition-colors duration-200 hover:bg-blue-400;
+  @apply border border-red-500 text-red-500 px-5 py-2 rounded-lg font-semibold flex items-center gap-3 hover:border-red-300 hover:bg-red-500 hover:text-white transition-colors duration-300;
 }
 
 /* Icons styling within links - always visible */
 .navLink svg {
-  @apply w-5 h-5  min-w-[20px];
+  @apply w-5 h-5 min-w-[20px] text-gray-400;
   transition: transform 0.2s ease, color 0.2s ease;
 }
 
 .navLink:hover svg {
-  @apply text-blue-700;
+  @apply text-white;
   transform: scale(1.1);
 }
 
 .navLink:hover {
-  @apply bg-blue-200;
+  @apply bg-gray-700;
 }
