@@ -51,7 +51,6 @@ export class BookingRepository {
         updatedAt?: Date;
     }) {
 
-        console.log(data);
         const updatedBooking = await prisma.bookings.update({
             where: { id },
             data: {

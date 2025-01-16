@@ -1,6 +1,5 @@
 'use client';
 
-import type { Metadata } from 'next';
 import './globals.css';
 import Navbar from '../components/layout/Navbar/Navbar';
 import Footer from '../components/layout/Footer/Footer';
@@ -33,6 +32,7 @@ export default function RootLayout({
         >
           <AppProviders>
             <Navbar />
+            <div style={{ marginTop: '64px' }}></div>
             <MainContent>{children}</MainContent>
             <Footer />
           </AppProviders>

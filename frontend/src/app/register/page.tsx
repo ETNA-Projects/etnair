@@ -9,7 +9,7 @@ import styles from "./Register.module.css";
 import { useRouter } from "next/navigation";
 import { useAppDispatch } from "@/redux/hooks";
 import { authService } from "@/services/auth.service";
-import { showErrorToast, showSuccessToast } from "@/components/Toast/toast.utils";
+import { showSuccessToast } from "@/components/Toast/toast.utils";
 import { PAGE_URL } from "@/constants/routes";
 
 export default function RegisterPage() {
@@ -51,11 +51,10 @@ export default function RegisterPage() {
       dispatch(register(user));
       showSuccessToast("Bienvenue sur ETNAir !");
       router.push(PAGE_URL.HOME);
-    } catch (error: any) {
+    } catch (error: unknown) {
       console.error("Erreur lors de l'inscription :", error);
-      const message = error.message || "Une erreur est survenue.";
+      const message = (error instanceof Error) ? error.message : "Une erreur est survenue.";
       setErrorMessage(message);
-      showErrorToast(message);
       resetPasswordFields();
     }
   };
@@ -125,7 +124,7 @@ export default function RegisterPage() {
           <div className={styles.errorMessage}>{errorMessage}</div>
         )}
         <button type="submit" className={styles.button}>
-          S'inscrire
+          S&apos;inscrire
         </button>
       </form>
       <ToastContainer />

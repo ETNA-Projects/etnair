@@ -1,7 +1,7 @@
-import { IListing } from '@/interfaces/listing.interface';
-import { ListingStatus, PropertyType } from '../types/enums';
-import { IAvailability } from '@/interfaces/availability.interface';
-import { IListingImage } from '@/interfaces/listingImage.interface';
+import { IListing } from "@/interfaces/listing.interface";
+import { ListingStatus, PropertyType } from "../types/enums";
+import { IAvailability } from "@/interfaces/availability.interface";
+import { IListingImage } from "@/interfaces/listingImage.interface";
 
 interface FormField {
   label: string;
@@ -26,16 +26,16 @@ export class Listing implements IListing {
     public address: string,
     public city: string,
     public country: string,
-    public propertyType: PropertyType,
+    public propertytype: PropertyType,
     public area: number,
     public capacity: number,
     public availabilities: IAvailability[] = [],
+    public images: IListingImage[] = [],
     public createdAt?: Date,
     public createdBy?: number,
     public updatedAt?: Date, // à voir pour mettre --> updatedAt: Date | null = null,
-    public updatedBy?: number,
-    public images: IListingImage[] | File[] = []
-  ) {}
+    public updatedBy?: number
+  ) { }
 
   // Exemple d'une méthode enrichie
   formatPrice(): string {
@@ -65,12 +65,12 @@ export class Listing implements IListing {
       data.propertytype,
       data.area,
       data.capacity,
-      data.availabilities || ([] as IAvailability[]),
+      data.availabilities || [] as IAvailability[],
+      data.images as IListingImage[],
       data.createdAt ? new Date(data.createdAt) : undefined,
       data.createdBy,
       data.updatedAt ? new Date(data.updatedAt) : undefined,
-      data.updatedBy,
-      (data.images as IListingImage[]) || []
+      data.updatedBy
     );
   }
 
@@ -84,7 +84,7 @@ export class Listing implements IListing {
       address: this.address,
       city: this.city,
       country: this.country,
-      propertyType: this.propertyType,
+      propertytype: this.propertytype,
       area: this.area,
       capacity: this.capacity,
       availabilities: this.availabilities,
@@ -117,80 +117,80 @@ export class Listing implements IListing {
   // Configuration des étapes du formulaire de création d'une annonce
   static LISTING_STEPS_SCHEMA: FormStepSchema[] = [
     {
-      title: 'Informations générales',
+      title: "Informations générales",
       fields: [
         {
-          label: 'Titre',
-          type: 'text',
-          name: 'title',
-          placeholder: 'Entrez un titre accrocheur',
+          label: "Titre",
+          type: "text",
+          name: "title",
+          placeholder: "Entrez un titre accrocheur",
         },
         {
-          label: 'Description',
-          type: 'textarea',
-          name: 'description',
-          placeholder: 'Ajoutez une description détaillée',
+          label: "Description",
+          type: "textarea",
+          name: "description",
+          placeholder: "Ajoutez une description détaillée",
         },
       ],
     },
     {
-      title: 'Localisation',
+      title: "Localisation",
       fields: [
         {
-          label: 'Adresse',
-          type: 'text',
-          name: 'address',
-          placeholder: 'Rue et numéro',
+          label: "Adresse",
+          type: "text",
+          name: "address",
+          placeholder: "Rue et numéro",
         },
         {
-          label: 'Ville',
-          type: 'text',
-          name: 'city',
-          placeholder: 'Ville',
+          label: "Ville",
+          type: "text",
+          name: "city",
+          placeholder: "Ville",
         },
         {
-          label: 'Pays',
-          type: 'text',
-          name: 'country',
-          placeholder: 'Pays',
+          label: "Pays",
+          type: "text",
+          name: "country",
+          placeholder: "Pays",
         },
       ],
     },
     {
-      title: 'Détails de la propriété',
+      title: "Détails de la propriété",
       fields: [
         {
-          label: 'Type de propriété',
-          type: 'select',
-          name: 'propertyType',
+          label: "Type de propriété",
+          type: "select",
+          name: "propertytype",
           options: Listing.getPropertyTypeOptions(),
         },
         {
-          label: 'Surface (m²)',
-          type: 'number',
-          name: 'area',
-          placeholder: 'Exemple : 100',
+          label: "Surface (m²)",
+          type: "number",
+          name: "area",
+          placeholder: "Exemple : 100",
         },
         {
-          label: 'Capacité (personnes)',
-          type: 'number',
-          name: 'capacity',
-          placeholder: 'Exemple : 4',
+          label: "Capacité (personnes)",
+          type: "number",
+          name: "capacity",
+          placeholder: "Exemple : 4",
         },
       ],
     },
     {
-      title: 'Images',
+      title: "Images",
       fields: [],
     },
     {
-      title: 'Disponibilités et prix',
+      title: "Disponibilités et prix",
       fields: [
         {
-          label: 'Prix (€)',
-          type: 'number',
-          name: 'price',
-          placeholder: 'Exemple : 120',
+          label: "Prix (€)",
+          type: "number",
+          name: "price",
+          placeholder: "Exemple : 120",
         },
       ],
     },

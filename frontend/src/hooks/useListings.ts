@@ -11,7 +11,7 @@ export const useListings = (searchParams, currentPage) => {
         searchParams.endDate ? searchParams.endDate.toISOString() : '',
         currentPage,
         undefined,
-        'created_at',
+        'createdAt',
         'desc'
       );
       return response;

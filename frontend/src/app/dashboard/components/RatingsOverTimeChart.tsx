@@ -15,7 +15,7 @@ const RatingsOverTimeChart: React.FC<Props> = ({ data }) => {
     },
     xAxis: {
       type: 'category',
-      data: data.map(item => item.monthYear)
+      data: data.map(item => item.moisAnnee)
     },
     yAxis: {
       type: 'value',
@@ -25,9 +25,19 @@ const RatingsOverTimeChart: React.FC<Props> = ({ data }) => {
     },
     series: [
       {
-        data: data.map(item => Math.round(item.rating * 10) / 10),
+        data: data.map(item => item.note.toFixed(1)),
         type: 'line',
-        smooth: true
+        smooth: true,
+        itemStyle: {
+          color: '#3b82f6'
+        },
+        name: 'Note moyenne',
+        nameLocation: 'middle',
+        nameGap: 30,
+        nameTextStyle: {
+          fontSize: 16,
+          fontWeight: 'bold'
+        }
       }
     ]
   };
