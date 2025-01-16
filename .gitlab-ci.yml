@@ -38,17 +38,17 @@ build:
     - docker build -t $DOCKER_IMAGE .  # Construire l'image Docker
     - docker push $DOCKER_IMAGE  # Pousser l'image vers le registre Docker
 
-deploy:
-  stage: deploy
-  image: alpine:latest  # Utilise une image légère avec OpenSSH
-  before_script:
-    - apk update && apk add --no-cache openssh-client  # Installer OpenSSH client
-    - mkdir -p ~/.ssh
-    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa  # Créer la clé privée
-    - chmod 600 ~/.ssh/id_rsa  # Assurer que la clé privée ait les bonnes permissions
-    - ssh-keyscan -H $VPS_IP >> ~/.ssh/known_hosts  # Ajouter le VPS à la liste des hôtes connus
-  script:
-    - ssh -o StrictHostKeyChecking=no $SSH_USER@$VPS_IP "kubectl rollout restart deployment express-api"  # Redémarrer le déploiement
-  only:
-    - main
+#deploy:
+#  stage: deploy
+#  image: alpine:latest  # Utilise une image légère avec OpenSSH
+#  before_script:
+#    - apk update && apk add --no-cache openssh-client  # Installer OpenSSH client
+#    - mkdir -p ~/.ssh
+#    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' > ~/.ssh/id_rsa  # Créer la clé privée
+#    - chmod 600 ~/.ssh/id_rsa  # Assurer que la clé privée ait les bonnes permissions
+#    - ssh-keyscan -H $VPS_IP >> ~/.ssh/known_hosts  # Ajouter le VPS à la liste des hôtes connus
+#  script:
+#    - ssh -o StrictHostKeyChecking=no $SSH_USER@$VPS_IP "kubectl rollout restart deployment express-api"  # Redémarrer le déploiement
+#  only:
+#    - main
 
